@@ -1,0 +1,98 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<modelVersion>4.0.0</modelVersion>
+	<artifactId>baseform-drools-engine-release</artifactId>
+	<packaging>war</packaging>
+	<name>BaseForm Drools Engine Release</name>
+	<description>War profile generator</description>
+
+	<parent>
+		<groupId>com.biit</groupId>
+		<artifactId>baseform-drools-engine</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+
+	<profiles>
+		<!-- Each profile change the resoure folder to read different drools rules -->
+		<profile>
+			<id>m3sport-usmo-anamnese</id>
+			<properties>
+				<war.sufix>-usmo-anamnese</war.sufix>
+				<war.version>0.0.1</war.version>
+				<resource.folder>profiles/m3sport-usmo-anamnese</resource.folder>
+			</properties>
+		</profile>
+	</profiles>
+
+	<build>
+		<resources>
+			<resource>
+				<directory>${resource.folder}</directory>
+				<filtering>false</filtering>
+				<!-- JSP files are not in resource folder -->
+				<excludes>
+					<exclude>**/*.jsp</exclude>
+				</excludes>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<artifactId>maven-war-plugin</artifactId>
+				<version>${maven-war-plugin.version}</version>
+				<configuration>
+					<webXml>src/main/webapp/WEB-INF/web.xml</webXml>
+					<warName>${project.parent.artifactId}-${project.parent.version}</warName>
+					<archive>
+						<manifestEntries>
+							<Implementation-Version>${project.parent.version}</Implementation-Version>
+						</manifestEntries>
+					</archive>
+				</configuration>
+			</plugin>
+			<plugin>
+				<artifactId>maven-antrun-plugin</artifactId>
+				<version>${maven-antrun-plugin.version}</version>
+				<executions>
+					<execution>
+						<phase>generate-sources</phase>
+						<id>copyJsp</id>
+						<configuration>
+							<target>
+								<!-- Copy JSP pages -->
+								<copy
+									todir="target/orbeon-drools-engine-release-${project.parent.version}/"
+									overwrite="true" failonerror="true">
+									<fileset dir="${resource.folder}" includes="**/*.jsp" />
+								</copy>
+								<copy
+									todir="target/orbeon-drools-engine-release-${project.parent.version}/"
+									overwrite="true" failonerror="true">
+									<fileset dir="${resource.folder}" includes="**/*.html" />
+								</copy>
+							</target>
+						</configuration>
+						<goals>
+							<goal>run</goal>
+						</goals>
+					</execution>
+					<execution>
+						<!-- Add sufix to WAR file -->
+						<phase>install</phase>
+						<id>addSufix</id>
+						<configuration>
+							<target>
+								<move
+									file="target/${project.parent.artifactId}-${project.parent.version}.war"
+									tofile="../${project.parent.artifactId}${war.sufix}-${war.version}.war" />
+							</target>
+						</configuration>
+						<goals>
+							<goal>run</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+</project>
