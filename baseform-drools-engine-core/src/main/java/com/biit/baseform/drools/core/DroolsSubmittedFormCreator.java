@@ -2,7 +2,6 @@ package com.biit.baseform.drools.core;
 
 import java.util.List;
 
-import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedCategory;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.drools.form.DroolsSubmittedGroup;
@@ -27,9 +26,8 @@ public class DroolsSubmittedFormCreator {
 	};
 
 	public void createDroolsSubmittedForm(BaseForm form) {
-		ISubmittedForm droolsSubmittedForm = new DroolsSubmittedForm(form.getLabel(), form.getVersion().toString());
-		createSubmittedFromStructure(form, droolsSubmittedForm);
-		setSubmittedForm(new DroolsForm(droolsSubmittedForm));
+		setSubmittedForm(new DroolsSubmittedForm(form.getLabel(), form.getVersion().toString()));
+		createSubmittedFromStructure(form, getSubmitedForm());
 	}
 
 	private void createSubmittedFromStructure(TreeObject treeObject, ISubmittedObject parent) {
@@ -49,19 +47,19 @@ public class DroolsSubmittedFormCreator {
 
 	private ISubmittedObject createCategory(ISubmittedObject parent, String tag) {
 		ISubmittedCategory category = new DroolsSubmittedCategory(tag);
-		category.setParent(parent);
+		parent.addChild(category);
 		return category;
 	}
 
 	private ISubmittedObject createGroup(ISubmittedObject parent, String tag) {
 		ISubmittedGroup group = new DroolsSubmittedGroup(tag);
-		group.setParent(parent);
+		parent.addChild(group);
 		return group;
 	}
 
 	private ISubmittedObject createQuestion(ISubmittedObject parent, String tag) {
 		ISubmittedQuestion question = new DroolsSubmittedQuestion(tag);
-		question.setParent(parent);
+		parent.addChild(question);
 		return question;
 	}
 

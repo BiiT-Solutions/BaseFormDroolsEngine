@@ -9,7 +9,7 @@ import com.biit.utils.configuration.exception.PropertyNotFoundException;
 public class BaseFormDroolsEngineConfigurationReader extends ConfigurationReader {
 
 	private static final String CONFIG_FILE = "settings.conf";
-	private static final String SYSTEM_VARIABLE_CONFIG = "FORMRUNNER_DROOLSENGINE_CONFIG";
+	private static final String SYSTEM_VARIABLE_CONFIG = "BASEFORM_DROOLSENGINE_CONFIG";
 
 	// Tags
 	private static final String ID_EXAMINATION_FORM_ID = "examination.form.id";

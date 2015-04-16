@@ -1,59 +1,173 @@
 package com.biit.baseform.drools.core;
 
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
+import com.biit.baseform.drools.core.json.BaseFormMetadataFromJson;
 import com.biit.baseform.drools.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.DroolsRulesEngine;
 import com.biit.drools.exceptions.DroolsRuleExecutionException;
 import com.biit.drools.global.variables.DroolsGlobalVariable;
 import com.biit.drools.global.variables.json.DroolsGlobalVariablesFromJson;
 import com.biit.form.BaseForm;
+import com.biit.form.BaseFormMetadata;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.persistence.dao.exceptions.UnexpectedDatabaseException;
 import com.biit.utils.file.FileReader;
 
 public class BaseFormDroolsRulesManager {
 
+	private static final String METADATA_FOLDER = "metadata";
+	private static final String RULES_FOLDER = "rules";
+	private static final String METADATA_STATIC_NAME = "_metadata_v";
+	private static final String RULES_STATIC_NAME = "_v";
+	private static final String GLOBAL_VARIABLES_STATIC_NAME = "_globalVariables_v";
+	private static final String JSON_END_FILE = ".json";
+	private static final String RULES_END_FILE = ".drl";
+	private static final Charset UTF8_CHARSET = StandardCharsets.UTF_8;
+
 	/**
-	 * Receives a base form and a form result and creates a submitted form.<br>
-	 * After that executes the drools rules specified in the file
-	 * 'droolsRulesFile'
+	 * Using the submitted base form information looks for the json metadata,
+	 * the drools rules and the drools global variables.<br>
 	 * 
-	 * @param webformsForm
-	 * @param formResult
-	 * @param droolsRulesFilePath
-	 * @param globalVariableFilePath
+	 * If everything is correct launches the drools engine and executes the
+	 * rules.
+	 * 
+	 * @param submittedBaseForm
 	 * @return
 	 * @throws IOException
 	 * @throws UnexpectedDatabaseException
 	 */
-	public static ISubmittedForm updateDroolsRules(BaseForm submittedBaseForm,
-			String droolsRulesFilePath, String globalVariableFilePath) throws IOException, UnexpectedDatabaseException {
-		// Load global Variables.
-		List<DroolsGlobalVariable> droolsGlobalVariables = new ArrayList<>();
-		if (globalVariableFilePath != null) {
-			droolsGlobalVariables = DroolsGlobalVariablesFromJson.fromJson(globalVariableFilePath);
-			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Actual values: "
-					+ droolsGlobalVariables);
-		}
+	public ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm) throws IOException,
+			UnexpectedDatabaseException {
+		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading drools information");
+		DroolsInformation droolsInformation = getDroolsInformation(submittedBaseForm);
+		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools information loaded");
+		return executeDroolsEngine(submittedBaseForm, droolsInformation.getDroolsRules(),
+				droolsInformation.getGlobalVariables());
+	}
 
+	/**
+	 * 
+	 * @param submittedBaseForm
+	 * @param droolsRulesFile
+	 * @param globalVariables
+	 * @return
+	 * @throws IOException
+	 * @throws UnexpectedDatabaseException
+	 */
+	private ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm, String droolsRulesFile,
+			List<DroolsGlobalVariable> globalVariables) throws IOException, UnexpectedDatabaseException {
 		try {
-			String result = FileReader.getResource(droolsRulesFilePath, StandardCharsets.UTF_8);
 			DroolsSubmittedFormCreator formSubmittedCreator = new DroolsSubmittedFormCreator(submittedBaseForm);
 			ISubmittedForm submittedForm = formSubmittedCreator.getSubmitedForm();
 			DroolsRulesEngine droolsEngine = new DroolsRulesEngine();
-			ISubmittedForm resultsOfForm = droolsEngine.applyDrools(submittedForm, result.toString(),
-					droolsGlobalVariables);
+			ISubmittedForm resultsOfForm = droolsEngine.applyDrools(submittedForm, droolsRulesFile, globalVariables);
 			return resultsOfForm;
-
-		} catch (IOException e) {
-			BaseFormDroolsEngineLogger.errorMessage(BaseFormDroolsRulesManager.class.getName(), e);
 		} catch (DroolsRuleExecutionException e) {
 			BaseFormDroolsEngineLogger.errorMessage(BaseFormDroolsRulesManager.class.getName(), e);
 		}
 		return null;
+	}
+
+	/**
+	 * Retrieves the drools rules as a string and the drools global variables as
+	 * a list
+	 * 
+	 * @param submittedBaseForm
+	 * @return
+	 */
+	private DroolsInformation getDroolsInformation(BaseForm submittedBaseForm) {
+		DroolsInformation droolsInformation = new DroolsInformation();
+
+		String submittedFormLabel = submittedBaseForm.getLabel();
+		Integer submittedFormVersion = submittedBaseForm.getVersion();
+
+		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Submitted form label: "
+				+ submittedFormLabel);
+		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Submitted form version: "
+				+ submittedFormVersion);
+
+		// Look for the correct json metadata file
+		try {
+			String jsonFilePath = METADATA_FOLDER + File.separator + submittedFormLabel + METADATA_STATIC_NAME
+					+ submittedFormVersion + JSON_END_FILE;
+			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Json file path: "
+					+ jsonFilePath);
+			String metadataJson = FileReader.getResource(jsonFilePath, UTF8_CHARSET);
+			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading form metadata");
+			
+			BaseFormMetadata submittedFormMetadata = BaseFormMetadataFromJson.fromJson(metadataJson);
+			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Form metadata loaded");
+			
+			// Parse the metadata to get the drools file information
+			String linkedLabel = submittedFormMetadata.getLinkedLabel();
+			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Linked form label: "
+					+ linkedLabel);
+			
+			List<Integer> sortedVersions = asSortedList(submittedFormMetadata.getLinkedVersions());
+			Integer lastLinkedVersion = sortedVersions.get(sortedVersions.size() - 1);
+			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Last linked version: "
+					+ lastLinkedVersion);
+
+			// Load drools rules
+			String droolsRulesFilePath = RULES_FOLDER + File.separator + linkedLabel + RULES_STATIC_NAME
+					+ lastLinkedVersion + RULES_END_FILE;
+			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools rules file path: "
+					+ droolsRulesFilePath);
+			droolsInformation.setDroolsRules(FileReader.getResource(droolsRulesFilePath, StandardCharsets.UTF_8));
+
+			// Load global Variables.
+			String globalVariablesFilePath = RULES_FOLDER + File.separator + linkedLabel + GLOBAL_VARIABLES_STATIC_NAME
+					+ lastLinkedVersion + JSON_END_FILE;
+			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Global variables file path: "
+					+ globalVariablesFilePath);
+			String globalVariablesFile = FileReader.getResource(globalVariablesFilePath, StandardCharsets.UTF_8);
+			if (globalVariablesFile != null) {
+				droolsInformation.setGlobalVariables(DroolsGlobalVariablesFromJson.fromJson(globalVariablesFile));
+			}
+		} catch (FileNotFoundException e) {
+			BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
+		}
+
+		return droolsInformation;
+	}
+
+	private static <T extends Comparable<? super T>> List<T> asSortedList(Collection<T> c) {
+		List<T> list = new ArrayList<T>(c);
+		Collections.sort(list);
+		return list;
+	}
+
+	/**
+	 * Stores the drools rules and global variables information
+	 *
+	 */
+	private class DroolsInformation {
+		private String droolsRules;
+		private List<DroolsGlobalVariable> globalVariables;
+
+		public String getDroolsRules() {
+			return droolsRules;
+		}
+
+		public void setDroolsRules(String droolsRules) {
+			this.droolsRules = droolsRules;
+		}
+
+		public List<DroolsGlobalVariable> getGlobalVariables() {
+			return globalVariables;
+		}
+
+		public void setGlobalVariables(List<DroolsGlobalVariable> globalVariables) {
+			this.globalVariables = globalVariables;
+		}
 	}
 }
