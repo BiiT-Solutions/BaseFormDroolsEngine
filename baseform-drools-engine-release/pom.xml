@@ -13,8 +13,29 @@
 		<version>0.0.1-SNAPSHOT</version>
 	</parent>
 
+	<dependencies>
+		<!-- Core -->
+		<dependency>
+			<groupId>com.biit</groupId>
+			<artifactId>baseform-drools-engine-core</artifactId>
+			<version>${project.version}</version>
+			<type>jar</type>
+		</dependency>
+	</dependencies>
+
 	<profiles>
 		<!-- Each profile change the resoure folder to read different drools rules -->
+		<profile>
+			<id>default</id>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
+			<properties>
+				<war.sufix></war.sufix>
+				<war.version>${project.version}</war.version>
+				<resource.folder>profiles/default</resource.folder>
+			</properties>
+		</profile>
 		<profile>
 			<id>m3sport-usmo-anamnese</id>
 			<properties>
