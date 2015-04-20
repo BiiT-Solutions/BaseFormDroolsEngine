@@ -10,7 +10,7 @@
 	<parent>
 		<groupId>com.biit</groupId>
 		<artifactId>baseform-drools-engine</artifactId>
-		<version>0.0.1-SNAPSHOT</version>
+		<version>0.1.0-SNAPSHOT</version>
 	</parent>
 
 	<dependencies>
@@ -26,22 +26,14 @@
 	<profiles>
 		<!-- Each profile change the resoure folder to read different drools rules -->
 		<profile>
-			<id>default</id>
+			<id>m3sport-usmo</id>
 			<activation>
 				<activeByDefault>true</activeByDefault>
 			</activation>
 			<properties>
-				<war.sufix></war.sufix>
-				<war.version>${project.version}</war.version>
-				<resource.folder>profiles/default</resource.folder>
-			</properties>
-		</profile>
-		<profile>
-			<id>m3sport-usmo-anamnese</id>
-			<properties>
-				<war.sufix>-usmo-anamnese</war.sufix>
+				<war.sufix>-usmo</war.sufix>
 				<war.version>0.0.1</war.version>
-				<resource.folder>profiles/m3sport-usmo-anamnese</resource.folder>
+				<resource.folder>profiles/m3sport-usmo</resource.folder>
 			</properties>
 		</profile>
 	</profiles>
@@ -75,28 +67,6 @@
 				<artifactId>maven-antrun-plugin</artifactId>
 				<version>${maven-antrun-plugin.version}</version>
 				<executions>
-					<execution>
-						<phase>generate-sources</phase>
-						<id>copyJsp</id>
-						<configuration>
-							<target>
-								<!-- Copy JSP pages -->
-								<copy
-									todir="target/orbeon-drools-engine-release-${project.parent.version}/"
-									overwrite="true" failonerror="true">
-									<fileset dir="${resource.folder}" includes="**/*.jsp" />
-								</copy>
-								<copy
-									todir="target/orbeon-drools-engine-release-${project.parent.version}/"
-									overwrite="true" failonerror="true">
-									<fileset dir="${resource.folder}" includes="**/*.html" />
-								</copy>
-							</target>
-						</configuration>
-						<goals>
-							<goal>run</goal>
-						</goals>
-					</execution>
 					<execution>
 						<!-- Add sufix to WAR file -->
 						<phase>install</phase>

@@ -16,7 +16,7 @@ import com.biit.baseform.drools.core.BaseFormDroolsRulesManager;
 import com.biit.baseform.drools.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
-import com.biit.form.BaseForm;
+import com.biit.form.entity.BaseForm;
 import com.biit.form.implementation.Form;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.persistence.dao.exceptions.UnexpectedDatabaseException;

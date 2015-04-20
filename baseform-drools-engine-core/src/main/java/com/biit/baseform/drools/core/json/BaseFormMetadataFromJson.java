@@ -1,6 +1,6 @@
 package com.biit.baseform.drools.core.json;
 
-import com.biit.form.BaseFormMetadata;
+import com.biit.form.entity.BaseFormMetadata;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
