@@ -103,15 +103,15 @@ public class BaseFormDroolsRulesManager {
 					+ jsonFilePath);
 			String metadataJson = FileReader.getResource(jsonFilePath, UTF8_CHARSET);
 			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading form metadata");
-			
+
 			BaseFormMetadata submittedFormMetadata = BaseFormMetadataFromJson.fromJson(metadataJson);
 			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Form metadata loaded");
-			
+
 			// Parse the metadata to get the drools file information
 			String linkedLabel = submittedFormMetadata.getLinkedLabel();
 			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Linked form label: "
 					+ linkedLabel);
-			
+
 			List<Integer> sortedVersions = asSortedList(submittedFormMetadata.getLinkedVersions());
 			Integer lastLinkedVersion = sortedVersions.get(sortedVersions.size() - 1);
 			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Last linked version: "
@@ -124,14 +124,18 @@ public class BaseFormDroolsRulesManager {
 					+ droolsRulesFilePath);
 			droolsInformation.setDroolsRules(FileReader.getResource(droolsRulesFilePath, StandardCharsets.UTF_8));
 
-			// Load global Variables.
-			String globalVariablesFilePath = RULES_FOLDER + File.separator + linkedLabel + GLOBAL_VARIABLES_STATIC_NAME
-					+ lastLinkedVersion + JSON_END_FILE;
-			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Global variables file path: "
-					+ globalVariablesFilePath);
-			String globalVariablesFile = FileReader.getResource(globalVariablesFilePath, StandardCharsets.UTF_8);
-			if (globalVariablesFile != null) {
-				droolsInformation.setGlobalVariables(DroolsGlobalVariablesFromJson.fromJson(globalVariablesFile));
+			try {
+				// Load global Variables.
+				String globalVariablesFilePath = RULES_FOLDER + File.separator + linkedLabel
+						+ GLOBAL_VARIABLES_STATIC_NAME + lastLinkedVersion + JSON_END_FILE;
+				BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
+						"Global variables file path: " + globalVariablesFilePath);
+				String globalVariablesFile = FileReader.getResource(globalVariablesFilePath, StandardCharsets.UTF_8);
+				if (globalVariablesFile != null) {
+					droolsInformation.setGlobalVariables(DroolsGlobalVariablesFromJson.fromJson(globalVariablesFile));
+				}
+			} catch (NullPointerException | FileNotFoundException e) {
+				BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
 			}
 		} catch (FileNotFoundException e) {
 			BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());

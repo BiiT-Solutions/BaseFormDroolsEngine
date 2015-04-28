@@ -11,7 +11,7 @@ import com.biit.baseform.drools.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.entity.BaseForm;
-import com.biit.form.implementation.Form;
+import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.persistence.dao.exceptions.UnexpectedDatabaseException;
 import com.biit.utils.file.FileReader;
@@ -24,7 +24,7 @@ public class BaseFormDroolsEngineTest {
 	@Test(groups = { "droolsResultGenerator" })
 	public void checkDroolsresult() {
 		try {
-			BaseForm baseForm = Form.fromJson(FileReader.getResource(BASE_FORM_FILE_PATH, StandardCharsets.UTF_8));
+			BaseForm baseForm = FormResult.fromJson(FileReader.getResource(BASE_FORM_FILE_PATH, StandardCharsets.UTF_8));
 			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
 			BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
 			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
@@ -33,6 +33,10 @@ public class BaseFormDroolsEngineTest {
 					"Drools engine rules execution finished");
 
 			if (submittedForm != null) {
+				
+				System.out.println("BMI: " + ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+						.getVariableValue("FormBmi"));
+				
 				Assert.assertEquals(((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
 						.getVariableValue("FormBmi"), DROOLS_ANSWER);
 

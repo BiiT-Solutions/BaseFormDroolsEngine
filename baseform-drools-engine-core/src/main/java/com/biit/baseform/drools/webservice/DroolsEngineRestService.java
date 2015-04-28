@@ -17,7 +17,7 @@ import com.biit.baseform.drools.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.entity.BaseForm;
-import com.biit.form.implementation.Form;
+import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.persistence.dao.exceptions.UnexpectedDatabaseException;
 
@@ -31,7 +31,7 @@ public class DroolsEngineRestService {
 	public String executeDroolsEngine(String baseFormJson) {
 		ISubmittedForm submittedForm = null;
 		try {
-			BaseForm baseForm = Form.fromJson(baseFormJson);
+			BaseForm baseForm = FormResult.fromJson(baseFormJson);
 			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
 			BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
 			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
