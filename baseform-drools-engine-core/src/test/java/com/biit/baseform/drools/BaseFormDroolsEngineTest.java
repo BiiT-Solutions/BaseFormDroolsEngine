@@ -23,7 +23,7 @@ public class BaseFormDroolsEngineTest {
 
 	@Test(groups = { "droolsResultGenerator" })
 	public void checkDroolsresult() throws IOException, UnexpectedDatabaseException {
-		BaseForm baseForm = Form.fromJson(FileReader.getResource(BASE_FORM_FILE_PATH, StandardCharsets.UTF_8));
+		BaseForm baseForm = FormResult.fromJson(FileReader.getResource(BASE_FORM_FILE_PATH, StandardCharsets.UTF_8));
 		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
 		BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
 		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
