@@ -1,16 +1,11 @@
 package com.biit.baseform.drools.webservice;
 
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map.Entry;
-
 import javax.ws.rs.Consumes;
 import javax.ws.rs.POST;
 import javax.ws.rs.Path;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.MediaType;
-
-import org.junit.Assert;
+import javax.ws.rs.core.Response;
 
 import com.biit.baseform.drools.core.BaseFormDroolsRulesManager;
 import com.biit.baseform.drools.logger.BaseFormDroolsEngineLogger;
@@ -19,7 +14,7 @@ import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.entity.BaseForm;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedForm;
-import com.biit.persistence.dao.exceptions.UnexpectedDatabaseException;
+import com.google.gson.JsonSyntaxException;
 
 @Path("/droolsEngineService")
 public class DroolsEngineRestService {
@@ -27,41 +22,38 @@ public class DroolsEngineRestService {
 	// This method is called if XML is request
 	@POST
 	@Consumes(MediaType.APPLICATION_JSON)
-	@Produces(MediaType.TEXT_XML)
-	public String executeDroolsEngine(String baseFormJson) {
+	@Produces(MediaType.APPLICATION_XML)
+	public Response executeDroolsEngine(String baseFormJson) {
 		ISubmittedForm submittedForm = null;
+		BaseForm baseForm = null;
 		try {
-			BaseForm baseForm = FormResult.fromJson(baseFormJson);
-			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
-			BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
-			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
-			submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
-			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
-					"Drools engine rules execution finished");
-
-		} catch (IOException | UnexpectedDatabaseException e) {
-			e.printStackTrace();
-			Assert.fail();
+			baseForm = FormResult.fromJson(baseFormJson);
+		} catch (JsonSyntaxException ex) {
+			BaseFormDroolsEngineLogger.errorMessage(this.getClass().getName(), ex);
+			return Response.serverError().entity("{\"error\":\"Json syntax error\"}").build();
 		}
 
-		return generateXmlResult(submittedForm);
+		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
+		BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
+		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
+		if (baseForm != null) {
+			submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+		} else {
+			return Response.serverError().entity("{\"error\":\"Error loading the form result\"}").build();
+		}
+		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
+				"Drools engine rules execution finished");
+
+		return generateResult(submittedForm);
 	}
 
-	private String generateXmlResult(ISubmittedForm submittedForm) {
-		String xmlResult = "";
-		HashMap<Object, HashMap<String, Object>> formVariables = ((DroolsSubmittedForm) ((DroolsForm) submittedForm)
-				.getDroolsSubmittedForm()).getFormVariables();
-
-		for (Entry<Object, HashMap<String, Object>> treeObjectMap : formVariables.entrySet()) {
-			treeObjectMap.getKey();
-			xmlResult = "\t<" + treeObjectMap.getKey().toString() + ">\n";
-			for (Entry<String, Object> variableValue : treeObjectMap.getValue().entrySet()) {
-				xmlResult += "\t\t<" + variableValue.getKey().toString() + ">";
-				xmlResult += variableValue.getValue().toString();
-				xmlResult += "</" + variableValue.getKey().toString() + ">\n";
-			}
-			xmlResult += "\t</" + treeObjectMap.getKey().toString() + ">\n";
+	private Response generateResult(ISubmittedForm submittedForm) {
+		if (submittedForm != null) {
+			String resultXML = ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+					.generateXML();
+			return Response.ok(resultXML, MediaType.APPLICATION_XML).build();
+		} else {
+			return Response.serverError().entity("{\"error\":\"Submitted form not generated\"}").build();
 		}
-		return xmlResult;
 	}
 }

@@ -17,16 +17,18 @@ public class BaseFormMetadataDeserializer implements JsonDeserializer<BaseFormMe
 	@Override
 	public BaseFormMetadata deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context)
 			throws JsonParseException {
+		
 		final JsonObject jsonObject = json.getAsJsonObject();
 		BaseFormMetadata baseFormMetadata = new BaseFormMetadata();
+		
+		// Form information
 		baseFormMetadata.setFormLabel(parseString("label", jsonObject, context));
 		baseFormMetadata.setFormOrganizationId(parseLong("organizationId", jsonObject, context));
 		baseFormMetadata.setFormVersion(parseInteger("version", jsonObject, context));
-
+		
+		// Abcd link information
 		baseFormMetadata.setLinkedLabel(parseString("linkedLabel", jsonObject, context));
 		baseFormMetadata.setLinkedOrganizationId(parseLong("linkedOrganizationId", jsonObject, context));
-		
-		// Linked form versions
 		Type listType = new TypeToken<ArrayList<Integer>>() {
 		}.getType();
 		JsonElement valuesJson = jsonObject.get("linkedVersions");
