@@ -1,0 +1,106 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "Appendix-Antropometrie_8667bcbb31cd4a7b925ec7e35446a36d"
+when
+	$droolsForm: DroolsForm()
+	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContent', 20625.0);
+	$formform.setVariableValue('KB-Antropometrie-Text', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-Antropometrie-Text, callResult)");
+end
+
+rule "Appendix-LichamelijOnderzoek_93768c3363ae486eaed88b859ba6c446"
+when
+	$droolsForm: DroolsForm()
+	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContent', 20583.0);
+	$formform.setVariableValue('KB-LichamelijOnderzoek-Text', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-LichamelijOnderzoek-Text, callResult)");
+end
+
+rule "Appendix-Gezichtsvermogen_22ebceaebe08499ab7bd89aed7f84261"
+when
+	$droolsForm: DroolsForm()
+	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContent', 20590.0);
+	$formform.setVariableValue('KB-Gezichtsvermogen-Text', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-Gezichtsvermogen-Text, callResult)");
+end
+
+rule "Appendix-LongfunctieOnderzoek_46e2241760524ebbae3260b95e4a8e94"
+when
+	$droolsForm: DroolsForm()
+	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContent', 20618.0);
+	$formform.setVariableValue('KB-LongfunctieOnderzoek-Text', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-LongfunctieOnderzoek-Text, callResult)");
+end
+
+rule "Appendix-Electrocardiogram_0b48251b3727419997386aeb254e9b46"
+when
+	$droolsForm: DroolsForm()
+	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContent', 20604.0);
+	$formform.setVariableValue('KB-Electrocardiogram-Text', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-Electrocardiogram-Text, callResult)");
+end
+
+rule "Appendix-LaboratoriumOnderzoek_785a4a753fb94c40bea5f9e85fd26594"
+when
+	$droolsForm: DroolsForm()
+	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContent', 20632.0);
+	$formform.setVariableValue('KB-LaboratoriumOnderzoek-Text', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-LaboratoriumOnderzoek-Text, callResult)");
+end
+
+rule "Appendix-InspanningstestAdemgasanalyse_8928cefd0a684997880be27dcfbad2ed"
+when
+	$droolsForm: DroolsForm()
+	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContent', 20611.0);
+	$formform.setVariableValue('KB-InspanningstestAdemgasanalyse-Text', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-InspanningstestAdemgasanalyse-Text, callResult)");
+end
+
+rule "Appendix-Bloedonderzoek_c65762dc71404d8b9b00380a9fe16d18"
+when
+	$droolsForm: DroolsForm()
+	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContent', 20597.0);
+	$formform.setVariableValue('KB-Bloedonderzoek-Text', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-Bloedonderzoek-Text, callResult)");
+end
+
