@@ -14,11 +14,13 @@ import com.biit.baseform.drools.core.json.BaseFormMetadataFromJson;
 import com.biit.baseform.drools.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.DroolsRulesEngine;
 import com.biit.drools.exceptions.DroolsRuleExecutionException;
+import com.biit.drools.form.DroolsForm;
 import com.biit.drools.global.variables.DroolsGlobalVariable;
 import com.biit.drools.global.variables.json.DroolsGlobalVariablesFromJson;
 import com.biit.form.entity.BaseForm;
 import com.biit.form.entity.BaseFormMetadata;
 import com.biit.form.submitted.ISubmittedForm;
+import com.biit.form.submitted.implementation.SubmittedForm;
 import com.biit.persistence.dao.exceptions.UnexpectedDatabaseException;
 import com.biit.utils.file.FileReader;
 
@@ -64,7 +66,7 @@ public class BaseFormDroolsRulesManager {
 			}
 			
 		} else if (submittedForm != null) {
-			return submittedForm;
+			return new DroolsForm((SubmittedForm) submittedForm);
 			
 		} else {
 			BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(),
