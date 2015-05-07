@@ -39,8 +39,18 @@ public class DroolsSubmittedFormCreator {
 				ISubmittedObject droolsGroup = createGroup(parent, child.getName());
 				createSubmittedFromStructure(child, droolsGroup);
 			} else if (child instanceof BaseQuestionWithValue) {
-				ISubmittedQuestion question = (ISubmittedQuestion) createQuestion(parent, child.getName());
-				setAnswer(question, ((BaseQuestionWithValue) child).getQuestionValues());
+				List<String> answers = ((BaseQuestionWithValue) child).getQuestionValues();
+				if (answers != null && !answers.isEmpty()) {
+					String answer = answers.get(0);
+					if (answers.size() > 1) {
+						for (int i = 1; i < answers.size(); i++) {
+							ISubmittedQuestion question = (ISubmittedQuestion) createQuestion(parent, child.getName());
+							question.setAnswer(answers.get(i));
+						}
+					}
+					ISubmittedQuestion question = (ISubmittedQuestion) createQuestion(parent, child.getName());
+					question.setAnswer(answer);
+				}
 			}
 		}
 	}
@@ -61,18 +71,6 @@ public class DroolsSubmittedFormCreator {
 		ISubmittedQuestion question = new DroolsSubmittedQuestion(tag);
 		parent.addChild(question);
 		return question;
-	}
-
-	private void setAnswer(ISubmittedQuestion question, List<String> answers) {
-		if (answers != null && !answers.isEmpty()) {
-			String answer = answers.get(0);
-			if (answers.size() > 1) {
-				for (int i = 1; i < answers.size(); i++) {
-					answer += " " + answers.get(i);
-				}
-			}
-			question.setAnswer(answer);
-		}
 	}
 
 	public ISubmittedForm getSubmitedForm() {
