@@ -13,7 +13,7 @@ import com.biit.plugins.interfaces.IPlugin;
  * For executing this test correctly the plugins must be placed in the specified path by the settings.conf file
  * 
  */
-public class PluginsTest {
+public class PluginsTests {
 
 	private final static Class<?> PLUGIN_INTERFACE = com.biit.plugins.interfaces.IPlugin.class;
 	private final static String HELLO_WORLD_PLUGIN_NAME = "HelloWorld";
