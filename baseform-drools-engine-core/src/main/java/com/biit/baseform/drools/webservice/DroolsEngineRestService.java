@@ -1,6 +1,7 @@
 package com.biit.baseform.drools.webservice;
 
 import javax.ws.rs.Consumes;
+import javax.ws.rs.GET;
 import javax.ws.rs.POST;
 import javax.ws.rs.Path;
 import javax.ws.rs.Produces;
@@ -46,6 +47,13 @@ public class DroolsEngineRestService {
 
 		return generateResult(submittedForm);
 	}
+	
+	@GET
+	@Produces(MediaType.TEXT_PLAIN)
+	public Response checkHealth() {
+		return Response.ok().build();
+	}
+	
 
 	private Response generateResult(ISubmittedForm submittedForm) {
 		if (submittedForm != null) {
