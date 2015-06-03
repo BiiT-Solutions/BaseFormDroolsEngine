@@ -17,13 +17,14 @@ import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedForm;
 import com.google.gson.JsonSyntaxException;
 
-@Path("/droolsEngineService")
+@Path("/rest")
 public class DroolsEngineRestService {
 
 	// This method is called if XML is request
 	@POST
 	@Consumes(MediaType.APPLICATION_JSON)
 	@Produces(MediaType.APPLICATION_XML)
+	@Path("/droolsEngineService")
 	public Response executeDroolsEngine(String baseFormJson) {
 		ISubmittedForm submittedForm = null;
 		BaseForm baseForm = null;
@@ -50,6 +51,7 @@ public class DroolsEngineRestService {
 	
 	@GET
 	@Produces(MediaType.TEXT_PLAIN)
+	@Path("/checkHealth")
 	public Response checkHealth() {
 		return Response.ok().build();
 	}
