@@ -17,7 +17,7 @@ import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedForm;
 import com.google.gson.JsonSyntaxException;
 
-@Path("/rest")
+@Path("/")
 public class DroolsEngineRestService {
 
 	// This method is called if XML is request
