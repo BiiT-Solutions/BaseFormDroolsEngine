@@ -1,0 +1,407 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+global java.lang.Number Taxes
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "FatPercentage_default_value_1112606895dc4cb8ba753ee88d6abe74"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('FatPercentage', 14.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, FatPercentage, 14.0d)");
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "CalculateBMI_7e6d6aa08f634443940811fcbad42706"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question3Height : DroolsSubmittedQuestion( getText() == 'Height') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	$formUSMOTest1Antropometrie.setVariableValue('BMI', ((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') / (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER') / 100.0) * ((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER') / 100.0))));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, BMI, ((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') / (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER') / 100.0) * ((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER') / 100.0))))");
+end
+
+rule "FatPercentageCalcByGenderAndRace_row_0_8fd17c7f7c944910b5b8748e281a7513_0"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='female') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule FatPercentageCalcByGenderAndRace_row_0_8fd17c7f7c944910b5b8748e281a7513_0 fired");
+	insert ( new FiredRule("FatPercentageCalcByGenderAndRace_row_0_8fd17c7f7c944910b5b8748e281a7513_0"));
+end
+
+rule "FatPercentageCalcByGenderAndRace_row_0_8fd17c7f7c944910b5b8748e281a7513_1"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('TEXT')=='caucasian') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule FatPercentageCalcByGenderAndRace_row_0_8fd17c7f7c944910b5b8748e281a7513_1 fired");
+	insert ( new FiredRule("FatPercentageCalcByGenderAndRace_row_0_8fd17c7f7c944910b5b8748e281a7513_1"));
+end
+
+rule "FatPercentageCalcByGenderAndRace_row_0_8fd17c7f7c944910b5b8748e281a7513_2"
+when
+	not( FiredRule( getRuleName() == 'FatPercentageCalcByGenderAndRace_row_0_8fd17c7f7c944910b5b8748e281a7513_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'FatPercentageCalcByGenderAndRace_row_0_8fd17c7f7c944910b5b8748e281a7513_0')
+ and FiredRule( getRuleName() == 'FatPercentageCalcByGenderAndRace_row_0_8fd17c7f7c944910b5b8748e281a7513_1')
+ ) and 
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
+then
+	$formUSMOTest1Antropometrie.setVariableValue('FatPercentage', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, FatPercentage, 1.0)");
+	DroolsEngineLogger.debug("RuleFired", "Rule FatPercentageCalcByGenderAndRace_row_0_8fd17c7f7c944910b5b8748e281a7513_2 fired");
+	insert ( new FiredRule("FatPercentageCalcByGenderAndRace_row_0_8fd17c7f7c944910b5b8748e281a7513_2"));
+end
+
+rule "Male_AdvisedMinFatPercentage_9a9855e946ff4a1f996a97c34b46f20f_0"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='male') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMinFatPercentage_9a9855e946ff4a1f996a97c34b46f20f_0 fired");
+	insert ( new FiredRule("Male_AdvisedMinFatPercentage_9a9855e946ff4a1f996a97c34b46f20f_0"));
+end
+
+rule "Male_AdvisedMinFatPercentage_d680793cc09e446b9c499ec1a77b7550_1"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='male') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMinFatPercentage_d680793cc09e446b9c499ec1a77b7550_1 fired");
+	insert ( new FiredRule("Male_AdvisedMinFatPercentage_d680793cc09e446b9c499ec1a77b7550_1"));
+end
+
+rule "Male_AdvisedMinFatPercentage_6ed00b2b88be4a1daf297d5d42b8b8d1_2"
+when
+	not( FiredRule( getRuleName() == 'Male_AdvisedMinFatPercentage_6ed00b2b88be4a1daf297d5d42b8b8d1_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'Male_AdvisedMinFatPercentage_9a9855e946ff4a1f996a97c34b46f20f_0')
+ and FiredRule( getRuleName() == 'Male_AdvisedMinFatPercentage_d680793cc09e446b9c499ec1a77b7550_1')
+ ) and 
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class)  and
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age : DroolsSubmittedQuestion( getText() == 'Age') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class) 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('AdvisedMinFatPercentage', ((((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.32) + 5.6));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMinFatPercentage, ((((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.32) + 5.6))");
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMinFatPercentage_6ed00b2b88be4a1daf297d5d42b8b8d1_2 fired");
+	insert ( new FiredRule("Male_AdvisedMinFatPercentage_6ed00b2b88be4a1daf297d5d42b8b8d1_2"));
+end
+
+rule "Male_AdvisedMaxFatPercentage_617fa9fe9da54e5c85e0ebd6f0211f79_0"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='male') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMaxFatPercentage_617fa9fe9da54e5c85e0ebd6f0211f79_0 fired");
+	insert ( new FiredRule("Male_AdvisedMaxFatPercentage_617fa9fe9da54e5c85e0ebd6f0211f79_0"));
+end
+
+rule "Male_AdvisedMaxFatPercentage_1f5c5fddbc894f7e96a659a882c01e01_1"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='male') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMaxFatPercentage_1f5c5fddbc894f7e96a659a882c01e01_1 fired");
+	insert ( new FiredRule("Male_AdvisedMaxFatPercentage_1f5c5fddbc894f7e96a659a882c01e01_1"));
+end
+
+rule "Male_AdvisedMaxFatPercentage_fab10143e70c47f6a3f0d15e2d9e2026_2"
+when
+	not( FiredRule( getRuleName() == 'Male_AdvisedMaxFatPercentage_fab10143e70c47f6a3f0d15e2d9e2026_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'Male_AdvisedMaxFatPercentage_617fa9fe9da54e5c85e0ebd6f0211f79_0')
+ and FiredRule( getRuleName() == 'Male_AdvisedMaxFatPercentage_1f5c5fddbc894f7e96a659a882c01e01_1')
+ ) and 
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class)  and
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age : DroolsSubmittedQuestion( getText() == 'Age') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class) 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('AdvisedMaxFatPercentage', ((((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.27) + 19.7));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMaxFatPercentage, ((((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.27) + 19.7))");
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMaxFatPercentage_fab10143e70c47f6a3f0d15e2d9e2026_2 fired");
+	insert ( new FiredRule("Male_AdvisedMaxFatPercentage_fab10143e70c47f6a3f0d15e2d9e2026_2"));
+end
+
+rule "Male_AdvisedIdealFatPercentage_273a05cbfba74301aba911b9249f6dd3_0"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='male') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedIdealFatPercentage_273a05cbfba74301aba911b9249f6dd3_0 fired");
+	insert ( new FiredRule("Male_AdvisedIdealFatPercentage_273a05cbfba74301aba911b9249f6dd3_0"));
+end
+
+rule "Male_AdvisedIdealFatPercentage_e35d5417f4e84a6ebfa8b16de2d3175f_1"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='male') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedIdealFatPercentage_e35d5417f4e84a6ebfa8b16de2d3175f_1 fired");
+	insert ( new FiredRule("Male_AdvisedIdealFatPercentage_e35d5417f4e84a6ebfa8b16de2d3175f_1"));
+end
+
+rule "Male_AdvisedIdealFatPercentage_a3ae99586ee04296a109585efac42732_2"
+when
+	not( FiredRule( getRuleName() == 'Male_AdvisedIdealFatPercentage_a3ae99586ee04296a109585efac42732_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'Male_AdvisedIdealFatPercentage_273a05cbfba74301aba911b9249f6dd3_0')
+ and FiredRule( getRuleName() == 'Male_AdvisedIdealFatPercentage_e35d5417f4e84a6ebfa8b16de2d3175f_1')
+ ) and 
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class)  and
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age : DroolsSubmittedQuestion( getText() == 'Age') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class) 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('AdvisedIdealFatPercentage', ((((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.32) + 12.8));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedIdealFatPercentage, ((((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.32) + 12.8))");
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedIdealFatPercentage_a3ae99586ee04296a109585efac42732_2 fired");
+	insert ( new FiredRule("Male_AdvisedIdealFatPercentage_a3ae99586ee04296a109585efac42732_2"));
+end
+
+rule "AdvisedMinWeight_99dbd1e63c4846328f509476f28c22fe"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='male') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedForm( isVariableDefined('FatPercentage')) from $droolsForm.getDroolsSubmittedForm() 
+	DroolsSubmittedForm( isVariableDefined('AdvisedMinFatPercentage')) from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('AdvisedMinWeight', (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$formUSMOTest1Antropometrie.getVariableValue('FatPercentage')) / 100.0)) / ((100.0 - (Double)$formUSMOTest1Antropometrie.getVariableValue('AdvisedMinFatPercentage')) / 100.0)));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMinWeight, (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$formUSMOTest1Antropometrie.getVariableValue('FatPercentage')) / 100.0)) / ((100.0 - (Double)$formUSMOTest1Antropometrie.getVariableValue('AdvisedMinFatPercentage')) / 100.0)))");
+end
+
+rule "AdvisedMaxWeight_caa7744df3934376ac2734c9496788b3"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='male') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedForm( isVariableDefined('FatPercentage')) from $droolsForm.getDroolsSubmittedForm() 
+	DroolsSubmittedForm( isVariableDefined('AdvisedMaxFatPercentage')) from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('AdvisedMaxWeight', (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$formUSMOTest1Antropometrie.getVariableValue('FatPercentage')) / 100.0)) / ((100.0 - (Double)$formUSMOTest1Antropometrie.getVariableValue('AdvisedMaxFatPercentage')) / 100.0)));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMaxWeight, (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$formUSMOTest1Antropometrie.getVariableValue('FatPercentage')) / 100.0)) / ((100.0 - (Double)$formUSMOTest1Antropometrie.getVariableValue('AdvisedMaxFatPercentage')) / 100.0)))");
+end
+
+rule "AdvisedIdealWeight_09028ac824eb41c78a403c8782c602ff"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='male') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedForm( isVariableDefined('FatPercentage')) from $droolsForm.getDroolsSubmittedForm() 
+	DroolsSubmittedForm( isVariableDefined('AdvisedIdealFatPercentage')) from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('AdvisedIdealWeight', (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$formUSMOTest1Antropometrie.getVariableValue('FatPercentage')) / 100.0)) / ((100.0 - (Double)$formUSMOTest1Antropometrie.getVariableValue('AdvisedIdealFatPercentage')) / 100.0)));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedIdealWeight, (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$formUSMOTest1Antropometrie.getVariableValue('FatPercentage')) / 100.0)) / ((100.0 - (Double)$formUSMOTest1Antropometrie.getVariableValue('AdvisedIdealFatPercentage')) / 100.0)))");
+end
+
+rule "Female_AdvisedMinFatPercentage_759a759c59ec47a1b172c6c798fc8be3_0"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='female') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMinFatPercentage_759a759c59ec47a1b172c6c798fc8be3_0 fired");
+	insert ( new FiredRule("Female_AdvisedMinFatPercentage_759a759c59ec47a1b172c6c798fc8be3_0"));
+end
+
+rule "Female_AdvisedMinFatPercentage_56bbb879d17a49a78d4ed1b5445d19c6_1"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='female') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMinFatPercentage_56bbb879d17a49a78d4ed1b5445d19c6_1 fired");
+	insert ( new FiredRule("Female_AdvisedMinFatPercentage_56bbb879d17a49a78d4ed1b5445d19c6_1"));
+end
+
+rule "Female_AdvisedMinFatPercentage_af26a81b0b2a4c138e878368038b72d1_2"
+when
+	not( FiredRule( getRuleName() == 'Female_AdvisedMinFatPercentage_af26a81b0b2a4c138e878368038b72d1_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'Female_AdvisedMinFatPercentage_759a759c59ec47a1b172c6c798fc8be3_0')
+ and FiredRule( getRuleName() == 'Female_AdvisedMinFatPercentage_56bbb879d17a49a78d4ed1b5445d19c6_1')
+ ) and 
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class)  and
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age : DroolsSubmittedQuestion( getText() == 'Age') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class) 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('AdvisedMinFatPercentage', ((((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.2) + 17.3));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMinFatPercentage, ((((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.2) + 17.3))");
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMinFatPercentage_af26a81b0b2a4c138e878368038b72d1_2 fired");
+	insert ( new FiredRule("Female_AdvisedMinFatPercentage_af26a81b0b2a4c138e878368038b72d1_2"));
+end
+
+rule "Female_AdvisedMaxFatPercentage_61c52f7f00264ffebc957783b24ef9e7_0"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='female') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMaxFatPercentage_61c52f7f00264ffebc957783b24ef9e7_0 fired");
+	insert ( new FiredRule("Female_AdvisedMaxFatPercentage_61c52f7f00264ffebc957783b24ef9e7_0"));
+end
+
+rule "Female_AdvisedMaxFatPercentage_aeae695857c645be8a6cf2a14372cb91_1"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='female') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMaxFatPercentage_aeae695857c645be8a6cf2a14372cb91_1 fired");
+	insert ( new FiredRule("Female_AdvisedMaxFatPercentage_aeae695857c645be8a6cf2a14372cb91_1"));
+end
+
+rule "Female_AdvisedMaxFatPercentage_5edb4b69bbf8478c9d68f9883766529d_2"
+when
+	not( FiredRule( getRuleName() == 'Female_AdvisedMaxFatPercentage_5edb4b69bbf8478c9d68f9883766529d_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'Female_AdvisedMaxFatPercentage_61c52f7f00264ffebc957783b24ef9e7_0')
+ and FiredRule( getRuleName() == 'Female_AdvisedMaxFatPercentage_aeae695857c645be8a6cf2a14372cb91_1')
+ ) and 
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class)  and
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age : DroolsSubmittedQuestion( getText() == 'Age') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class) 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('AdvisedMaxFatPercentage', ((((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.19) + 29.2));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMaxFatPercentage, ((((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.19) + 29.2))");
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMaxFatPercentage_5edb4b69bbf8478c9d68f9883766529d_2 fired");
+	insert ( new FiredRule("Female_AdvisedMaxFatPercentage_5edb4b69bbf8478c9d68f9883766529d_2"));
+end
+
+rule "Female_AdvisedIdealFatPercentage_4695d54f90ff4c5eb2ca42be2288e649_0"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='female') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedIdealFatPercentage_4695d54f90ff4c5eb2ca42be2288e649_0 fired");
+	insert ( new FiredRule("Female_AdvisedIdealFatPercentage_4695d54f90ff4c5eb2ca42be2288e649_0"));
+end
+
+rule "Female_AdvisedIdealFatPercentage_4053dbbe81604ec59283b1dfb10cc4fc_1"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='female') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedIdealFatPercentage_4053dbbe81604ec59283b1dfb10cc4fc_1 fired");
+	insert ( new FiredRule("Female_AdvisedIdealFatPercentage_4053dbbe81604ec59283b1dfb10cc4fc_1"));
+end
+
+rule "Female_AdvisedIdealFatPercentage_dc712c297af242d6852e0fe73ad69665_2"
+when
+	not( FiredRule( getRuleName() == 'Female_AdvisedIdealFatPercentage_dc712c297af242d6852e0fe73ad69665_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'Female_AdvisedIdealFatPercentage_4695d54f90ff4c5eb2ca42be2288e649_0')
+ and FiredRule( getRuleName() == 'Female_AdvisedIdealFatPercentage_4053dbbe81604ec59283b1dfb10cc4fc_1')
+ ) and 
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class)  and
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age : DroolsSubmittedQuestion( getText() == 'Age') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class) 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('AdvisedIdealFatPercentage', ((((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.2) + 22.8));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedIdealFatPercentage, ((((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.2) + 22.8))");
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedIdealFatPercentage_dc712c297af242d6852e0fe73ad69665_2 fired");
+	insert ( new FiredRule("Female_AdvisedIdealFatPercentage_dc712c297af242d6852e0fe73ad69665_2"));
+end
+
+rule "AdvisedMinWeight_5aa607aa04c04cc4b790137c2f5c617e"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='female') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedForm( isVariableDefined('FatPercentage')) from $droolsForm.getDroolsSubmittedForm() 
+	DroolsSubmittedForm( isVariableDefined('AdvisedMinFatPercentage')) from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('AdvisedMinWeight', (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$formUSMOTest1Antropometrie.getVariableValue('FatPercentage')) / 100.0)) / ((100.0 - (Double)$formUSMOTest1Antropometrie.getVariableValue('AdvisedMinFatPercentage')) / 100.0)));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMinWeight, (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$formUSMOTest1Antropometrie.getVariableValue('FatPercentage')) / 100.0)) / ((100.0 - (Double)$formUSMOTest1Antropometrie.getVariableValue('AdvisedMinFatPercentage')) / 100.0)))");
+end
+
+rule "AdvisedMaxWeight_97b3ed59e389403dbb8cf8f0ac7f3cb2"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='female') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedForm( isVariableDefined('FatPercentage')) from $droolsForm.getDroolsSubmittedForm() 
+	DroolsSubmittedForm( isVariableDefined('AdvisedMaxFatPercentage')) from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('AdvisedMaxWeight', (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$formUSMOTest1Antropometrie.getVariableValue('FatPercentage')) / 100.0)) / ((100.0 - (Double)$formUSMOTest1Antropometrie.getVariableValue('AdvisedMaxFatPercentage')) / 100.0)));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMaxWeight, (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$formUSMOTest1Antropometrie.getVariableValue('FatPercentage')) / 100.0)) / ((100.0 - (Double)$formUSMOTest1Antropometrie.getVariableValue('AdvisedMaxFatPercentage')) / 100.0)))");
+end
+
+rule "AdvisedIdealWeight_5cd4878ebe954e1bacd6330f8a1fba30"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOTest1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formUSMOTest1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formUSMOTest1Antropometrie.getChildren(ISubmittedCategory.class) 
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('TEXT')=='female') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formUSMOTest1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedForm( isVariableDefined('FatPercentage')) from $droolsForm.getDroolsSubmittedForm() 
+	DroolsSubmittedForm( isVariableDefined('AdvisedIdealFatPercentage')) from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formUSMOTest1Antropometrie.setVariableValue('AdvisedIdealWeight', (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$formUSMOTest1Antropometrie.getVariableValue('FatPercentage')) / 100.0)) / ((100.0 - (Double)$formUSMOTest1Antropometrie.getVariableValue('AdvisedIdealFatPercentage')) / 100.0)));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedIdealWeight, (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$formUSMOTest1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$formUSMOTest1Antropometrie.getVariableValue('FatPercentage')) / 100.0)) / ((100.0 - (Double)$formUSMOTest1Antropometrie.getVariableValue('AdvisedIdealFatPercentage')) / 100.0)))");
+end
+
