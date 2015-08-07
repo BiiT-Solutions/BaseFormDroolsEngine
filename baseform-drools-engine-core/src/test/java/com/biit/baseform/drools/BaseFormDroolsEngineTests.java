@@ -20,13 +20,13 @@ import com.biit.utils.file.FileReader;
 
 public class BaseFormDroolsEngineTests {
 
-	private final static String BASE_FORM_FILE_PATH = "forms/baseFormTest.json";
+	private final static String BASE_FORM_FILE_PATH = "forms/baseFormTest1.json";
 	private final static String MULTI_ANSWER_FORM_FILE_PATH = "forms/multiAnswerFormTest.json";
 	private final static Double DROOLS_ANSWER = 23.515579071134628;
 	private final static Double MULTI_SELECT_ANSWER = 3.0;
 
 	@Test(groups = { "droolsResultGenerator" })
-	public void checkDroolsresult() throws IOException, UnexpectedDatabaseException {
+	public void checkDroolsResult() throws IOException, UnexpectedDatabaseException {
 		BaseForm baseForm = FormResult.fromJson(FileReader.getResource(BASE_FORM_FILE_PATH, StandardCharsets.UTF_8));
 		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
 		BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
@@ -35,13 +35,11 @@ public class BaseFormDroolsEngineTests {
 		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
 				"Drools engine rules execution finished");
 
-		if (submittedForm != null) {
-			Assert.assertEquals(DROOLS_ANSWER, ((DroolsSubmittedForm) ((DroolsForm) submittedForm)
-					.getDroolsSubmittedForm()).getVariableValue("FormBmi"));
+		Assert.assertNotNull(submittedForm);
 
-		} else {
-			Assert.fail();
-		}
+		Assert.assertEquals(DROOLS_ANSWER,
+				((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+						.getVariableValue("FormBmi"));
 	}
 
 	@Test(groups = { "droolsResultGenerator" })

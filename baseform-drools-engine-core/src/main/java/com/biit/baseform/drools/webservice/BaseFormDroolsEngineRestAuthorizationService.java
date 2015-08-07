@@ -24,6 +24,6 @@ public class BaseFormDroolsEngineRestAuthorizationService extends RestAuthorizat
 
 	@Override
 	public IAuthenticationService<Long, Long> getAuthenticationService() {
-		return null;
+		return BaseFormDroolsEngineAuthorizationService.getInstance().getAuthenticationService();
 	}
 }

@@ -168,6 +168,8 @@ public class BaseFormDroolsRulesManager {
 					if (globalVariablesFile != null) {
 						droolsInformation.setGlobalVariables(DroolsGlobalVariablesFromJson
 								.fromJson(globalVariablesFile));
+						BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
+								"Global variables: " + droolsInformation.getGlobalVariables());
 					}
 				} catch (NullPointerException | FileNotFoundException e) {
 					BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());

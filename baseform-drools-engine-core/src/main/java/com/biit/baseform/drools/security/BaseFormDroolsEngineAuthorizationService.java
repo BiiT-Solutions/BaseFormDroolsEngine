@@ -14,6 +14,7 @@ import com.biit.usermanager.entity.IGroup;
 import com.biit.usermanager.entity.IRole;
 import com.biit.usermanager.entity.IUser;
 import com.biit.usermanager.security.IActivity;
+import com.biit.usermanager.security.IAuthenticationService;
 import com.biit.usermanager.security.exceptions.AuthenticationRequired;
 import com.biit.usermanager.security.exceptions.UserManagementException;
 import com.biit.webservice.rest.RestServiceActivity;
@@ -23,7 +24,7 @@ public class BaseFormDroolsEngineAuthorizationService extends AuthorizationServi
 
 	private static List<IActivity> webServiceUserPermissions = new ArrayList<IActivity>();
 	private static BaseFormDroolsEngineAuthorizationService instance = new BaseFormDroolsEngineAuthorizationService();
-	private AuthenticationService authenticationService;
+	private IAuthenticationService<Long, Long> authenticationService;
 
 	private static final RestServiceActivity[] WEB_SERVICES_PERMISSIONS = { RestServiceActivity.USE_WEB_SERVICE };
 
@@ -40,6 +41,10 @@ public class BaseFormDroolsEngineAuthorizationService extends AuthorizationServi
 
 	public static BaseFormDroolsEngineAuthorizationService getInstance() {
 		return instance;
+	}
+
+	public IAuthenticationService<Long, Long> getAuthenticationService() {
+		return authenticationService;
 	}
 
 	@Override
