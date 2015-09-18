@@ -2,6 +2,8 @@ package com.biit.baseform.drools.webservice;
 
 import java.io.IOException;
 
+import com.biit.baseform.drools.core.BaseFormDroolsRulesManager;
+import com.biit.baseform.drools.logger.BaseFormDroolsEngineLogger;
 import com.biit.baseform.drools.security.BaseFormDroolsEngineAuthorizationService;
 import com.biit.usermanager.entity.IUser;
 import com.biit.usermanager.security.IAuthenticationService;
@@ -18,6 +20,7 @@ public class BaseFormDroolsEngineRestAuthorizationService extends RestAuthorizat
 			return BaseFormDroolsEngineAuthorizationService.getInstance().isUserAuthorizedInAnyOrganization(user,
 					RestServiceActivity.USE_WEB_SERVICE);
 		} catch (IOException | AuthenticationRequired | UserManagementException e) {
+			BaseFormDroolsEngineLogger.errorMessage(BaseFormDroolsRulesManager.class.getName(), e);
 			return false;
 		}
 	}

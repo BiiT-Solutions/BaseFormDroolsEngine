@@ -78,8 +78,8 @@ public class BaseFormDroolsEngineAuthorizationService extends AuthorizationServi
 		return activities;
 	}
 
-	public boolean isUserAuthorizedInAnyOrganization(IUser<Long> user, IActivity activity) throws IOException,
-			AuthenticationRequired, UserManagementException {
+	public boolean isUserAuthorizedInAnyOrganization(IUser<Long> user, IActivity activity)
+			throws IOException, AuthenticationRequired, UserManagementException {
 
 		// Check isUserAuthorizedActivity (own permissions)
 		if (isAuthorizedActivity(user, activity)) {
