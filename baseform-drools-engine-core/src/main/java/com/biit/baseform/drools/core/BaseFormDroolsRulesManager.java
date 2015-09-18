@@ -63,11 +63,9 @@ public class BaseFormDroolsRulesManager {
 			} catch (IOException | UnexpectedDatabaseException e) {
 				BaseFormDroolsEngineLogger.errorMessage(BaseFormDroolsRulesManager.class.getName(), e);
 				return null;
-			}
-			
+			}			
 		} else if (submittedForm != null) {
-			return new DroolsForm((SubmittedForm) submittedForm);
-			
+			return new DroolsForm((SubmittedForm) submittedForm);			
 		} else {
 			BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(),
 					"Drools information and submitted form not found. Drools engine execution aborted.");
@@ -172,10 +170,11 @@ public class BaseFormDroolsRulesManager {
 								"Global variables: " + droolsInformation.getGlobalVariables());
 					}
 				} catch (NullPointerException | FileNotFoundException e) {
-					BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
+					BaseFormDroolsEngineLogger.severe(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
 					return null;
 				}
 			} else {
+				BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), "No metadata file found!");
 				return null;
 			}
 		} catch (FileNotFoundException e) {
