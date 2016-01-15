@@ -20,7 +20,6 @@ import com.google.gson.JsonSyntaxException;
 @Path("/")
 public class DroolsEngineRestService {
 
-	// This method is called if XML is request
 	@POST
 	@Consumes(MediaType.APPLICATION_JSON)
 	@Produces(MediaType.APPLICATION_XML)
@@ -43,7 +42,7 @@ public class DroolsEngineRestService {
 		} else {
 			return Response.serverError().entity("{\"error\":\"Error loading the form result\"}").build();
 		}
-		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
+		BaseFormDroolsEngineLogger.debug(this.getClass().getName(),
 				"Drools engine rules execution finished");
 
 		return generateResult(submittedForm);
