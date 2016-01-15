@@ -45,11 +45,11 @@ public class DroolsSubmittedFormCreator {
 					if (answers.size() > 1) {
 						for (int i = 1; i < answers.size(); i++) {
 							ISubmittedQuestion question = (ISubmittedQuestion) createQuestion(parent, child.getName());
-							question.setAnswer(answers.get(i));
+							question.addAnswer(answers.get(i));
 						}
 					}
 					ISubmittedQuestion question = (ISubmittedQuestion) createQuestion(parent, child.getName());
-					question.setAnswer(answer);
+					question.addAnswer(answer);
 				}
 			}
 		}
