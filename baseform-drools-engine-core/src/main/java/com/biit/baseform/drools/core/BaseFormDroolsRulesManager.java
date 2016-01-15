@@ -174,7 +174,7 @@ public class BaseFormDroolsRulesManager {
 					return null;
 				}
 			} else {
-				BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), "No metadata file found!");
+				BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), "No linked form found!");
 				return null;
 			}
 		} catch (FileNotFoundException e) {
