@@ -22,9 +22,9 @@ public class PluginsTests {
 	private final static String LIFERAY_PLUGIN_NAME = "LiferayKnowledgeBasePlugin";
 	private final static String LIFERAY_PLUGIN_METHOD = "methodGetLatestArticleContentByProperty";
 	private final static String LIFERAY_ARTICLE_PROPERTY = "Article1";
-	private final static String LIFERAY_PLUGIN_RETURN = "Basis Sportmedisch Onderzoek\nBasis Sportmedisch OnderzoekWhy to read this article...only if you want to know everything about the Basic Examination...";
+	private final static String LIFERAY_PLUGIN_RETURN = "Basis Sportmedisch OnderzoekWhy to read this article...only if you want to know everything about the Basic Examination...";
 
-	@Test(groups = { "pluginsTest" })
+	@Test(groups = { "helloWorldpluginTest" })
 	public void helloWorldPluginSelectionTest1() throws NoSuchMethodException, IllegalAccessException,
 			IllegalArgumentException, InvocationTargetException {
 		// Calling the first plugin
@@ -33,7 +33,7 @@ public class PluginsTests {
 		Assert.assertEquals(method.invoke(pluginInterface), HELLO_WORLD_PLUGIN_RETURN);
 	}
 
-	@Test(groups = { "pluginsTest" })
+	@Test(groups = { "helloWorldpluginTest" })
 	public void helloWorldPluginOneCallTest() {
 		// Calling the hello world plugin with only one call
 		Assert.assertEquals(
