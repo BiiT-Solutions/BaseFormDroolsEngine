@@ -28,7 +28,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "Appendix-Antropometrie_621b406439164802b8769a5b767f17ce"
+rule "Appendix-Antropometrie_9bebe83a06224f9196f60ab5d56b832e"
 when
 	$droolsForm: DroolsForm()
 	$formUSMOAppendix : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -38,7 +38,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-Antropometrie-Text, callResult)");
 end
 
-rule "Appendix-LichamelijkOnderzoek_17bc8cbf68984c02a644cf85a9efc619"
+rule "Appendix-LichamelijkOnderzoek_9a2eddc1450e4ac8aaa828f223719617"
 when
 	$droolsForm: DroolsForm()
 	$formUSMOAppendix : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -48,7 +48,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-LichamelijOnderzoek-Text, callResult)");
 end
 
-rule "Appendix-Gezichtsvermogen_626e78c7dbbe4ea7b1ca7b545344219f"
+rule "Appendix-Gezichtsvermogen_ce3428a67f5c42ddb72ad0c1a43ea286"
 when
 	$droolsForm: DroolsForm()
 	$formUSMOAppendix : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -58,7 +58,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-Gezichtsvermogen-Text, callResult)");
 end
 
-rule "Appendix-LongfunctieOnderzoek_af7e5442667840319b2788b9b7873a7a"
+rule "Appendix-LongfunctieOnderzoek_5bee897d83c444cfb6af11798c15c70f"
 when
 	$droolsForm: DroolsForm()
 	$formUSMOAppendix : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -68,7 +68,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-LongfunctieOnderzoek-Text, callResult)");
 end
 
-rule "Appendix-Electrocardiogram_71299de377224db3889416800b820e00"
+rule "Appendix-Electrocardiogram_87e1bbe720304a68b9f73899513f500e"
 when
 	$droolsForm: DroolsForm()
 	$formUSMOAppendix : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -78,7 +78,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-Electrocardiogram-Text, callResult)");
 end
 
-rule "Appendix-LaboratoriumOnderzoek_d768177fd1e54257a1bea494b9aa7675"
+rule "Appendix-LaboratoriumOnderzoek_26886326c6b44aa9b7a5347d0d40f400"
 when
 	$droolsForm: DroolsForm()
 	$formUSMOAppendix : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -88,7 +88,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-LaboratoriumOnderzoek-Text, callResult)");
 end
 
-rule "Appendix-InspanningstestAdemgasanalyse_a211a786407140e0a308bfad50aa4465"
+rule "Appendix-InspanningstestAdemgasanalyse_d18158b966e1423d82ae715fed99e913"
 when
 	$droolsForm: DroolsForm()
 	$formUSMOAppendix : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -98,7 +98,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-InspanningstestAdemgasanalyse-Text, callResult)");
 end
 
-rule "Appendix-Bloedonderzoek_326ce7300b5f46a9bfaeed7fd0b3f167"
+rule "Appendix-Bloedonderzoek_ab2fd99f38cf42cca2bb22b8c0f362d6"
 when
 	$droolsForm: DroolsForm()
 	$formUSMOAppendix : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -106,5 +106,15 @@ then
 	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'Appendix-Bloedonderzoek');
 	$formUSMOAppendix.setVariableValue('KB-Bloedonderzoek-Text', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-Bloedonderzoek-Text, callResult)");
+end
+
+rule "Appendix-LichamelijkOnderzoek-bewegignsapparaat_c36145355d1c461996350b0e18c88abf"
+when
+	$droolsForm: DroolsForm()
+	$formUSMOAppendix : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'Appendix-LichamelijkOnderzoek-bewegignsapparaat');
+	$formUSMOAppendix.setVariableValue('KB-LichamelijkOnderzoek-bewegignsapparaat-Text', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, KB-LichamelijkOnderzoek-bewegignsapparaat-Text, callResult)");
 end
 
