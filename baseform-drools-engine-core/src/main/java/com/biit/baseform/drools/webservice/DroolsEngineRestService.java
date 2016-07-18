@@ -25,6 +25,8 @@ public class DroolsEngineRestService {
 	@Produces(MediaType.APPLICATION_XML)
 	@Path("/droolsEngineService")
 	public Response executeDroolsEngine(String baseFormJson) {
+		BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Getting petition to webservice 'droolsEngineService' with parameters '" + baseFormJson
+				+ "'.");
 		ISubmittedForm submittedForm = null;
 		BaseForm baseForm = null;
 		try {
@@ -42,24 +44,21 @@ public class DroolsEngineRestService {
 		} else {
 			return Response.serverError().entity("{\"error\":\"Error loading the form result\"}").build();
 		}
-		BaseFormDroolsEngineLogger.debug(this.getClass().getName(),
-				"Drools engine rules execution finished");
+		BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
 		return generateResult(submittedForm);
 	}
-	
+
 	@GET
 	@Produces(MediaType.TEXT_PLAIN)
 	@Path("/checkHealth")
 	public Response checkHealth() {
 		return Response.ok().build();
 	}
-	
 
 	private Response generateResult(ISubmittedForm submittedForm) {
 		if (submittedForm != null) {
-			String resultXML = ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
-					.generateXML();
+			String resultXML = ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm()).generateXML();
 			return Response.ok(resultXML, MediaType.APPLICATION_XML).build();
 		} else {
 			BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "Submitted form not generated! " + submittedForm);
