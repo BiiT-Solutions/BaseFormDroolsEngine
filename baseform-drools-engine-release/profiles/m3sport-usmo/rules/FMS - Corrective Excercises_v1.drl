@@ -25,7 +25,7 @@ end
 //******************************************************************************
 //*                           DEFAULT VALUE VARIABLES                          *
 //******************************************************************************
-rule "Score_default_value_1d105846be0e4e999fb9ee1a23d484bf"
+rule "Score_default_value_342134ab110443edb2f98f429b54e615"
 when
 	$droolsForm: DroolsForm()
 	$formFMSCorrectiveExcercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -40,56 +40,56 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "Basic scoring model_row_0_c2500e18b4ef4d079d85449cfe1fd39d"
+rule "Basic scoring model_row_0_4c2b62ef5ca644718be9c3403ca316e9"
 when
 	$droolsForm: DroolsForm()
 	$formFMSCorrectiveExcercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formFMSCorrectiveExcercises_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSCorrectiveExcercises.getChildren(ISubmittedCategory.class) 
 	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSCorrectiveExcercises_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
-	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion(getText() == 'TrunkStabilityPushup', getAnswer('TEXT')=='3') from $formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
+	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion(getText() == 'TrunkStabilityPushup', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
 then
 	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup.setVariableValue('Score', 3.0);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_1_3b4f72b864354c898f71d6bc9c0f5e9c"
+rule "Basic scoring model_row_1_10b22620e5ea416a89c43559bbb94b6c"
 when
 	$droolsForm: DroolsForm()
 	$formFMSCorrectiveExcercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formFMSCorrectiveExcercises_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSCorrectiveExcercises.getChildren(ISubmittedCategory.class) 
 	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSCorrectiveExcercises_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
-	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion(getText() == 'TrunkStabilityPushup', getAnswer('TEXT')=='2') from $formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
+	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion(getText() == 'TrunkStabilityPushup', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
 then
 	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup.setVariableValue('Score', 2.0);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_2_2be37c87987441e9804cd97de19b88ac"
+rule "Basic scoring model_row_2_adbb5ae843594b3bbccd0e2af4f08d8b"
 when
 	$droolsForm: DroolsForm()
 	$formFMSCorrectiveExcercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formFMSCorrectiveExcercises_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSCorrectiveExcercises.getChildren(ISubmittedCategory.class) 
 	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSCorrectiveExcercises_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
-	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion(getText() == 'TrunkStabilityPushup', getAnswer('TEXT')=='1') from $formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
+	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion(getText() == 'TrunkStabilityPushup', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
 then
 	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup.setVariableValue('Score', 1.0);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, Score, 1.0)");
 end
 
-rule "Pain scoring_row_0_325c0a6a042847fd9087c387aed7720d"
+rule "Pain scoring_row_0_099179299bee42f2aff9ff64865cc317"
 when
 	$droolsForm: DroolsForm()
 	$formFMSCorrectiveExcercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formFMSCorrectiveExcercises_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSCorrectiveExcercises.getChildren(ISubmittedCategory.class) 
 	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSCorrectiveExcercises_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
-	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question1PainTr : DroolsSubmittedQuestion(getText() == 'PainTr', getAnswer('TEXT')=='Pain') from $formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
+	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question1PainTr : DroolsSubmittedQuestion(getText() == 'PainTr', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
 	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion( getText() == 'TrunkStabilityPushup') from $formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
 then
 	$formFMSCorrectiveExcercises_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup.setVariableValue('Score', 0.0);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, Score, 0.0)");
 end
 
-rule "Corrective excercises_row_0_61cc6b51462048978c1308316edb82c0"
+rule "Corrective excercises_row_0_25c28031145e44a58e0e6b6576c457f4"
 when
 	$droolsForm: DroolsForm()
 	$formFMSCorrectiveExcercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
