@@ -22,3 +22,54 @@ end
 //*                              GLOBAL VARIABLES                              *
 //******************************************************************************
 
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "obese_default_value_7aca4003e8eb46a7a1104de9e0206af4"
+when
+	$droolsForm: DroolsForm()
+	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formChartForm.setVariableValue('obese', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, obese, 0.0d)");
+end
+
+rule "overweight_default_value_f0560e70b68048778bd5fb06fc86b5f6"
+when
+	$droolsForm: DroolsForm()
+	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formChartForm.setVariableValue('overweight', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, overweight, 0.0d)");
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "obese_af36c95a77c04677ac54be4850b7d311"
+when
+	$droolsForm: DroolsForm()
+	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formChartForm.setVariableValue('obese', 110.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, obese, 110.0)");
+end
+
+rule "overweight_b215794b452b4d3399e408140ef245b2"
+when
+	$droolsForm: DroolsForm()
+	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formChartForm.setVariableValue('overweight', 95.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, overweight, 95.0)");
+end
+
+rule "underweight_75e5c47b6b40440cb244a61bd3943bc2"
+when
+	$droolsForm: DroolsForm()
+	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formChartForm.setVariableValue('underweight', 65.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, underweight, 65.0)");
+end
+
