@@ -25,73 +25,50 @@ end
 //******************************************************************************
 //*                           DEFAULT VALUE VARIABLES                          *
 //******************************************************************************
-rule "obese_default_value_61399b4d12654a2cb25cd230fa3b73d4"
-when
-	$droolsForm: DroolsForm()
-	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-then
-	$formChartForm.setVariableValue('obese', 0.0d);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, obese, 0.0d)");
-end
-
-rule "overweight_default_value_c39a427d7f274cbda93b9a953ef0844c"
-when
-	$droolsForm: DroolsForm()
-	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-then
-	$formChartForm.setVariableValue('overweight', 0.0d);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, overweight, 0.0d)");
-end
-
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "obese_7e35978da47c467e9c2d32236bcf98c6"
-when
-	$droolsForm: DroolsForm()
-	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-then
-	$formChartForm.setVariableValue('obese', 110.0);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, obese, 110.0)");
-end
-
-rule "overweight_9e18c312f73d4f66b4ebf0f4bc887511"
-when
-	$droolsForm: DroolsForm()
-	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-then
-	$formChartForm.setVariableValue('overweight', 95.0);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, overweight, 95.0)");
-end
-
-rule "underweight_2ca38170b45b4fd8bbe21f7768331b95"
-when
-	$droolsForm: DroolsForm()
-	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-then
-	$formChartForm.setVariableValue('underweight', 65.0);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, underweight, 65.0)");
-end
-
-rule "Bounds_row_0_a838e7172fa04d1bbd1db6d8102a7dca"
+rule "Bounds_row_0_05508f192d6b42e3a715b4cdb01ed69a"
 when
 	$droolsForm: DroolsForm()
 	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formChartForm_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formChartForm.getChildren(ISubmittedCategory.class) 
 	$formChartForm_Category0Anthropometry_question3Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formChartForm_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	$formChartForm_Category0Anthropometry_question3Weight.setVariableValue('TopBoundName1', 'Obese');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, TopBoundName1, 'Obese')");
+	$formChartForm_Category0Anthropometry_question3Weight.setVariableValue('UpperBoundName1', 'Obese');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundName1, 'Obese')");
 end
 
-rule "Bounds_row_1_0ec32e7900134f16b597eac0e495a8ac"
+rule "Bounds_row_1_208a6a3799424b38ac0215a9b55863c6"
 when
 	$droolsForm: DroolsForm()
 	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formChartForm_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formChartForm.getChildren(ISubmittedCategory.class) 
 	$formChartForm_Category0Anthropometry_question3Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formChartForm_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	$formChartForm_Category0Anthropometry_question3Weight.setVariableValue('TopBoundValue1', 110.0);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, TopBoundValue1, 110.0)");
+	$formChartForm_Category0Anthropometry_question3Weight.setVariableValue('UpperBoundValue1', 110.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundValue1, 110.0)");
+end
+
+rule "Bounds_row_2_eb6e61091d9f465ca94c095dfdb26727"
+when
+	$droolsForm: DroolsForm()
+	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formChartForm_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formChartForm.getChildren(ISubmittedCategory.class) 
+	$formChartForm_Category0Anthropometry_question3Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formChartForm_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	$formChartForm_Category0Anthropometry_question3Weight.setVariableValue('LowerBoundName1', 'Underweight');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, LowerBoundName1, 'Underweight')");
+end
+
+rule "Bounds_row_3_8c1bb4e1664d40bb99321e0b4d253225"
+when
+	$droolsForm: DroolsForm()
+	$formChartForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formChartForm_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $formChartForm.getChildren(ISubmittedCategory.class) 
+	$formChartForm_Category0Anthropometry_question3Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formChartForm_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
+then
+	$formChartForm_Category0Anthropometry_question3Weight.setVariableValue('LowerBoundValue1', 65.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, LowerBoundValue1, 65.0)");
 end
 
