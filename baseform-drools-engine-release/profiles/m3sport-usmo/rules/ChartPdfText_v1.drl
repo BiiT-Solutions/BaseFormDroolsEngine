@@ -28,7 +28,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "appointmentByType_24b93b6b17394db69a7abcb73012adbe"
+rule "appointmentByType_72fc67dadf0a4eada3d30d4888fe56f6"
 when
 	$droolsForm: DroolsForm()
 	$formChartPdfText : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -38,7 +38,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, appointmentByType, callResult)");
 end
 
-rule "appointment-by-doctor_fc9ffcfe9c7144bfa095ea658b9f12af"
+rule "appointment-by-doctor_b915f9fb9e1645fc84f701b5b7eeac49"
 when
 	$droolsForm: DroolsForm()
 	$formChartPdfText : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -48,7 +48,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, appointmentByDoctor, callResult)");
 end
 
-rule "cancelledAppointment_2fda5ad11e7f4433abf706f85f736820"
+rule "cancelledAppointment_e1aa0b8bedaf4d788cb32c09feed6797"
 when
 	$droolsForm: DroolsForm()
 	$formChartPdfText : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -58,7 +58,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, cancelledAppointments, callResult)");
 end
 
-rule "appointmentPerformance_156ebb8fcbbf4c2d9653023c00222bbd"
+rule "appointmentPerformance_d1c73a9afa4d4f6c94687f878b440319"
 when
 	$droolsForm: DroolsForm()
 	$formChartPdfText : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -68,7 +68,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, appointmentPerformance, callResult)");
 end
 
-rule "estimatedIncome_768e4d494ac74a1aa2b4bcc36fa59205"
+rule "estimatedIncome_25093ab25f6547b0b481a5975d89984c"
 when
 	$droolsForm: DroolsForm()
 	$formChartPdfText : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -76,5 +76,15 @@ then
 	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'Chart-Appointment-Performance');
 	$formChartPdfText.setVariableValue('estimatedIncome', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, estimatedIncome, callResult)");
+end
+
+rule "imageId_2e749baed34d4cae9324753189019493"
+when
+	$droolsForm: DroolsForm()
+	$formChartPdfText : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'Image-Pdf-Dashboard');
+	$formChartPdfText.setVariableValue('image', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, image, callResult)");
 end
 
