@@ -1,0 +1,54 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "TotalExpected_default_value_2ebcd065519544618155cf73b1291e38"
+when
+	$droolsForm: DroolsForm()
+	$formKPI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formKPI_Category0EstimatedExpenses : DroolsSubmittedCategory( getText() == 'EstimatedExpenses') from $formKPI.getChildren(ISubmittedCategory.class) 
+then
+	$formKPI_Category0EstimatedExpenses.setVariableValue('TotalExpected', 1000.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, TotalExpected, 1000.0d)");
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "EstimatedExpenses_d8e81e7e09334056b429f39498944761"
+when
+	$droolsForm: DroolsForm()
+	$formKPI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formKPI_Category0EstimatedExpenses : DroolsSubmittedCategory( getText() == 'EstimatedExpenses') from $formKPI.getChildren(ISubmittedCategory.class) 
+	$formKPI_Category0EstimatedExpenses_question0BasicPrize : DroolsSubmittedQuestion( getText() == 'BasicPrize') from $formKPI_Category0EstimatedExpenses.getChildren(ISubmittedQuestion.class)
+	$formKPI_Category0EstimatedExpenses_question1EmployeesForBasic : DroolsSubmittedQuestion( getText() == 'EmployeesForBasic') from $formKPI_Category0EstimatedExpenses.getChildren(ISubmittedQuestion.class)
+	$formKPI_Category0EstimatedExpenses_question2PlusPrize : DroolsSubmittedQuestion( getText() == 'PlusPrize') from $formKPI_Category0EstimatedExpenses.getChildren(ISubmittedQuestion.class)
+	$formKPI_Category0EstimatedExpenses_question3EmployeesForPlus : DroolsSubmittedQuestion( getText() == 'EmployeesForPlus') from $formKPI_Category0EstimatedExpenses.getChildren(ISubmittedQuestion.class)
+then
+	$formKPI_Category0EstimatedExpenses.setVariableValue('TotalExpected', ((((Double)$formKPI_Category0EstimatedExpenses_question0BasicPrize.getAnswer('NUMBER') * (Double)$formKPI_Category0EstimatedExpenses_question1EmployeesForBasic.getAnswer('NUMBER')) + ((Double)$formKPI_Category0EstimatedExpenses_question2PlusPrize.getAnswer('NUMBER') * (Double)$formKPI_Category0EstimatedExpenses_question3EmployeesForPlus.getAnswer('NUMBER'))) / 12.0));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, TotalExpected, ((((Double)$formKPI_Category0EstimatedExpenses_question0BasicPrize.getAnswer('NUMBER') * (Double)$formKPI_Category0EstimatedExpenses_question1EmployeesForBasic.getAnswer('NUMBER')) + ((Double)$formKPI_Category0EstimatedExpenses_question2PlusPrize.getAnswer('NUMBER') * (Double)$formKPI_Category0EstimatedExpenses_question3EmployeesForPlus.getAnswer('NUMBER'))) / 12.0))");
+end
+
