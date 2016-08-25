@@ -25,17 +25,7 @@ end
 //******************************************************************************
 //*                           DEFAULT VALUE VARIABLES                          *
 //******************************************************************************
-rule "TotalPrice_default_value_3aea9c056f39449f9268127b50ea930b"
-when
-	$droolsForm: DroolsForm()
-	$formKPI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formKPI_Category0EstimatedExpenses : DroolsSubmittedCategory( getText() == 'EstimatedExpenses') from $formKPI.getChildren(ISubmittedCategory.class) 
-then
-	$formKPI_Category0EstimatedExpenses.setVariableValue('TotalPrice', 350.0d);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, TotalPrice, 350.0d)");
-end
-
-rule "BasicPrice_default_value_e255c7f55cce4306825429e8d2c547be"
+rule "BasicPrice_default_value_ad333a19ad50499c961b2dc05e9c014b"
 when
 	$droolsForm: DroolsForm()
 	$formKPI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -45,7 +35,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, BasicPrice, 250.0d)");
 end
 
-rule "EmployeesForBasic_default_value_0598f9ada02f4e82896ec32b5c6f07d6"
+rule "EmployeesForBasic_default_value_7c6ed78a5bb144a1a98d8cc74cf35c3a"
 when
 	$droolsForm: DroolsForm()
 	$formKPI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -55,7 +45,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, EmployeesForBasic, 300.0d)");
 end
 
-rule "PlusPrice_default_value_fe9dc72a7f804428968017802b2228ea"
+rule "PlusPrice_default_value_f91ce545decf4568ae4c8293a183671d"
 when
 	$droolsForm: DroolsForm()
 	$formKPI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -65,7 +55,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, PlusPrice, 300.0d)");
 end
 
-rule "EmployeesForPlus_default_value_8e6dc24d51d24fe9aaad483d49db92a5"
+rule "EmployeesForPlus_default_value_64923f55ec0c402f9d30a57c288b8a4b"
 when
 	$droolsForm: DroolsForm()
 	$formKPI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -75,7 +65,17 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, EmployeesForPlus, 50.0d)");
 end
 
-rule "EmployeesForTotal_default_value_3a83eea0c8cb4f66b0e5c2cdd74c6963"
+rule "TotalPrice_default_value_8e09648b40a448128f6cbf7e1ad74ea3"
+when
+	$droolsForm: DroolsForm()
+	$formKPI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formKPI_Category0EstimatedExpenses : DroolsSubmittedCategory( getText() == 'EstimatedExpenses') from $formKPI.getChildren(ISubmittedCategory.class) 
+then
+	$formKPI_Category0EstimatedExpenses.setVariableValue('TotalPrice', 350.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, TotalPrice, 350.0d)");
+end
+
+rule "EmployeesForTotal_default_value_ef9dce01668441de99f42317c19037b0"
 when
 	$droolsForm: DroolsForm()
 	$formKPI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -88,7 +88,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "EstimatedCost_a45ab893ea614f86ab2684f841aea0dd"
+rule "EstimatedCost_ba261489d6a94e00910611ce57a6d004"
 when
 	$droolsForm: DroolsForm()
 	$formKPI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -100,7 +100,7 @@ when
 	DroolsSubmittedCategory( getText() == 'EstimatedExpenses', isVariableDefined('TotalPrice')) from $formKPI.getChildren(ISubmittedCategory.class) 
 	DroolsSubmittedCategory( getText() == 'EstimatedExpenses', isVariableDefined('EmployeesForTotal')) from $formKPI.getChildren(ISubmittedCategory.class) 
 then
-	$formKPI_Category0EstimatedExpenses.setVariableValue('TotalPrice', (((((Double)$formKPI_Category0EstimatedExpenses.getVariableValue('BasicPrice') * (Double)$formKPI_Category0EstimatedExpenses.getVariableValue('EmployeesForBasic')) + ((Double)$formKPI_Category0EstimatedExpenses.getVariableValue('PlusPrice') * (Double)$formKPI_Category0EstimatedExpenses.getVariableValue('EmployeesForPlus'))) + ((Double)$formKPI_Category0EstimatedExpenses.getVariableValue('TotalPrice') * (Double)$formKPI_Category0EstimatedExpenses.getVariableValue('EmployeesForTotal'))) / 12.0));
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, TotalPrice, (((((Double)$formKPI_Category0EstimatedExpenses.getVariableValue('BasicPrice') * (Double)$formKPI_Category0EstimatedExpenses.getVariableValue('EmployeesForBasic')) + ((Double)$formKPI_Category0EstimatedExpenses.getVariableValue('PlusPrice') * (Double)$formKPI_Category0EstimatedExpenses.getVariableValue('EmployeesForPlus'))) + ((Double)$formKPI_Category0EstimatedExpenses.getVariableValue('TotalPrice') * (Double)$formKPI_Category0EstimatedExpenses.getVariableValue('EmployeesForTotal'))) / 12.0))");
+	$formKPI_Category0EstimatedExpenses.setVariableValue('TotalExpected', (((((Double)$formKPI_Category0EstimatedExpenses.getVariableValue('BasicPrice') * (Double)$formKPI_Category0EstimatedExpenses.getVariableValue('EmployeesForBasic')) + ((Double)$formKPI_Category0EstimatedExpenses.getVariableValue('PlusPrice') * (Double)$formKPI_Category0EstimatedExpenses.getVariableValue('EmployeesForPlus'))) + ((Double)$formKPI_Category0EstimatedExpenses.getVariableValue('TotalPrice') * (Double)$formKPI_Category0EstimatedExpenses.getVariableValue('EmployeesForTotal'))) / 12.0));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, TotalExpected, (((((Double)$formKPI_Category0EstimatedExpenses.getVariableValue('BasicPrice') * (Double)$formKPI_Category0EstimatedExpenses.getVariableValue('EmployeesForBasic')) + ((Double)$formKPI_Category0EstimatedExpenses.getVariableValue('PlusPrice') * (Double)$formKPI_Category0EstimatedExpenses.getVariableValue('EmployeesForPlus'))) + ((Double)$formKPI_Category0EstimatedExpenses.getVariableValue('TotalPrice') * (Double)$formKPI_Category0EstimatedExpenses.getVariableValue('EmployeesForTotal'))) / 12.0))");
 end
 
