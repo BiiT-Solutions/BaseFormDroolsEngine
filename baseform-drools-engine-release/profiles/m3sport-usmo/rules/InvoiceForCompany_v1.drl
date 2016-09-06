@@ -25,67 +25,61 @@ end
 //******************************************************************************
 //*                           DEFAULT VALUE VARIABLES                          *
 //******************************************************************************
-rule "BasicPrice_default_value_ffda12f9f28a4a8cbca7b7dba5a91024"
+rule "BasicPrice_default_value_faa02c74ebc04db0a051f7b23226880f"
 when
 	$droolsForm: DroolsForm()
 	$formInvoiceForCompany : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formInvoiceForCompany_Category0EstimatedExpenses : DroolsSubmittedCategory( getText() == 'EstimatedExpenses') from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
 then
-	$formInvoiceForCompany_Category0EstimatedExpenses.setVariableValue('BasicPrice', 250.0d);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, BasicPrice, 250.0d)");
+	$formInvoiceForCompany.setVariableValue('BasicPrice', 250.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, BasicPrice, 250.0d)");
 end
 
-rule "EmployeesForBasic_default_value_0c9d2d2c78e24724ae9d85162cd6cfcd"
+rule "EmployeesForBasic_default_value_78c16b4759db4d1ca88521bc9380d1d3"
 when
 	$droolsForm: DroolsForm()
 	$formInvoiceForCompany : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formInvoiceForCompany_Category0EstimatedExpenses : DroolsSubmittedCategory( getText() == 'EstimatedExpenses') from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
 then
-	$formInvoiceForCompany_Category0EstimatedExpenses.setVariableValue('EmployeesForBasic', 30.0d);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, EmployeesForBasic, 30.0d)");
+	$formInvoiceForCompany.setVariableValue('EmployeesForBasic', 30.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, EmployeesForBasic, 30.0d)");
 end
 
-rule "PlusPrice_default_value_b0974099f4ba4f2ea811a010167ad19f"
+rule "PlusPrice_default_value_315b87df6b75499ea7cf52950aaee1ca"
 when
 	$droolsForm: DroolsForm()
 	$formInvoiceForCompany : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formInvoiceForCompany_Category0EstimatedExpenses : DroolsSubmittedCategory( getText() == 'EstimatedExpenses') from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
 then
-	$formInvoiceForCompany_Category0EstimatedExpenses.setVariableValue('PlusPrice', 300.0d);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, PlusPrice, 300.0d)");
+	$formInvoiceForCompany.setVariableValue('PlusPrice', 300.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, PlusPrice, 300.0d)");
 end
 
-rule "EmployeesForPlus_default_value_a51b43d55c7f4b39ba0f76af5e4959e0"
+rule "EmployeesForPlus_default_value_130b025744ec408095a402fb6e703638"
 when
 	$droolsForm: DroolsForm()
 	$formInvoiceForCompany : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formInvoiceForCompany_Category0EstimatedExpenses : DroolsSubmittedCategory( getText() == 'EstimatedExpenses') from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
 then
-	$formInvoiceForCompany_Category0EstimatedExpenses.setVariableValue('EmployeesForPlus', 20.0d);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, EmployeesForPlus, 20.0d)");
+	$formInvoiceForCompany.setVariableValue('EmployeesForPlus', 20.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, EmployeesForPlus, 20.0d)");
 end
 
-rule "TotalPrice_default_value_652facf09ae94b9c9d7eca5c9ff315f5"
+rule "TotalPrice_default_value_7b03476c78b14330b8ae34e046a03234"
 when
 	$droolsForm: DroolsForm()
 	$formInvoiceForCompany : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formInvoiceForCompany_Category0EstimatedExpenses : DroolsSubmittedCategory( getText() == 'EstimatedExpenses') from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
 then
-	$formInvoiceForCompany_Category0EstimatedExpenses.setVariableValue('TotalPrice', 350.0d);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, TotalPrice, 350.0d)");
+	$formInvoiceForCompany.setVariableValue('TotalPrice', 350.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, TotalPrice, 350.0d)");
 end
 
-rule "EmployeesForTotal_default_value_9ed72ee4f9cb458d8a0e7e839a1e5ad6"
+rule "EmployeesForTotal_default_value_e745a836f13a4303adb96874e083023f"
 when
 	$droolsForm: DroolsForm()
 	$formInvoiceForCompany : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formInvoiceForCompany_Category0EstimatedExpenses : DroolsSubmittedCategory( getText() == 'EstimatedExpenses') from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
 then
-	$formInvoiceForCompany_Category0EstimatedExpenses.setVariableValue('EmployeesForTotal', 20.0d);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, EmployeesForTotal, 20.0d)");
+	$formInvoiceForCompany.setVariableValue('EmployeesForTotal', 20.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, EmployeesForTotal, 20.0d)");
 end
 
-rule "VatPercentage_default_value_215bc7f1e33e41b791be034f2e130170"
+rule "VatPercentage_default_value_92aa3449bbd9469a8f4ed5a5b6d5dba6"
 when
 	$droolsForm: DroolsForm()
 	$formInvoiceForCompany : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -97,23 +91,22 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "EstimatedCost_2b43819820e24b7b9d4ed42bdf5c4674"
+rule "EstimatedCost_1738cbccaaa0416cbfbd94605b0b545e"
 when
 	$droolsForm: DroolsForm()
 	$formInvoiceForCompany : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formInvoiceForCompany_Category0EstimatedExpenses : DroolsSubmittedCategory( getText() == 'EstimatedExpenses') from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
-	DroolsSubmittedCategory( getText() == 'EstimatedExpenses', isVariableDefined('BasicPrice')) from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
-	DroolsSubmittedCategory( getText() == 'EstimatedExpenses', isVariableDefined('EmployeesForBasic')) from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
-	DroolsSubmittedCategory( getText() == 'EstimatedExpenses', isVariableDefined('PlusPrice')) from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
-	DroolsSubmittedCategory( getText() == 'EstimatedExpenses', isVariableDefined('EmployeesForPlus')) from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
-	DroolsSubmittedCategory( getText() == 'EstimatedExpenses', isVariableDefined('TotalPrice')) from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
-	DroolsSubmittedCategory( getText() == 'EstimatedExpenses', isVariableDefined('EmployeesForTotal')) from $formInvoiceForCompany.getChildren(ISubmittedCategory.class) 
+	DroolsSubmittedForm( isVariableDefined('BasicPrice')) from $droolsForm.getDroolsSubmittedForm() 
+	DroolsSubmittedForm( isVariableDefined('EmployeesForBasic')) from $droolsForm.getDroolsSubmittedForm() 
+	DroolsSubmittedForm( isVariableDefined('PlusPrice')) from $droolsForm.getDroolsSubmittedForm() 
+	DroolsSubmittedForm( isVariableDefined('EmployeesForPlus')) from $droolsForm.getDroolsSubmittedForm() 
+	DroolsSubmittedForm( isVariableDefined('TotalPrice')) from $droolsForm.getDroolsSubmittedForm() 
+	DroolsSubmittedForm( isVariableDefined('EmployeesForTotal')) from $droolsForm.getDroolsSubmittedForm() 
 then
-	$formInvoiceForCompany_Category0EstimatedExpenses.setVariableValue('TotalExpected', (((((Double)$formInvoiceForCompany_Category0EstimatedExpenses.getVariableValue('BasicPrice') * (Double)$formInvoiceForCompany_Category0EstimatedExpenses.getVariableValue('EmployeesForBasic')) + ((Double)$formInvoiceForCompany_Category0EstimatedExpenses.getVariableValue('PlusPrice') * (Double)$formInvoiceForCompany_Category0EstimatedExpenses.getVariableValue('EmployeesForPlus'))) + ((Double)$formInvoiceForCompany_Category0EstimatedExpenses.getVariableValue('TotalPrice') * (Double)$formInvoiceForCompany_Category0EstimatedExpenses.getVariableValue('EmployeesForTotal'))) / 12.0));
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EstimatedExpenses, TotalExpected, (((((Double)$formInvoiceForCompany_Category0EstimatedExpenses.getVariableValue('BasicPrice') * (Double)$formInvoiceForCompany_Category0EstimatedExpenses.getVariableValue('EmployeesForBasic')) + ((Double)$formInvoiceForCompany_Category0EstimatedExpenses.getVariableValue('PlusPrice') * (Double)$formInvoiceForCompany_Category0EstimatedExpenses.getVariableValue('EmployeesForPlus'))) + ((Double)$formInvoiceForCompany_Category0EstimatedExpenses.getVariableValue('TotalPrice') * (Double)$formInvoiceForCompany_Category0EstimatedExpenses.getVariableValue('EmployeesForTotal'))) / 12.0))");
+	$formInvoiceForCompany.setVariableValue('TotalExpected', ((((Double)$formInvoiceForCompany.getVariableValue('BasicPrice') * (Double)$formInvoiceForCompany.getVariableValue('EmployeesForBasic')) + ((Double)$formInvoiceForCompany.getVariableValue('PlusPrice') * (Double)$formInvoiceForCompany.getVariableValue('EmployeesForPlus'))) + ((Double)$formInvoiceForCompany.getVariableValue('TotalPrice') * (Double)$formInvoiceForCompany.getVariableValue('EmployeesForTotal'))));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, TotalExpected, ((((Double)$formInvoiceForCompany.getVariableValue('BasicPrice') * (Double)$formInvoiceForCompany.getVariableValue('EmployeesForBasic')) + ((Double)$formInvoiceForCompany.getVariableValue('PlusPrice') * (Double)$formInvoiceForCompany.getVariableValue('EmployeesForPlus'))) + ((Double)$formInvoiceForCompany.getVariableValue('TotalPrice') * (Double)$formInvoiceForCompany.getVariableValue('EmployeesForTotal'))))");
 end
 
-rule "VatPercentage_82ca92627679479092d61ff49af4cc33"
+rule "VatPercentage_56a49b58b53e43cead5afea1e6a2d722"
 when
 	$droolsForm: DroolsForm()
 	$formInvoiceForCompany : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
