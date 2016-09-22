@@ -1,0 +1,184 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "VatPercentage_default_value_9cbc1cb547244fac989c0a6942f9c598"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formNewCompanyContact.setVariableValue('VatPercentage', 0.21d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, VatPercentage, 0.21d)");
+end
+
+rule "minimumEmployeesForDiscountForBasicExamination_default_value_fcef040831864e198776bc2df514e541"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formNewCompanyContact.setVariableValue('minimumEmployeesForDiscountForBasicExamination', 20.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, minimumEmployeesForDiscountForBasicExamination, 20.0d)");
+end
+
+rule "minimumEmployeesForDiscountForTotalExamination_default_value_d2488f5e9c9c4e5ea57238fdd5853a33"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formNewCompanyContact.setVariableValue('minimumEmployeesForDiscountForTotalExamination', 40.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, minimumEmployeesForDiscountForTotalExamination, 40.0d)");
+end
+
+rule "minimumEmployeesForDiscountForPlusExamination_default_value_7c47d2e2ed2f41a08ef96747f0bb0911"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formNewCompanyContact.setVariableValue('minimumEmployeesForDiscountForPlusExamination', 30.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, minimumEmployeesForDiscountForPlusExamination, 30.0d)");
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "VatPercentage_c43d04de9e85439987c11a2af0b7639c"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formNewCompanyContract.setVariableValue('VatPercentage', 0.21);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, VatPercentage, 0.21)");
+end
+
+rule "discountForBasicPrice_752ed2c304f643d2899635a646708f99"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formNewCompanyContract_Category1examinationsAgreements : DroolsSubmittedCategory( getText() == 'examinationsAgreements') from $formNewCompanyContract.getChildren(ISubmittedCategory.class) 
+	$formNewCompanyContract_Category1examinationsAgreements_group0basic : DroolsSubmittedGroup( getText() == 'basic') from $formNewCompanyContract_Category1examinationsAgreements.getChildren(ISubmittedGroup.class)
+	$formNewCompanyContract_Category1examinationsAgreements_group0basic_question2basicPercentageDiscount : DroolsSubmittedQuestion( getText() == 'basicPercentageDiscount') from $formNewCompanyContract_Category1examinationsAgreements_group0basic.getChildren(ISubmittedQuestion.class)
+	$formNewCompanyContract_Category1examinationsAgreements_group0basic_question0basicPrice : DroolsSubmittedQuestion( getText() == 'basicPrice') from $formNewCompanyContract_Category1examinationsAgreements_group0basic.getChildren(ISubmittedQuestion.class)
+then
+	$formNewCompanyContract.setVariableValue('BasicPrice', ((1.0 - ((Double)$formNewCompanyContract_Category1examinationsAgreements_group0basic_question2basicPercentageDiscount.getAnswer('NUMBER') * 0.01)) * (Double)$formNewCompanyContract_Category1examinationsAgreements_group0basic_question0basicPrice.getAnswer('NUMBER')));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, BasicPrice, ((1.0 - ((Double)$formNewCompanyContract_Category1examinationsAgreements_group0basic_question2basicPercentageDiscount.getAnswer('NUMBER') * 0.01)) * (Double)$formNewCompanyContract_Category1examinationsAgreements_group0basic_question0basicPrice.getAnswer('NUMBER')))");
+end
+
+rule "basicPrice_199855d6c0894f4a8e2accc6464099d3"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formNewCompanyContract_Category1examinationsAgreements : DroolsSubmittedCategory( getText() == 'examinationsAgreements') from $formNewCompanyContract.getChildren(ISubmittedCategory.class) 
+	$formNewCompanyContract_Category1examinationsAgreements_group0basic : DroolsSubmittedGroup( getText() == 'basic') from $formNewCompanyContract_Category1examinationsAgreements.getChildren(ISubmittedGroup.class)
+	$formNewCompanyContract_Category1examinationsAgreements_group0basic_question0basicPrice : DroolsSubmittedQuestion( getText() == 'basicPrice') from $formNewCompanyContract_Category1examinationsAgreements_group0basic.getChildren(ISubmittedQuestion.class)
+then
+	$formNewCompanyContract.setVariableValue('BasicPrice', (Double)$formNewCompanyContract_Category1examinationsAgreements_group0basic_question0basicPrice.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, BasicPrice, (Double)$formNewCompanyContract_Category1examinationsAgreements_group0basic_question0basicPrice.getAnswer('NUMBER'))");
+end
+
+rule "discountForTotalPrice_1dcf12c5cb7c4abc8892a4891b4c6efe"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formNewCompanyContract_Category1examinationsAgreements : DroolsSubmittedCategory( getText() == 'examinationsAgreements') from $formNewCompanyContract.getChildren(ISubmittedCategory.class) 
+	$formNewCompanyContract_Category1examinationsAgreements_group2total : DroolsSubmittedGroup( getText() == 'total') from $formNewCompanyContract_Category1examinationsAgreements.getChildren(ISubmittedGroup.class)
+	$formNewCompanyContract_Category1examinationsAgreements_group2total_question2totalPercentageDiscount : DroolsSubmittedQuestion( getText() == 'totalPercentageDiscount') from $formNewCompanyContract_Category1examinationsAgreements_group2total.getChildren(ISubmittedQuestion.class)
+	$formNewCompanyContract_Category1examinationsAgreements_group2total_question0totalPrice : DroolsSubmittedQuestion( getText() == 'totalPrice') from $formNewCompanyContract_Category1examinationsAgreements_group2total.getChildren(ISubmittedQuestion.class)
+then
+	$formNewCompanyContract.setVariableValue('TotalExpected', ((1.0 - ((Double)$formNewCompanyContract_Category1examinationsAgreements_group2total_question2totalPercentageDiscount.getAnswer('NUMBER') * 0.01)) * (Double)$formNewCompanyContract_Category1examinationsAgreements_group2total_question0totalPrice.getAnswer('NUMBER')));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, TotalExpected, ((1.0 - ((Double)$formNewCompanyContract_Category1examinationsAgreements_group2total_question2totalPercentageDiscount.getAnswer('NUMBER') * 0.01)) * (Double)$formNewCompanyContract_Category1examinationsAgreements_group2total_question0totalPrice.getAnswer('NUMBER')))");
+end
+
+rule "totalPrice_2837aef98d1a47bcb53a3064f886cd44"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formNewCompanyContract_Category1examinationsAgreements : DroolsSubmittedCategory( getText() == 'examinationsAgreements') from $formNewCompanyContract.getChildren(ISubmittedCategory.class) 
+	$formNewCompanyContract_Category1examinationsAgreements_group2total : DroolsSubmittedGroup( getText() == 'total') from $formNewCompanyContract_Category1examinationsAgreements.getChildren(ISubmittedGroup.class)
+	$formNewCompanyContract_Category1examinationsAgreements_group2total_question0totalPrice : DroolsSubmittedQuestion( getText() == 'totalPrice') from $formNewCompanyContract_Category1examinationsAgreements_group2total.getChildren(ISubmittedQuestion.class)
+then
+	$formNewCompanyContract.setVariableValue('TotalPrice', (Double)$formNewCompanyContract_Category1examinationsAgreements_group2total_question0totalPrice.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, TotalPrice, (Double)$formNewCompanyContract_Category1examinationsAgreements_group2total_question0totalPrice.getAnswer('NUMBER'))");
+end
+
+rule "discountForPlusPrice_be12928401bd40daac1a3b63bea62f2e"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formNewCompanyContract_Category1examinationsAgreements : DroolsSubmittedCategory( getText() == 'examinationsAgreements') from $formNewCompanyContract.getChildren(ISubmittedCategory.class) 
+	$formNewCompanyContract_Category1examinationsAgreements_group1plus : DroolsSubmittedGroup( getText() == 'plus') from $formNewCompanyContract_Category1examinationsAgreements.getChildren(ISubmittedGroup.class)
+	$formNewCompanyContract_Category1examinationsAgreements_group1plus_question2plusPercentageDiscount : DroolsSubmittedQuestion( getText() == 'plusPercentageDiscount') from $formNewCompanyContract_Category1examinationsAgreements_group1plus.getChildren(ISubmittedQuestion.class)
+	$formNewCompanyContract_Category1examinationsAgreements_group1plus_question0plusPrice : DroolsSubmittedQuestion( getText() == 'plusPrice') from $formNewCompanyContract_Category1examinationsAgreements_group1plus.getChildren(ISubmittedQuestion.class)
+then
+	$formNewCompanyContract.setVariableValue('PlusPrice', ((1.0 - ((Double)$formNewCompanyContract_Category1examinationsAgreements_group1plus_question2plusPercentageDiscount.getAnswer('NUMBER') * 0.01)) * (Double)$formNewCompanyContract_Category1examinationsAgreements_group1plus_question0plusPrice.getAnswer('NUMBER')));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, PlusPrice, ((1.0 - ((Double)$formNewCompanyContract_Category1examinationsAgreements_group1plus_question2plusPercentageDiscount.getAnswer('NUMBER') * 0.01)) * (Double)$formNewCompanyContract_Category1examinationsAgreements_group1plus_question0plusPrice.getAnswer('NUMBER')))");
+end
+
+rule "plusPrice_08276514015b4886b72e4257690cc1c4"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formNewCompanyContract_Category1examinationsAgreements : DroolsSubmittedCategory( getText() == 'examinationsAgreements') from $formNewCompanyContract.getChildren(ISubmittedCategory.class) 
+	$formNewCompanyContract_Category1examinationsAgreements_group1plus : DroolsSubmittedGroup( getText() == 'plus') from $formNewCompanyContract_Category1examinationsAgreements.getChildren(ISubmittedGroup.class)
+	$formNewCompanyContract_Category1examinationsAgreements_group1plus_question0plusPrice : DroolsSubmittedQuestion( getText() == 'plusPrice') from $formNewCompanyContract_Category1examinationsAgreements_group1plus.getChildren(ISubmittedQuestion.class)
+then
+	$formNewCompanyContract.setVariableValue('PlusPrice', (Double)$formNewCompanyContract_Category1examinationsAgreements_group1plus_question0plusPrice.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, PlusPrice, (Double)$formNewCompanyContract_Category1examinationsAgreements_group1plus_question0plusPrice.getAnswer('NUMBER'))");
+end
+
+rule "EstimatedCost_53083628273d433d8974b1c4c1527da5"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	DroolsSubmittedForm( isVariableDefined('BasicPrice')) from $droolsForm.getDroolsSubmittedForm() 
+	$formNewCompanyContract_Category1examinationsAgreements : DroolsSubmittedCategory( getText() == 'examinationsAgreements') from $formNewCompanyContract.getChildren(ISubmittedCategory.class) 
+	$formNewCompanyContract_Category1examinationsAgreements_group0basic : DroolsSubmittedGroup( getText() == 'basic') from $formNewCompanyContract_Category1examinationsAgreements.getChildren(ISubmittedGroup.class)
+	$formNewCompanyContract_Category1examinationsAgreements_group0basic_question1basicEmployees : DroolsSubmittedQuestion( getText() == 'basicEmployees') from $formNewCompanyContract_Category1examinationsAgreements_group0basic.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedForm( isVariableDefined('PlusPrice')) from $droolsForm.getDroolsSubmittedForm() 
+	$formNewCompanyContract_Category1examinationsAgreements_group1plus : DroolsSubmittedGroup( getText() == 'plus') from $formNewCompanyContract_Category1examinationsAgreements.getChildren(ISubmittedGroup.class)
+	$formNewCompanyContract_Category1examinationsAgreements_group1plus_question1plusEmployees : DroolsSubmittedQuestion( getText() == 'plusEmployees') from $formNewCompanyContract_Category1examinationsAgreements_group1plus.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedForm( isVariableDefined('TotalPrice')) from $droolsForm.getDroolsSubmittedForm() 
+	$formNewCompanyContract_Category1examinationsAgreements_group2total : DroolsSubmittedGroup( getText() == 'total') from $formNewCompanyContract_Category1examinationsAgreements.getChildren(ISubmittedGroup.class)
+	$formNewCompanyContract_Category1examinationsAgreements_group2total_question1totalEmployees : DroolsSubmittedQuestion( getText() == 'totalEmployees') from $formNewCompanyContract_Category1examinationsAgreements_group2total.getChildren(ISubmittedQuestion.class)
+	$formNewCompanyContract_Category0companyContract : DroolsSubmittedCategory( getText() == 'companyContract') from $formNewCompanyContract.getChildren(ISubmittedCategory.class) 
+	$formNewCompanyContract_Category0companyContract_question1contractExpiration : DroolsSubmittedQuestion( getText() == 'contractExpiration') from $formNewCompanyContract_Category0companyContract.getChildren(ISubmittedQuestion.class)
+	$formNewCompanyContract_Category0companyContract_question0contractDate : DroolsSubmittedQuestion( getText() == 'contractDate') from $formNewCompanyContract_Category0companyContract.getChildren(ISubmittedQuestion.class)
+then
+	$formNewCompanyContract.setVariableValue('TotalExpected', (((((Double)$formNewCompanyContract.getVariableValue('BasicPrice') * (Double)$formNewCompanyContract_Category1examinationsAgreements_group0basic_question1basicEmployees.getAnswer('NUMBER')) + ((Double)$formNewCompanyContract.getVariableValue('PlusPrice') * (Double)$formNewCompanyContract_Category1examinationsAgreements_group1plus_question1plusEmployees.getAnswer('NUMBER'))) + ((Double)$formNewCompanyContract.getVariableValue('TotalPrice') * (Double)$formNewCompanyContract_Category1examinationsAgreements_group2total_question1totalEmployees.getAnswer('NUMBER'))) / (DroolsDateUtils.returnMonthsDistanceFromDate( $formNewCompanyContract_Category0companyContract_question1contractExpiration.getAnswer('DATE')) - DroolsDateUtils.returnMonthsDistanceFromDate( $formNewCompanyContract_Category0companyContract_question0contractDate.getAnswer('DATE')))));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, TotalExpected, (((((Double)$formNewCompanyContract.getVariableValue('BasicPrice') * (Double)$formNewCompanyContract_Category1examinationsAgreements_group0basic_question1basicEmployees.getAnswer('NUMBER')) + ((Double)$formNewCompanyContract.getVariableValue('PlusPrice') * (Double)$formNewCompanyContract_Category1examinationsAgreements_group1plus_question1plusEmployees.getAnswer('NUMBER'))) + ((Double)$formNewCompanyContract.getVariableValue('TotalPrice') * (Double)$formNewCompanyContract_Category1examinationsAgreements_group2total_question1totalEmployees.getAnswer('NUMBER'))) / (DroolsDateUtils.returnMonthsDistanceFromDate( $formNewCompanyContract_Category0companyContract_question1contractExpiration.getAnswer('DATE')) - DroolsDateUtils.returnMonthsDistanceFromDate( $formNewCompanyContract_Category0companyContract_question0contractDate.getAnswer('DATE')))))");
+end
+
+rule "GlobalDisccount_0935b880ca5c405caf74fcf79bfc4549"
+when
+	$droolsForm: DroolsForm()
+	$formNewCompanyContract : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formNewCompanyContract_Category1examinationsAgreements : DroolsSubmittedCategory( getText() == 'examinationsAgreements') from $formNewCompanyContract.getChildren(ISubmittedCategory.class) 
+	$formNewCompanyContract_Category1examinationsAgreements_question4percentageEmployeesDiscount : DroolsSubmittedQuestion( getText() == 'percentageEmployeesDiscount') from $formNewCompanyContract_Category1examinationsAgreements.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedForm( isVariableDefined('TotalExpected')) from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formNewCompanyContract.setVariableValue('TotalExpected', ((1.0 - ((Double)$formNewCompanyContract_Category1examinationsAgreements_question4percentageEmployeesDiscount.getAnswer('NUMBER') * 0.01)) * (Double)$formNewCompanyContract.getVariableValue('TotalExpected')));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, TotalExpected, ((1.0 - ((Double)$formNewCompanyContract_Category1examinationsAgreements_question4percentageEmployeesDiscount.getAnswer('NUMBER') * 0.01)) * (Double)$formNewCompanyContract.getVariableValue('TotalExpected')))");
+end
+
