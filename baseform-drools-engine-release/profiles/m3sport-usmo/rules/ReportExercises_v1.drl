@@ -28,7 +28,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "proposedExercisesExplanation_row_0_01e48402632d4d7fb52d169ff7cf2f26"
+rule "proposedExercisesExplanation_row_0_d08e0a7730a44d398acc51cae0c3e549"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -36,11 +36,11 @@ when
 	$formReportExercises_Category0Exercises_question0Rolling : DroolsSubmittedQuestion(getText() == 'Rolling', getAnswer('MULTI_TEXT')  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
 	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'rolling');
-	$formReportExercises_Category0Exercises_question0Rolling.setVariableValue('text', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Rolling, text, callResult)");
+	$formReportExercises.setVariableValue('proposedExercises', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_1_e9f3aff22c254abd9f0e30e1487c84ed"
+rule "proposedExercisesExplanation_row_1_49fd9b8c36144842a4f5381696277a3e"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -52,7 +52,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_2_bced4b87b234407fa388eae1365aff31"
+rule "proposedExercisesExplanation_row_2_bf88d9c4fbfd4121917fc5ed97d0faac"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -64,7 +64,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_3_5578301d96204484b2347f424a120514"
+rule "proposedExercisesExplanation_row_3_ff9e10ead30d4e7b9dc1e339981d79e1"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -76,7 +76,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_4_b528c19fbd264da4b667dddcedc1bbbb"
+rule "proposedExercisesExplanation_row_4_6dd04f1c040347ec8f507112c898ba59"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -88,19 +88,19 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_5_903d0cbb99774ebc8697e25de271a9da"
+rule "proposedExercisesExplanation_row_5_f6ab36091b3048ba8b54aae4994c1ac4"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
 	$formReportExercises_Category0Exercises_question9PartnerStretchLatissmusDorsiExternalRotationStretch : DroolsSubmittedQuestion(getText() == 'PartnerStretchLatissmusDorsiExternalRotationStretch', getAnswer('MULTI_TEXT')  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-latissmus-dorsi-external-rotation-stretch ');
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-latissmus-dorsi-external-rotation-stretch');
 	$formReportExercises.setVariableValue('proposedExercises', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_6_8a91fc8dfdd246589cecef673305865e"
+rule "proposedExercisesExplanation_row_6_9bca00857e1c417aba9a5bcadb8e7e78"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -112,7 +112,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_7_5842b733c8834c92b239bb11dd7401c0"
+rule "proposedExercisesExplanation_row_7_ae93bf06db31496fa6a44a82c43ed59d"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -124,7 +124,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_8_301f66458e4f4da2839b5130f184e99c"
+rule "proposedExercisesExplanation_row_8_37d5747677f849c4a9014cb84229ba78"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -136,7 +136,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_9_1cd3c3de8d5e499fa6c95bd6012f08d3"
+rule "proposedExercisesExplanation_row_9_9be34d36e5f34972b570777d9cf87917"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -148,7 +148,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_10_fbb7da0bbd3a4dedbc219273874eacf8"
+rule "proposedExercisesExplanation_row_10_f82e6424403e46fd9a0d75e0624dd8d6"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -160,7 +160,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_11_b590be116c0a49ba9a4e40f87e8bc20d"
+rule "proposedExercisesExplanation_row_11_f7323d2adb56402c872acfc09d4051cb"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -172,7 +172,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_12_0775c67dd0b345eaa8a160c5dd5dd441"
+rule "proposedExercisesExplanation_row_12_882428c17e974c42ae56f3f5d889cf41"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -184,7 +184,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_13_6d65590c95de487ba24fb70c897bb424"
+rule "proposedExercisesExplanation_row_13_7b7fe1f830ff4635b577af1a79ff905d"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -196,7 +196,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_14_bea700760e5847cfa08f7d69a655e41b"
+rule "proposedExercisesExplanation_row_14_16b798994d8247ec80bda2429963893f"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -208,7 +208,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_15_954c88dc20224a219f49c4099d54de86"
+rule "proposedExercisesExplanation_row_15_a73911155b45447b9c4ce7f47b3a7dc0"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -220,7 +220,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_16_997950ea3cae479586426f12c48603af"
+rule "proposedExercisesExplanation_row_16_88ccdc7b8ba64f899ce6435cd85e48ac"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -232,7 +232,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_17_880a53e2264240288f747b5ff5bc8667"
+rule "proposedExercisesExplanation_row_17_aec96673c54f4b25949dbb6cd398a766"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -244,7 +244,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_18_cf2f288bfd6b40c2b36755495c7401d7"
+rule "proposedExercisesExplanation_row_18_41d1008458ab41888b57d82a145cb585"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -256,19 +256,19 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_19_d08b0fb3f3b64be6a016b1f2e294516f"
+rule "proposedExercisesExplanation_row_19_1020f085c4294db3ad92226c7ef77e02"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
 	$formReportExercises_Category0Exercises_question2SelfStretchesWallSitWithDorsiflexion : DroolsSubmittedQuestion(getText() == 'SelfStretchesWallSitWithDorsiflexion', getAnswer('MULTI_TEXT')  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'self-stretches-wall-sit-with-dorsiflexio');
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'self-stretches-wall-sit-with-dorsiflexion');
 	$formReportExercises.setVariableValue('proposedExercises', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, proposedExercises, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_20_8c1073529bf9422ba9d932ab14b8a424"
+rule "proposedExercisesExplanation_row_20_6bd66a3e05bf4c899fc80b16929b7913"
 when
 	$droolsForm: DroolsForm()
 	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
