@@ -61,8 +61,8 @@ public class DroolsEngineRestService {
 			String resultXML = ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm()).generateXML();
 			return Response.ok(resultXML, MediaType.APPLICATION_XML).build();
 		} else {
-			BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "Submitted form not generated! " + submittedForm);
-			return Response.serverError().entity("{\"error\":\"Submitted form not generated\"}").build();
+			BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result genereated! " + submittedForm);
+			return Response.serverError().entity("{\"error\":\"No result genereated!\"}").build();
 		}
 	}
 }

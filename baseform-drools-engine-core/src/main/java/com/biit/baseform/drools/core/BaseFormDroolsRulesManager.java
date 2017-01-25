@@ -12,8 +12,8 @@ import java.util.List;
 
 import com.biit.baseform.drools.core.json.BaseFormMetadataFromJson;
 import com.biit.baseform.drools.logger.BaseFormDroolsEngineLogger;
-import com.biit.drools.DroolsRulesEngine;
-import com.biit.drools.exceptions.DroolsRuleExecutionException;
+import com.biit.drools.engine.DroolsRulesEngine;
+import com.biit.drools.engine.exceptions.DroolsRuleExecutionException;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.global.variables.DroolsGlobalVariable;
 import com.biit.drools.global.variables.json.DroolsGlobalVariablesFromJson;
