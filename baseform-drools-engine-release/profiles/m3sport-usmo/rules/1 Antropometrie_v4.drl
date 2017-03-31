@@ -28,7 +28,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "BmiBounds_row_0_3a0eacef4ba54fa2b46340c90afe9335"
+rule "BmiBounds_row_0_cc465d9143d74b1080e3ec1e84b6ec24"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -39,7 +39,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundName1, 'Obese')");
 end
 
-rule "BmiBounds_row_1_aa9dee4492fe470084a5b0dcd66c7227"
+rule "BmiBounds_row_1_97b02546de164ce88000ad4be67c575c"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -50,7 +50,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, LowerBoundValue1, 110.0)");
 end
 
-rule "BmiBounds_row_2_8c550570ccb54a40bf93e536791b4ad4"
+rule "BmiBounds_row_2_fd0ff40ad51548bca1ea7f6ecbe81a7e"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -61,7 +61,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, LowerBoundValue1, 65.0)");
 end
 
-rule "BmiBounds_row_3_cf748034aea1475089825fbe318a371c"
+rule "BmiBounds_row_3_939fa1db6bf14b3d9eaf44c6a9dabb54"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -72,7 +72,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, LowerBoundName1, 'Underweight')");
 end
 
-rule "BmiBounds_row_4_3ad59276b3664298be16c8de6d7dbf0f"
+rule "BmiBounds_row_4_52ae7f9db41045ba92d746c7559808ff"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -83,7 +83,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, LowerBoundValue1, 165.0)");
 end
 
-rule "BmiBounds_row_5_19a34e83f8a14b319ed4ea3b746c13b9"
+rule "BmiBounds_row_5_2063e7e6cac0480ea2eb593dfdaa291b"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -94,7 +94,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, LowerBoundName1, 'Short')");
 end
 
-rule "BmiBounds_row_6_f9df9d845b3643098bf3071ade6cb795"
+rule "BmiBounds_row_6_87741372ea174f228c7d31059b0612ed"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -105,7 +105,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundValue2, 95.0)");
 end
 
-rule "BmiBounds_row_7_2a527137fab548e98611b4b86ec183b7"
+rule "BmiBounds_row_7_c3e79e0dd76948d28e645958d4d56014"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -116,7 +116,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, UpperBoundName1, 'Tail')");
 end
 
-rule "BmiBounds_row_8_280a313141c6458681f4b2112289801d"
+rule "BmiBounds_row_8_0a908523776e47b6b5bb6e2780c9522f"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -127,7 +127,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundName2, 'Overweight')");
 end
 
-rule "BmiBounds_row_9_ee0e89bc47164c33be33c22e02a057d4"
+rule "BmiBounds_row_9_e41b093dff234a0e81dd02ab5047cb9a"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -138,18 +138,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, UpperBoundValue1, 190.0)");
 end
 
-rule "BmiBounds_row_10_8d11498f8c32404eb289d26001935e9c"
-when
-	$droolsForm: DroolsForm()
-	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
-	$form1Antropometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $form1Antropometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
-then
-	$form1Antropometrie_Category1Formulas_question0BMI.setVariableValue('UpperBoundValue1', 16.0);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue1, 16.0)");
-end
-
-rule "BmiBounds_row_11_b252743e21bd42ad8fbf4c0dee9aea7c"
+rule "BmiBounds_row_10_98aca467488a4f99bb4e3cd2d7a07ebc"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -160,7 +149,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundValue1, 16.0)");
 end
 
-rule "BmiBounds_row_12_feb67c8b9d85487cabbaf941df828c77"
+rule "BmiBounds_row_11_040f8f8a1324488aa929feae560279ab"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -171,7 +160,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundName1, 'Severe thinness')");
 end
 
-rule "BmiBounds_row_13_e1ea81394dc84be0b54b3377b05ea973"
+rule "BmiBounds_row_12_6aa3d2b8f9fe471fbd50e5b401021948"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -182,18 +171,18 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundValue2, 19.99)");
 end
 
-rule "BmiBounds_row_14_efdf752bc36f48ed92a8cfca78372a84"
+rule "BmiBounds_row_13_162136885c0f43db81f74271ff8e477e"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $form1Antropometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
 then
-	$form1Antropometrie_Category1Formulas_question0BMI.setVariableValue('UpperBoundName2', 'Moderate thinness');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName2, 'Moderate thinness')");
+	$form1Antropometrie_Category1Formulas_question0BMI.setVariableValue('LowerBoundName2', 'Moderate thinness');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundName2, 'Moderate thinness')");
 end
 
-rule "BmiBounds_row_15_1d8f828763db47a2847a341ac657d480"
+rule "BmiBounds_row_14_aeacc36c08a34c32953bbe83cad0ad3c"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -204,7 +193,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundValue3, 18.49)");
 end
 
-rule "BmiBounds_row_16_0b3a6d554fca4be09fe3bbc59b5bed55"
+rule "BmiBounds_row_15_b8a7d088fb4a4ebfa66f6ca0365e5b8a"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -215,7 +204,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundName3, 'Mild thinness')");
 end
 
-rule "BmiBounds_row_17_6161ad4eb8b546ffa2a461eca22b687b"
+rule "BmiBounds_row_16_a966aa37e260451695496c7a3d146798"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -226,7 +215,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue1, 25.0)");
 end
 
-rule "BmiBounds_row_18_e4a051a128da42eca832a2eb61dbc3ff"
+rule "BmiBounds_row_17_356e526b12ff449e8989ba49bcdf09bf"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -237,7 +226,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName1, 'Pre-obese')");
 end
 
-rule "BmiBounds_row_19_620da74b04204ca79baee5f46cc21a28"
+rule "BmiBounds_row_18_1e684377dac2412bb0d8caa3e90d442f"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -248,7 +237,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue2, 30.0)");
 end
 
-rule "BmiBounds_row_20_91be560db6f647188664f6188912d5c6"
+rule "BmiBounds_row_19_238ee88ffb9544faac3609881eab61a1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -259,7 +248,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName2, 'Obese class I')");
 end
 
-rule "BmiBounds_row_21_eeae15f6487d4783b3202b04ebce4165"
+rule "BmiBounds_row_20_778e6f6581294b9ba5e59f18fd3e5fdb"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -270,18 +259,18 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue3, 35.0)");
 end
 
-rule "BmiBounds_row_22_bf6b2e8f2509448dab61980c52049cf6"
+rule "BmiBounds_row_21_5db425d509484883ae0c86e11a7694a5"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $form1Antropometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
 then
-	$form1Antropometrie_Category1Formulas_question0BMI.setVariableValue('LowerBoundName3', 'Obese class II');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundName3, 'Obese class II')");
+	$form1Antropometrie_Category1Formulas_question0BMI.setVariableValue('UpperBoundName3', 'Obese class II');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName3, 'Obese class II')");
 end
 
-rule "BmiBounds_row_23_825ecaa8af514692bf893b7cdf0c263e"
+rule "BmiBounds_row_22_342c932270c340bf9846214f043ca2cd"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -292,7 +281,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue4, 40.0)");
 end
 
-rule "BmiBounds_row_24_92f9b11fb9b94a06abab36382c4e6eb9"
+rule "BmiBounds_row_23_d69bde93e1cb42e0b2b2bba96bf7057d"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -303,7 +292,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName4, 'Obese class III')");
 end
 
-rule "CalculateBMI_65c8c125e01f42fea3cbf83394bfa908"
+rule "CalculateBMI_4bcd27c09df247b7b9eb60465c88f9ee"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -317,7 +306,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, value, ((Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') / (((Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER') / 100.0) * ((Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER') / 100.0))))");
 end
 
-rule "Log10SkinFoldTotal_dc6c12d747c845e78567126bb173bf8a"
+rule "Log10SkinFoldTotal_b1eabdc9c8334761a8c37134478c966c"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -330,7 +319,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')+")");
 end
 
-rule "AdvisedBiometryPercentage_row_0_696b9d83db334ffba09b1b4c7c2dc7dd"
+rule "AdvisedBiometryPercentage_row_0_13e24a1004f24567a7cb2f793e01b008"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -344,7 +333,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, IdealBoundValue1, ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.2) + 22.8))");
 end
 
-rule "AdvisedBiometryPercentage_row_1_f1c318f067464731a3815606f452c60f"
+rule "AdvisedBiometryPercentage_row_1_6b2bd604f6ee4bcc84d99024bfd22b90"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -355,7 +344,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, UpperBoundName1, 'Overweight')");
 end
 
-rule "AdvisedBiometryPercentage_row_2_c834fab12ca44566a7e45121f087df62"
+rule "AdvisedBiometryPercentage_row_2_e1b78ad6139344f4837aba47683e7b0c"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -366,7 +355,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, IdealBoundName1, 'Ideal')");
 end
 
-rule "AdvisedBiometryPercentage_row_3_6d4928b05c26415f8680bfddc91e6070"
+rule "AdvisedBiometryPercentage_row_3_f50fd8d7133f407d9df88ca912d893b3"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -377,7 +366,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, LowerBoundName1, 'Underweight')");
 end
 
-rule "AdvisedBiometryPercentage_row_4_9b3ccc1c7cc64e2a98f150db582935a3"
+rule "AdvisedBiometryPercentage_row_4_6e995c8f04d64a45a299bf14f1c159e3"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -391,7 +380,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, LowerBoundValue1, ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.2) + 17.3))");
 end
 
-rule "AdvisedBiometryPercentage_row_5_23e58967456f44299c7809a51d9650ec"
+rule "AdvisedBiometryPercentage_row_5_6a7c4f912cf04449b4616cbe27f70f7d"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -405,7 +394,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, UpperBoundValue1, ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.19) + 29.2))");
 end
 
-rule "AdvisedBiometryPercentage_row_6_e152195206f648598218ed09d557b0d6"
+rule "AdvisedBiometryPercentage_row_6_f24bcc44fd4d4b22a4ca56789609fa36"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -419,7 +408,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, IdealBoundValue1, ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.32) + 12.8))");
 end
 
-rule "AdvisedBiometryPercentage_row_7_7ff174b96eea4defb59bada060fe809b"
+rule "AdvisedBiometryPercentage_row_7_29a736cec22a4c098fde5cdb94ee7b97"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -433,7 +422,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, LowerBoundValue1, ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.32) + 5.6))");
 end
 
-rule "AdvisedBiometryPercentage_row_8_f87b6f3a095b4ca3af9a229a51db50d7"
+rule "AdvisedBiometryPercentage_row_8_3c125bfd021e4a069890bb3e348d37d5"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -447,34 +436,34 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, UpperBoundValue1, ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.27) + 19.7))");
 end
 
-rule "BiometryCalculus_row_0_219d145d98184495b4c2a3a0da2d54c0_0"
+rule "BiometryCalculus_row_0_9b356cf92ef947978c2e3d981fadb2fd_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_0_219d145d98184495b4c2a3a0da2d54c0_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_0_219d145d98184495b4c2a3a0da2d54c0_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_0_9b356cf92ef947978c2e3d981fadb2fd_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_0_9b356cf92ef947978c2e3d981fadb2fd_0"));
 end
 
-rule "BiometryCalculus_row_0_219d145d98184495b4c2a3a0da2d54c0_1"
+rule "BiometryCalculus_row_0_9b356cf92ef947978c2e3d981fadb2fd_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'caucasian') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_0_219d145d98184495b4c2a3a0da2d54c0_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_0_219d145d98184495b4c2a3a0da2d54c0_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_0_9b356cf92ef947978c2e3d981fadb2fd_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_0_9b356cf92ef947978c2e3d981fadb2fd_1"));
 end
 
-rule "BiometryCalculus_row_0_219d145d98184495b4c2a3a0da2d54c0_2"
+rule "BiometryCalculus_row_0_9b356cf92ef947978c2e3d981fadb2fd_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_0_219d145d98184495b4c2a3a0da2d54c0_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_0_9b356cf92ef947978c2e3d981fadb2fd_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_0_219d145d98184495b4c2a3a0da2d54c0_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_0_219d145d98184495b4c2a3a0da2d54c0_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_0_9b356cf92ef947978c2e3d981fadb2fd_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_0_9b356cf92ef947978c2e3d981fadb2fd_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -488,38 +477,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((22.044 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.053 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.179 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.155 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.156 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 13.093));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((22.044 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.053 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.179 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.155 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.156 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 13.093))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_0_219d145d98184495b4c2a3a0da2d54c0_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_0_219d145d98184495b4c2a3a0da2d54c0_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_0_9b356cf92ef947978c2e3d981fadb2fd_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_0_9b356cf92ef947978c2e3d981fadb2fd_2"));
 end
 
-rule "BiometryCalculus_row_1_3e1d6e1cd8194603bc0804f812239276_0"
+rule "BiometryCalculus_row_1_bc30df78ebf84eb69fa08904d87f5e87_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_1_3e1d6e1cd8194603bc0804f812239276_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_1_3e1d6e1cd8194603bc0804f812239276_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_1_bc30df78ebf84eb69fa08904d87f5e87_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_1_bc30df78ebf84eb69fa08904d87f5e87_0"));
 end
 
-rule "BiometryCalculus_row_1_3e1d6e1cd8194603bc0804f812239276_1"
+rule "BiometryCalculus_row_1_bc30df78ebf84eb69fa08904d87f5e87_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'afro-american') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_1_3e1d6e1cd8194603bc0804f812239276_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_1_3e1d6e1cd8194603bc0804f812239276_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_1_bc30df78ebf84eb69fa08904d87f5e87_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_1_bc30df78ebf84eb69fa08904d87f5e87_1"));
 end
 
-rule "BiometryCalculus_row_1_3e1d6e1cd8194603bc0804f812239276_2"
+rule "BiometryCalculus_row_1_bc30df78ebf84eb69fa08904d87f5e87_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_1_3e1d6e1cd8194603bc0804f812239276_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_1_bc30df78ebf84eb69fa08904d87f5e87_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_1_3e1d6e1cd8194603bc0804f812239276_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_1_3e1d6e1cd8194603bc0804f812239276_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_1_bc30df78ebf84eb69fa08904d87f5e87_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_1_bc30df78ebf84eb69fa08904d87f5e87_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -533,38 +522,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((22.867 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.052 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.14 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.152 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.149 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 8.227));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((22.867 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.052 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.14 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.152 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.149 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 8.227))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_1_3e1d6e1cd8194603bc0804f812239276_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_1_3e1d6e1cd8194603bc0804f812239276_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_1_bc30df78ebf84eb69fa08904d87f5e87_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_1_bc30df78ebf84eb69fa08904d87f5e87_2"));
 end
 
-rule "BiometryCalculus_row_2_75e1a5c7c2224f789c6ede26ec2639b6_0"
+rule "BiometryCalculus_row_2_f40b559ed5af4aef881ac34bd56abe73_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_2_75e1a5c7c2224f789c6ede26ec2639b6_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_2_75e1a5c7c2224f789c6ede26ec2639b6_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_2_f40b559ed5af4aef881ac34bd56abe73_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_2_f40b559ed5af4aef881ac34bd56abe73_0"));
 end
 
-rule "BiometryCalculus_row_2_75e1a5c7c2224f789c6ede26ec2639b6_1"
+rule "BiometryCalculus_row_2_f40b559ed5af4aef881ac34bd56abe73_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'hispanic') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_2_75e1a5c7c2224f789c6ede26ec2639b6_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_2_75e1a5c7c2224f789c6ede26ec2639b6_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_2_f40b559ed5af4aef881ac34bd56abe73_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_2_f40b559ed5af4aef881ac34bd56abe73_1"));
 end
 
-rule "BiometryCalculus_row_2_75e1a5c7c2224f789c6ede26ec2639b6_2"
+rule "BiometryCalculus_row_2_f40b559ed5af4aef881ac34bd56abe73_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_2_75e1a5c7c2224f789c6ede26ec2639b6_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_2_f40b559ed5af4aef881ac34bd56abe73_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_2_75e1a5c7c2224f789c6ede26ec2639b6_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_2_75e1a5c7c2224f789c6ede26ec2639b6_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_2_f40b559ed5af4aef881ac34bd56abe73_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_2_f40b559ed5af4aef881ac34bd56abe73_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -578,38 +567,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((23.871 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.019 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.022 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.118 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.249 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 16.782));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((23.871 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.019 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.022 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.118 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.249 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 16.782))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_2_75e1a5c7c2224f789c6ede26ec2639b6_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_2_75e1a5c7c2224f789c6ede26ec2639b6_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_2_f40b559ed5af4aef881ac34bd56abe73_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_2_f40b559ed5af4aef881ac34bd56abe73_2"));
 end
 
-rule "BiometryCalculus_row_3_cf044ce8d0fe4764944f60f8ab82f686_0"
+rule "BiometryCalculus_row_3_57727f26d0524e099c5f61f1039ba59d_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_3_cf044ce8d0fe4764944f60f8ab82f686_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_3_cf044ce8d0fe4764944f60f8ab82f686_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_3_57727f26d0524e099c5f61f1039ba59d_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_3_57727f26d0524e099c5f61f1039ba59d_0"));
 end
 
-rule "BiometryCalculus_row_3_cf044ce8d0fe4764944f60f8ab82f686_1"
+rule "BiometryCalculus_row_3_57727f26d0524e099c5f61f1039ba59d_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'asian') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_3_cf044ce8d0fe4764944f60f8ab82f686_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_3_cf044ce8d0fe4764944f60f8ab82f686_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_3_57727f26d0524e099c5f61f1039ba59d_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_3_57727f26d0524e099c5f61f1039ba59d_1"));
 end
 
-rule "BiometryCalculus_row_3_cf044ce8d0fe4764944f60f8ab82f686_2"
+rule "BiometryCalculus_row_3_57727f26d0524e099c5f61f1039ba59d_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_3_cf044ce8d0fe4764944f60f8ab82f686_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_3_57727f26d0524e099c5f61f1039ba59d_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_3_cf044ce8d0fe4764944f60f8ab82f686_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_3_cf044ce8d0fe4764944f60f8ab82f686_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_3_57727f26d0524e099c5f61f1039ba59d_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_3_57727f26d0524e099c5f61f1039ba59d_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -623,38 +612,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((21.43 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.036 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.241 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.149 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.067 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 7.525));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((21.43 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.036 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.241 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.149 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.067 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 7.525))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_3_cf044ce8d0fe4764944f60f8ab82f686_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_3_cf044ce8d0fe4764944f60f8ab82f686_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_3_57727f26d0524e099c5f61f1039ba59d_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_3_57727f26d0524e099c5f61f1039ba59d_2"));
 end
 
-rule "BiometryCalculus_row_4_82a41be5070740ea9e8553a3622e6d5e_0"
+rule "BiometryCalculus_row_4_5977c306033b4c409cb9f008d797d42e_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_4_82a41be5070740ea9e8553a3622e6d5e_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_4_82a41be5070740ea9e8553a3622e6d5e_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_4_5977c306033b4c409cb9f008d797d42e_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_4_5977c306033b4c409cb9f008d797d42e_0"));
 end
 
-rule "BiometryCalculus_row_4_82a41be5070740ea9e8553a3622e6d5e_1"
+rule "BiometryCalculus_row_4_5977c306033b4c409cb9f008d797d42e_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'afro-american') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_4_82a41be5070740ea9e8553a3622e6d5e_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_4_82a41be5070740ea9e8553a3622e6d5e_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_4_5977c306033b4c409cb9f008d797d42e_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_4_5977c306033b4c409cb9f008d797d42e_1"));
 end
 
-rule "BiometryCalculus_row_4_82a41be5070740ea9e8553a3622e6d5e_2"
+rule "BiometryCalculus_row_4_5977c306033b4c409cb9f008d797d42e_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_4_82a41be5070740ea9e8553a3622e6d5e_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_4_5977c306033b4c409cb9f008d797d42e_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_4_82a41be5070740ea9e8553a3622e6d5e_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_4_82a41be5070740ea9e8553a3622e6d5e_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_4_5977c306033b4c409cb9f008d797d42e_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_4_5977c306033b4c409cb9f008d797d42e_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -668,38 +657,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((22.702 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.065 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.043 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.08 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.156 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 26.806));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((22.702 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.065 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.043 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.08 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.156 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 26.806))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_4_82a41be5070740ea9e8553a3622e6d5e_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_4_82a41be5070740ea9e8553a3622e6d5e_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_4_5977c306033b4c409cb9f008d797d42e_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_4_5977c306033b4c409cb9f008d797d42e_2"));
 end
 
-rule "BiometryCalculus_row_5_f2853296fa9e4df181949651d74ecd9b_0"
+rule "BiometryCalculus_row_5_a7d80d1fedff4e5294e089d867af88a1_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_5_f2853296fa9e4df181949651d74ecd9b_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_5_f2853296fa9e4df181949651d74ecd9b_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_5_a7d80d1fedff4e5294e089d867af88a1_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_5_a7d80d1fedff4e5294e089d867af88a1_0"));
 end
 
-rule "BiometryCalculus_row_5_f2853296fa9e4df181949651d74ecd9b_1"
+rule "BiometryCalculus_row_5_a7d80d1fedff4e5294e089d867af88a1_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'asian') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_5_f2853296fa9e4df181949651d74ecd9b_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_5_f2853296fa9e4df181949651d74ecd9b_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_5_a7d80d1fedff4e5294e089d867af88a1_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_5_a7d80d1fedff4e5294e089d867af88a1_1"));
 end
 
-rule "BiometryCalculus_row_5_f2853296fa9e4df181949651d74ecd9b_2"
+rule "BiometryCalculus_row_5_a7d80d1fedff4e5294e089d867af88a1_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_5_f2853296fa9e4df181949651d74ecd9b_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_5_a7d80d1fedff4e5294e089d867af88a1_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_5_f2853296fa9e4df181949651d74ecd9b_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_5_f2853296fa9e4df181949651d74ecd9b_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_5_a7d80d1fedff4e5294e089d867af88a1_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_5_a7d80d1fedff4e5294e089d867af88a1_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -713,38 +702,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((13.832 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.02 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.081 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.21 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.289 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 0.65));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((13.832 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.02 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.081 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.21 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.289 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 0.65))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_5_f2853296fa9e4df181949651d74ecd9b_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_5_f2853296fa9e4df181949651d74ecd9b_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_5_a7d80d1fedff4e5294e089d867af88a1_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_5_a7d80d1fedff4e5294e089d867af88a1_2"));
 end
 
-rule "BiometryCalculus_row_6_47815f45f2b4435a893cc604d4f0b3e6_0"
+rule "BiometryCalculus_row_6_d1124f83009140f7bdb89251c796a06b_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_6_47815f45f2b4435a893cc604d4f0b3e6_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_6_47815f45f2b4435a893cc604d4f0b3e6_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_6_d1124f83009140f7bdb89251c796a06b_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_6_d1124f83009140f7bdb89251c796a06b_0"));
 end
 
-rule "BiometryCalculus_row_6_47815f45f2b4435a893cc604d4f0b3e6_1"
+rule "BiometryCalculus_row_6_d1124f83009140f7bdb89251c796a06b_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'caucasian') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_6_47815f45f2b4435a893cc604d4f0b3e6_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_6_47815f45f2b4435a893cc604d4f0b3e6_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_6_d1124f83009140f7bdb89251c796a06b_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_6_d1124f83009140f7bdb89251c796a06b_1"));
 end
 
-rule "BiometryCalculus_row_6_47815f45f2b4435a893cc604d4f0b3e6_2"
+rule "BiometryCalculus_row_6_d1124f83009140f7bdb89251c796a06b_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_6_47815f45f2b4435a893cc604d4f0b3e6_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_6_d1124f83009140f7bdb89251c796a06b_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_6_47815f45f2b4435a893cc604d4f0b3e6_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_6_47815f45f2b4435a893cc604d4f0b3e6_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_6_d1124f83009140f7bdb89251c796a06b_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_6_d1124f83009140f7bdb89251c796a06b_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -758,38 +747,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((23.317 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.064 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.097 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.126 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.081 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 15.596));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((23.317 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.064 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.097 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.126 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.081 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 15.596))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_6_47815f45f2b4435a893cc604d4f0b3e6_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_6_47815f45f2b4435a893cc604d4f0b3e6_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_6_d1124f83009140f7bdb89251c796a06b_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_6_d1124f83009140f7bdb89251c796a06b_2"));
 end
 
-rule "BiometryCalculus_row_7_4339b92f91e646dba3b41036688d376a_0"
+rule "BiometryCalculus_row_7_52cf7a39402b42a792e85495da6176df_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_7_4339b92f91e646dba3b41036688d376a_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_7_4339b92f91e646dba3b41036688d376a_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_7_52cf7a39402b42a792e85495da6176df_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_7_52cf7a39402b42a792e85495da6176df_0"));
 end
 
-rule "BiometryCalculus_row_7_4339b92f91e646dba3b41036688d376a_1"
+rule "BiometryCalculus_row_7_52cf7a39402b42a792e85495da6176df_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'hispanic') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_7_4339b92f91e646dba3b41036688d376a_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_7_4339b92f91e646dba3b41036688d376a_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_7_52cf7a39402b42a792e85495da6176df_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_7_52cf7a39402b42a792e85495da6176df_1"));
 end
 
-rule "BiometryCalculus_row_7_4339b92f91e646dba3b41036688d376a_2"
+rule "BiometryCalculus_row_7_52cf7a39402b42a792e85495da6176df_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_7_4339b92f91e646dba3b41036688d376a_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_7_52cf7a39402b42a792e85495da6176df_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_7_4339b92f91e646dba3b41036688d376a_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_7_4339b92f91e646dba3b41036688d376a_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_7_52cf7a39402b42a792e85495da6176df_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_7_52cf7a39402b42a792e85495da6176df_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -803,11 +792,11 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((23.66 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.04 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.036 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.109 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.272 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 26.41));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((23.66 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.04 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.036 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.109 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.272 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 26.41))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_7_4339b92f91e646dba3b41036688d376a_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_7_4339b92f91e646dba3b41036688d376a_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_7_52cf7a39402b42a792e85495da6176df_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_7_52cf7a39402b42a792e85495da6176df_2"));
 end
 
-rule "CalculateBMI_38202a0410344b35926612581dee6404"
+rule "CalculateBMI_37f0cb21076346c495f470727ddb8423"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -821,7 +810,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, value, ((Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') / (((Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER') / 100.0) * ((Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER') / 100.0))))");
 end
 
-rule "Log10SkinFoldTotal_1e1df0f4773540808af964b68fb4f6c4"
+rule "Log10SkinFoldTotal_d5e466c3b33f4083b94b0311b8306458"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -834,34 +823,34 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')+")");
 end
 
-rule "BiometryCalculus_row_0_ef11e170872947f79da705778f16508c_0"
+rule "BiometryCalculus_row_0_3446e36d87aa4a2286d1d9450d53d8f4_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_0_ef11e170872947f79da705778f16508c_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_0_ef11e170872947f79da705778f16508c_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_0_3446e36d87aa4a2286d1d9450d53d8f4_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_0_3446e36d87aa4a2286d1d9450d53d8f4_0"));
 end
 
-rule "BiometryCalculus_row_0_ef11e170872947f79da705778f16508c_1"
+rule "BiometryCalculus_row_0_3446e36d87aa4a2286d1d9450d53d8f4_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'caucasian') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_0_ef11e170872947f79da705778f16508c_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_0_ef11e170872947f79da705778f16508c_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_0_3446e36d87aa4a2286d1d9450d53d8f4_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_0_3446e36d87aa4a2286d1d9450d53d8f4_1"));
 end
 
-rule "BiometryCalculus_row_0_ef11e170872947f79da705778f16508c_2"
+rule "BiometryCalculus_row_0_3446e36d87aa4a2286d1d9450d53d8f4_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_0_ef11e170872947f79da705778f16508c_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_0_3446e36d87aa4a2286d1d9450d53d8f4_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_0_ef11e170872947f79da705778f16508c_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_0_ef11e170872947f79da705778f16508c_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_0_3446e36d87aa4a2286d1d9450d53d8f4_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_0_3446e36d87aa4a2286d1d9450d53d8f4_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -875,38 +864,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((22.044 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.053 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.179 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.155 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.156 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 13.093));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((22.044 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.053 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.179 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.155 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.156 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 13.093))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_0_ef11e170872947f79da705778f16508c_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_0_ef11e170872947f79da705778f16508c_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_0_3446e36d87aa4a2286d1d9450d53d8f4_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_0_3446e36d87aa4a2286d1d9450d53d8f4_2"));
 end
 
-rule "BiometryCalculus_row_1_33c6f8547dff4f81be8764063fc5bd67_0"
+rule "BiometryCalculus_row_1_c29c310c6a794c42afa1a3e08506a9b3_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_1_33c6f8547dff4f81be8764063fc5bd67_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_1_33c6f8547dff4f81be8764063fc5bd67_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_1_c29c310c6a794c42afa1a3e08506a9b3_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_1_c29c310c6a794c42afa1a3e08506a9b3_0"));
 end
 
-rule "BiometryCalculus_row_1_33c6f8547dff4f81be8764063fc5bd67_1"
+rule "BiometryCalculus_row_1_c29c310c6a794c42afa1a3e08506a9b3_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'afro-american') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_1_33c6f8547dff4f81be8764063fc5bd67_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_1_33c6f8547dff4f81be8764063fc5bd67_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_1_c29c310c6a794c42afa1a3e08506a9b3_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_1_c29c310c6a794c42afa1a3e08506a9b3_1"));
 end
 
-rule "BiometryCalculus_row_1_33c6f8547dff4f81be8764063fc5bd67_2"
+rule "BiometryCalculus_row_1_c29c310c6a794c42afa1a3e08506a9b3_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_1_33c6f8547dff4f81be8764063fc5bd67_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_1_c29c310c6a794c42afa1a3e08506a9b3_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_1_33c6f8547dff4f81be8764063fc5bd67_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_1_33c6f8547dff4f81be8764063fc5bd67_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_1_c29c310c6a794c42afa1a3e08506a9b3_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_1_c29c310c6a794c42afa1a3e08506a9b3_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -920,38 +909,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((22.867 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.052 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.14 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.152 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.149 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 8.227));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((22.867 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.052 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.14 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.152 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.149 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 8.227))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_1_33c6f8547dff4f81be8764063fc5bd67_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_1_33c6f8547dff4f81be8764063fc5bd67_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_1_c29c310c6a794c42afa1a3e08506a9b3_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_1_c29c310c6a794c42afa1a3e08506a9b3_2"));
 end
 
-rule "BiometryCalculus_row_2_8a4c4e141b0146df97d9f6b5667fe6ee_0"
+rule "BiometryCalculus_row_2_e4c80002b78b4c6c9a1335d95baf878a_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_2_8a4c4e141b0146df97d9f6b5667fe6ee_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_2_8a4c4e141b0146df97d9f6b5667fe6ee_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_2_e4c80002b78b4c6c9a1335d95baf878a_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_2_e4c80002b78b4c6c9a1335d95baf878a_0"));
 end
 
-rule "BiometryCalculus_row_2_8a4c4e141b0146df97d9f6b5667fe6ee_1"
+rule "BiometryCalculus_row_2_e4c80002b78b4c6c9a1335d95baf878a_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'hispanic') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_2_8a4c4e141b0146df97d9f6b5667fe6ee_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_2_8a4c4e141b0146df97d9f6b5667fe6ee_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_2_e4c80002b78b4c6c9a1335d95baf878a_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_2_e4c80002b78b4c6c9a1335d95baf878a_1"));
 end
 
-rule "BiometryCalculus_row_2_8a4c4e141b0146df97d9f6b5667fe6ee_2"
+rule "BiometryCalculus_row_2_e4c80002b78b4c6c9a1335d95baf878a_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_2_8a4c4e141b0146df97d9f6b5667fe6ee_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_2_e4c80002b78b4c6c9a1335d95baf878a_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_2_8a4c4e141b0146df97d9f6b5667fe6ee_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_2_8a4c4e141b0146df97d9f6b5667fe6ee_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_2_e4c80002b78b4c6c9a1335d95baf878a_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_2_e4c80002b78b4c6c9a1335d95baf878a_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -965,38 +954,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((23.871 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.019 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.022 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.118 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.249 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 16.782));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((23.871 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.019 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.022 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.118 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.249 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 16.782))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_2_8a4c4e141b0146df97d9f6b5667fe6ee_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_2_8a4c4e141b0146df97d9f6b5667fe6ee_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_2_e4c80002b78b4c6c9a1335d95baf878a_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_2_e4c80002b78b4c6c9a1335d95baf878a_2"));
 end
 
-rule "BiometryCalculus_row_3_98c7fe8b7374411d89e7390b8c3925e1_0"
+rule "BiometryCalculus_row_3_6e27b039346d4c70b9d22ff05a08f375_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_3_98c7fe8b7374411d89e7390b8c3925e1_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_3_98c7fe8b7374411d89e7390b8c3925e1_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_3_6e27b039346d4c70b9d22ff05a08f375_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_3_6e27b039346d4c70b9d22ff05a08f375_0"));
 end
 
-rule "BiometryCalculus_row_3_98c7fe8b7374411d89e7390b8c3925e1_1"
+rule "BiometryCalculus_row_3_6e27b039346d4c70b9d22ff05a08f375_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'asian') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_3_98c7fe8b7374411d89e7390b8c3925e1_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_3_98c7fe8b7374411d89e7390b8c3925e1_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_3_6e27b039346d4c70b9d22ff05a08f375_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_3_6e27b039346d4c70b9d22ff05a08f375_1"));
 end
 
-rule "BiometryCalculus_row_3_98c7fe8b7374411d89e7390b8c3925e1_2"
+rule "BiometryCalculus_row_3_6e27b039346d4c70b9d22ff05a08f375_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_3_98c7fe8b7374411d89e7390b8c3925e1_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_3_6e27b039346d4c70b9d22ff05a08f375_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_3_98c7fe8b7374411d89e7390b8c3925e1_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_3_98c7fe8b7374411d89e7390b8c3925e1_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_3_6e27b039346d4c70b9d22ff05a08f375_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_3_6e27b039346d4c70b9d22ff05a08f375_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -1010,38 +999,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((21.43 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.036 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.241 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.149 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.067 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 7.525));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((21.43 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.036 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.241 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.149 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.067 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 7.525))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_3_98c7fe8b7374411d89e7390b8c3925e1_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_3_98c7fe8b7374411d89e7390b8c3925e1_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_3_6e27b039346d4c70b9d22ff05a08f375_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_3_6e27b039346d4c70b9d22ff05a08f375_2"));
 end
 
-rule "BiometryCalculus_row_4_fbe0418c96b94d25abb082f40cbf7c2e_0"
+rule "BiometryCalculus_row_4_f023db8087224348a3046f50fd3f5df3_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_4_fbe0418c96b94d25abb082f40cbf7c2e_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_4_fbe0418c96b94d25abb082f40cbf7c2e_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_4_f023db8087224348a3046f50fd3f5df3_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_4_f023db8087224348a3046f50fd3f5df3_0"));
 end
 
-rule "BiometryCalculus_row_4_fbe0418c96b94d25abb082f40cbf7c2e_1"
+rule "BiometryCalculus_row_4_f023db8087224348a3046f50fd3f5df3_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'afro-american') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_4_fbe0418c96b94d25abb082f40cbf7c2e_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_4_fbe0418c96b94d25abb082f40cbf7c2e_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_4_f023db8087224348a3046f50fd3f5df3_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_4_f023db8087224348a3046f50fd3f5df3_1"));
 end
 
-rule "BiometryCalculus_row_4_fbe0418c96b94d25abb082f40cbf7c2e_2"
+rule "BiometryCalculus_row_4_f023db8087224348a3046f50fd3f5df3_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_4_fbe0418c96b94d25abb082f40cbf7c2e_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_4_f023db8087224348a3046f50fd3f5df3_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_4_fbe0418c96b94d25abb082f40cbf7c2e_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_4_fbe0418c96b94d25abb082f40cbf7c2e_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_4_f023db8087224348a3046f50fd3f5df3_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_4_f023db8087224348a3046f50fd3f5df3_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -1055,38 +1044,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((22.702 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.065 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.043 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.08 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.156 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 26.806));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((22.702 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.065 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.043 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.08 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.156 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 26.806))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_4_fbe0418c96b94d25abb082f40cbf7c2e_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_4_fbe0418c96b94d25abb082f40cbf7c2e_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_4_f023db8087224348a3046f50fd3f5df3_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_4_f023db8087224348a3046f50fd3f5df3_2"));
 end
 
-rule "BiometryCalculus_row_5_a2526804113f4519bce90a68c4b6ad2d_0"
+rule "BiometryCalculus_row_5_5a36788fe748434f9aab195ce1787cf2_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_5_a2526804113f4519bce90a68c4b6ad2d_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_5_a2526804113f4519bce90a68c4b6ad2d_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_5_5a36788fe748434f9aab195ce1787cf2_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_5_5a36788fe748434f9aab195ce1787cf2_0"));
 end
 
-rule "BiometryCalculus_row_5_a2526804113f4519bce90a68c4b6ad2d_1"
+rule "BiometryCalculus_row_5_5a36788fe748434f9aab195ce1787cf2_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'asian') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_5_a2526804113f4519bce90a68c4b6ad2d_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_5_a2526804113f4519bce90a68c4b6ad2d_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_5_5a36788fe748434f9aab195ce1787cf2_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_5_5a36788fe748434f9aab195ce1787cf2_1"));
 end
 
-rule "BiometryCalculus_row_5_a2526804113f4519bce90a68c4b6ad2d_2"
+rule "BiometryCalculus_row_5_5a36788fe748434f9aab195ce1787cf2_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_5_a2526804113f4519bce90a68c4b6ad2d_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_5_5a36788fe748434f9aab195ce1787cf2_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_5_a2526804113f4519bce90a68c4b6ad2d_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_5_a2526804113f4519bce90a68c4b6ad2d_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_5_5a36788fe748434f9aab195ce1787cf2_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_5_5a36788fe748434f9aab195ce1787cf2_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -1100,38 +1089,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((13.832 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.02 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.081 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.21 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.289 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 0.65));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((13.832 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.02 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.081 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.21 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.289 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 0.65))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_5_a2526804113f4519bce90a68c4b6ad2d_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_5_a2526804113f4519bce90a68c4b6ad2d_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_5_5a36788fe748434f9aab195ce1787cf2_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_5_5a36788fe748434f9aab195ce1787cf2_2"));
 end
 
-rule "BiometryCalculus_row_6_ee8dcecfceb44e0486ab5d99e348695a_0"
+rule "BiometryCalculus_row_6_9a34e192e1874230b1ab440fb760990e_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_6_ee8dcecfceb44e0486ab5d99e348695a_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_6_ee8dcecfceb44e0486ab5d99e348695a_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_6_9a34e192e1874230b1ab440fb760990e_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_6_9a34e192e1874230b1ab440fb760990e_0"));
 end
 
-rule "BiometryCalculus_row_6_ee8dcecfceb44e0486ab5d99e348695a_1"
+rule "BiometryCalculus_row_6_9a34e192e1874230b1ab440fb760990e_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'caucasian') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_6_ee8dcecfceb44e0486ab5d99e348695a_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_6_ee8dcecfceb44e0486ab5d99e348695a_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_6_9a34e192e1874230b1ab440fb760990e_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_6_9a34e192e1874230b1ab440fb760990e_1"));
 end
 
-rule "BiometryCalculus_row_6_ee8dcecfceb44e0486ab5d99e348695a_2"
+rule "BiometryCalculus_row_6_9a34e192e1874230b1ab440fb760990e_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_6_ee8dcecfceb44e0486ab5d99e348695a_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_6_9a34e192e1874230b1ab440fb760990e_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_6_ee8dcecfceb44e0486ab5d99e348695a_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_6_ee8dcecfceb44e0486ab5d99e348695a_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_6_9a34e192e1874230b1ab440fb760990e_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_6_9a34e192e1874230b1ab440fb760990e_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -1145,38 +1134,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((23.317 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.064 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.097 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.126 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.081 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 15.596));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((23.317 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.064 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.097 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.126 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.081 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 15.596))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_6_ee8dcecfceb44e0486ab5d99e348695a_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_6_ee8dcecfceb44e0486ab5d99e348695a_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_6_9a34e192e1874230b1ab440fb760990e_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_6_9a34e192e1874230b1ab440fb760990e_2"));
 end
 
-rule "BiometryCalculus_row_7_87267757235840e7be81f6011c6456f8_0"
+rule "BiometryCalculus_row_7_bb98ccf67eed4938b3344350f6fbf303_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_7_87267757235840e7be81f6011c6456f8_0 fired");
-	insert ( new FiredRule("BiometryCalculus_row_7_87267757235840e7be81f6011c6456f8_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_7_bb98ccf67eed4938b3344350f6fbf303_0 fired");
+	insert ( new FiredRule("BiometryCalculus_row_7_bb98ccf67eed4938b3344350f6fbf303_0"));
 end
 
-rule "BiometryCalculus_row_7_87267757235840e7be81f6011c6456f8_1"
+rule "BiometryCalculus_row_7_bb98ccf67eed4938b3344350f6fbf303_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question1Race : DroolsSubmittedQuestion(getText() == 'Race', getAnswer('MULTI_TEXT')  contains  'hispanic') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_7_87267757235840e7be81f6011c6456f8_1 fired");
-	insert ( new FiredRule("BiometryCalculus_row_7_87267757235840e7be81f6011c6456f8_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_7_bb98ccf67eed4938b3344350f6fbf303_1 fired");
+	insert ( new FiredRule("BiometryCalculus_row_7_bb98ccf67eed4938b3344350f6fbf303_1"));
 end
 
-rule "BiometryCalculus_row_7_87267757235840e7be81f6011c6456f8_2"
+rule "BiometryCalculus_row_7_bb98ccf67eed4938b3344350f6fbf303_2"
 when
-	not( FiredRule( getRuleName() == 'BiometryCalculus_row_7_87267757235840e7be81f6011c6456f8_2') ) and
+	not( FiredRule( getRuleName() == 'BiometryCalculus_row_7_bb98ccf67eed4938b3344350f6fbf303_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'BiometryCalculus_row_7_87267757235840e7be81f6011c6456f8_0')
- and FiredRule( getRuleName() == 'BiometryCalculus_row_7_87267757235840e7be81f6011c6456f8_1')
+( FiredRule( getRuleName() == 'BiometryCalculus_row_7_bb98ccf67eed4938b3344350f6fbf303_0')
+ and FiredRule( getRuleName() == 'BiometryCalculus_row_7_bb98ccf67eed4938b3344350f6fbf303_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -1190,38 +1179,38 @@ when
 then
 	$form1Antropometrie_Category1Formulas_question1Biometry.setVariableValue('value', ((((((23.66 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.04 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.036 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.109 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.272 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 26.41));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometry, value, ((((((23.66 * (Double)$form1Antropometrie.getVariableValue('Log10SkinFoldTotal')) + (0.04 * (Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER'))) + (0.036 * (Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER'))) - (0.109 * (Double)$form1Antropometrie_Category0Anthropometry_question3Height.getAnswer('NUMBER'))) + (0.272 * (Double)$form1Antropometrie_Category0Anthropometry_question6WaistCircumference.getAnswer('NUMBER'))) - 26.41))");
-	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_7_87267757235840e7be81f6011c6456f8_2 fired");
-	insert ( new FiredRule("BiometryCalculus_row_7_87267757235840e7be81f6011c6456f8_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule BiometryCalculus_row_7_bb98ccf67eed4938b3344350f6fbf303_2 fired");
+	insert ( new FiredRule("BiometryCalculus_row_7_bb98ccf67eed4938b3344350f6fbf303_2"));
 end
 
-rule "Female_AdvisedMinFatPercentage_fd14d62929744b7bbad36129335d7c03_0"
+rule "Female_AdvisedMinFatPercentage_0993b6454bb6425b80e523f25f8f6f99_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMinFatPercentage_fd14d62929744b7bbad36129335d7c03_0 fired");
-	insert ( new FiredRule("Female_AdvisedMinFatPercentage_fd14d62929744b7bbad36129335d7c03_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMinFatPercentage_0993b6454bb6425b80e523f25f8f6f99_0 fired");
+	insert ( new FiredRule("Female_AdvisedMinFatPercentage_0993b6454bb6425b80e523f25f8f6f99_0"));
 end
 
-rule "Female_AdvisedMinFatPercentage_3c255760a26d4b47bd6be0621d6b1219_1"
+rule "Female_AdvisedMinFatPercentage_4dd26d81da5f4a11a1f7342798ea4f78_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMinFatPercentage_3c255760a26d4b47bd6be0621d6b1219_1 fired");
-	insert ( new FiredRule("Female_AdvisedMinFatPercentage_3c255760a26d4b47bd6be0621d6b1219_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMinFatPercentage_4dd26d81da5f4a11a1f7342798ea4f78_1 fired");
+	insert ( new FiredRule("Female_AdvisedMinFatPercentage_4dd26d81da5f4a11a1f7342798ea4f78_1"));
 end
 
-rule "Female_AdvisedMinFatPercentage_34ed77c346a449af905c36a7a6e6181d_2"
+rule "Female_AdvisedMinFatPercentage_65aecf28d21a47f0b2b26be4665c6128_2"
 when
-	not( FiredRule( getRuleName() == 'Female_AdvisedMinFatPercentage_34ed77c346a449af905c36a7a6e6181d_2') ) and
+	not( FiredRule( getRuleName() == 'Female_AdvisedMinFatPercentage_65aecf28d21a47f0b2b26be4665c6128_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'Female_AdvisedMinFatPercentage_fd14d62929744b7bbad36129335d7c03_0')
- and FiredRule( getRuleName() == 'Female_AdvisedMinFatPercentage_3c255760a26d4b47bd6be0621d6b1219_1')
+( FiredRule( getRuleName() == 'Female_AdvisedMinFatPercentage_0993b6454bb6425b80e523f25f8f6f99_0')
+ and FiredRule( getRuleName() == 'Female_AdvisedMinFatPercentage_4dd26d81da5f4a11a1f7342798ea4f78_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -1229,38 +1218,38 @@ when
 then
 	$form1Antropometrie.setVariableValue('AdvisedMinFatPercentage', ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.2) + 17.3));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMinFatPercentage, ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.2) + 17.3))");
-	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMinFatPercentage_34ed77c346a449af905c36a7a6e6181d_2 fired");
-	insert ( new FiredRule("Female_AdvisedMinFatPercentage_34ed77c346a449af905c36a7a6e6181d_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMinFatPercentage_65aecf28d21a47f0b2b26be4665c6128_2 fired");
+	insert ( new FiredRule("Female_AdvisedMinFatPercentage_65aecf28d21a47f0b2b26be4665c6128_2"));
 end
 
-rule "Female_AdvisedMaxFatPercentage_5c0345a4214d40809f48d12391e7a3c8_0"
+rule "Female_AdvisedMaxFatPercentage_b6af9747e0b242e6984e26a555d43a99_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMaxFatPercentage_5c0345a4214d40809f48d12391e7a3c8_0 fired");
-	insert ( new FiredRule("Female_AdvisedMaxFatPercentage_5c0345a4214d40809f48d12391e7a3c8_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMaxFatPercentage_b6af9747e0b242e6984e26a555d43a99_0 fired");
+	insert ( new FiredRule("Female_AdvisedMaxFatPercentage_b6af9747e0b242e6984e26a555d43a99_0"));
 end
 
-rule "Female_AdvisedMaxFatPercentage_3b78cbb369f345c68f6b9d079974ed87_1"
+rule "Female_AdvisedMaxFatPercentage_e61c80c8d6bf470b965915bc5aeca4f0_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMaxFatPercentage_3b78cbb369f345c68f6b9d079974ed87_1 fired");
-	insert ( new FiredRule("Female_AdvisedMaxFatPercentage_3b78cbb369f345c68f6b9d079974ed87_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMaxFatPercentage_e61c80c8d6bf470b965915bc5aeca4f0_1 fired");
+	insert ( new FiredRule("Female_AdvisedMaxFatPercentage_e61c80c8d6bf470b965915bc5aeca4f0_1"));
 end
 
-rule "Female_AdvisedMaxFatPercentage_33733a36c2964192b93f7e3cf2d84979_2"
+rule "Female_AdvisedMaxFatPercentage_da53f9a9a26642d0ac07428680f2a0ff_2"
 when
-	not( FiredRule( getRuleName() == 'Female_AdvisedMaxFatPercentage_33733a36c2964192b93f7e3cf2d84979_2') ) and
+	not( FiredRule( getRuleName() == 'Female_AdvisedMaxFatPercentage_da53f9a9a26642d0ac07428680f2a0ff_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'Female_AdvisedMaxFatPercentage_5c0345a4214d40809f48d12391e7a3c8_0')
- and FiredRule( getRuleName() == 'Female_AdvisedMaxFatPercentage_3b78cbb369f345c68f6b9d079974ed87_1')
+( FiredRule( getRuleName() == 'Female_AdvisedMaxFatPercentage_b6af9747e0b242e6984e26a555d43a99_0')
+ and FiredRule( getRuleName() == 'Female_AdvisedMaxFatPercentage_e61c80c8d6bf470b965915bc5aeca4f0_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -1268,38 +1257,38 @@ when
 then
 	$form1Antropometrie.setVariableValue('AdvisedMaxFatPercentage', ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.19) + 29.2));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMaxFatPercentage, ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.19) + 29.2))");
-	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMaxFatPercentage_33733a36c2964192b93f7e3cf2d84979_2 fired");
-	insert ( new FiredRule("Female_AdvisedMaxFatPercentage_33733a36c2964192b93f7e3cf2d84979_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedMaxFatPercentage_da53f9a9a26642d0ac07428680f2a0ff_2 fired");
+	insert ( new FiredRule("Female_AdvisedMaxFatPercentage_da53f9a9a26642d0ac07428680f2a0ff_2"));
 end
 
-rule "Female_AdvisedIdealFatPercentage_6ee1f59de2bd430ea49109e82ceeb1fd_0"
+rule "Female_AdvisedIdealFatPercentage_d714fbc61ff8400eb0588e9b0265a044_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedIdealFatPercentage_6ee1f59de2bd430ea49109e82ceeb1fd_0 fired");
-	insert ( new FiredRule("Female_AdvisedIdealFatPercentage_6ee1f59de2bd430ea49109e82ceeb1fd_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedIdealFatPercentage_d714fbc61ff8400eb0588e9b0265a044_0 fired");
+	insert ( new FiredRule("Female_AdvisedIdealFatPercentage_d714fbc61ff8400eb0588e9b0265a044_0"));
 end
 
-rule "Female_AdvisedIdealFatPercentage_8257ab0cdc69402bb3fbde9bc7da5347_1"
+rule "Female_AdvisedIdealFatPercentage_9ee7abeae2604ef3b95fb734b4c04ae5_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'female') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedIdealFatPercentage_8257ab0cdc69402bb3fbde9bc7da5347_1 fired");
-	insert ( new FiredRule("Female_AdvisedIdealFatPercentage_8257ab0cdc69402bb3fbde9bc7da5347_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedIdealFatPercentage_9ee7abeae2604ef3b95fb734b4c04ae5_1 fired");
+	insert ( new FiredRule("Female_AdvisedIdealFatPercentage_9ee7abeae2604ef3b95fb734b4c04ae5_1"));
 end
 
-rule "Female_AdvisedIdealFatPercentage_8b7c0a343b604403ac08b4e75bd6a04d_2"
+rule "Female_AdvisedIdealFatPercentage_d93d9330e7bc40468cff294a8f507bf7_2"
 when
-	not( FiredRule( getRuleName() == 'Female_AdvisedIdealFatPercentage_8b7c0a343b604403ac08b4e75bd6a04d_2') ) and
+	not( FiredRule( getRuleName() == 'Female_AdvisedIdealFatPercentage_d93d9330e7bc40468cff294a8f507bf7_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'Female_AdvisedIdealFatPercentage_6ee1f59de2bd430ea49109e82ceeb1fd_0')
- and FiredRule( getRuleName() == 'Female_AdvisedIdealFatPercentage_8257ab0cdc69402bb3fbde9bc7da5347_1')
+( FiredRule( getRuleName() == 'Female_AdvisedIdealFatPercentage_d714fbc61ff8400eb0588e9b0265a044_0')
+ and FiredRule( getRuleName() == 'Female_AdvisedIdealFatPercentage_9ee7abeae2604ef3b95fb734b4c04ae5_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -1307,11 +1296,11 @@ when
 then
 	$form1Antropometrie.setVariableValue('AdvisedIdealFatPercentage', ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.2) + 22.8));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedIdealFatPercentage, ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.2) + 22.8))");
-	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedIdealFatPercentage_8b7c0a343b604403ac08b4e75bd6a04d_2 fired");
-	insert ( new FiredRule("Female_AdvisedIdealFatPercentage_8b7c0a343b604403ac08b4e75bd6a04d_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Female_AdvisedIdealFatPercentage_d93d9330e7bc40468cff294a8f507bf7_2 fired");
+	insert ( new FiredRule("Female_AdvisedIdealFatPercentage_d93d9330e7bc40468cff294a8f507bf7_2"));
 end
 
-rule "AdvisedMinWeight_fbb43796ec4e4666aff0bfc532c53e38"
+rule "AdvisedMinWeight_480e0f5c5b73414c864478f19b7ee7ac"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1326,7 +1315,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMinWeight, (((Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$form1Antropometrie_Category1Formulas_question1Biometry.getVariableValue('value')) / 100.0)) / ((100.0 - (Double)$form1Antropometrie.getVariableValue('AdvisedMinFatPercentage')) / 100.0)))");
 end
 
-rule "AdvisedMaxWeight_addf6f69b02d46488b0cbddfee28749b"
+rule "AdvisedMaxWeight_8c534016ad324901a28030919ee38ea6"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1341,7 +1330,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMaxWeight, (((Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$form1Antropometrie_Category1Formulas_question1Biometry.getVariableValue('value')) / 100.0)) / ((100.0 - (Double)$form1Antropometrie.getVariableValue('AdvisedMaxFatPercentage')) / 100.0)))");
 end
 
-rule "AdvisedIdealWeight_237995de1d7246779f24be68f2644cdc"
+rule "AdvisedIdealWeight_69f475a0f26e4558852d39c8aa0ec78f"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1356,34 +1345,34 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedIdealWeight, (((Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$form1Antropometrie_Category1Formulas_question1Biometry.getVariableValue('value')) / 100.0)) / ((100.0 - (Double)$form1Antropometrie.getVariableValue('AdvisedIdealFatPercentage')) / 100.0)))");
 end
 
-rule "Male_AdvisedMinFatPercentage_7e52fd8448314ef1842ab32269333d02_0"
+rule "Male_AdvisedMinFatPercentage_12db4a72848d4f1e981e313b71d3def3_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMinFatPercentage_7e52fd8448314ef1842ab32269333d02_0 fired");
-	insert ( new FiredRule("Male_AdvisedMinFatPercentage_7e52fd8448314ef1842ab32269333d02_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMinFatPercentage_12db4a72848d4f1e981e313b71d3def3_0 fired");
+	insert ( new FiredRule("Male_AdvisedMinFatPercentage_12db4a72848d4f1e981e313b71d3def3_0"));
 end
 
-rule "Male_AdvisedMinFatPercentage_a5cf888619004a0aaee69d5ba011d2d3_1"
+rule "Male_AdvisedMinFatPercentage_e1c6b77c480248179e0b98d5331d1430_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMinFatPercentage_a5cf888619004a0aaee69d5ba011d2d3_1 fired");
-	insert ( new FiredRule("Male_AdvisedMinFatPercentage_a5cf888619004a0aaee69d5ba011d2d3_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMinFatPercentage_e1c6b77c480248179e0b98d5331d1430_1 fired");
+	insert ( new FiredRule("Male_AdvisedMinFatPercentage_e1c6b77c480248179e0b98d5331d1430_1"));
 end
 
-rule "Male_AdvisedMinFatPercentage_70a1080dc6e8490ba6939637da98ed51_2"
+rule "Male_AdvisedMinFatPercentage_686484f2bc754710acda1d78dd7fc31a_2"
 when
-	not( FiredRule( getRuleName() == 'Male_AdvisedMinFatPercentage_70a1080dc6e8490ba6939637da98ed51_2') ) and
+	not( FiredRule( getRuleName() == 'Male_AdvisedMinFatPercentage_686484f2bc754710acda1d78dd7fc31a_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'Male_AdvisedMinFatPercentage_7e52fd8448314ef1842ab32269333d02_0')
- and FiredRule( getRuleName() == 'Male_AdvisedMinFatPercentage_a5cf888619004a0aaee69d5ba011d2d3_1')
+( FiredRule( getRuleName() == 'Male_AdvisedMinFatPercentage_12db4a72848d4f1e981e313b71d3def3_0')
+ and FiredRule( getRuleName() == 'Male_AdvisedMinFatPercentage_e1c6b77c480248179e0b98d5331d1430_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -1391,38 +1380,38 @@ when
 then
 	$form1Antropometrie.setVariableValue('AdvisedMinFatPercentage', ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.32) + 5.6));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMinFatPercentage, ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.32) + 5.6))");
-	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMinFatPercentage_70a1080dc6e8490ba6939637da98ed51_2 fired");
-	insert ( new FiredRule("Male_AdvisedMinFatPercentage_70a1080dc6e8490ba6939637da98ed51_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMinFatPercentage_686484f2bc754710acda1d78dd7fc31a_2 fired");
+	insert ( new FiredRule("Male_AdvisedMinFatPercentage_686484f2bc754710acda1d78dd7fc31a_2"));
 end
 
-rule "Male_AdvisedMaxFatPercentage_cfbe448245684bf19297a9f9bdb61290_0"
+rule "Male_AdvisedMaxFatPercentage_3347ed0c2ff94d3084010f2c7aded153_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMaxFatPercentage_cfbe448245684bf19297a9f9bdb61290_0 fired");
-	insert ( new FiredRule("Male_AdvisedMaxFatPercentage_cfbe448245684bf19297a9f9bdb61290_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMaxFatPercentage_3347ed0c2ff94d3084010f2c7aded153_0 fired");
+	insert ( new FiredRule("Male_AdvisedMaxFatPercentage_3347ed0c2ff94d3084010f2c7aded153_0"));
 end
 
-rule "Male_AdvisedMaxFatPercentage_9c4f17697d094d959a48edad1ce2a6e4_1"
+rule "Male_AdvisedMaxFatPercentage_e9a94efe90cc47858f605e69ef6fd584_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMaxFatPercentage_9c4f17697d094d959a48edad1ce2a6e4_1 fired");
-	insert ( new FiredRule("Male_AdvisedMaxFatPercentage_9c4f17697d094d959a48edad1ce2a6e4_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMaxFatPercentage_e9a94efe90cc47858f605e69ef6fd584_1 fired");
+	insert ( new FiredRule("Male_AdvisedMaxFatPercentage_e9a94efe90cc47858f605e69ef6fd584_1"));
 end
 
-rule "Male_AdvisedMaxFatPercentage_62914bf9b72f4deab4eda8934a877375_2"
+rule "Male_AdvisedMaxFatPercentage_48f5b50027ad44fa848e953761053f16_2"
 when
-	not( FiredRule( getRuleName() == 'Male_AdvisedMaxFatPercentage_62914bf9b72f4deab4eda8934a877375_2') ) and
+	not( FiredRule( getRuleName() == 'Male_AdvisedMaxFatPercentage_48f5b50027ad44fa848e953761053f16_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'Male_AdvisedMaxFatPercentage_cfbe448245684bf19297a9f9bdb61290_0')
- and FiredRule( getRuleName() == 'Male_AdvisedMaxFatPercentage_9c4f17697d094d959a48edad1ce2a6e4_1')
+( FiredRule( getRuleName() == 'Male_AdvisedMaxFatPercentage_3347ed0c2ff94d3084010f2c7aded153_0')
+ and FiredRule( getRuleName() == 'Male_AdvisedMaxFatPercentage_e9a94efe90cc47858f605e69ef6fd584_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -1430,38 +1419,38 @@ when
 then
 	$form1Antropometrie.setVariableValue('AdvisedMaxFatPercentage', ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.27) + 19.7));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMaxFatPercentage, ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.27) + 19.7))");
-	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMaxFatPercentage_62914bf9b72f4deab4eda8934a877375_2 fired");
-	insert ( new FiredRule("Male_AdvisedMaxFatPercentage_62914bf9b72f4deab4eda8934a877375_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedMaxFatPercentage_48f5b50027ad44fa848e953761053f16_2 fired");
+	insert ( new FiredRule("Male_AdvisedMaxFatPercentage_48f5b50027ad44fa848e953761053f16_2"));
 end
 
-rule "Male_AdvisedIdealFatPercentage_ad5d3f009baf41faae864a54aa268b55_0"
+rule "Male_AdvisedIdealFatPercentage_9fd3f68e421f47a7968c066404aaef22_0"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedIdealFatPercentage_ad5d3f009baf41faae864a54aa268b55_0 fired");
-	insert ( new FiredRule("Male_AdvisedIdealFatPercentage_ad5d3f009baf41faae864a54aa268b55_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedIdealFatPercentage_9fd3f68e421f47a7968c066404aaef22_0 fired");
+	insert ( new FiredRule("Male_AdvisedIdealFatPercentage_9fd3f68e421f47a7968c066404aaef22_0"));
 end
 
-rule "Male_AdvisedIdealFatPercentage_dea496b6361b432d861f7938c47de147_1"
+rule "Male_AdvisedIdealFatPercentage_9290fc62c8744df491a8151e51efbde2_1"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class) 
 	$form1Antropometrie_Category0Anthropometry_question0Gender : DroolsSubmittedQuestion(getText() == 'Gender', getAnswer('MULTI_TEXT')  contains  'male') from $form1Antropometrie_Category0Anthropometry.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedIdealFatPercentage_dea496b6361b432d861f7938c47de147_1 fired");
-	insert ( new FiredRule("Male_AdvisedIdealFatPercentage_dea496b6361b432d861f7938c47de147_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedIdealFatPercentage_9290fc62c8744df491a8151e51efbde2_1 fired");
+	insert ( new FiredRule("Male_AdvisedIdealFatPercentage_9290fc62c8744df491a8151e51efbde2_1"));
 end
 
-rule "Male_AdvisedIdealFatPercentage_27938c9a24ca43db8f24ea6aff3b9356_2"
+rule "Male_AdvisedIdealFatPercentage_26e850ed3fb64d8cbe472a3305723f1d_2"
 when
-	not( FiredRule( getRuleName() == 'Male_AdvisedIdealFatPercentage_27938c9a24ca43db8f24ea6aff3b9356_2') ) and
+	not( FiredRule( getRuleName() == 'Male_AdvisedIdealFatPercentage_26e850ed3fb64d8cbe472a3305723f1d_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'Male_AdvisedIdealFatPercentage_ad5d3f009baf41faae864a54aa268b55_0')
- and FiredRule( getRuleName() == 'Male_AdvisedIdealFatPercentage_dea496b6361b432d861f7938c47de147_1')
+( FiredRule( getRuleName() == 'Male_AdvisedIdealFatPercentage_9fd3f68e421f47a7968c066404aaef22_0')
+ and FiredRule( getRuleName() == 'Male_AdvisedIdealFatPercentage_9290fc62c8744df491a8151e51efbde2_1')
  ) and 
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$form1Antropometrie_Category0Anthropometry : DroolsSubmittedCategory( getText() == 'Anthropometry') from $form1Antropometrie.getChildren(ISubmittedCategory.class)  and
@@ -1469,11 +1458,11 @@ when
 then
 	$form1Antropometrie.setVariableValue('AdvisedIdealFatPercentage', ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.32) + 12.8));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedIdealFatPercentage, ((((Double)$form1Antropometrie_Category0Anthropometry_question2Age.getAnswer('NUMBER') - 16.0) * 0.32) + 12.8))");
-	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedIdealFatPercentage_27938c9a24ca43db8f24ea6aff3b9356_2 fired");
-	insert ( new FiredRule("Male_AdvisedIdealFatPercentage_27938c9a24ca43db8f24ea6aff3b9356_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule Male_AdvisedIdealFatPercentage_26e850ed3fb64d8cbe472a3305723f1d_2 fired");
+	insert ( new FiredRule("Male_AdvisedIdealFatPercentage_26e850ed3fb64d8cbe472a3305723f1d_2"));
 end
 
-rule "AdvisedMinWeight_c9b8c2aa0525473cb023f47ce8141cac"
+rule "AdvisedMinWeight_428ce0ee48124d16800705023be67816"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1488,7 +1477,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMinWeight, (((Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$form1Antropometrie_Category1Formulas_question1Biometry.getVariableValue('value')) / 100.0)) / ((100.0 - (Double)$form1Antropometrie.getVariableValue('AdvisedMinFatPercentage')) / 100.0)))");
 end
 
-rule "AdvisedMaxWeight_6caf4c1c49324e8b8495f91a446be4ad"
+rule "AdvisedMaxWeight_89c769888d9e48678713ff752c364d08"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1503,7 +1492,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, AdvisedMaxWeight, (((Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') - (((Double)$form1Antropometrie_Category0Anthropometry_question4Weight.getAnswer('NUMBER') * (Double)$form1Antropometrie_Category1Formulas_question1Biometry.getVariableValue('value')) / 100.0)) / ((100.0 - (Double)$form1Antropometrie.getVariableValue('AdvisedMaxFatPercentage')) / 100.0)))");
 end
 
-rule "AdvisedIdealWeight_43538ef9600f4ac0aa6bb5b0a8d4e1fb"
+rule "AdvisedIdealWeight_3a6fbe5ac2104d0c8589a1730e1e74d3"
 when
 	$droolsForm: DroolsForm()
 	$form1Antropometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
