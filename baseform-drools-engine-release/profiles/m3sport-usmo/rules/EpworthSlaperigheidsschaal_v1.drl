@@ -1,0 +1,421 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.engine.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "totalScore_default_value_3b94f35e209d442bbed562cad2ba0a0b"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie.setVariableValue('totalScore', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Situatie, totalScore, 0.0d)");
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "scoring_row_0_48e8602a3ee74efebf2e7ca48386ac67"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question0TijdensZittenEnLezen : DroolsSubmittedQuestion(getText() == 'TijdensZittenEnLezen', getAnswer('MULTI_TEXT')  contains  '0') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question0TijdensZittenEnLezen.setVariableValue('score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensZittenEnLezen, score, 0.0)");
+end
+
+rule "scoring_row_1_9b93c9c94fd54291a67a93279691ea2b"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question0TijdensZittenEnLezen : DroolsSubmittedQuestion(getText() == 'TijdensZittenEnLezen', getAnswer('MULTI_TEXT')  contains  '1') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question0TijdensZittenEnLezen.setVariableValue('score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensZittenEnLezen, score, 1.0)");
+end
+
+rule "scoring_row_2_a3985651f90d4ec7bc40cab9354f3326"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question1TijdensTelevisieKijken : DroolsSubmittedQuestion(getText() == 'TijdensTelevisieKijken', getAnswer('MULTI_TEXT')  contains  '1') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question1TijdensTelevisieKijken.setVariableValue('score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensTelevisieKijken, score, 1.0)");
+end
+
+rule "scoring_row_3_09f919f7901a4fc08822e4624fe73fcc"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question1TijdensTelevisieKijken : DroolsSubmittedQuestion(getText() == 'TijdensTelevisieKijken', getAnswer('MULTI_TEXT')  contains  '2') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question1TijdensTelevisieKijken.setVariableValue('score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensTelevisieKijken, score, 2.0)");
+end
+
+rule "scoring_row_4_3339348eca82486795f326dab8afb86a"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question0TijdensZittenEnLezen : DroolsSubmittedQuestion(getText() == 'TijdensZittenEnLezen', getAnswer('MULTI_TEXT')  contains  '2') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question0TijdensZittenEnLezen.setVariableValue('score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensZittenEnLezen, score, 2.0)");
+end
+
+rule "scoring_row_5_c66b51d2a3124fde9c2eba059bb44409"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question1TijdensTelevisieKijken : DroolsSubmittedQuestion(getText() == 'TijdensTelevisieKijken', getAnswer('MULTI_TEXT')  contains  '3') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question1TijdensTelevisieKijken.setVariableValue('score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensTelevisieKijken, score, 3.0)");
+end
+
+rule "scoring_row_6_6905096d332048b2b6fe3fe9950cc5d0"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question0TijdensZittenEnLezen : DroolsSubmittedQuestion(getText() == 'TijdensZittenEnLezen', getAnswer('MULTI_TEXT')  contains  '3') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question0TijdensZittenEnLezen.setVariableValue('score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensZittenEnLezen, score, 3.0)");
+end
+
+rule "scoring_row_7_c9a6b12d3d9c41d580533bc519d3a564"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question1TijdensTelevisieKijken : DroolsSubmittedQuestion(getText() == 'TijdensTelevisieKijken', getAnswer('MULTI_TEXT')  contains  '0') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question1TijdensTelevisieKijken.setVariableValue('score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensTelevisieKijken, score, 0.0)");
+end
+
+rule "scoring_row_8_f6745df8a015423ca376c10107cadc67"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question2Theater : DroolsSubmittedQuestion(getText() == 'Theater', getAnswer('MULTI_TEXT')  contains  '2') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question2Theater.setVariableValue('score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Theater, score, 2.0)");
+end
+
+rule "scoring_row_9_eaf9a94bae274e7fa4f8bbed536174f3"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question2Theater : DroolsSubmittedQuestion(getText() == 'Theater', getAnswer('MULTI_TEXT')  contains  '3') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question2Theater.setVariableValue('score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Theater, score, 3.0)");
+end
+
+rule "scoring_row_10_826414e8356c4c74abb4739b5dd91f26"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question2Theater : DroolsSubmittedQuestion(getText() == 'Theater', getAnswer('MULTI_TEXT')  contains  '1') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question2Theater.setVariableValue('score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Theater, score, 1.0)");
+end
+
+rule "scoring_row_11_c6f0d8ca295e45f194566bb270c6b9ea"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question2Theater : DroolsSubmittedQuestion(getText() == 'Theater', getAnswer('MULTI_TEXT')  contains  '0') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question2Theater.setVariableValue('score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Theater, score, 0.0)");
+end
+
+rule "scoring_row_12_946282afa74f49c6964c13c5ad3c11cf"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question3PassagierInAuto : DroolsSubmittedQuestion(getText() == 'PassagierInAuto', getAnswer('MULTI_TEXT')  contains  '2') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question3PassagierInAuto.setVariableValue('score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PassagierInAuto, score, 2.0)");
+end
+
+rule "scoring_row_13_1a346afe25424885be6c3e0b16b6c979"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question3PassagierInAuto : DroolsSubmittedQuestion(getText() == 'PassagierInAuto', getAnswer('MULTI_TEXT')  contains  '3') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question3PassagierInAuto.setVariableValue('score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PassagierInAuto, score, 3.0)");
+end
+
+rule "scoring_row_14_adca5f45a11b4b1f852d2888020e09f4"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question3PassagierInAuto : DroolsSubmittedQuestion(getText() == 'PassagierInAuto', getAnswer('MULTI_TEXT')  contains  '1') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question3PassagierInAuto.setVariableValue('score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PassagierInAuto, score, 1.0)");
+end
+
+rule "scoring_row_15_a656f6fb279f41e5a1e86312458da60b"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question3PassagierInAuto : DroolsSubmittedQuestion(getText() == 'PassagierInAuto', getAnswer('MULTI_TEXT')  contains  '0') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question3PassagierInAuto.setVariableValue('score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PassagierInAuto, score, 0.0)");
+end
+
+rule "scoring_row_16_34c696cd65254c93ad704896443c116a"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question4RustNamiddag : DroolsSubmittedQuestion(getText() == 'RustNamiddag', getAnswer('MULTI_TEXT')  contains  '3') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question4RustNamiddag.setVariableValue('score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RustNamiddag, score, 3.0)");
+end
+
+rule "scoring_row_17_277ec7dd879b4bf08fffad82b0a450fc"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question4RustNamiddag : DroolsSubmittedQuestion(getText() == 'RustNamiddag', getAnswer('MULTI_TEXT')  contains  '1') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question4RustNamiddag.setVariableValue('score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RustNamiddag, score, 1.0)");
+end
+
+rule "scoring_row_18_d4c7ed9387ce46d0b2a3123401c2887c"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question4RustNamiddag : DroolsSubmittedQuestion(getText() == 'RustNamiddag', getAnswer('MULTI_TEXT')  contains  '0') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question4RustNamiddag.setVariableValue('score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RustNamiddag, score, 0.0)");
+end
+
+rule "scoring_row_19_f8f892a0f7ca475bafe674249bee9e26"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question4RustNamiddag : DroolsSubmittedQuestion(getText() == 'RustNamiddag', getAnswer('MULTI_TEXT')  contains  '2') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question4RustNamiddag.setVariableValue('score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RustNamiddag, score, 2.0)");
+end
+
+rule "scoring_row_20_c8d601e1439c49548b892f1198546c6a"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question5ZittenPraten : DroolsSubmittedQuestion(getText() == 'ZittenPraten', getAnswer('MULTI_TEXT')  contains  '3') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question5ZittenPraten.setVariableValue('score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZittenPraten, score, 3.0)");
+end
+
+rule "scoring_row_21_971c10fd083b4946bb1372b2959e4a7e"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question5ZittenPraten : DroolsSubmittedQuestion(getText() == 'ZittenPraten', getAnswer('MULTI_TEXT')  contains  '1') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question5ZittenPraten.setVariableValue('score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZittenPraten, score, 1.0)");
+end
+
+rule "scoring_row_22_af59b67ebd5b4c6a9ea02d2e231dbcce"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question5ZittenPraten : DroolsSubmittedQuestion(getText() == 'ZittenPraten', getAnswer('MULTI_TEXT')  contains  '0') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question5ZittenPraten.setVariableValue('score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZittenPraten, score, 0.0)");
+end
+
+rule "scoring_row_23_9a50ab2ae66c43d6aee4ea63c3aaef0a"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question5ZittenPraten : DroolsSubmittedQuestion(getText() == 'ZittenPraten', getAnswer('MULTI_TEXT')  contains  '2') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question5ZittenPraten.setVariableValue('score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZittenPraten, score, 2.0)");
+end
+
+rule "scoring_row_24_e4a137a453af415191b08c1dee4bb05d"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question6NaDeLunch : DroolsSubmittedQuestion(getText() == 'NaDeLunch', getAnswer('MULTI_TEXT')  contains  '3') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question6NaDeLunch.setVariableValue('score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (NaDeLunch, score, 3.0)");
+end
+
+rule "scoring_row_25_48f61ab87c014fe6b9d4319130c7712a"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question6NaDeLunch : DroolsSubmittedQuestion(getText() == 'NaDeLunch', getAnswer('MULTI_TEXT')  contains  '1') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question6NaDeLunch.setVariableValue('score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (NaDeLunch, score, 1.0)");
+end
+
+rule "scoring_row_26_43df08a928954e448d2e2b9f1f6e3eee"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question6NaDeLunch : DroolsSubmittedQuestion(getText() == 'NaDeLunch', getAnswer('MULTI_TEXT')  contains  '0') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question6NaDeLunch.setVariableValue('score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (NaDeLunch, score, 0.0)");
+end
+
+rule "scoring_row_27_8ce0279ef3ad4916920ab3ca2fd31923"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question6NaDeLunch : DroolsSubmittedQuestion(getText() == 'NaDeLunch', getAnswer('MULTI_TEXT')  contains  '2') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question6NaDeLunch.setVariableValue('score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (NaDeLunch, score, 2.0)");
+end
+
+rule "scoring_row_28_79dee833c0af44c7bb5c808bf8e76535"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question7AutoStilstaand : DroolsSubmittedQuestion(getText() == 'AutoStilstaand', getAnswer('MULTI_TEXT')  contains  '2') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question7AutoStilstaand.setVariableValue('score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (AutoStilstaand, score, 2.0)");
+end
+
+rule "scoring_row_29_7bd601fbf8c74018918eb0982fb701d2"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question7AutoStilstaand : DroolsSubmittedQuestion(getText() == 'AutoStilstaand', getAnswer('MULTI_TEXT')  contains  '1') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question7AutoStilstaand.setVariableValue('score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (AutoStilstaand, score, 1.0)");
+end
+
+rule "scoring_row_30_e034045f848f44f88ee2177c76e46634"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question7AutoStilstaand : DroolsSubmittedQuestion(getText() == 'AutoStilstaand', getAnswer('MULTI_TEXT')  contains  '0') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question7AutoStilstaand.setVariableValue('score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (AutoStilstaand, score, 0.0)");
+end
+
+rule "scoring_row_31_853d22d3f6814aad994a7e2911e5c8ff"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question7AutoStilstaand : DroolsSubmittedQuestion(getText() == 'AutoStilstaand', getAnswer('MULTI_TEXT')  contains  '3') from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question7AutoStilstaand.setVariableValue('score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (AutoStilstaand, score, 3.0)");
+end
+
+rule "calculateScore_d3869deb059e4cee8cebb60a16e4d67f"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question0TijdensZittenEnLezen : DroolsSubmittedQuestion( getText() == 'TijdensZittenEnLezen', isVariableDefined('score')) from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question1TijdensTelevisieKijken : DroolsSubmittedQuestion( getText() == 'TijdensTelevisieKijken', isVariableDefined('score')) from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question2Theater : DroolsSubmittedQuestion( getText() == 'Theater', isVariableDefined('score')) from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question3PassagierInAuto : DroolsSubmittedQuestion( getText() == 'PassagierInAuto', isVariableDefined('score')) from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question4RustNamiddag : DroolsSubmittedQuestion( getText() == 'RustNamiddag', isVariableDefined('score')) from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question5ZittenPraten : DroolsSubmittedQuestion( getText() == 'ZittenPraten', isVariableDefined('score')) from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question6NaDeLunch : DroolsSubmittedQuestion( getText() == 'NaDeLunch', isVariableDefined('score')) from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+	$formEpworthSlaperigheidsschaal_Category0Situatie_question7AutoStilstaand : DroolsSubmittedQuestion( getText() == 'AutoStilstaand', isVariableDefined('score')) from $formEpworthSlaperigheidsschaal_Category0Situatie.getChildren(ISubmittedQuestion.class)
+then
+	$formEpworthSlaperigheidsschaal_Category0Situatie.setVariableValue('totalScore', ((((((((Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question0TijdensZittenEnLezen.getVariableValue('score') + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question1TijdensTelevisieKijken.getVariableValue('score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question2Theater.getVariableValue('score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question3PassagierInAuto.getVariableValue('score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question4RustNamiddag.getVariableValue('score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question5ZittenPraten.getVariableValue('score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question6NaDeLunch.getVariableValue('score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question7AutoStilstaand.getVariableValue('score')));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Situatie, totalScore, ((((((((Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question0TijdensZittenEnLezen.getVariableValue('score') + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question1TijdensTelevisieKijken.getVariableValue('score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question2Theater.getVariableValue('score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question3PassagierInAuto.getVariableValue('score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question4RustNamiddag.getVariableValue('score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question5ZittenPraten.getVariableValue('score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question6NaDeLunch.getVariableValue('score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question7AutoStilstaand.getVariableValue('score')))");
+end
+
+rule "recomendation_d7bc104eeb9c462694855e85faf17091_0"
+when
+	$droolsForm: DroolsForm()
+	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEpworthSlaperigheidsschaal_Category0Situatie : DroolsSubmittedCategory( getText() == 'Situatie', isVariableDefined('totalScore'), getVariableValue('totalScore') >= 10.0 ) from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'ess-greater10');
+	$formEpworthSlaperigheidsschaal.setVariableValue('result', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, result, callResult)");
+end
+
