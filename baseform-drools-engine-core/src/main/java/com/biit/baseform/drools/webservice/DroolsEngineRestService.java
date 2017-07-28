@@ -25,7 +25,7 @@ public class DroolsEngineRestService {
 	@Produces(MediaType.APPLICATION_XML)
 	@Path("/droolsEngineService")
 	public Response executeDroolsEngine(String baseFormJson) {
-		BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Getting petition to webservice 'droolsEngineService' with parameters '" + baseFormJson
+		BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Getting request from webservice 'droolsEngineService' with parameters '" + baseFormJson
 				+ "'.");
 		ISubmittedForm submittedForm = null;
 		BaseForm baseForm = null;
