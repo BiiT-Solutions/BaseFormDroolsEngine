@@ -48,6 +48,7 @@ public class DroolsEngineRestService {
 
 		return generateResult(submittedForm);
 	}
+	
 
 	@GET
 	@Produces(MediaType.TEXT_PLAIN)
