@@ -42,7 +42,7 @@ public class DroolsEngineRestService {
 		if (baseForm != null) {
 			submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
 		} else {
-			return Response.serverError().entity("{\"error\":\"Error loading the form result\"}").build();
+			return Response.status(422).entity("{\"error\":\"Error loading the form result\"}").build();
 		}
 		BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
@@ -63,7 +63,7 @@ public class DroolsEngineRestService {
 			return Response.ok(resultXML, MediaType.APPLICATION_XML).build();
 		} else {
 			BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result genereated! " + submittedForm);
-			return Response.serverError().entity("{\"error\":\"No result genereated!\"}").build();
+			return Response.status(406).entity("{\"error\":\"No result genereated!\"}").build();
 		}
 	}
 }
