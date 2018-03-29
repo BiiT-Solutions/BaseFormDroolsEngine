@@ -10,7 +10,8 @@ import com.biit.drools.engine.plugins.PluginController;
 import com.biit.plugins.interfaces.IPlugin;
 
 /**
- * For executing this test correctly the plugins must be placed in the specified path by the settings.conf file
+ * For executing this test correctly the plugins must be placed in the specified
+ * path by the settings.conf file
  * 
  */
 public class PluginsTests {
@@ -25,8 +26,7 @@ public class PluginsTests {
 	private final static String LIFERAY_PLUGIN_RETURN = "Basis Sportmedisch OnderzoekWhy to read this article...only if you want to know everything about the Basic Examination...";
 
 	@Test(groups = { "helloWorldpluginTest" })
-	public void helloWorldPluginSelectionTest1() throws NoSuchMethodException, IllegalAccessException,
-			IllegalArgumentException, InvocationTargetException {
+	public void helloWorldPluginSelectionTest1() throws NoSuchMethodException, IllegalAccessException, IllegalArgumentException, InvocationTargetException {
 		// Calling the first plugin
 		IPlugin pluginInterface = PluginController.getInstance().getPlugin(PLUGIN_INTERFACE, HELLO_WORLD_PLUGIN_NAME);
 		Method method = ((IPlugin) pluginInterface).getPluginMethod(HELLO_WORLD_PLUGIN_METHOD);
@@ -36,16 +36,15 @@ public class PluginsTests {
 	@Test(groups = { "helloWorldpluginTest" })
 	public void helloWorldPluginOneCallTest() {
 		// Calling the hello world plugin with only one call
-		Assert.assertEquals(
-				PluginController.getInstance().executePluginMethod(PLUGIN_INTERFACE, HELLO_WORLD_PLUGIN_NAME,
-						HELLO_WORLD_PLUGIN_METHOD), HELLO_WORLD_PLUGIN_RETURN);
+		Assert.assertEquals(PluginController.getInstance().executePluginMethod(PLUGIN_INTERFACE, HELLO_WORLD_PLUGIN_NAME, HELLO_WORLD_PLUGIN_METHOD),
+				HELLO_WORLD_PLUGIN_RETURN);
 	}
 
 	@Test(groups = { "pluginsTest" })
 	public void liferayPluginDroolsCallWithParametersTest() {
 		// Calling the hello world plugin with only one call
 		Assert.assertEquals(
-				PluginController.getInstance().executePluginMethod(PLUGIN_INTERFACE, LIFERAY_PLUGIN_NAME,
-						LIFERAY_PLUGIN_METHOD, LIFERAY_ARTICLE_PROPERTY), LIFERAY_PLUGIN_RETURN);
+				PluginController.getInstance().executePluginMethod(PLUGIN_INTERFACE, LIFERAY_PLUGIN_NAME, LIFERAY_PLUGIN_METHOD, LIFERAY_ARTICLE_PROPERTY),
+				LIFERAY_PLUGIN_RETURN);
 	}
 }
