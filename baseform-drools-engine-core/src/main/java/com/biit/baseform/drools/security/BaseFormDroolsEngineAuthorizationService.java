@@ -30,6 +30,7 @@ public class BaseFormDroolsEngineAuthorizationService extends BaseAuthentication
 
 	protected BaseFormDroolsEngineAuthorizationService() {
 		super(new AuthenticationService());
+		createBeans();
 		getAuthenticationService().createBeans();
 	}
 
