@@ -28,7 +28,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "calculateBMR_row_0_dea1a3304d1741efaf495c02f72455b9"
+rule "calculateBMR_row_0_7dcdd451effb4672b8d77ac0bea4ca7e"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -42,7 +42,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, BMR, ((((10.0 * (Double)$formVoeding_Category0BIO_question1GEW.getAnswer('NUMBER')) + (6.25 * (Double)$formVoeding_Category0BIO_question0LEN.getAnswer('NUMBER'))) - (5.0 * (Double)$formVoeding_Category0BIO_question5age.getAnswer('NUMBER'))) + 5.0))");
 end
 
-rule "calculateBMR_row_1_a26845e641a24d53b6878b4d263f31d4"
+rule "calculateBMR_row_1_f13f1edbbbf840eb817037c3213a8bdc"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -56,7 +56,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, BMR, ((((10.0 * (Double)$formVoeding_Category0BIO_question1GEW.getAnswer('NUMBER')) + (6.25 * (Double)$formVoeding_Category0BIO_question0LEN.getAnswer('NUMBER'))) - (5.0 * (Double)$formVoeding_Category0BIO_question5age.getAnswer('NUMBER'))) - 161.0))");
 end
 
-rule "totalCalories_row_0_771a793152b04556a53447944a4048aa"
+rule "totalCalories_row_0_d388c810481c48d981dad5d680557e4f"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -68,7 +68,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, totalCaloriesDay, ((Double)$formVoeding.getVariableValue('BMR') * 1.2))");
 end
 
-rule "totalCalories_row_1_1a5577f37d2f4eeba666afcf7b51dfd1"
+rule "totalCalories_row_1_fcdbabab1c2a4758bf813cbae2416472"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -80,7 +80,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, totalCaloriesDay, ((Double)$formVoeding.getVariableValue('BMR') * 1.725))");
 end
 
-rule "totalCalories_row_2_89a56d2538774c28b6395cbbbca9d3b6"
+rule "totalCalories_row_2_7bbc6cfbc7524a51987d772d8f2d7c4d"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -92,7 +92,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, totalCaloriesDay, ((Double)$formVoeding.getVariableValue('BMR') * 1.375))");
 end
 
-rule "totalCalories_row_3_cb833dd9deb548a28e60025d191b26b5"
+rule "totalCalories_row_3_29c129b586d84a94810468cda0ea3ae6"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -104,7 +104,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, totalCaloriesDay, ((Double)$formVoeding.getVariableValue('BMR') * 1.9))");
 end
 
-rule "totalCalories_row_4_2879e12858394ecca91e45e67dc7704e"
+rule "totalCalories_row_4_8b332117015f437ba1bf7d570bd01b16"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -116,7 +116,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, totalCaloriesDay, ((Double)$formVoeding.getVariableValue('BMR') * 1.55))");
 end
 
-rule "calculateBMI_e30049cc349d4509a96c833972faf17f"
+rule "calculateBMI_10478ddb829648cca0eddc7a2b620e54"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -128,1295 +128,2686 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, BMI, ((Double)$formVoeding_Category0BIO_question1GEW.getAnswer('NUMBER') / (((Double)$formVoeding_Category0BIO_question0LEN.getAnswer('NUMBER') / 100.0) * ((Double)$formVoeding_Category0BIO_question0LEN.getAnswer('NUMBER') / 100.0))))");
 end
 
-rule "risk_row_0_cc6697479a2f4ee8814792a6271583ea_0"
+rule "risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') < 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_0_cc6697479a2f4ee8814792a6271583ea_0 fired");
-	insert ( new FiredRule("risk_row_0_cc6697479a2f4ee8814792a6271583ea_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_0 fired");
+	insert ( new FiredRule("risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_0"));
 end
 
-rule "risk_row_0_cc6697479a2f4ee8814792a6271583ea_1"
+rule "risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_0_cc6697479a2f4ee8814792a6271583ea_1 fired");
-	insert ( new FiredRule("risk_row_0_cc6697479a2f4ee8814792a6271583ea_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_1 fired");
+	insert ( new FiredRule("risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_1"));
 end
 
-rule "risk_row_0_cc6697479a2f4ee8814792a6271583ea_2"
+rule "risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_0_cc6697479a2f4ee8814792a6271583ea_2 fired");
-	insert ( new FiredRule("risk_row_0_cc6697479a2f4ee8814792a6271583ea_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_2 fired");
+	insert ( new FiredRule("risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_2"));
 end
 
-rule "risk_row_0_cc6697479a2f4ee8814792a6271583ea_3"
+rule "risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_3"
 when
-	not( FiredRule( getRuleName() == 'risk_row_0_cc6697479a2f4ee8814792a6271583ea_3') ) and
+	not( FiredRule( getRuleName() == 'risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_3') ) and
 	$droolsForm: DroolsForm() and
-( ( FiredRule( getRuleName() == 'risk_row_0_cc6697479a2f4ee8814792a6271583ea_0')
- and FiredRule( getRuleName() == 'risk_row_0_cc6697479a2f4ee8814792a6271583ea_1')
- ) and FiredRule( getRuleName() == 'risk_row_0_cc6697479a2f4ee8814792a6271583ea_2')
+( ( FiredRule( getRuleName() == 'risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_0')
+ and FiredRule( getRuleName() == 'risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_1')
+ ) and FiredRule( getRuleName() == 'risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_2')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Geen verhoogd risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Geen verhoogd risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_0_cc6697479a2f4ee8814792a6271583ea_3 fired");
-	insert ( new FiredRule("risk_row_0_cc6697479a2f4ee8814792a6271583ea_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_3 fired");
+	insert ( new FiredRule("risk_row_0_d182cbbd5f3a483ebc896fc02d743a1e_3"));
 end
 
-rule "risk_row_1_e0527278c57448439b20f1eeb8eac043_0"
+rule "risk_row_1_d261be94ece2492fa3b92628ead1caf5_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') < 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_1_e0527278c57448439b20f1eeb8eac043_0 fired");
-	insert ( new FiredRule("risk_row_1_e0527278c57448439b20f1eeb8eac043_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_1_d261be94ece2492fa3b92628ead1caf5_0 fired");
+	insert ( new FiredRule("risk_row_1_d261be94ece2492fa3b92628ead1caf5_0"));
 end
 
-rule "risk_row_1_e0527278c57448439b20f1eeb8eac043_1"
+rule "risk_row_1_d261be94ece2492fa3b92628ead1caf5_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_1_e0527278c57448439b20f1eeb8eac043_1 fired");
-	insert ( new FiredRule("risk_row_1_e0527278c57448439b20f1eeb8eac043_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_1_d261be94ece2492fa3b92628ead1caf5_1 fired");
+	insert ( new FiredRule("risk_row_1_d261be94ece2492fa3b92628ead1caf5_1"));
 end
 
-rule "risk_row_1_e0527278c57448439b20f1eeb8eac043_2"
+rule "risk_row_1_d261be94ece2492fa3b92628ead1caf5_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_1_e0527278c57448439b20f1eeb8eac043_2 fired");
-	insert ( new FiredRule("risk_row_1_e0527278c57448439b20f1eeb8eac043_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_1_d261be94ece2492fa3b92628ead1caf5_2 fired");
+	insert ( new FiredRule("risk_row_1_d261be94ece2492fa3b92628ead1caf5_2"));
 end
 
-rule "risk_row_1_e0527278c57448439b20f1eeb8eac043_3"
+rule "risk_row_1_d261be94ece2492fa3b92628ead1caf5_3"
 when
-	not( FiredRule( getRuleName() == 'risk_row_1_e0527278c57448439b20f1eeb8eac043_3') ) and
+	not( FiredRule( getRuleName() == 'risk_row_1_d261be94ece2492fa3b92628ead1caf5_3') ) and
 	$droolsForm: DroolsForm() and
-( ( FiredRule( getRuleName() == 'risk_row_1_e0527278c57448439b20f1eeb8eac043_0')
- and FiredRule( getRuleName() == 'risk_row_1_e0527278c57448439b20f1eeb8eac043_1')
- ) and FiredRule( getRuleName() == 'risk_row_1_e0527278c57448439b20f1eeb8eac043_2')
+( ( FiredRule( getRuleName() == 'risk_row_1_d261be94ece2492fa3b92628ead1caf5_0')
+ and FiredRule( getRuleName() == 'risk_row_1_d261be94ece2492fa3b92628ead1caf5_1')
+ ) and FiredRule( getRuleName() == 'risk_row_1_d261be94ece2492fa3b92628ead1caf5_2')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Geen verhoogd risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Geen verhoogd risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_1_e0527278c57448439b20f1eeb8eac043_3 fired");
-	insert ( new FiredRule("risk_row_1_e0527278c57448439b20f1eeb8eac043_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_1_d261be94ece2492fa3b92628ead1caf5_3 fired");
+	insert ( new FiredRule("risk_row_1_d261be94ece2492fa3b92628ead1caf5_3"));
 end
 
-rule "risk_row_2_d378ed82eb0e42999d9459e0626531d5_0"
+rule "risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') < 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_2_d378ed82eb0e42999d9459e0626531d5_0 fired");
-	insert ( new FiredRule("risk_row_2_d378ed82eb0e42999d9459e0626531d5_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_0 fired");
+	insert ( new FiredRule("risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_0"));
 end
 
-rule "risk_row_2_d378ed82eb0e42999d9459e0626531d5_1"
+rule "risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_2_d378ed82eb0e42999d9459e0626531d5_1 fired");
-	insert ( new FiredRule("risk_row_2_d378ed82eb0e42999d9459e0626531d5_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_1 fired");
+	insert ( new FiredRule("risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_1"));
 end
 
-rule "risk_row_2_d378ed82eb0e42999d9459e0626531d5_2"
+rule "risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_2_d378ed82eb0e42999d9459e0626531d5_2 fired");
-	insert ( new FiredRule("risk_row_2_d378ed82eb0e42999d9459e0626531d5_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_2 fired");
+	insert ( new FiredRule("risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_2"));
 end
 
-rule "risk_row_2_d378ed82eb0e42999d9459e0626531d5_3"
+rule "risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_3"
 when
-	not( FiredRule( getRuleName() == 'risk_row_2_d378ed82eb0e42999d9459e0626531d5_3') ) and
+	not( FiredRule( getRuleName() == 'risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_3') ) and
 	$droolsForm: DroolsForm() and
-( ( FiredRule( getRuleName() == 'risk_row_2_d378ed82eb0e42999d9459e0626531d5_0')
- and FiredRule( getRuleName() == 'risk_row_2_d378ed82eb0e42999d9459e0626531d5_1')
- ) and FiredRule( getRuleName() == 'risk_row_2_d378ed82eb0e42999d9459e0626531d5_2')
+( ( FiredRule( getRuleName() == 'risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_0')
+ and FiredRule( getRuleName() == 'risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_1')
+ ) and FiredRule( getRuleName() == 'risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_2')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Geen verhoogd risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Geen verhoogd risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_2_d378ed82eb0e42999d9459e0626531d5_3 fired");
-	insert ( new FiredRule("risk_row_2_d378ed82eb0e42999d9459e0626531d5_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_3 fired");
+	insert ( new FiredRule("risk_row_2_37cdb132e1e94b8abd85a3b66fa38095_3"));
 end
 
-rule "risk_row_3_38a56dd5233340d8adb2380daf408020_0"
+rule "risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') < 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_3_38a56dd5233340d8adb2380daf408020_0 fired");
-	insert ( new FiredRule("risk_row_3_38a56dd5233340d8adb2380daf408020_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_0 fired");
+	insert ( new FiredRule("risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_0"));
 end
 
-rule "risk_row_3_38a56dd5233340d8adb2380daf408020_1"
+rule "risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_3_38a56dd5233340d8adb2380daf408020_1 fired");
-	insert ( new FiredRule("risk_row_3_38a56dd5233340d8adb2380daf408020_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_1 fired");
+	insert ( new FiredRule("risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_1"));
 end
 
-rule "risk_row_3_38a56dd5233340d8adb2380daf408020_2"
+rule "risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_3_38a56dd5233340d8adb2380daf408020_2 fired");
-	insert ( new FiredRule("risk_row_3_38a56dd5233340d8adb2380daf408020_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_2 fired");
+	insert ( new FiredRule("risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_2"));
 end
 
-rule "risk_row_3_38a56dd5233340d8adb2380daf408020_3"
+rule "risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_3"
 when
-	not( FiredRule( getRuleName() == 'risk_row_3_38a56dd5233340d8adb2380daf408020_3') ) and
+	not( FiredRule( getRuleName() == 'risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_3') ) and
 	$droolsForm: DroolsForm() and
-( ( FiredRule( getRuleName() == 'risk_row_3_38a56dd5233340d8adb2380daf408020_0')
- and FiredRule( getRuleName() == 'risk_row_3_38a56dd5233340d8adb2380daf408020_1')
- ) and FiredRule( getRuleName() == 'risk_row_3_38a56dd5233340d8adb2380daf408020_2')
+( ( FiredRule( getRuleName() == 'risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_0')
+ and FiredRule( getRuleName() == 'risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_1')
+ ) and FiredRule( getRuleName() == 'risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_2')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Geen verhoogd risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Geen verhoogd risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_3_38a56dd5233340d8adb2380daf408020_3 fired");
-	insert ( new FiredRule("risk_row_3_38a56dd5233340d8adb2380daf408020_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_3 fired");
+	insert ( new FiredRule("risk_row_3_5eb7a765997546f59b8ee8cf4a8f2a50_3"));
 end
 
-rule "risk_row_4_99423a3fd511489294767ea9fdc32ff7_0"
+rule "risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_4_99423a3fd511489294767ea9fdc32ff7_0 fired");
-	insert ( new FiredRule("risk_row_4_99423a3fd511489294767ea9fdc32ff7_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_0 fired");
+	insert ( new FiredRule("risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_0"));
 end
 
-rule "risk_row_4_99423a3fd511489294767ea9fdc32ff7_1"
+rule "risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 24.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_4_99423a3fd511489294767ea9fdc32ff7_1 fired");
-	insert ( new FiredRule("risk_row_4_99423a3fd511489294767ea9fdc32ff7_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_1 fired");
+	insert ( new FiredRule("risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_1"));
 end
 
-rule "risk_row_4_99423a3fd511489294767ea9fdc32ff7_2"
+rule "risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_4_99423a3fd511489294767ea9fdc32ff7_2 fired");
-	insert ( new FiredRule("risk_row_4_99423a3fd511489294767ea9fdc32ff7_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_2 fired");
+	insert ( new FiredRule("risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_2"));
 end
 
-rule "risk_row_4_99423a3fd511489294767ea9fdc32ff7_3"
+rule "risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_4_99423a3fd511489294767ea9fdc32ff7_3 fired");
-	insert ( new FiredRule("risk_row_4_99423a3fd511489294767ea9fdc32ff7_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_3 fired");
+	insert ( new FiredRule("risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_3"));
 end
 
-rule "risk_row_4_99423a3fd511489294767ea9fdc32ff7_4"
+rule "risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_4_99423a3fd511489294767ea9fdc32ff7_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_4_99423a3fd511489294767ea9fdc32ff7_0')
- and FiredRule( getRuleName() == 'risk_row_4_99423a3fd511489294767ea9fdc32ff7_1')
- ) and FiredRule( getRuleName() == 'risk_row_4_99423a3fd511489294767ea9fdc32ff7_2')
- ) and FiredRule( getRuleName() == 'risk_row_4_99423a3fd511489294767ea9fdc32ff7_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_0')
+ and FiredRule( getRuleName() == 'risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_1')
+ ) and FiredRule( getRuleName() == 'risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_2')
+ ) and FiredRule( getRuleName() == 'risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Geen verhoogd risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Geen verhoogd risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_4_99423a3fd511489294767ea9fdc32ff7_4 fired");
-	insert ( new FiredRule("risk_row_4_99423a3fd511489294767ea9fdc32ff7_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_4 fired");
+	insert ( new FiredRule("risk_row_4_09b16b1ea87040d6a7c481dbd54c372d_4"));
 end
 
-rule "risk_row_5_9914a940d7d7467299f8568e32a3810f_0"
+rule "risk_row_5_4c001c3616364062aba72aab2b79b2fd_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_5_9914a940d7d7467299f8568e32a3810f_0 fired");
-	insert ( new FiredRule("risk_row_5_9914a940d7d7467299f8568e32a3810f_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_5_4c001c3616364062aba72aab2b79b2fd_0 fired");
+	insert ( new FiredRule("risk_row_5_4c001c3616364062aba72aab2b79b2fd_0"));
 end
 
-rule "risk_row_5_9914a940d7d7467299f8568e32a3810f_1"
+rule "risk_row_5_4c001c3616364062aba72aab2b79b2fd_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 24.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_5_9914a940d7d7467299f8568e32a3810f_1 fired");
-	insert ( new FiredRule("risk_row_5_9914a940d7d7467299f8568e32a3810f_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_5_4c001c3616364062aba72aab2b79b2fd_1 fired");
+	insert ( new FiredRule("risk_row_5_4c001c3616364062aba72aab2b79b2fd_1"));
 end
 
-rule "risk_row_5_9914a940d7d7467299f8568e32a3810f_2"
+rule "risk_row_5_4c001c3616364062aba72aab2b79b2fd_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_5_9914a940d7d7467299f8568e32a3810f_2 fired");
-	insert ( new FiredRule("risk_row_5_9914a940d7d7467299f8568e32a3810f_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_5_4c001c3616364062aba72aab2b79b2fd_2 fired");
+	insert ( new FiredRule("risk_row_5_4c001c3616364062aba72aab2b79b2fd_2"));
 end
 
-rule "risk_row_5_9914a940d7d7467299f8568e32a3810f_3"
+rule "risk_row_5_4c001c3616364062aba72aab2b79b2fd_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_5_9914a940d7d7467299f8568e32a3810f_3 fired");
-	insert ( new FiredRule("risk_row_5_9914a940d7d7467299f8568e32a3810f_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_5_4c001c3616364062aba72aab2b79b2fd_3 fired");
+	insert ( new FiredRule("risk_row_5_4c001c3616364062aba72aab2b79b2fd_3"));
 end
 
-rule "risk_row_5_9914a940d7d7467299f8568e32a3810f_4"
+rule "risk_row_5_4c001c3616364062aba72aab2b79b2fd_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_5_9914a940d7d7467299f8568e32a3810f_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_5_4c001c3616364062aba72aab2b79b2fd_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_5_9914a940d7d7467299f8568e32a3810f_0')
- and FiredRule( getRuleName() == 'risk_row_5_9914a940d7d7467299f8568e32a3810f_1')
- ) and FiredRule( getRuleName() == 'risk_row_5_9914a940d7d7467299f8568e32a3810f_2')
- ) and FiredRule( getRuleName() == 'risk_row_5_9914a940d7d7467299f8568e32a3810f_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_5_4c001c3616364062aba72aab2b79b2fd_0')
+ and FiredRule( getRuleName() == 'risk_row_5_4c001c3616364062aba72aab2b79b2fd_1')
+ ) and FiredRule( getRuleName() == 'risk_row_5_4c001c3616364062aba72aab2b79b2fd_2')
+ ) and FiredRule( getRuleName() == 'risk_row_5_4c001c3616364062aba72aab2b79b2fd_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Geen verhoogd risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Geen verhoogd risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_5_9914a940d7d7467299f8568e32a3810f_4 fired");
-	insert ( new FiredRule("risk_row_5_9914a940d7d7467299f8568e32a3810f_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_5_4c001c3616364062aba72aab2b79b2fd_4 fired");
+	insert ( new FiredRule("risk_row_5_4c001c3616364062aba72aab2b79b2fd_4"));
 end
 
-rule "risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_0"
+rule "risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_0 fired");
-	insert ( new FiredRule("risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_0 fired");
+	insert ( new FiredRule("risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_0"));
 end
 
-rule "risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_1"
+rule "risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 24.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_1 fired");
-	insert ( new FiredRule("risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_1 fired");
+	insert ( new FiredRule("risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_1"));
 end
 
-rule "risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_2"
+rule "risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_2 fired");
-	insert ( new FiredRule("risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_2 fired");
+	insert ( new FiredRule("risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_2"));
 end
 
-rule "risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_3"
+rule "risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_3 fired");
-	insert ( new FiredRule("risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_3 fired");
+	insert ( new FiredRule("risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_3"));
 end
 
-rule "risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_4"
+rule "risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_0')
- and FiredRule( getRuleName() == 'risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_1')
- ) and FiredRule( getRuleName() == 'risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_2')
- ) and FiredRule( getRuleName() == 'risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_0')
+ and FiredRule( getRuleName() == 'risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_1')
+ ) and FiredRule( getRuleName() == 'risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_2')
+ ) and FiredRule( getRuleName() == 'risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Geen verhoogd risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Geen verhoogd risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_4 fired");
-	insert ( new FiredRule("risk_row_6_8f0c39f2f6654b6d9392d38e300197e3_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_4 fired");
+	insert ( new FiredRule("risk_row_6_9121b62c0bdb47c5a0bf5b86cb8e7f9e_4"));
 end
 
-rule "risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_0"
+rule "risk_row_7_83be6558f5d4450caffeef14b862e02c_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_0 fired");
-	insert ( new FiredRule("risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_7_83be6558f5d4450caffeef14b862e02c_0 fired");
+	insert ( new FiredRule("risk_row_7_83be6558f5d4450caffeef14b862e02c_0"));
 end
 
-rule "risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_1"
+rule "risk_row_7_83be6558f5d4450caffeef14b862e02c_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 24.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_1 fired");
-	insert ( new FiredRule("risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_7_83be6558f5d4450caffeef14b862e02c_1 fired");
+	insert ( new FiredRule("risk_row_7_83be6558f5d4450caffeef14b862e02c_1"));
 end
 
-rule "risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_2"
+rule "risk_row_7_83be6558f5d4450caffeef14b862e02c_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_2 fired");
-	insert ( new FiredRule("risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_7_83be6558f5d4450caffeef14b862e02c_2 fired");
+	insert ( new FiredRule("risk_row_7_83be6558f5d4450caffeef14b862e02c_2"));
 end
 
-rule "risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_3"
+rule "risk_row_7_83be6558f5d4450caffeef14b862e02c_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_3 fired");
-	insert ( new FiredRule("risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_7_83be6558f5d4450caffeef14b862e02c_3 fired");
+	insert ( new FiredRule("risk_row_7_83be6558f5d4450caffeef14b862e02c_3"));
 end
 
-rule "risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_4"
+rule "risk_row_7_83be6558f5d4450caffeef14b862e02c_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_7_83be6558f5d4450caffeef14b862e02c_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_0')
- and FiredRule( getRuleName() == 'risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_1')
- ) and FiredRule( getRuleName() == 'risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_2')
- ) and FiredRule( getRuleName() == 'risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_7_83be6558f5d4450caffeef14b862e02c_0')
+ and FiredRule( getRuleName() == 'risk_row_7_83be6558f5d4450caffeef14b862e02c_1')
+ ) and FiredRule( getRuleName() == 'risk_row_7_83be6558f5d4450caffeef14b862e02c_2')
+ ) and FiredRule( getRuleName() == 'risk_row_7_83be6558f5d4450caffeef14b862e02c_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Geen verhoogd risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Geen verhoogd risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_4 fired");
-	insert ( new FiredRule("risk_row_7_2433c6c9b5734ca3a6e90e4b1b420848_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_7_83be6558f5d4450caffeef14b862e02c_4 fired");
+	insert ( new FiredRule("risk_row_7_83be6558f5d4450caffeef14b862e02c_4"));
 end
 
-rule "risk_row_8_49c2b6c679274963a4a3349b53a94ca8_0"
+rule "risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 25.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_8_49c2b6c679274963a4a3349b53a94ca8_0 fired");
-	insert ( new FiredRule("risk_row_8_49c2b6c679274963a4a3349b53a94ca8_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_0 fired");
+	insert ( new FiredRule("risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_0"));
 end
 
-rule "risk_row_8_49c2b6c679274963a4a3349b53a94ca8_1"
+rule "risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 29.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_8_49c2b6c679274963a4a3349b53a94ca8_1 fired");
-	insert ( new FiredRule("risk_row_8_49c2b6c679274963a4a3349b53a94ca8_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_1 fired");
+	insert ( new FiredRule("risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_1"));
 end
 
-rule "risk_row_8_49c2b6c679274963a4a3349b53a94ca8_2"
+rule "risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_8_49c2b6c679274963a4a3349b53a94ca8_2 fired");
-	insert ( new FiredRule("risk_row_8_49c2b6c679274963a4a3349b53a94ca8_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_2 fired");
+	insert ( new FiredRule("risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_2"));
 end
 
-rule "risk_row_8_49c2b6c679274963a4a3349b53a94ca8_3"
+rule "risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_8_49c2b6c679274963a4a3349b53a94ca8_3 fired");
-	insert ( new FiredRule("risk_row_8_49c2b6c679274963a4a3349b53a94ca8_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_3 fired");
+	insert ( new FiredRule("risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_3"));
 end
 
-rule "risk_row_8_49c2b6c679274963a4a3349b53a94ca8_4"
+rule "risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_8_49c2b6c679274963a4a3349b53a94ca8_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_8_49c2b6c679274963a4a3349b53a94ca8_0')
- and FiredRule( getRuleName() == 'risk_row_8_49c2b6c679274963a4a3349b53a94ca8_1')
- ) and FiredRule( getRuleName() == 'risk_row_8_49c2b6c679274963a4a3349b53a94ca8_2')
- ) and FiredRule( getRuleName() == 'risk_row_8_49c2b6c679274963a4a3349b53a94ca8_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_0')
+ and FiredRule( getRuleName() == 'risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_1')
+ ) and FiredRule( getRuleName() == 'risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_2')
+ ) and FiredRule( getRuleName() == 'risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Verhoogd risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Verhoogd risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_8_49c2b6c679274963a4a3349b53a94ca8_4 fired");
-	insert ( new FiredRule("risk_row_8_49c2b6c679274963a4a3349b53a94ca8_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_4 fired");
+	insert ( new FiredRule("risk_row_8_1ab3aff7e18a4c0b8585583c3019904e_4"));
 end
 
-rule "risk_row_9_33c69e39951e4dc7802b521241068906_0"
+rule "risk_row_9_d1a68e96dac04adcb5a2d8133734d245_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 25.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_9_33c69e39951e4dc7802b521241068906_0 fired");
-	insert ( new FiredRule("risk_row_9_33c69e39951e4dc7802b521241068906_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_9_d1a68e96dac04adcb5a2d8133734d245_0 fired");
+	insert ( new FiredRule("risk_row_9_d1a68e96dac04adcb5a2d8133734d245_0"));
 end
 
-rule "risk_row_9_33c69e39951e4dc7802b521241068906_1"
+rule "risk_row_9_d1a68e96dac04adcb5a2d8133734d245_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 29.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_9_33c69e39951e4dc7802b521241068906_1 fired");
-	insert ( new FiredRule("risk_row_9_33c69e39951e4dc7802b521241068906_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_9_d1a68e96dac04adcb5a2d8133734d245_1 fired");
+	insert ( new FiredRule("risk_row_9_d1a68e96dac04adcb5a2d8133734d245_1"));
 end
 
-rule "risk_row_9_33c69e39951e4dc7802b521241068906_2"
+rule "risk_row_9_d1a68e96dac04adcb5a2d8133734d245_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_9_33c69e39951e4dc7802b521241068906_2 fired");
-	insert ( new FiredRule("risk_row_9_33c69e39951e4dc7802b521241068906_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_9_d1a68e96dac04adcb5a2d8133734d245_2 fired");
+	insert ( new FiredRule("risk_row_9_d1a68e96dac04adcb5a2d8133734d245_2"));
 end
 
-rule "risk_row_9_33c69e39951e4dc7802b521241068906_3"
+rule "risk_row_9_d1a68e96dac04adcb5a2d8133734d245_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_9_33c69e39951e4dc7802b521241068906_3 fired");
-	insert ( new FiredRule("risk_row_9_33c69e39951e4dc7802b521241068906_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_9_d1a68e96dac04adcb5a2d8133734d245_3 fired");
+	insert ( new FiredRule("risk_row_9_d1a68e96dac04adcb5a2d8133734d245_3"));
 end
 
-rule "risk_row_9_33c69e39951e4dc7802b521241068906_4"
+rule "risk_row_9_d1a68e96dac04adcb5a2d8133734d245_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_9_33c69e39951e4dc7802b521241068906_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_9_d1a68e96dac04adcb5a2d8133734d245_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_9_33c69e39951e4dc7802b521241068906_0')
- and FiredRule( getRuleName() == 'risk_row_9_33c69e39951e4dc7802b521241068906_1')
- ) and FiredRule( getRuleName() == 'risk_row_9_33c69e39951e4dc7802b521241068906_2')
- ) and FiredRule( getRuleName() == 'risk_row_9_33c69e39951e4dc7802b521241068906_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_9_d1a68e96dac04adcb5a2d8133734d245_0')
+ and FiredRule( getRuleName() == 'risk_row_9_d1a68e96dac04adcb5a2d8133734d245_1')
+ ) and FiredRule( getRuleName() == 'risk_row_9_d1a68e96dac04adcb5a2d8133734d245_2')
+ ) and FiredRule( getRuleName() == 'risk_row_9_d1a68e96dac04adcb5a2d8133734d245_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Verhoogd risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Verhoogd risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_9_33c69e39951e4dc7802b521241068906_4 fired");
-	insert ( new FiredRule("risk_row_9_33c69e39951e4dc7802b521241068906_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_9_d1a68e96dac04adcb5a2d8133734d245_4 fired");
+	insert ( new FiredRule("risk_row_9_d1a68e96dac04adcb5a2d8133734d245_4"));
 end
 
-rule "risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_0"
+rule "risk_row_10_005d7d784acc4a409d612ef53566e7d1_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 25.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_0 fired");
-	insert ( new FiredRule("risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_10_005d7d784acc4a409d612ef53566e7d1_0 fired");
+	insert ( new FiredRule("risk_row_10_005d7d784acc4a409d612ef53566e7d1_0"));
 end
 
-rule "risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_1"
+rule "risk_row_10_005d7d784acc4a409d612ef53566e7d1_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 29.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_1 fired");
-	insert ( new FiredRule("risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_10_005d7d784acc4a409d612ef53566e7d1_1 fired");
+	insert ( new FiredRule("risk_row_10_005d7d784acc4a409d612ef53566e7d1_1"));
 end
 
-rule "risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_2"
+rule "risk_row_10_005d7d784acc4a409d612ef53566e7d1_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_2 fired");
-	insert ( new FiredRule("risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_10_005d7d784acc4a409d612ef53566e7d1_2 fired");
+	insert ( new FiredRule("risk_row_10_005d7d784acc4a409d612ef53566e7d1_2"));
 end
 
-rule "risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_3"
+rule "risk_row_10_005d7d784acc4a409d612ef53566e7d1_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_3 fired");
-	insert ( new FiredRule("risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_10_005d7d784acc4a409d612ef53566e7d1_3 fired");
+	insert ( new FiredRule("risk_row_10_005d7d784acc4a409d612ef53566e7d1_3"));
 end
 
-rule "risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_4"
+rule "risk_row_10_005d7d784acc4a409d612ef53566e7d1_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_10_005d7d784acc4a409d612ef53566e7d1_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_0')
- and FiredRule( getRuleName() == 'risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_1')
- ) and FiredRule( getRuleName() == 'risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_2')
- ) and FiredRule( getRuleName() == 'risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_10_005d7d784acc4a409d612ef53566e7d1_0')
+ and FiredRule( getRuleName() == 'risk_row_10_005d7d784acc4a409d612ef53566e7d1_1')
+ ) and FiredRule( getRuleName() == 'risk_row_10_005d7d784acc4a409d612ef53566e7d1_2')
+ ) and FiredRule( getRuleName() == 'risk_row_10_005d7d784acc4a409d612ef53566e7d1_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_4 fired");
-	insert ( new FiredRule("risk_row_10_a2fb2b159b16435da9b3b6d2ca52195d_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_10_005d7d784acc4a409d612ef53566e7d1_4 fired");
+	insert ( new FiredRule("risk_row_10_005d7d784acc4a409d612ef53566e7d1_4"));
 end
 
-rule "risk_row_11_ce89521566434acf92fc5f3d9b914322_0"
+rule "risk_row_11_c3f3a3625357478db92162e57275bf18_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 25.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_11_ce89521566434acf92fc5f3d9b914322_0 fired");
-	insert ( new FiredRule("risk_row_11_ce89521566434acf92fc5f3d9b914322_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_11_c3f3a3625357478db92162e57275bf18_0 fired");
+	insert ( new FiredRule("risk_row_11_c3f3a3625357478db92162e57275bf18_0"));
 end
 
-rule "risk_row_11_ce89521566434acf92fc5f3d9b914322_1"
+rule "risk_row_11_c3f3a3625357478db92162e57275bf18_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 29.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_11_ce89521566434acf92fc5f3d9b914322_1 fired");
-	insert ( new FiredRule("risk_row_11_ce89521566434acf92fc5f3d9b914322_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_11_c3f3a3625357478db92162e57275bf18_1 fired");
+	insert ( new FiredRule("risk_row_11_c3f3a3625357478db92162e57275bf18_1"));
 end
 
-rule "risk_row_11_ce89521566434acf92fc5f3d9b914322_2"
+rule "risk_row_11_c3f3a3625357478db92162e57275bf18_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_11_ce89521566434acf92fc5f3d9b914322_2 fired");
-	insert ( new FiredRule("risk_row_11_ce89521566434acf92fc5f3d9b914322_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_11_c3f3a3625357478db92162e57275bf18_2 fired");
+	insert ( new FiredRule("risk_row_11_c3f3a3625357478db92162e57275bf18_2"));
 end
 
-rule "risk_row_11_ce89521566434acf92fc5f3d9b914322_3"
+rule "risk_row_11_c3f3a3625357478db92162e57275bf18_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_11_ce89521566434acf92fc5f3d9b914322_3 fired");
-	insert ( new FiredRule("risk_row_11_ce89521566434acf92fc5f3d9b914322_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_11_c3f3a3625357478db92162e57275bf18_3 fired");
+	insert ( new FiredRule("risk_row_11_c3f3a3625357478db92162e57275bf18_3"));
 end
 
-rule "risk_row_11_ce89521566434acf92fc5f3d9b914322_4"
+rule "risk_row_11_c3f3a3625357478db92162e57275bf18_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_11_ce89521566434acf92fc5f3d9b914322_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_11_c3f3a3625357478db92162e57275bf18_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_11_ce89521566434acf92fc5f3d9b914322_0')
- and FiredRule( getRuleName() == 'risk_row_11_ce89521566434acf92fc5f3d9b914322_1')
- ) and FiredRule( getRuleName() == 'risk_row_11_ce89521566434acf92fc5f3d9b914322_2')
- ) and FiredRule( getRuleName() == 'risk_row_11_ce89521566434acf92fc5f3d9b914322_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_11_c3f3a3625357478db92162e57275bf18_0')
+ and FiredRule( getRuleName() == 'risk_row_11_c3f3a3625357478db92162e57275bf18_1')
+ ) and FiredRule( getRuleName() == 'risk_row_11_c3f3a3625357478db92162e57275bf18_2')
+ ) and FiredRule( getRuleName() == 'risk_row_11_c3f3a3625357478db92162e57275bf18_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_11_ce89521566434acf92fc5f3d9b914322_4 fired");
-	insert ( new FiredRule("risk_row_11_ce89521566434acf92fc5f3d9b914322_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_11_c3f3a3625357478db92162e57275bf18_4 fired");
+	insert ( new FiredRule("risk_row_11_c3f3a3625357478db92162e57275bf18_4"));
 end
 
-rule "risk_row_12_fc9770222ea540f8be3146293921b1c3_0"
+rule "risk_row_12_71a7402485114a6ea71803a94e859b2c_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 30.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_12_fc9770222ea540f8be3146293921b1c3_0 fired");
-	insert ( new FiredRule("risk_row_12_fc9770222ea540f8be3146293921b1c3_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_12_71a7402485114a6ea71803a94e859b2c_0 fired");
+	insert ( new FiredRule("risk_row_12_71a7402485114a6ea71803a94e859b2c_0"));
 end
 
-rule "risk_row_12_fc9770222ea540f8be3146293921b1c3_1"
+rule "risk_row_12_71a7402485114a6ea71803a94e859b2c_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 34.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_12_fc9770222ea540f8be3146293921b1c3_1 fired");
-	insert ( new FiredRule("risk_row_12_fc9770222ea540f8be3146293921b1c3_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_12_71a7402485114a6ea71803a94e859b2c_1 fired");
+	insert ( new FiredRule("risk_row_12_71a7402485114a6ea71803a94e859b2c_1"));
 end
 
-rule "risk_row_12_fc9770222ea540f8be3146293921b1c3_2"
+rule "risk_row_12_71a7402485114a6ea71803a94e859b2c_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_12_fc9770222ea540f8be3146293921b1c3_2 fired");
-	insert ( new FiredRule("risk_row_12_fc9770222ea540f8be3146293921b1c3_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_12_71a7402485114a6ea71803a94e859b2c_2 fired");
+	insert ( new FiredRule("risk_row_12_71a7402485114a6ea71803a94e859b2c_2"));
 end
 
-rule "risk_row_12_fc9770222ea540f8be3146293921b1c3_3"
+rule "risk_row_12_71a7402485114a6ea71803a94e859b2c_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_12_fc9770222ea540f8be3146293921b1c3_3 fired");
-	insert ( new FiredRule("risk_row_12_fc9770222ea540f8be3146293921b1c3_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_12_71a7402485114a6ea71803a94e859b2c_3 fired");
+	insert ( new FiredRule("risk_row_12_71a7402485114a6ea71803a94e859b2c_3"));
 end
 
-rule "risk_row_12_fc9770222ea540f8be3146293921b1c3_4"
+rule "risk_row_12_71a7402485114a6ea71803a94e859b2c_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_12_fc9770222ea540f8be3146293921b1c3_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_12_71a7402485114a6ea71803a94e859b2c_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_12_fc9770222ea540f8be3146293921b1c3_0')
- and FiredRule( getRuleName() == 'risk_row_12_fc9770222ea540f8be3146293921b1c3_1')
- ) and FiredRule( getRuleName() == 'risk_row_12_fc9770222ea540f8be3146293921b1c3_2')
- ) and FiredRule( getRuleName() == 'risk_row_12_fc9770222ea540f8be3146293921b1c3_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_12_71a7402485114a6ea71803a94e859b2c_0')
+ and FiredRule( getRuleName() == 'risk_row_12_71a7402485114a6ea71803a94e859b2c_1')
+ ) and FiredRule( getRuleName() == 'risk_row_12_71a7402485114a6ea71803a94e859b2c_2')
+ ) and FiredRule( getRuleName() == 'risk_row_12_71a7402485114a6ea71803a94e859b2c_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_12_fc9770222ea540f8be3146293921b1c3_4 fired");
-	insert ( new FiredRule("risk_row_12_fc9770222ea540f8be3146293921b1c3_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_12_71a7402485114a6ea71803a94e859b2c_4 fired");
+	insert ( new FiredRule("risk_row_12_71a7402485114a6ea71803a94e859b2c_4"));
 end
 
-rule "risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_0"
+rule "risk_row_13_e67f3955218a429e9a158c7456de64f4_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 30.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_0 fired");
-	insert ( new FiredRule("risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_13_e67f3955218a429e9a158c7456de64f4_0 fired");
+	insert ( new FiredRule("risk_row_13_e67f3955218a429e9a158c7456de64f4_0"));
 end
 
-rule "risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_1"
+rule "risk_row_13_e67f3955218a429e9a158c7456de64f4_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 34.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_1 fired");
-	insert ( new FiredRule("risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_13_e67f3955218a429e9a158c7456de64f4_1 fired");
+	insert ( new FiredRule("risk_row_13_e67f3955218a429e9a158c7456de64f4_1"));
 end
 
-rule "risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_2"
+rule "risk_row_13_e67f3955218a429e9a158c7456de64f4_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_2 fired");
-	insert ( new FiredRule("risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_13_e67f3955218a429e9a158c7456de64f4_2 fired");
+	insert ( new FiredRule("risk_row_13_e67f3955218a429e9a158c7456de64f4_2"));
 end
 
-rule "risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_3"
+rule "risk_row_13_e67f3955218a429e9a158c7456de64f4_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_3 fired");
-	insert ( new FiredRule("risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_13_e67f3955218a429e9a158c7456de64f4_3 fired");
+	insert ( new FiredRule("risk_row_13_e67f3955218a429e9a158c7456de64f4_3"));
 end
 
-rule "risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_4"
+rule "risk_row_13_e67f3955218a429e9a158c7456de64f4_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_13_e67f3955218a429e9a158c7456de64f4_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_0')
- and FiredRule( getRuleName() == 'risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_1')
- ) and FiredRule( getRuleName() == 'risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_2')
- ) and FiredRule( getRuleName() == 'risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_13_e67f3955218a429e9a158c7456de64f4_0')
+ and FiredRule( getRuleName() == 'risk_row_13_e67f3955218a429e9a158c7456de64f4_1')
+ ) and FiredRule( getRuleName() == 'risk_row_13_e67f3955218a429e9a158c7456de64f4_2')
+ ) and FiredRule( getRuleName() == 'risk_row_13_e67f3955218a429e9a158c7456de64f4_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_4 fired");
-	insert ( new FiredRule("risk_row_13_31e8b0b76bab4e0b82efd974ff36d9e7_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_13_e67f3955218a429e9a158c7456de64f4_4 fired");
+	insert ( new FiredRule("risk_row_13_e67f3955218a429e9a158c7456de64f4_4"));
 end
 
-rule "risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_0"
+rule "risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 30.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_0 fired");
-	insert ( new FiredRule("risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_0 fired");
+	insert ( new FiredRule("risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_0"));
 end
 
-rule "risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_1"
+rule "risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 34.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_1 fired");
-	insert ( new FiredRule("risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_1 fired");
+	insert ( new FiredRule("risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_1"));
 end
 
-rule "risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_2"
+rule "risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_2 fired");
-	insert ( new FiredRule("risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_2 fired");
+	insert ( new FiredRule("risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_2"));
 end
 
-rule "risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_3"
+rule "risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_3 fired");
-	insert ( new FiredRule("risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_3 fired");
+	insert ( new FiredRule("risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_3"));
 end
 
-rule "risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_4"
+rule "risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_0')
- and FiredRule( getRuleName() == 'risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_1')
- ) and FiredRule( getRuleName() == 'risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_2')
- ) and FiredRule( getRuleName() == 'risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_0')
+ and FiredRule( getRuleName() == 'risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_1')
+ ) and FiredRule( getRuleName() == 'risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_2')
+ ) and FiredRule( getRuleName() == 'risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Zeer hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Zeer hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_4 fired");
-	insert ( new FiredRule("risk_row_14_2d8aa2a9d0634689ad52382e26dd3b5d_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_4 fired");
+	insert ( new FiredRule("risk_row_14_9488bbd19ee9410183c2f6edca0a7c1b_4"));
 end
 
-rule "risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_0"
+rule "risk_row_15_d42b75d5c6724191a17be386c99d2ae5_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 30.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_0 fired");
-	insert ( new FiredRule("risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_15_d42b75d5c6724191a17be386c99d2ae5_0 fired");
+	insert ( new FiredRule("risk_row_15_d42b75d5c6724191a17be386c99d2ae5_0"));
 end
 
-rule "risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_1"
+rule "risk_row_15_d42b75d5c6724191a17be386c99d2ae5_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 34.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_1 fired");
-	insert ( new FiredRule("risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_15_d42b75d5c6724191a17be386c99d2ae5_1 fired");
+	insert ( new FiredRule("risk_row_15_d42b75d5c6724191a17be386c99d2ae5_1"));
 end
 
-rule "risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_2"
+rule "risk_row_15_d42b75d5c6724191a17be386c99d2ae5_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_2 fired");
-	insert ( new FiredRule("risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_15_d42b75d5c6724191a17be386c99d2ae5_2 fired");
+	insert ( new FiredRule("risk_row_15_d42b75d5c6724191a17be386c99d2ae5_2"));
 end
 
-rule "risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_3"
+rule "risk_row_15_d42b75d5c6724191a17be386c99d2ae5_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_3 fired");
-	insert ( new FiredRule("risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_15_d42b75d5c6724191a17be386c99d2ae5_3 fired");
+	insert ( new FiredRule("risk_row_15_d42b75d5c6724191a17be386c99d2ae5_3"));
 end
 
-rule "risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_4"
+rule "risk_row_15_d42b75d5c6724191a17be386c99d2ae5_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_15_d42b75d5c6724191a17be386c99d2ae5_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_0')
- and FiredRule( getRuleName() == 'risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_1')
- ) and FiredRule( getRuleName() == 'risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_2')
- ) and FiredRule( getRuleName() == 'risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_15_d42b75d5c6724191a17be386c99d2ae5_0')
+ and FiredRule( getRuleName() == 'risk_row_15_d42b75d5c6724191a17be386c99d2ae5_1')
+ ) and FiredRule( getRuleName() == 'risk_row_15_d42b75d5c6724191a17be386c99d2ae5_2')
+ ) and FiredRule( getRuleName() == 'risk_row_15_d42b75d5c6724191a17be386c99d2ae5_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Zeer hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Zeer hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_4 fired");
-	insert ( new FiredRule("risk_row_15_13699e4785f84ccbb48c5fe643a6c5ff_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_15_d42b75d5c6724191a17be386c99d2ae5_4 fired");
+	insert ( new FiredRule("risk_row_15_d42b75d5c6724191a17be386c99d2ae5_4"));
 end
 
-rule "risk_row_16_54b9e57bd090467593d89e4a442a3647_0"
+rule "risk_row_16_cbde5608732742578a79860badbaa155_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 35.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_16_54b9e57bd090467593d89e4a442a3647_0 fired");
-	insert ( new FiredRule("risk_row_16_54b9e57bd090467593d89e4a442a3647_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_16_cbde5608732742578a79860badbaa155_0 fired");
+	insert ( new FiredRule("risk_row_16_cbde5608732742578a79860badbaa155_0"));
 end
 
-rule "risk_row_16_54b9e57bd090467593d89e4a442a3647_1"
+rule "risk_row_16_cbde5608732742578a79860badbaa155_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 39.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_16_54b9e57bd090467593d89e4a442a3647_1 fired");
-	insert ( new FiredRule("risk_row_16_54b9e57bd090467593d89e4a442a3647_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_16_cbde5608732742578a79860badbaa155_1 fired");
+	insert ( new FiredRule("risk_row_16_cbde5608732742578a79860badbaa155_1"));
 end
 
-rule "risk_row_16_54b9e57bd090467593d89e4a442a3647_2"
+rule "risk_row_16_cbde5608732742578a79860badbaa155_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_16_54b9e57bd090467593d89e4a442a3647_2 fired");
-	insert ( new FiredRule("risk_row_16_54b9e57bd090467593d89e4a442a3647_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_16_cbde5608732742578a79860badbaa155_2 fired");
+	insert ( new FiredRule("risk_row_16_cbde5608732742578a79860badbaa155_2"));
 end
 
-rule "risk_row_16_54b9e57bd090467593d89e4a442a3647_3"
+rule "risk_row_16_cbde5608732742578a79860badbaa155_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_16_54b9e57bd090467593d89e4a442a3647_3 fired");
-	insert ( new FiredRule("risk_row_16_54b9e57bd090467593d89e4a442a3647_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_16_cbde5608732742578a79860badbaa155_3 fired");
+	insert ( new FiredRule("risk_row_16_cbde5608732742578a79860badbaa155_3"));
 end
 
-rule "risk_row_16_54b9e57bd090467593d89e4a442a3647_4"
+rule "risk_row_16_cbde5608732742578a79860badbaa155_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_16_54b9e57bd090467593d89e4a442a3647_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_16_cbde5608732742578a79860badbaa155_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_16_54b9e57bd090467593d89e4a442a3647_0')
- and FiredRule( getRuleName() == 'risk_row_16_54b9e57bd090467593d89e4a442a3647_1')
- ) and FiredRule( getRuleName() == 'risk_row_16_54b9e57bd090467593d89e4a442a3647_2')
- ) and FiredRule( getRuleName() == 'risk_row_16_54b9e57bd090467593d89e4a442a3647_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_16_cbde5608732742578a79860badbaa155_0')
+ and FiredRule( getRuleName() == 'risk_row_16_cbde5608732742578a79860badbaa155_1')
+ ) and FiredRule( getRuleName() == 'risk_row_16_cbde5608732742578a79860badbaa155_2')
+ ) and FiredRule( getRuleName() == 'risk_row_16_cbde5608732742578a79860badbaa155_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Zeer hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Zeer hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_16_54b9e57bd090467593d89e4a442a3647_4 fired");
-	insert ( new FiredRule("risk_row_16_54b9e57bd090467593d89e4a442a3647_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_16_cbde5608732742578a79860badbaa155_4 fired");
+	insert ( new FiredRule("risk_row_16_cbde5608732742578a79860badbaa155_4"));
 end
 
-rule "risk_row_17_0368de6b3c0b44949a99796678989597_0"
+rule "risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 35.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_17_0368de6b3c0b44949a99796678989597_0 fired");
-	insert ( new FiredRule("risk_row_17_0368de6b3c0b44949a99796678989597_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_0 fired");
+	insert ( new FiredRule("risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_0"));
 end
 
-rule "risk_row_17_0368de6b3c0b44949a99796678989597_1"
+rule "risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 39.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_17_0368de6b3c0b44949a99796678989597_1 fired");
-	insert ( new FiredRule("risk_row_17_0368de6b3c0b44949a99796678989597_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_1 fired");
+	insert ( new FiredRule("risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_1"));
 end
 
-rule "risk_row_17_0368de6b3c0b44949a99796678989597_2"
+rule "risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_17_0368de6b3c0b44949a99796678989597_2 fired");
-	insert ( new FiredRule("risk_row_17_0368de6b3c0b44949a99796678989597_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_2 fired");
+	insert ( new FiredRule("risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_2"));
 end
 
-rule "risk_row_17_0368de6b3c0b44949a99796678989597_3"
+rule "risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_17_0368de6b3c0b44949a99796678989597_3 fired");
-	insert ( new FiredRule("risk_row_17_0368de6b3c0b44949a99796678989597_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_3 fired");
+	insert ( new FiredRule("risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_3"));
 end
 
-rule "risk_row_17_0368de6b3c0b44949a99796678989597_4"
+rule "risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_17_0368de6b3c0b44949a99796678989597_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_17_0368de6b3c0b44949a99796678989597_0')
- and FiredRule( getRuleName() == 'risk_row_17_0368de6b3c0b44949a99796678989597_1')
- ) and FiredRule( getRuleName() == 'risk_row_17_0368de6b3c0b44949a99796678989597_2')
- ) and FiredRule( getRuleName() == 'risk_row_17_0368de6b3c0b44949a99796678989597_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_0')
+ and FiredRule( getRuleName() == 'risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_1')
+ ) and FiredRule( getRuleName() == 'risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_2')
+ ) and FiredRule( getRuleName() == 'risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Zeer hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Zeer hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_17_0368de6b3c0b44949a99796678989597_4 fired");
-	insert ( new FiredRule("risk_row_17_0368de6b3c0b44949a99796678989597_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_4 fired");
+	insert ( new FiredRule("risk_row_17_c3cf328d6d8c4a0da636cd63c03790ab_4"));
 end
 
-rule "risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_0"
+rule "risk_row_18_c1561963fe24448e97d073ecfb032203_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 35.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_0 fired");
-	insert ( new FiredRule("risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_18_c1561963fe24448e97d073ecfb032203_0 fired");
+	insert ( new FiredRule("risk_row_18_c1561963fe24448e97d073ecfb032203_0"));
 end
 
-rule "risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_1"
+rule "risk_row_18_c1561963fe24448e97d073ecfb032203_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 39.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_1 fired");
-	insert ( new FiredRule("risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_18_c1561963fe24448e97d073ecfb032203_1 fired");
+	insert ( new FiredRule("risk_row_18_c1561963fe24448e97d073ecfb032203_1"));
 end
 
-rule "risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_2"
+rule "risk_row_18_c1561963fe24448e97d073ecfb032203_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_2 fired");
-	insert ( new FiredRule("risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_18_c1561963fe24448e97d073ecfb032203_2 fired");
+	insert ( new FiredRule("risk_row_18_c1561963fe24448e97d073ecfb032203_2"));
 end
 
-rule "risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_3"
+rule "risk_row_18_c1561963fe24448e97d073ecfb032203_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_3 fired");
-	insert ( new FiredRule("risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_18_c1561963fe24448e97d073ecfb032203_3 fired");
+	insert ( new FiredRule("risk_row_18_c1561963fe24448e97d073ecfb032203_3"));
 end
 
-rule "risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_4"
+rule "risk_row_18_c1561963fe24448e97d073ecfb032203_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_18_c1561963fe24448e97d073ecfb032203_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_0')
- and FiredRule( getRuleName() == 'risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_1')
- ) and FiredRule( getRuleName() == 'risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_2')
- ) and FiredRule( getRuleName() == 'risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_18_c1561963fe24448e97d073ecfb032203_0')
+ and FiredRule( getRuleName() == 'risk_row_18_c1561963fe24448e97d073ecfb032203_1')
+ ) and FiredRule( getRuleName() == 'risk_row_18_c1561963fe24448e97d073ecfb032203_2')
+ ) and FiredRule( getRuleName() == 'risk_row_18_c1561963fe24448e97d073ecfb032203_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Zeer hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Zeer hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_4 fired");
-	insert ( new FiredRule("risk_row_18_fb0eb2ea2d7f4988a805eee0cfc3835a_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_18_c1561963fe24448e97d073ecfb032203_4 fired");
+	insert ( new FiredRule("risk_row_18_c1561963fe24448e97d073ecfb032203_4"));
 end
 
-rule "risk_row_19_a54d8f89e58a44de80610eddd412f884_0"
+rule "risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 35.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_19_a54d8f89e58a44de80610eddd412f884_0 fired");
-	insert ( new FiredRule("risk_row_19_a54d8f89e58a44de80610eddd412f884_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_0 fired");
+	insert ( new FiredRule("risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_0"));
 end
 
-rule "risk_row_19_a54d8f89e58a44de80610eddd412f884_1"
+rule "risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 39.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_19_a54d8f89e58a44de80610eddd412f884_1 fired");
-	insert ( new FiredRule("risk_row_19_a54d8f89e58a44de80610eddd412f884_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_1 fired");
+	insert ( new FiredRule("risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_1"));
 end
 
-rule "risk_row_19_a54d8f89e58a44de80610eddd412f884_2"
+rule "risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_19_a54d8f89e58a44de80610eddd412f884_2 fired");
-	insert ( new FiredRule("risk_row_19_a54d8f89e58a44de80610eddd412f884_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_2 fired");
+	insert ( new FiredRule("risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_2"));
 end
 
-rule "risk_row_19_a54d8f89e58a44de80610eddd412f884_3"
+rule "risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_19_a54d8f89e58a44de80610eddd412f884_3 fired");
-	insert ( new FiredRule("risk_row_19_a54d8f89e58a44de80610eddd412f884_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_3 fired");
+	insert ( new FiredRule("risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_3"));
 end
 
-rule "risk_row_19_a54d8f89e58a44de80610eddd412f884_4"
+rule "risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_4"
 when
-	not( FiredRule( getRuleName() == 'risk_row_19_a54d8f89e58a44de80610eddd412f884_4') ) and
+	not( FiredRule( getRuleName() == 'risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_4') ) and
 	$droolsForm: DroolsForm() and
-( ( ( FiredRule( getRuleName() == 'risk_row_19_a54d8f89e58a44de80610eddd412f884_0')
- and FiredRule( getRuleName() == 'risk_row_19_a54d8f89e58a44de80610eddd412f884_1')
- ) and FiredRule( getRuleName() == 'risk_row_19_a54d8f89e58a44de80610eddd412f884_2')
- ) and FiredRule( getRuleName() == 'risk_row_19_a54d8f89e58a44de80610eddd412f884_3')
+( ( ( FiredRule( getRuleName() == 'risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_0')
+ and FiredRule( getRuleName() == 'risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_1')
+ ) and FiredRule( getRuleName() == 'risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_2')
+ ) and FiredRule( getRuleName() == 'risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_3')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Zeer hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Zeer hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_19_a54d8f89e58a44de80610eddd412f884_4 fired");
-	insert ( new FiredRule("risk_row_19_a54d8f89e58a44de80610eddd412f884_4"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_4 fired");
+	insert ( new FiredRule("risk_row_19_a241ff4f3b4a44d9bb42a2eefa35125e_4"));
 end
 
-rule "risk_row_20_6a4f8cbb44b2433ab3161043800284bd_0"
+rule "risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 40.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_20_6a4f8cbb44b2433ab3161043800284bd_0 fired");
-	insert ( new FiredRule("risk_row_20_6a4f8cbb44b2433ab3161043800284bd_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_0 fired");
+	insert ( new FiredRule("risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_0"));
 end
 
-rule "risk_row_20_6a4f8cbb44b2433ab3161043800284bd_1"
+rule "risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_20_6a4f8cbb44b2433ab3161043800284bd_1 fired");
-	insert ( new FiredRule("risk_row_20_6a4f8cbb44b2433ab3161043800284bd_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_1 fired");
+	insert ( new FiredRule("risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_1"));
 end
 
-rule "risk_row_20_6a4f8cbb44b2433ab3161043800284bd_2"
+rule "risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_20_6a4f8cbb44b2433ab3161043800284bd_2 fired");
-	insert ( new FiredRule("risk_row_20_6a4f8cbb44b2433ab3161043800284bd_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_2 fired");
+	insert ( new FiredRule("risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_2"));
 end
 
-rule "risk_row_20_6a4f8cbb44b2433ab3161043800284bd_3"
+rule "risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_3"
 when
-	not( FiredRule( getRuleName() == 'risk_row_20_6a4f8cbb44b2433ab3161043800284bd_3') ) and
+	not( FiredRule( getRuleName() == 'risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_3') ) and
 	$droolsForm: DroolsForm() and
-( ( FiredRule( getRuleName() == 'risk_row_20_6a4f8cbb44b2433ab3161043800284bd_0')
- and FiredRule( getRuleName() == 'risk_row_20_6a4f8cbb44b2433ab3161043800284bd_1')
- ) and FiredRule( getRuleName() == 'risk_row_20_6a4f8cbb44b2433ab3161043800284bd_2')
+( ( FiredRule( getRuleName() == 'risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_0')
+ and FiredRule( getRuleName() == 'risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_1')
+ ) and FiredRule( getRuleName() == 'risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_2')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Extreem hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Extreem hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_20_6a4f8cbb44b2433ab3161043800284bd_3 fired");
-	insert ( new FiredRule("risk_row_20_6a4f8cbb44b2433ab3161043800284bd_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_3 fired");
+	insert ( new FiredRule("risk_row_20_d99d54797d2a42b58a8f4ceb59079b99_3"));
 end
 
-rule "risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_0"
+rule "risk_row_21_5161f4643a8f47148382192e43da3b4f_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 40.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_0 fired");
-	insert ( new FiredRule("risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_21_5161f4643a8f47148382192e43da3b4f_0 fired");
+	insert ( new FiredRule("risk_row_21_5161f4643a8f47148382192e43da3b4f_0"));
 end
 
-rule "risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_1"
+rule "risk_row_21_5161f4643a8f47148382192e43da3b4f_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_1 fired");
-	insert ( new FiredRule("risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_21_5161f4643a8f47148382192e43da3b4f_1 fired");
+	insert ( new FiredRule("risk_row_21_5161f4643a8f47148382192e43da3b4f_1"));
 end
 
-rule "risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_2"
+rule "risk_row_21_5161f4643a8f47148382192e43da3b4f_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_2 fired");
-	insert ( new FiredRule("risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_21_5161f4643a8f47148382192e43da3b4f_2 fired");
+	insert ( new FiredRule("risk_row_21_5161f4643a8f47148382192e43da3b4f_2"));
 end
 
-rule "risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_3"
+rule "risk_row_21_5161f4643a8f47148382192e43da3b4f_3"
 when
-	not( FiredRule( getRuleName() == 'risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_3') ) and
+	not( FiredRule( getRuleName() == 'risk_row_21_5161f4643a8f47148382192e43da3b4f_3') ) and
 	$droolsForm: DroolsForm() and
-( ( FiredRule( getRuleName() == 'risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_0')
- and FiredRule( getRuleName() == 'risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_1')
- ) and FiredRule( getRuleName() == 'risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_2')
+( ( FiredRule( getRuleName() == 'risk_row_21_5161f4643a8f47148382192e43da3b4f_0')
+ and FiredRule( getRuleName() == 'risk_row_21_5161f4643a8f47148382192e43da3b4f_1')
+ ) and FiredRule( getRuleName() == 'risk_row_21_5161f4643a8f47148382192e43da3b4f_2')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Extreem hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Extreem hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_3 fired");
-	insert ( new FiredRule("risk_row_21_ea5e232e0fcc4df183fd8764690dcb36_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_21_5161f4643a8f47148382192e43da3b4f_3 fired");
+	insert ( new FiredRule("risk_row_21_5161f4643a8f47148382192e43da3b4f_3"));
 end
 
-rule "risk_row_22_e8b1cb8572584f4288e574fc8982eb63_0"
+rule "risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 40.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_22_e8b1cb8572584f4288e574fc8982eb63_0 fired");
-	insert ( new FiredRule("risk_row_22_e8b1cb8572584f4288e574fc8982eb63_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_0 fired");
+	insert ( new FiredRule("risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_0"));
 end
 
-rule "risk_row_22_e8b1cb8572584f4288e574fc8982eb63_1"
+rule "risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_22_e8b1cb8572584f4288e574fc8982eb63_1 fired");
-	insert ( new FiredRule("risk_row_22_e8b1cb8572584f4288e574fc8982eb63_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_1 fired");
+	insert ( new FiredRule("risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_1"));
 end
 
-rule "risk_row_22_e8b1cb8572584f4288e574fc8982eb63_2"
+rule "risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_22_e8b1cb8572584f4288e574fc8982eb63_2 fired");
-	insert ( new FiredRule("risk_row_22_e8b1cb8572584f4288e574fc8982eb63_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_2 fired");
+	insert ( new FiredRule("risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_2"));
 end
 
-rule "risk_row_22_e8b1cb8572584f4288e574fc8982eb63_3"
+rule "risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_3"
 when
-	not( FiredRule( getRuleName() == 'risk_row_22_e8b1cb8572584f4288e574fc8982eb63_3') ) and
+	not( FiredRule( getRuleName() == 'risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_3') ) and
 	$droolsForm: DroolsForm() and
-( ( FiredRule( getRuleName() == 'risk_row_22_e8b1cb8572584f4288e574fc8982eb63_0')
- and FiredRule( getRuleName() == 'risk_row_22_e8b1cb8572584f4288e574fc8982eb63_1')
- ) and FiredRule( getRuleName() == 'risk_row_22_e8b1cb8572584f4288e574fc8982eb63_2')
+( ( FiredRule( getRuleName() == 'risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_0')
+ and FiredRule( getRuleName() == 'risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_1')
+ ) and FiredRule( getRuleName() == 'risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_2')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Extreem hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Extreem hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_22_e8b1cb8572584f4288e574fc8982eb63_3 fired");
-	insert ( new FiredRule("risk_row_22_e8b1cb8572584f4288e574fc8982eb63_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_3 fired");
+	insert ( new FiredRule("risk_row_22_8a4a73fb33a5434cbe607bf6df74dc97_3"));
 end
 
-rule "risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_0"
+rule "risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 40.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_0 fired");
-	insert ( new FiredRule("risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_0 fired");
+	insert ( new FiredRule("risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_0"));
 end
 
-rule "risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_1"
+rule "risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_1 fired");
-	insert ( new FiredRule("risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_1 fired");
+	insert ( new FiredRule("risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_1"));
 end
 
-rule "risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_2"
+rule "risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_2"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
 	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_2 fired");
-	insert ( new FiredRule("risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_2 fired");
+	insert ( new FiredRule("risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_2"));
 end
 
-rule "risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_3"
+rule "risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_3"
 when
-	not( FiredRule( getRuleName() == 'risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_3') ) and
+	not( FiredRule( getRuleName() == 'risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_3') ) and
 	$droolsForm: DroolsForm() and
-( ( FiredRule( getRuleName() == 'risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_0')
- and FiredRule( getRuleName() == 'risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_1')
- ) and FiredRule( getRuleName() == 'risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_2')
+( ( FiredRule( getRuleName() == 'risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_0')
+ and FiredRule( getRuleName() == 'risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_1')
+ ) and FiredRule( getRuleName() == 'risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_2')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('risk', 'Extreem hoog risico');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, risk, 'Extreem hoog risico')");
-	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_3 fired");
-	insert ( new FiredRule("risk_row_23_6ccc13ced1c045a3976ec9e190ccfb87_3"));
+	DroolsEngineLogger.debug("RuleFired", "Rule risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_3 fired");
+	insert ( new FiredRule("risk_row_23_953fecf6d1734958a6d8e35ed24fe3de_3"));
 end
 
-rule "status_row_0_4575a6e34805477e8afc74e52b97a8a9"
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') < 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	not( FiredRule( getRuleName() == 'Heart_3') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Geen verhoogd risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Geen verhoogd risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') < 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	not( FiredRule( getRuleName() == 'Heart_3') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Geen verhoogd risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Geen verhoogd risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') < 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	not( FiredRule( getRuleName() == 'Heart_3') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Geen verhoogd risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Geen verhoogd risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') < 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	not( FiredRule( getRuleName() == 'Heart_3') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Geen verhoogd risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Geen verhoogd risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 24.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Geen verhoogd risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Geen verhoogd risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 24.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Geen verhoogd risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Geen verhoogd risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 24.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Geen verhoogd risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Geen verhoogd risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 24.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Geen verhoogd risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Geen verhoogd risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 25.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 29.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Verhoogd risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Verhoogd risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 25.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 29.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Verhoogd risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Verhoogd risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 25.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 29.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 25.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 29.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 30.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 34.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 30.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 34.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 30.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 34.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Zeer hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Zeer hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 30.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 34.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Zeer hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Zeer hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 35.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 39.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Zeer hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Zeer hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 35.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 39.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Zeer hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Zeer hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 35.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 39.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Image', 'Zeer hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Image, 'Zeer hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 35.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 39.99 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_4"
+when
+	not( FiredRule( getRuleName() == 'Heart_4') ) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and FiredRule( getRuleName() == 'Heart_3')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Zeer hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Zeer hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_4 fired");
+	insert ( new FiredRule("Heart_4"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 40.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	not( FiredRule( getRuleName() == 'Heart_3') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Extreem hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Extreem hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 40.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') < 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	not( FiredRule( getRuleName() == 'Heart_3') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Translation', 'Extreem hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Translation, 'Extreem hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 40.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 88.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'female' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	not( FiredRule( getRuleName() == 'Heart_3') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Image', 'Extreem hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Image, 'Extreem hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart_0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 40.0 ) from $droolsForm.getDroolsSubmittedForm() 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_0 fired");
+	insert ( new FiredRule("Heart_0"));
+end
+
+rule "Heart_1"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question2MOM : DroolsSubmittedQuestion(getText() == 'MOM', getAnswer('NUMBER') >= 102.0 ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_1 fired");
+	insert ( new FiredRule("Heart_1"));
+end
+
+rule "Heart_2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category0BIO : DroolsSubmittedCategory( getText() == 'BIO') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category0BIO_question4gender : DroolsSubmittedQuestion(getText() == 'gender', getAnswer('TEXT') == 'male' ) from $formVoeding_Category0BIO.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_2 fired");
+	insert ( new FiredRule("Heart_2"));
+end
+
+rule "Heart_3"
+when
+	not( FiredRule( getRuleName() == 'Heart_3') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'Heart_0')
+ and FiredRule( getRuleName() == 'Heart_1')
+ ) and FiredRule( getRuleName() == 'Heart_2')
+ ) and 
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class)  and
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk') from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Image', 'Extreem hoog risico');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Image, 'Extreem hoog risico')");
+	DroolsEngineLogger.debug("RuleFired", "Rule Heart_3 fired");
+	insert ( new FiredRule("Heart_3"));
+end
+
+rule "Heart Risk Images_row_0_d40fe3b05feb472f918737baf5181104"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk', isVariableDefined('Translation'), getVariableValue('Translation') == 'Verhogd risico' ) from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Image', 'gauge_50.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Image, 'gauge_50.svg')");
+end
+
+rule "Heart Risk Images_row_1_7d6211a9b34e4a4fa3b7e59492de3f95"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk', isVariableDefined('Translation'), getVariableValue('Translation') == 'Geen verhoogd risico' ) from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Image', 'gauge_90.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Image, 'gauge_90.svg')");
+end
+
+rule "Heart Risk Images_row_2_1c8bd9ecaf7344f6980e445d1f34afd0"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoog risico' ) from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Image', 'gauge_30.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Image, 'gauge_30.svg')");
+end
+
+rule "Heart Risk Images_row_3_28582fd1b6db44a5b3b381a38f25af8a"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk', isVariableDefined('Translation'), getVariableValue('Translation') == 'Zeer hoog risico' ) from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Image', 'gauge_10.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Image, 'gauge_10.svg')");
+end
+
+rule "Heart Risk Images_row_4_321e8d6522c74ef4b2d056b5b56529e2"
+when
+	$droolsForm: DroolsForm()
+	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formVoeding_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formVoeding.getChildren(ISubmittedCategory.class) 
+	$formVoeding_Category2Formulas_question0HeartRisk : DroolsSubmittedQuestion( getText() == 'HeartRisk', isVariableDefined('Translation'), getVariableValue('Translation') == 'Extreem hoog risico' ) from $formVoeding_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formVoeding_Category2Formulas_question0HeartRisk.setVariableValue('Image', 'gauge_10.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartRisk, Image, 'gauge_10.svg')");
+end
+
+rule "status_row_0_958de323f33c4d2ab4a2ef42a655f9e3"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') < 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
@@ -1425,139 +2816,139 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, status, 'ONDERGEWICHT')");
 end
 
-rule "status_row_1_563d7360ac654f5f98a282818ec2b13f_0"
+rule "status_row_1_8c6ddd7a23994c608daa60e1d513fbfd_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 18.5 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule status_row_1_563d7360ac654f5f98a282818ec2b13f_0 fired");
-	insert ( new FiredRule("status_row_1_563d7360ac654f5f98a282818ec2b13f_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule status_row_1_8c6ddd7a23994c608daa60e1d513fbfd_0 fired");
+	insert ( new FiredRule("status_row_1_8c6ddd7a23994c608daa60e1d513fbfd_0"));
 end
 
-rule "status_row_1_563d7360ac654f5f98a282818ec2b13f_1"
+rule "status_row_1_8c6ddd7a23994c608daa60e1d513fbfd_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 24.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule status_row_1_563d7360ac654f5f98a282818ec2b13f_1 fired");
-	insert ( new FiredRule("status_row_1_563d7360ac654f5f98a282818ec2b13f_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule status_row_1_8c6ddd7a23994c608daa60e1d513fbfd_1 fired");
+	insert ( new FiredRule("status_row_1_8c6ddd7a23994c608daa60e1d513fbfd_1"));
 end
 
-rule "status_row_1_563d7360ac654f5f98a282818ec2b13f_2"
+rule "status_row_1_8c6ddd7a23994c608daa60e1d513fbfd_2"
 when
-	not( FiredRule( getRuleName() == 'status_row_1_563d7360ac654f5f98a282818ec2b13f_2') ) and
+	not( FiredRule( getRuleName() == 'status_row_1_8c6ddd7a23994c608daa60e1d513fbfd_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'status_row_1_563d7360ac654f5f98a282818ec2b13f_0')
- and FiredRule( getRuleName() == 'status_row_1_563d7360ac654f5f98a282818ec2b13f_1')
+( FiredRule( getRuleName() == 'status_row_1_8c6ddd7a23994c608daa60e1d513fbfd_0')
+ and FiredRule( getRuleName() == 'status_row_1_8c6ddd7a23994c608daa60e1d513fbfd_1')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('status', 'GEZOND GEWICHT');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, status, 'GEZOND GEWICHT')");
-	DroolsEngineLogger.debug("RuleFired", "Rule status_row_1_563d7360ac654f5f98a282818ec2b13f_2 fired");
-	insert ( new FiredRule("status_row_1_563d7360ac654f5f98a282818ec2b13f_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule status_row_1_8c6ddd7a23994c608daa60e1d513fbfd_2 fired");
+	insert ( new FiredRule("status_row_1_8c6ddd7a23994c608daa60e1d513fbfd_2"));
 end
 
-rule "status_row_2_30b1507e7eb94e14bee370d58c21de3f_0"
+rule "status_row_2_21fa882c621e428083ca75c1e5db6e0a_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 25.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule status_row_2_30b1507e7eb94e14bee370d58c21de3f_0 fired");
-	insert ( new FiredRule("status_row_2_30b1507e7eb94e14bee370d58c21de3f_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule status_row_2_21fa882c621e428083ca75c1e5db6e0a_0 fired");
+	insert ( new FiredRule("status_row_2_21fa882c621e428083ca75c1e5db6e0a_0"));
 end
 
-rule "status_row_2_30b1507e7eb94e14bee370d58c21de3f_1"
+rule "status_row_2_21fa882c621e428083ca75c1e5db6e0a_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 29.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule status_row_2_30b1507e7eb94e14bee370d58c21de3f_1 fired");
-	insert ( new FiredRule("status_row_2_30b1507e7eb94e14bee370d58c21de3f_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule status_row_2_21fa882c621e428083ca75c1e5db6e0a_1 fired");
+	insert ( new FiredRule("status_row_2_21fa882c621e428083ca75c1e5db6e0a_1"));
 end
 
-rule "status_row_2_30b1507e7eb94e14bee370d58c21de3f_2"
+rule "status_row_2_21fa882c621e428083ca75c1e5db6e0a_2"
 when
-	not( FiredRule( getRuleName() == 'status_row_2_30b1507e7eb94e14bee370d58c21de3f_2') ) and
+	not( FiredRule( getRuleName() == 'status_row_2_21fa882c621e428083ca75c1e5db6e0a_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'status_row_2_30b1507e7eb94e14bee370d58c21de3f_0')
- and FiredRule( getRuleName() == 'status_row_2_30b1507e7eb94e14bee370d58c21de3f_1')
+( FiredRule( getRuleName() == 'status_row_2_21fa882c621e428083ca75c1e5db6e0a_0')
+ and FiredRule( getRuleName() == 'status_row_2_21fa882c621e428083ca75c1e5db6e0a_1')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('status', 'OVERGEWICHT');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, status, 'OVERGEWICHT')");
-	DroolsEngineLogger.debug("RuleFired", "Rule status_row_2_30b1507e7eb94e14bee370d58c21de3f_2 fired");
-	insert ( new FiredRule("status_row_2_30b1507e7eb94e14bee370d58c21de3f_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule status_row_2_21fa882c621e428083ca75c1e5db6e0a_2 fired");
+	insert ( new FiredRule("status_row_2_21fa882c621e428083ca75c1e5db6e0a_2"));
 end
 
-rule "status_row_3_c53799d1102e4d499433bcebfbfd4505_0"
+rule "status_row_3_00af1a52791947bcb56f27365b3329a5_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 30.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule status_row_3_c53799d1102e4d499433bcebfbfd4505_0 fired");
-	insert ( new FiredRule("status_row_3_c53799d1102e4d499433bcebfbfd4505_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule status_row_3_00af1a52791947bcb56f27365b3329a5_0 fired");
+	insert ( new FiredRule("status_row_3_00af1a52791947bcb56f27365b3329a5_0"));
 end
 
-rule "status_row_3_c53799d1102e4d499433bcebfbfd4505_1"
+rule "status_row_3_00af1a52791947bcb56f27365b3329a5_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 34.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule status_row_3_c53799d1102e4d499433bcebfbfd4505_1 fired");
-	insert ( new FiredRule("status_row_3_c53799d1102e4d499433bcebfbfd4505_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule status_row_3_00af1a52791947bcb56f27365b3329a5_1 fired");
+	insert ( new FiredRule("status_row_3_00af1a52791947bcb56f27365b3329a5_1"));
 end
 
-rule "status_row_3_c53799d1102e4d499433bcebfbfd4505_2"
+rule "status_row_3_00af1a52791947bcb56f27365b3329a5_2"
 when
-	not( FiredRule( getRuleName() == 'status_row_3_c53799d1102e4d499433bcebfbfd4505_2') ) and
+	not( FiredRule( getRuleName() == 'status_row_3_00af1a52791947bcb56f27365b3329a5_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'status_row_3_c53799d1102e4d499433bcebfbfd4505_0')
- and FiredRule( getRuleName() == 'status_row_3_c53799d1102e4d499433bcebfbfd4505_1')
+( FiredRule( getRuleName() == 'status_row_3_00af1a52791947bcb56f27365b3329a5_0')
+ and FiredRule( getRuleName() == 'status_row_3_00af1a52791947bcb56f27365b3329a5_1')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('status', 'OBESITAS NIVEAU I');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, status, 'OBESITAS NIVEAU I')");
-	DroolsEngineLogger.debug("RuleFired", "Rule status_row_3_c53799d1102e4d499433bcebfbfd4505_2 fired");
-	insert ( new FiredRule("status_row_3_c53799d1102e4d499433bcebfbfd4505_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule status_row_3_00af1a52791947bcb56f27365b3329a5_2 fired");
+	insert ( new FiredRule("status_row_3_00af1a52791947bcb56f27365b3329a5_2"));
 end
 
-rule "status_row_4_d4d826a1e7f747a69a66425ed2bc82be_0"
+rule "status_row_4_aeb32417cc2748cda7b5e056d5a67f13_0"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 35.0 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule status_row_4_d4d826a1e7f747a69a66425ed2bc82be_0 fired");
-	insert ( new FiredRule("status_row_4_d4d826a1e7f747a69a66425ed2bc82be_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule status_row_4_aeb32417cc2748cda7b5e056d5a67f13_0 fired");
+	insert ( new FiredRule("status_row_4_aeb32417cc2748cda7b5e056d5a67f13_0"));
 end
 
-rule "status_row_4_d4d826a1e7f747a69a66425ed2bc82be_1"
+rule "status_row_4_aeb32417cc2748cda7b5e056d5a67f13_1"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') <= 39.99 ) from $droolsForm.getDroolsSubmittedForm() 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule status_row_4_d4d826a1e7f747a69a66425ed2bc82be_1 fired");
-	insert ( new FiredRule("status_row_4_d4d826a1e7f747a69a66425ed2bc82be_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule status_row_4_aeb32417cc2748cda7b5e056d5a67f13_1 fired");
+	insert ( new FiredRule("status_row_4_aeb32417cc2748cda7b5e056d5a67f13_1"));
 end
 
-rule "status_row_4_d4d826a1e7f747a69a66425ed2bc82be_2"
+rule "status_row_4_aeb32417cc2748cda7b5e056d5a67f13_2"
 when
-	not( FiredRule( getRuleName() == 'status_row_4_d4d826a1e7f747a69a66425ed2bc82be_2') ) and
+	not( FiredRule( getRuleName() == 'status_row_4_aeb32417cc2748cda7b5e056d5a67f13_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'status_row_4_d4d826a1e7f747a69a66425ed2bc82be_0')
- and FiredRule( getRuleName() == 'status_row_4_d4d826a1e7f747a69a66425ed2bc82be_1')
+( FiredRule( getRuleName() == 'status_row_4_aeb32417cc2748cda7b5e056d5a67f13_0')
+ and FiredRule( getRuleName() == 'status_row_4_aeb32417cc2748cda7b5e056d5a67f13_1')
  ) and 
 	$formVoeding : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
 then
 	$formVoeding.setVariableValue('status', 'OBESITAS NIVEAU II');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, status, 'OBESITAS NIVEAU II')");
-	DroolsEngineLogger.debug("RuleFired", "Rule status_row_4_d4d826a1e7f747a69a66425ed2bc82be_2 fired");
-	insert ( new FiredRule("status_row_4_d4d826a1e7f747a69a66425ed2bc82be_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule status_row_4_aeb32417cc2748cda7b5e056d5a67f13_2 fired");
+	insert ( new FiredRule("status_row_4_aeb32417cc2748cda7b5e056d5a67f13_2"));
 end
 
-rule "status_row_5_630a310bb7ac44d89b5a8eb442f5a9c3"
+rule "status_row_5_1af2f7dc22de434a85bd8a5888acb034"
 when
 	$droolsForm: DroolsForm()
 	$formVoeding : DroolsSubmittedForm( isVariableDefined('BMI'), getVariableValue('BMI') >= 40.0 ) from $droolsForm.getDroolsSubmittedForm() 
