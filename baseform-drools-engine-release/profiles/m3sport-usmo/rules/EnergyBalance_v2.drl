@@ -28,7 +28,182 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "BasicScoreModel_row_0_612e37a3e84e4f7e828e1f5fd9969dea"
+rule "FormulasProperties_row_0_2d39e62177d64460b764142862dcdc04"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question0Body : DroolsSubmittedQuestion( getText() == 'Body') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-body-score-text');
+	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, GeneralText, callResult)");
+end
+
+rule "FormulasProperties_row_1_f03aa2f2b7e44fd18915fe49f4951719"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question1Emotions : DroolsSubmittedQuestion( getText() == 'Emotions') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-emotions-score-text');
+	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, GeneralText, callResult)");
+end
+
+rule "FormulasProperties_row_2_076491a53a754d57bb88dab31d6eb98f"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question2Mind : DroolsSubmittedQuestion( getText() == 'Mind') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-mind-score-text');
+	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, GeneralText, callResult)");
+end
+
+rule "FormulasProperties_row_3_41a5e9200c6f44d2954e2f1d8cb80c67"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question3Spirit : DroolsSubmittedQuestion( getText() == 'Spirit') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-spirit-score-text');
+	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, GeneralText, callResult)");
+end
+
+rule "FormulasProperties_row_4_0db7d549563641a5bcda83282c328336"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question0Body : DroolsSubmittedQuestion( getText() == 'Body') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-body-goal-text');
+	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, GoalText, callResult)");
+end
+
+rule "FormulasProperties_row_5_e4fe9d26f4494168903a6aeecc000530"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question1Emotions : DroolsSubmittedQuestion( getText() == 'Emotions') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-emotions-goal-text');
+	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, GoalText, callResult)");
+end
+
+rule "FormulasProperties_row_6_9c23387b730d4abaaf1b1805d0993735"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question2Mind : DroolsSubmittedQuestion( getText() == 'Mind') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-mind-goal-text');
+	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, GoalText, callResult)");
+end
+
+rule "FormulasProperties_row_7_6c47b1a029584559931b39e04b8e81a8"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question3Spirit : DroolsSubmittedQuestion( getText() == 'Spirit') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-spirit-goal-text');
+	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, GoalText, callResult)");
+end
+
+rule "FormulasProperties_row_8_c965b9f6604244bb8f1a25b7bdd40eec"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question4EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-balance-score-text');
+	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, GeneralText, callResult)");
+end
+
+rule "FormulasProperties_row_9_5c445a4d022544198762d8e623b9a1d2"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question4EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-balance-goal-text');
+	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, GoalText, callResult)");
+end
+
+rule "FormulasProperties_row_10_ea5f3128d40b4cb28780fe5a223bef0b"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question0Body : DroolsSubmittedQuestion( getText() == 'Body') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('Translation', 'Body');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Translation, 'Body')");
+end
+
+rule "FormulasProperties_row_11_674160b5ef9648049c9e27000d4823a8"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question1Emotions : DroolsSubmittedQuestion( getText() == 'Emotions') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('Translation', 'Emotions');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Translation, 'Emotions')");
+end
+
+rule "FormulasProperties_row_12_fe2928d7e286480a87cb0222fa1ae540"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question2Mind : DroolsSubmittedQuestion( getText() == 'Mind') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('Translation', 'Mind');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Translation, 'Mind')");
+end
+
+rule "FormulasProperties_row_13_5083a211fa3a4d73b5f35e65dd785a54"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question3Spirit : DroolsSubmittedQuestion( getText() == 'Spirit') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('Translation', 'Spirit');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Translation, 'Spirit')");
+end
+
+rule "FormulasProperties_row_14_af2efeda488243e0bcc36470e0b8c1ed"
+when
+	$droolsForm: DroolsForm()
+	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
+	$formEnergyBalance_Category4Formulas_question4EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('Translation', 'Energy Balance');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Translation, 'Energy Balance')");
+end
+
+rule "BasicScoreModel_row_0_1fe1b9c20ea34738a468735ce9ca970b"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -39,7 +214,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SleepTime, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_1_edd93fc5961945cdb3616876497e30c0"
+rule "BasicScoreModel_row_1_443f1c413f954f4a9de5f8191cf894a8"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -50,7 +225,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SleepTime, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_2_9983b023b3284614bde56eb58ea6f2eb"
+rule "BasicScoreModel_row_2_4feed25efa774710b98e6c2259ce91bc"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -61,7 +236,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Food, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_3_894afbf20a624154ae526d0a2d83a108"
+rule "BasicScoreModel_row_3_234509c3d27649fe881e15333b7cc3aa"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -72,7 +247,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Food, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_4_8cd143ed87d44d4aaf1d0a002f721430"
+rule "BasicScoreModel_row_4_705fc8d2d00e43539ca93a9f522b0de9"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -83,7 +258,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (WorkOut, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_5_6621e74b7de44c53acb197d0d6c81974"
+rule "BasicScoreModel_row_5_b678e65c43384dedb2b60c67506c718d"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -94,7 +269,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (WorkOut, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_6_2584325c0e2e4c65b2ca40cb1b31729a"
+rule "BasicScoreModel_row_6_964c137bd83545459aa809154e52aab7"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -105,7 +280,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Recharge, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_7_14c9ed79ade24758a0770e0317fe527f"
+rule "BasicScoreModel_row_7_faeba71620a84caf9011bb690a71c185"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -116,7 +291,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Recharge, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_8_89793d9cdf914815a8f224e98f4ae3fd"
+rule "BasicScoreModel_row_8_abf86e289c4e4c61bec2cdc3bf14435c"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -127,7 +302,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Appreciation, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_9_dbf85163dd8f43679918b8b97884d9bd"
+rule "BasicScoreModel_row_9_a84beb92506941cd8032c078c2ae6253"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -138,7 +313,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Prioritize, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_10_877ea5cc115f41b8ac6105925e73ec8b"
+rule "BasicScoreModel_row_10_2fd8558fc74649a1b55583feab3d9512"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -149,7 +324,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnjoyTime, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_11_282c67df65ef4712bae9d84e7c6b2806"
+rule "BasicScoreModel_row_11_afb88272f5be45cdbfd5dbe7c5df1692"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -160,7 +335,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (QuietMind, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_12_b454f8b984404135a68893d78d540eba"
+rule "BasicScoreModel_row_12_5dc187df268d4e7d93a9871663d61896"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -171,7 +346,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Prioritize, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_13_5e2eaf468c354162b88bce09570990b7"
+rule "BasicScoreModel_row_13_765986127a3944ef9ac5125c9b860e9d"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -182,7 +357,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Commitment, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_14_f09a4f60519148d1a24433cb05dd04bc"
+rule "BasicScoreModel_row_14_2bdd194d0ae847bfba1cc649ef1c1d65"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -193,7 +368,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (FamilyTime, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_15_f10dac58adaa40ddac2f8fb699b1424d"
+rule "BasicScoreModel_row_15_df18d7748f5240c3a10b1f8273f4ad90"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -204,7 +379,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (QuietMind, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_16_46cfa88590d74305a81c4550a3e9114b"
+rule "BasicScoreModel_row_16_b83350fdd72a444dbecacf378d9df55e"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -215,7 +390,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (FamilyTime, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_17_5e6dd14f390246dcaebdd3b5292270cb"
+rule "BasicScoreModel_row_17_8ad19f42d6e647a7bcfe187cfacf1141"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -226,7 +401,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SenseOfPurpose, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_18_f23208e988e847a6bcc1f13820cbbc3b"
+rule "BasicScoreModel_row_18_e2192361977f4ef4a4714372ec9b12bd"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -237,7 +412,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnjoyTime, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_19_903ff2c21e8543e283938bfda2ff3ea3"
+rule "BasicScoreModel_row_19_edbc246e4e1247c5ad467d4d9c0244f3"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -248,7 +423,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Commitment, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_20_595743565f594e86aff272fdd786aac4"
+rule "BasicScoreModel_row_20_d9707f0a4dd6401bba5a31b6edf4ef8b"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -259,7 +434,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (FollowProgram, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_21_0d81a84b93ce4c51a129d1f33d2a490c"
+rule "BasicScoreModel_row_21_dcb35384227341109274f850440e76ec"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -270,7 +445,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SenseOfPurpose, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_22_4f4561d04ec547bdbc5827abc0ec464e"
+rule "BasicScoreModel_row_22_b3ca3341244e4052a979e7ee6e6b37cf"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -281,7 +456,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (FollowProgram, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_23_5117547741d04cc99c06a4f5b0183cdb"
+rule "BasicScoreModel_row_23_f3854a25b71e4c9a86685c17d066288e"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -292,7 +467,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Care, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_24_f906312689d54fd2ab900a47ff34713e"
+rule "BasicScoreModel_row_24_a289edf0a9674a6ab8bd6b2dbe1d390b"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -303,7 +478,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnthusiasticWork, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_25_1be5b81e14404d328d37610ee4835fe5"
+rule "BasicScoreModel_row_25_1e59fe3ebd89408980e6b8071677a825"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -314,7 +489,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Care, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_26_460e354dc09a4f7c91d3aa72e9d1ab33"
+rule "BasicScoreModel_row_26_9ef558068ddf48f58c5de03bf60b5b23"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -325,7 +500,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Appreciation, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_27_4f0c2ec90e614e18b18d946a853f211d"
+rule "BasicScoreModel_row_27_87bf5974ba6d4395ba85490a4c0adab1"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -336,7 +511,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ImportanceAttribution, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_28_c7d893e53079416a9da0a60243655285"
+rule "BasicScoreModel_row_28_9befd95d19164beabde5e5d9c2b6939b"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -347,7 +522,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Focus, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_29_3bfdde72fad9474da72b019a0ab315f2"
+rule "BasicScoreModel_row_29_13d9030c23ad4e93bee33818f27b0009"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -358,7 +533,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PositiveDifference, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_30_6c52ff1356364c1bbe6d805c71572cad"
+rule "BasicScoreModel_row_30_5065389d6086449aa464547a2c07885f"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -369,7 +544,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Focus, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_31_d42c2978d5be4564a75da5cba72d1646"
+rule "BasicScoreModel_row_31_f80ba8f847dc447bacfd8ad7d5576c27"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -380,7 +555,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnthusiasticWork, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_32_c841f3d96a984449ae9b181552617f65"
+rule "BasicScoreModel_row_32_5b02beeb12c342afa3b3d36cdfed771a"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -391,7 +566,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (WorkTime, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_33_45814e99d7764e26907384d4d9cfef3a"
+rule "BasicScoreModel_row_33_9726e206b7014b8db7620f38684abe39"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -402,7 +577,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (WorkTime, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_34_7ac16005c31d47e69487d72f5f93f3b3"
+rule "BasicScoreModel_row_34_ea2382cc8f1047898bd12660e4a758ec"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -413,7 +588,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (CalmAndPositive, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_35_470a59076c614f34a45a4776523a3935"
+rule "BasicScoreModel_row_35_86232142b1c14c48a372ddb7cb24f752"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -424,7 +599,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (CalmAndPositive, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_36_3e8f8f9fb30549638f5db89c52ea8044"
+rule "BasicScoreModel_row_36_71673d61149142878762f4f12aca2672"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -435,7 +610,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Reflection, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_37_491010144476418d919e786b98b7054c"
+rule "BasicScoreModel_row_37_54228d3ea8954880b7bc6782d38b75cb"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -446,7 +621,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Reflection, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_38_b06f22387e9d4762bbb7efd91173aef3"
+rule "BasicScoreModel_row_38_b161e44ff4a5411abc56e7cfa41bb7b7"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -457,7 +632,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ImportanceAttribution, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_39_dd86c736cd9141ea86817a933c925302"
+rule "BasicScoreModel_row_39_3622d8b464294a02b65169681ecce55e"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -468,7 +643,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PositiveDifference, Score, 1.0)");
 end
 
-rule "CalculateScore_row_0_cfa74ae8a39643a1996ced3d388af48a"
+rule "CalculateScore_row_0_264ba8bc180249f3a2026bce5692ee09"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -485,7 +660,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Value, (((((Double)$formEnergyBalance_Category0Body_question0SleepTime.getVariableValue('Score') + (Double)$formEnergyBalance_Category0Body_question1Food.getVariableValue('Score')) + (Double)$formEnergyBalance_Category0Body_question2WorkOut.getVariableValue('Score')) + (Double)$formEnergyBalance_Category0Body_question3Recharge.getVariableValue('Score')) + (Double)$formEnergyBalance_Category0Body_question4WorkTime.getVariableValue('Score')))");
 end
 
-rule "CalculateScore_row_1_e4746baf0c1f40f28258dafe5c3849db"
+rule "CalculateScore_row_1_a4a2bdeb33084a5f8c504866dd208c5f"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -502,7 +677,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Value, (((((Double)$formEnergyBalance_Category1Emotions_question0EnthusiasticWork.getVariableValue('Score') + (Double)$formEnergyBalance_Category1Emotions_question1FamilyTime.getVariableValue('Score')) + (Double)$formEnergyBalance_Category1Emotions_question2EnjoyTime.getVariableValue('Score')) + (Double)$formEnergyBalance_Category1Emotions_question3Appreciation.getVariableValue('Score')) + (Double)$formEnergyBalance_Category1Emotions_question4CalmAndPositive.getVariableValue('Score')))");
 end
 
-rule "CalculateScore_row_2_4d31837a22ad47ed8e911657f19fa43a"
+rule "CalculateScore_row_2_88c97baf38674e6dae004621ad1cf64d"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -519,7 +694,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Value, (((((Double)$formEnergyBalance_Category2Mind_question0Focus.getVariableValue('Score') + (Double)$formEnergyBalance_Category2Mind_question1FollowProgram.getVariableValue('Score')) + (Double)$formEnergyBalance_Category2Mind_question2Prioritize.getVariableValue('Score')) + (Double)$formEnergyBalance_Category2Mind_question3QuietMind.getVariableValue('Score')) + (Double)$formEnergyBalance_Category2Mind_question4Reflection.getVariableValue('Score')))");
 end
 
-rule "CalculateScore_row_3_fcd160cdceb4407c86a3856240bec2f5"
+rule "CalculateScore_row_3_9f050823733c4362bbd99f3f8bf23f15"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -536,7 +711,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Value, (((((Double)$formEnergyBalance_Category3Spirit_question0Commitment.getVariableValue('Score') + (Double)$formEnergyBalance_Category3Spirit_question1SenseOfPurpose.getVariableValue('Score')) + (Double)$formEnergyBalance_Category3Spirit_question2Care.getVariableValue('Score')) + (Double)$formEnergyBalance_Category3Spirit_question3ImportanceAttribution.getVariableValue('Score')) + (Double)$formEnergyBalance_Category3Spirit_question4PositiveDifference.getVariableValue('Score')))");
 end
 
-rule "CalculateScore_row_4_b0ebf2040bb241eca9e14f5e8edf47f2"
+rule "CalculateScore_row_4_280f8d92d569402ba3c59aabe1a5aadb"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -551,7 +726,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Value, ((((Double)$formEnergyBalance_Category4Formulas_question0Body.getVariableValue('Value') + (Double)$formEnergyBalance_Category4Formulas_question1Emotions.getVariableValue('Value')) + (Double)$formEnergyBalance_Category4Formulas_question2Mind.getVariableValue('Value')) + (Double)$formEnergyBalance_Category4Formulas_question3Spirit.getVariableValue('Value')))");
 end
 
-rule "Define Exercises_row_0_0882fb96b0464a158dd3bbac1648c44e"
+rule "Define Exercises_row_0_9c34771fce1f40358c9408b39cf0f3b5"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -560,7 +735,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Exercises, 'Write a note of appreciation, Breath, Call a loved one, Grab a healthy snack, Take a power nap, Walk around the block, Stretch, Take 5 minutes to draw freely, Make a list of everything going right, Turn on your favorite music, Consider your key values,')");
 end
 
-rule "ProposedExercises_row_0_6dbcda360f7e41538c34e4d5c104cb39"
+rule "ProposedExercises_row_0_ceb11d2366e14aec8eb143659ffb8a2a"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -571,7 +746,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ProposedExercises, 'Take a power nap, Walk around the block, Stretch,')");
 end
 
-rule "ProposedExercises_row_1_4002f8d83cf249b081d06b20b71bc0cf"
+rule "ProposedExercises_row_1_1e55499c8df94d208820fa892d14a3ac"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -582,7 +757,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ProposedExercises, 'Write a note of appreciation, Call a loved one, Walk around the block, Make a list of everything going right,')");
 end
 
-rule "ProposedExercises_row_2_90ebdccb5a0b493d9c943510c7e37403"
+rule "ProposedExercises_row_2_aaf4ae114a8b489eb7e1185ab0c66332"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -593,7 +768,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ProposedExercises, 'Breath, Walk around the block, Take 5 minutes to draw freely, Turn on your favorite music,')");
 end
 
-rule "ProposedExercises_row_3_549f987138da4672bad31c6ad4460717"
+rule "ProposedExercises_row_3_223976e7a972454ab36dd676448c7160"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -604,7 +779,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ProposedExercises, 'Consider your key values,')");
 end
 
-rule "Concat Proposed Exercises_47f989270d544006b629428a831c1088"
+rule "Concat Proposed Exercises_e4f5f6c91c02425fa9962f55131d4910"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -625,7 +800,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formEnergyBalance.getVariableValue('ProposedExercises')+")");
 end
 
-rule "Formulas Images_row_0_f89a09b74fb84042b147cccaec08d5e7"
+rule "Formulas Images_row_0_b613cb525ad64429a01c797474b95254"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -636,7 +811,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Image, 'Fully gauge_90.svg')");
 end
 
-rule "Formulas Images_row_1_788f32d5cd9b40ec80ff23bb0df809ae"
+rule "Formulas Images_row_1_5b3f21c9247545f1a8969a6c1a4cbd08"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -647,7 +822,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Image, 'gauge_10.svg')");
 end
 
-rule "Formulas Images_row_2_31e8f97c37fe444bb5b4065b51749585"
+rule "Formulas Images_row_2_dea75608c0634bb483a91e6a53e2616c"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -658,7 +833,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Image, 'gauge_10.svg')");
 end
 
-rule "Formulas Images_row_3_5f04647b807e4c258edd835c2d31f687"
+rule "Formulas Images_row_3_084ef9a3f9744a93bd1d7e2e207c9505"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -669,7 +844,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Image, 'gauge_90.svg')");
 end
 
-rule "Formulas Images_row_4_a96e6f684961402f902db8992261a800"
+rule "Formulas Images_row_4_1ee806aa795e41e49eeac7bcac05c807"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -680,7 +855,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Image, 'gauge_90.svg')");
 end
 
-rule "Formulas Images_row_5_3afe7cb06b194de5a948cb793c08c67b"
+rule "Formulas Images_row_5_22f67988585543b0a190202b6bb8732b"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -691,7 +866,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Image, 'gauge_50.svg')");
 end
 
-rule "Formulas Images_row_6_5ec5f0576a1c495594672ba890d6c549"
+rule "Formulas Images_row_6_8ac8b4a144b44d0fabdaf55b444d4d23"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -702,7 +877,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Image, 'gauge_10.svg')");
 end
 
-rule "Formulas Images_row_7_4627d97f94b443fbad0ec3aa77d01b62"
+rule "Formulas Images_row_7_f8dad3c4474143ea9f1e9bde8e427db9"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -713,7 +888,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Image, 'gauge_70.svg')");
 end
 
-rule "Formulas Images_row_8_e3f02f1220274967ae9e947305aac861"
+rule "Formulas Images_row_8_6a87c3f546b241de9cbb06cdf04e4946"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -724,7 +899,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Image, 'gauge_90.svg')");
 end
 
-rule "Formulas Images_row_9_d1363d8b2dd242f69b3a7669575bc5ae"
+rule "Formulas Images_row_9_65e0ead7b01249ddb44d453b539d6162"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -735,7 +910,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Image, 'gauge_10.svg')");
 end
 
-rule "Formulas Images_row_10_822b095c91d24d9c9083bebdfe0e1e3f"
+rule "Formulas Images_row_10_6a9c00ad26e146c181b892b5525d6262"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -746,7 +921,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Image, 'gauge_70.svg')");
 end
 
-rule "Formulas Images_row_11_01c12a4152d24a5485f6948ddbdcd430"
+rule "Formulas Images_row_11_d35e6668473a481c97281df79ac90a78"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -757,7 +932,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Image, 'gauge_10.svg')");
 end
 
-rule "Formulas Images_row_12_51b75b4baf6044e193cd0526cfe8f746"
+rule "Formulas Images_row_12_9d8f1030438848d0af83ff4e1282e257"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -768,7 +943,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Image, 'gauge_50.svg')");
 end
 
-rule "Formulas Images_row_13_82b27719350d4262bd7ae388e11cc6b2"
+rule "Formulas Images_row_13_c5d5e994a5e04111bf508e67f4eb376b"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -779,7 +954,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Image, 'gauge_70.svg')");
 end
 
-rule "Formulas Images_row_14_7a43bebd1e804273a014c4fa3497ba06"
+rule "Formulas Images_row_14_67e7bf03db814718a37c484619d03b45"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -790,7 +965,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Image, 'gauge_50.svg')");
 end
 
-rule "Formulas Images_row_15_e8b703da44d64c44a11681eff3941caa"
+rule "Formulas Images_row_15_a56056afdb5b4718bb73808f3836efd7"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -801,7 +976,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Image, 'gauge_50.svg')");
 end
 
-rule "Formulas Images_row_16_3e0dbc60b7b74101a45654db71e455f7"
+rule "Formulas Images_row_16_8d92d49fd0c04834a4b50741342980e8"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -812,7 +987,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Image, 'gauge_70.svg')");
 end
 
-rule "Formulas Images_row_17_138519085b9b4bbea8930477a0208507"
+rule "Formulas Images_row_17_74a33c9b242d443fb3549333f1185d17"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -824,7 +999,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Image, 'gauge_50.svg')");
 end
 
-rule "Formulas Images_row_18_4ea5547d105542da92d0407201968ede"
+rule "Formulas Images_row_18_51476d4116994bbe8139e4107961c6e3"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -836,7 +1011,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Image, 'gauge_30.svg')");
 end
 
-rule "Formulas Images_row_19_96e7c42d4fcd43d8a000b8c8593beecf"
+rule "Formulas Images_row_19_38def4140b9e456ba7a19108b79454c0"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -848,7 +1023,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Image, 'gauge_70.svg')");
 end
 
-rule "Formulas Images_row_20_a183bf714e9c4275a382bbe8f97d594a"
+rule "Formulas Images_row_20_9bef435211664833b159a9693ad9da6f"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -860,7 +1035,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Image, 'gauge_90.svg')");
 end
 
-rule "Formulas Images_row_21_f618253d7e944a29ad12e5fb64f71cb2"
+rule "Formulas Images_row_21_f02c90ff92e14f5886cba3f84cc22031"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -871,7 +1046,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Image, 'gauge_10.svg')");
 end
 
-rule "Formulas Images_row_22_40e842750b0046619870e0bf6a76bba2"
+rule "Formulas Images_row_22_d14c08b546f1412080f252931e08942d"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -882,7 +1057,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Image, 'gauge_30.svg')");
 end
 
-rule "Formulas Images_row_23_6b5e0f86ac544941bd7ea3546cc1dd4c"
+rule "Formulas Images_row_23_3e380bd98fed4990bc17f2a89d860641"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -893,7 +1068,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Image, 'gauge_10.svg')");
 end
 
-rule "Formulas Images_row_24_a4e922d5c0304b749514a641fe0e5ec5"
+rule "Formulas Images_row_24_c5352b2bd2874ffe86251efef6023fcb"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -904,7 +1079,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Image, 'gauge_30.svg')");
 end
 
-rule "Formulas Images_row_25_da041f970ba7440b9b4985fae341cf59"
+rule "Formulas Images_row_25_8854bccb682d49d89f8dcf21230e91f9"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -915,7 +1090,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Image, 'gauge_30.svg')");
 end
 
-rule "Formulas Images_row_26_3ca949ff08ef485da371a25dba43f7d4"
+rule "Formulas Images_row_26_e9f329c6d2cb4b57b5adbc3051746a75"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -926,7 +1101,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Image, 'gauge_10.svg')");
 end
 
-rule "Formulas Images_row_27_9c8fbaf5563a498c811d58b3d911fc40"
+rule "Formulas Images_row_27_15cad07c919c4ebbb359533ea15da5ce"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -937,7 +1112,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Image, 'gauge_30.svg')");
 end
 
-rule "Formulas Images_row_28_aebce95d5e874d58823117a17fdda9df"
+rule "Formulas Images_row_28_e6a924ed90304f599d35c917285dbef7"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -948,7 +1123,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Image, 'gauge_10.svg')");
 end
 
-rule "Goals_row_0_52340bf4350c4ed99a5d6cf627e404cd"
+rule "Goals_row_0_835bca6ae5b346408e1d685f55f497b9"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -959,7 +1134,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Goal, 'Number')");
 end
 
-rule "Goals_row_1_00d995e35d41487ab2cd3e77366ff4fc"
+rule "Goals_row_1_280071de746b4eca9aea586a39ddbe6a"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -970,7 +1145,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Goal, 'Number')");
 end
 
-rule "Goals_row_2_c0adfc08f3b64654b164f8571bf860af"
+rule "Goals_row_2_4e29b7cbea6f4596a07d2e1c78edc45d"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -981,7 +1156,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Goal, 'Number')");
 end
 
-rule "Goals_row_3_daf481b0c06f41b59fca09c82b2dd465"
+rule "Goals_row_3_5ad56c408c674c4da2330c52981bb3ae"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -992,7 +1167,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Goal, 'Number')");
 end
 
-rule "Goals_row_4_64d9903862c940b19c6b9db1956048bd"
+rule "Goals_row_4_aea0ccd048634a848c0ea1d46e48ea3f"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1003,40 +1178,40 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Goal, 'Number')");
 end
 
-rule "Score description_row_0_272966cf82d74fc09897187b5cb19d78"
+rule "Score description_row_0_c01c285c6f6e49b490f921535508d3ca"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question1Emotions : DroolsSubmittedQuestion( getText() == 'Emotions', isVariableDefined('Value'), getVariableValue('Value') == 5.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('Description', 'Fully energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Description, 'Fully energized')");
+	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('ScoreText', 'Fully energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Fully energized')");
 end
 
-rule "Score description_row_1_330359b44bba4245bce31dab43c2e182"
+rule "Score description_row_1_677b98f8e25e48f2a05dc1d672c7c392"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question0Body : DroolsSubmittedQuestion( getText() == 'Body', isVariableDefined('Value'), getVariableValue('Value') == 2.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('Description', 'Fading');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Description, 'Fading')");
+	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('ScoreText', 'Fading');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Fading')");
 end
 
-rule "Score description_row_2_038d26193f0d49758dfa36b52375b6b7"
+rule "Score description_row_2_5a7986fd5b334be99307b6327d62c5c2"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question4EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance', isVariableDefined('Value'), getVariableValue('Value') < 5.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('Description', 'Burned out');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Description, 'Burned out')");
+	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('ScoreText', 'Burned out');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Burned out')");
 end
 
-rule "Score description_row_3_7000c5adf88a4e17bed02060db4b2906"
+rule "Score description_row_3_b9e9d35d81e640bea776370ab79fd02f"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1044,44 +1219,44 @@ when
 	$formEnergyBalance_Category4Formulas_question2Mind : DroolsSubmittedQuestion( getText() == 'Mind', isVariableDefined('Value'), getVariableValue('Value') >= 0.0 && <= 1.0) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 	DroolsSubmittedQuestion( getText() == 'Mind') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 then
-	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('Description', 'Burned out');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Description, 'Burned out')");
+	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('ScoreText', 'Burned out');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Burned out')");
 end
 
-rule "Score description_row_4_0c2f8599e69540858b66decbeb60f069"
+rule "Score description_row_4_95928d1855bd4cbbb3535d771e319844"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question3Spirit : DroolsSubmittedQuestion( getText() == 'Spirit', isVariableDefined('Value'), getVariableValue('Value') == 5.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('Description', 'Fully energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Description, 'Fully energized')");
+	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('ScoreText', 'Fully energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Fully energized')");
 end
 
-rule "Score description_row_5_f7a84cf4c03b4b378aa1e561a8a457f6"
+rule "Score description_row_5_22fe3719371f44459e437a174e3c4c62"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question0Body : DroolsSubmittedQuestion( getText() == 'Body', isVariableDefined('Value'), getVariableValue('Value') == 5.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('Description', 'Fully energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Description, 'Fully energized')");
+	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('ScoreText', 'Fully energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Fully energized')");
 end
 
-rule "Score description_row_6_ad65b9ea54964dd59331dc5c6e2e0c7f"
+rule "Score description_row_6_f3cca8c5b0f04338a2744eff6424491c"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question0Body : DroolsSubmittedQuestion( getText() == 'Body', isVariableDefined('Value'), getVariableValue('Value') == 3.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('Description', 'Somewhat energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Description, 'Somewhat energized')");
+	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('ScoreText', 'Somewhat energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Somewhat energized')");
 end
 
-rule "Score description_row_7_6d0dd3148cc546d5939b8bd024f5ab94"
+rule "Score description_row_7_6d758520012c483fa634d5c8be0e5c81"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1089,66 +1264,66 @@ when
 	$formEnergyBalance_Category4Formulas_question1Emotions : DroolsSubmittedQuestion( getText() == 'Emotions', isVariableDefined('Value'), getVariableValue('Value') >= 0.0 && <= 1.0) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 	DroolsSubmittedQuestion( getText() == 'Emotions') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 then
-	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('Description', 'Fully energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Description, 'Fully energized')");
+	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('ScoreText', 'Fully energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Fully energized')");
 end
 
-rule "Score description_row_8_e5e6117f74004297bc1692d1b55ac6cc"
+rule "Score description_row_8_a51b61859c3241fb8a41f3699bf38df4"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question1Emotions : DroolsSubmittedQuestion( getText() == 'Emotions', isVariableDefined('Value'), getVariableValue('Value') == 2.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('Description', 'Fading');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Description, 'Fading')");
+	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('ScoreText', 'Fading');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Fading')");
 end
 
-rule "Score description_row_9_42bd98b8c82c4bcd862d27f475d33e64"
+rule "Score description_row_9_6ae868c8bd574cea91a691137e552a63"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question1Emotions : DroolsSubmittedQuestion( getText() == 'Emotions', isVariableDefined('Value'), getVariableValue('Value') == 4.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('Description', 'Moderately energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Description, 'Moderately energized')");
+	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('ScoreText', 'Moderately energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Moderately energized')");
 end
 
-rule "Score description_row_10_19be6366583e439d9b95e85e7f440b7d"
+rule "Score description_row_10_2d1468b537804a73991243381b238063"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question2Mind : DroolsSubmittedQuestion( getText() == 'Mind', isVariableDefined('Value'), getVariableValue('Value') == 5.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('Description', 'Fully energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Description, 'Fully energized')");
+	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('ScoreText', 'Fully energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Fully energized')");
 end
 
-rule "Score description_row_11_37edb266b510422781eaf1d99b24adf9"
+rule "Score description_row_11_7f71f0aa88b94ab09eb7edb196153d49"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question2Mind : DroolsSubmittedQuestion( getText() == 'Mind', isVariableDefined('Value'), getVariableValue('Value') == 2.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('Description', 'Fading');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Description, 'Fading')");
+	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('ScoreText', 'Fading');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Fading')");
 end
 
-rule "Score description_row_12_aeb2015e7082439a85f094e5136af042"
+rule "Score description_row_12_bbb254e56f2d4b5ea8aedeb5021ac831"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question2Mind : DroolsSubmittedQuestion( getText() == 'Mind', isVariableDefined('Value'), getVariableValue('Value') == 4.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('Description', 'Moderately energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Description, 'Moderately energized')");
+	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('ScoreText', 'Moderately energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Moderately energized')");
 end
 
-rule "Score description_row_13_235220c02d414fd29f321b3eda0461f3"
+rule "Score description_row_13_037c15e9ed5044d59ed1ac99af5083f4"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1156,77 +1331,77 @@ when
 	$formEnergyBalance_Category4Formulas_question3Spirit : DroolsSubmittedQuestion( getText() == 'Spirit', isVariableDefined('Value'), getVariableValue('Value') >= 0.0 && <= 1.0) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 	DroolsSubmittedQuestion( getText() == 'Spirit') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 then
-	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('Description', 'Burned out');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Description, 'Burned out')");
+	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('ScoreText', 'Burned out');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Burned out')");
 end
 
-rule "Score description_row_14_010808f9108f48e29e4e50de5193b9be"
+rule "Score description_row_14_1ebd8794923a42de9d23d0d33d38b458"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question3Spirit : DroolsSubmittedQuestion( getText() == 'Spirit', isVariableDefined('Value'), getVariableValue('Value') == 2.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('Description', 'Fading');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Description, 'Fading')");
+	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('ScoreText', 'Fading');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Fading')");
 end
 
-rule "Score description_row_15_bf84f82d389e476c854ace5d55a4d5ca"
+rule "Score description_row_15_d180d6eb24164c628d4c8e0c7e52acca"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question3Spirit : DroolsSubmittedQuestion( getText() == 'Spirit', isVariableDefined('Value'), getVariableValue('Value') == 3.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('Description', 'Somewhat energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Description, 'Somewhat energized')");
+	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('ScoreText', 'Somewhat energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Somewhat energized')");
 end
 
-rule "Score description_row_16_1bdaecf2dc06441f8e9c58855bc4803a"
+rule "Score description_row_16_6ff56d818054434fa1dae40bc286aac0"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question0Body : DroolsSubmittedQuestion( getText() == 'Body', isVariableDefined('Value'), getVariableValue('Value') == 4.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('Description', 'Moderately energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Description, 'Moderately energized')");
+	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('ScoreText', 'Moderately energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Moderately energized')");
 end
 
-rule "Score description_row_17_93dea2b87d38445c85f9cc7a9f819ea6"
+rule "Score description_row_17_81965b98a13740fbbee01a092e186106"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question1Emotions : DroolsSubmittedQuestion( getText() == 'Emotions', isVariableDefined('Value'), getVariableValue('Value') == 3.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('Description', 'Somewhat energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Description, 'Somewhat energized')");
+	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('ScoreText', 'Somewhat energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Somewhat energized')");
 end
 
-rule "Score description_row_18_14af47d981ad4c5f9b67314c3086532c"
+rule "Score description_row_18_18b39f1ae34f420888d2f70db8af2ee6"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question2Mind : DroolsSubmittedQuestion( getText() == 'Mind', isVariableDefined('Value'), getVariableValue('Value') == 3.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('Description', 'Somewhat energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Description, 'Somewhat energized')");
+	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('ScoreText', 'Somewhat energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Somewhat energized')");
 end
 
-rule "Score description_row_19_0d5fb932abec41b9b7e38f93638da18d"
+rule "Score description_row_19_b38e269931a14573b8e9a7dd64d98394"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
 	$formEnergyBalance_Category4Formulas_question3Spirit : DroolsSubmittedQuestion( getText() == 'Spirit', isVariableDefined('Value'), getVariableValue('Value') == 4.0 ) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('Description', 'Moderately energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Description, 'Moderately energized')");
+	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('ScoreText', 'Moderately energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Moderately energized')");
 end
 
-rule "Score description_row_20_e0e34f089b4f4912b01fe609e9425915"
+rule "Score description_row_20_ac525e76673d4493ab9ba5897db2fd2c"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1234,11 +1409,11 @@ when
 	$formEnergyBalance_Category4Formulas_question0Body : DroolsSubmittedQuestion( getText() == 'Body', isVariableDefined('Value'), getVariableValue('Value') >= 0.0 && <= 1.0) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 	DroolsSubmittedQuestion( getText() == 'Body') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 then
-	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('Description', 'Burned out');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Description, 'Burned out')");
+	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('ScoreText', 'Burned out');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Burned out')");
 end
 
-rule "Score description_row_21_40dd02ca756d4be6b3a57afb3dcde1ee"
+rule "Score description_row_21_271b88ce8ec84839a1d54748c6629ac0"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1246,11 +1421,11 @@ when
 	$formEnergyBalance_Category4Formulas_question4EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance', isVariableDefined('Value'), getVariableValue('Value') >= 9.0 && <= 12.0) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 	DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 then
-	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('Description', 'Somewhat energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Description, 'Somewhat energized')");
+	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('ScoreText', 'Somewhat energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Somewhat energized')");
 end
 
-rule "Score description_row_22_7291badc422a4181be51287216e2ffd5"
+rule "Score description_row_22_642c6fb312fe4c37944b5142c57ace45"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1258,11 +1433,11 @@ when
 	$formEnergyBalance_Category4Formulas_question4EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance', isVariableDefined('Value'), getVariableValue('Value') >= 5.0 && <= 8.0) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 	DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 then
-	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('Description', 'Fading');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Description, 'Fading')");
+	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('ScoreText', 'Fading');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Fading')");
 end
 
-rule "Score description_row_23_57e4ae39fd9744e4887d71dba9830c37"
+rule "Score description_row_23_502ed7c1e5194a3db7f5fcedc4f7b318"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1270,11 +1445,11 @@ when
 	$formEnergyBalance_Category4Formulas_question4EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance', isVariableDefined('Value'), getVariableValue('Value') >= 13.0 && <= 16.0) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 	DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 then
-	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('Description', 'Moderately energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Description, 'Moderately energized')");
+	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('ScoreText', 'Moderately energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Moderately energized')");
 end
 
-rule "Score description_row_24_59fa59697fbb429cb7b9e0b376eb5b2f"
+rule "Score description_row_24_5b57752fddc84798a9957e6ac7ab13fe"
 when
 	$droolsForm: DroolsForm()
 	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1282,182 +1457,7 @@ when
 	$formEnergyBalance_Category4Formulas_question4EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance', isVariableDefined('Value'), getVariableValue('Value') >= 17.0 && <= 20.0) from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 	DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
 then
-	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('Description', 'Fully energized');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Description, 'Fully energized')");
-end
-
-rule "FormulasProperties_row_0_746147e2091b459894851301ab7ef2ad"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question0Body : DroolsSubmittedQuestion( getText() == 'Body') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-body-description');
-	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('GeneralText', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, GeneralText, callResult)");
-end
-
-rule "FormulasProperties_row_1_cad305a1f1144fd3843af92aac065be1"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question1Emotions : DroolsSubmittedQuestion( getText() == 'Emotions') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-emotions-description');
-	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('GeneralText', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, GeneralText, callResult)");
-end
-
-rule "FormulasProperties_row_2_3bd723801a4b4b9597bcdd2d9c3556fb"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question2Mind : DroolsSubmittedQuestion( getText() == 'Mind') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-mind-description');
-	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('GeneralText', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, GeneralText, callResult)");
-end
-
-rule "FormulasProperties_row_3_5919ca036f724e029f3bad2dbff672f0"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question3Spirit : DroolsSubmittedQuestion( getText() == 'Spirit') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-spirit-description');
-	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('GeneralText', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, GeneralText, callResult)");
-end
-
-rule "FormulasProperties_row_4_adf55c1e02a0461da17185eb96432543"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question0Body : DroolsSubmittedQuestion( getText() == 'Body') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-body-goal-description');
-	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('GoalDescription', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, GoalDescription, callResult)");
-end
-
-rule "FormulasProperties_row_5_7f24d90649634b9f86384c045c3c593c"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question1Emotions : DroolsSubmittedQuestion( getText() == 'Emotions') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-emotions-goal-description');
-	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('GoalDescription', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, GoalDescription, callResult)");
-end
-
-rule "FormulasProperties_row_6_aa2db411ec014c2dbbe8bc41b7da5524"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question2Mind : DroolsSubmittedQuestion( getText() == 'Mind') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-mind-goal-description');
-	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('GoalDescription', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, GoalDescription, callResult)");
-end
-
-rule "FormulasProperties_row_7_8e551386cc4d4b8e800e0ee9de2a0032"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question3Spirit : DroolsSubmittedQuestion( getText() == 'Spirit') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-spirit-goal-description');
-	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('GoalDescription', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, GoalDescription, callResult)");
-end
-
-rule "FormulasProperties_row_8_246fd85df2374f84807e2c1043bc4461"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question4EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-balance-description');
-	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('GeneralText', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, GeneralText, callResult)");
-end
-
-rule "FormulasProperties_row_9_db07ab55a85143f9a367a66bc4c5500a"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question4EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-balance-goal-description');
-	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('GoalDescription', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, GoalDescription, callResult)");
-end
-
-rule "FormulasProperties_row_10_f4f8e9638a67430abedc37f7d21486b8"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question0Body : DroolsSubmittedQuestion( getText() == 'Body') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	$formEnergyBalance_Category4Formulas_question0Body.setVariableValue('Translation', 'Body');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Translation, 'Body')");
-end
-
-rule "FormulasProperties_row_11_4cb86acdd9484de39df240765e6a0e29"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question1Emotions : DroolsSubmittedQuestion( getText() == 'Emotions') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	$formEnergyBalance_Category4Formulas_question1Emotions.setVariableValue('Translation', 'Emotions');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Translation, 'Emotions')");
-end
-
-rule "FormulasProperties_row_12_45f0478c856348f69270106856cc652f"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question2Mind : DroolsSubmittedQuestion( getText() == 'Mind') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	$formEnergyBalance_Category4Formulas_question2Mind.setVariableValue('Translation', 'Mind');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Translation, 'Mind')");
-end
-
-rule "FormulasProperties_row_13_ad4ec45a81d54aa4b6f36dfa890d6f4a"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question3Spirit : DroolsSubmittedQuestion( getText() == 'Spirit') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	$formEnergyBalance_Category4Formulas_question3Spirit.setVariableValue('Translation', 'Spirit');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Translation, 'Spirit')");
-end
-
-rule "FormulasProperties_row_14_be64ff55157140e29dd87774d2cf9917"
-when
-	$droolsForm: DroolsForm()
-	$formEnergyBalance : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formEnergyBalance_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEnergyBalance.getChildren(ISubmittedCategory.class) 
-	$formEnergyBalance_Category4Formulas_question4EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formEnergyBalance_Category4Formulas.getChildren(ISubmittedQuestion.class)
-then
-	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('Translation', 'Energy Balance');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Translation, 'Energy Balance')");
+	$formEnergyBalance_Category4Formulas_question4EnergyBalance.setVariableValue('ScoreText', 'Fully energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Fully energized')");
 end
 
