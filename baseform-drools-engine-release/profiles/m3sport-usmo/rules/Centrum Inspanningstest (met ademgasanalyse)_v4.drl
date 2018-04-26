@@ -1,0 +1,412 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.engine.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "MaximumVO2Translation_row_0_0385c253f27643d897c8b0682f6e9405"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2 : DroolsSubmittedQuestion(getText() == 'VO2', getAnswer('NUMBER') > 34.0 ) from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2.setVariableValue('Translation', 'Uitstekend');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Translation, 'Uitstekend')");
+end
+
+rule "MaximumVO2Translation_row_1_390c580ee77245d8b2ba524018c82364"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2 : DroolsSubmittedQuestion(getText() == 'VO2', getAnswer('NUMBER') >= 30.0 && <= 34.0) from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2.setVariableValue('Translation', 'Goed');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Translation, 'Goed')");
+end
+
+rule "MaximumVO2Translation_row_2_9d04a1f86c7449fc939383f38869405c"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2 : DroolsSubmittedQuestion(getText() == 'VO2', getAnswer('NUMBER') >= 27.0 && <= 30.0) from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2.setVariableValue('Translation', 'Gemiddeld');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Translation, 'Gemiddeld')");
+end
+
+rule "MaximumVO2Translation_row_3_546184dff7f247d19bbc5b53ad077344"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2 : DroolsSubmittedQuestion(getText() == 'VO2', getAnswer('NUMBER') >= 23.0 && <= 27.0) from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2.setVariableValue('Translation', 'Matig');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Translation, 'Matig')");
+end
+
+rule "MaximumVO2Translation_row_4_97c4234932a0402b88745938e254bc24"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2 : DroolsSubmittedQuestion(getText() == 'VO2', getAnswer('NUMBER') < 23.0 ) from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2.setVariableValue('Translation', 'Zwak');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Translation, 'Zwak')");
+end
+
+rule "MaximumVO2Value_row_0_004d30cb869243ab81518ba9ec9686fe"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2 : DroolsSubmittedQuestion( getText() == 'VO2') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2.setVariableValue('Value', (Double)$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Value, (Double)$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2.getAnswer('NUMBER'))");
+end
+
+rule "MaximumVO2Color_row_0_718868fa6a7546cbb7c6b420913d0682"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2 : DroolsSubmittedQuestion(getText() == 'VO2', getAnswer('NUMBER') > 34.0 ) from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2.setVariableValue('Color', '#1d841d');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Color, '#1d841d')");
+end
+
+rule "MaximumVO2Color_row_1_768efff46f454c7483ddef595e1beb49"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2 : DroolsSubmittedQuestion(getText() == 'VO2', getAnswer('NUMBER') >= 30.0 && <= 34.0) from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2.setVariableValue('Color', '#46b346');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Color, '#46b346')");
+end
+
+rule "MaximumVO2Color_row_2_439e503a4a53479da1c65a236fc1abff"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2 : DroolsSubmittedQuestion(getText() == 'VO2', getAnswer('NUMBER') >= 27.0 && <= 30.0) from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2.setVariableValue('Color', '#f1b900');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Color, '#f1b900')");
+end
+
+rule "MaximumVO2Color_row_3_93a2ba5fc87f4244a4258c22513f4d0d"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2 : DroolsSubmittedQuestion(getText() == 'VO2', getAnswer('NUMBER') >= 23.0 && <= 27.0) from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2.setVariableValue('Color', '#ff7b23');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Color, '#ff7b23')");
+end
+
+rule "MaximumVO2Color_row_4_4532beed554648f2ac2a5ce06be98384"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum_question2VO2 : DroolsSubmittedQuestion(getText() == 'VO2', getAnswer('NUMBER') < 23.0 ) from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_group4Maximum.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2.setVariableValue('Color', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Color, '#ff2a2a')");
+end
+
+rule "MaximumVO2Goals_row_0_0c2e7056a4c74116b4847acf5295651c"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question0MaximumVO2.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Goal, 'Number')");
+end
+
+rule "MetValue_row_0_f8d85d5433694a3bb7e545e23a8296dd"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_question0Type : DroolsSubmittedQuestion(getText() == 'Type', getAnswer('MULTI_TEXT')  contains  'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_question0mets : DroolsSubmittedQuestion( getText() == 'mets') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('Value', (Double)$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_question0mets.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, Value, (Double)$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group1Bike_question0mets.getAnswer('NUMBER'))");
+end
+
+rule "MetValue_row_1_babcd5d0c56a4162a7abe1cc3ddaba56"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_question0Type : DroolsSubmittedQuestion(getText() == 'Type', getAnswer('MULTI_TEXT')  contains  'Treadmill') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde') from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group2Treadmill : DroolsSubmittedGroup( getText() == 'Treadmill') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group2Treadmill_question0mets : DroolsSubmittedQuestion( getText() == 'mets') from $formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group2Treadmill.getChildren(ISubmittedQuestion.class)
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('Value', (Double)$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group2Treadmill_question0mets.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, Value, (Double)$formCentrumInspanningstestmetademgasanalyse_Category0EnduranceTest_group2Treadmill_question0mets.getAnswer('NUMBER'))");
+end
+
+rule "MetTableColors_row_0_ed97464cdd324f25aa6ad2683f6252ee"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 1.0 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet1', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet1, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_1_499eab74e95440a9be581ee6b20563bc"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 1.3 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet1dot3', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet1dot3, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_2_efc5bb408a3548f58cb372f46e00bff9"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 1.8 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet1dot8', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet1dot8, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_3_c73d0a14d67a46788e034dbbcab858a7"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 12.8 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet12dot8', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet12dot8, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_4_90416b2ec4934f1892d0424abf365f5f"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 3.0 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet3', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet3, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_5_c1af7ae1bc9d4923977d9e54a740383b"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 2.3 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet2dot3', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet2dot3, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_6_d2a16ee74aae402a8f8fc882c1e8c0c9"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 3.5 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet3dot5', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet3dot5, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_7_0f716029b6ed4234a501f99a9fcb43c7"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 4.8 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet4dot8', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet4dot8, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_8_d415aad22d594a1a80eac05151223fc0"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 3.2 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet3dot2', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet3dot2, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_9_3c404f7561eb40429fcf945c0862e241"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 10.0 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet10', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet10, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_10_647e4b05878c4d9c9d343aa598ddb781"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 7.8 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet7dot8', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet7dot8, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_11_ecc5c5d1b28d4315b0529e5283203f28"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 7.5 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet7dot5', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet7dot5, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_12_bdc44039db0e41f9b870159270b85b54"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 7.0 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet7', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet7, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_13_3fb333f55ed843b4ab770f74de794e4f"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 6.0 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet6', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet6, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_14_3cb7be6a238243da89c360c22a583864"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 7.3 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet7dot3', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet7dot3, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_15_85addbb2ab214d8298f7b0b4566934c3"
+when
+	$droolsForm: DroolsForm()
+	$formCentrumInspanningstestmetademgasanalyse : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formCentrumInspanningstestmetademgasanalyse.getChildren(ISubmittedCategory.class) 
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde : DroolsSubmittedQuestion( getText() == 'MetWaarde', isVariableDefined('Value'), getVariableValue('Value') < 5.8 ) from $formCentrumInspanningstestmetademgasanalyse_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formCentrumInspanningstestmetademgasanalyse_Category2Formulas_question1MetWaarde.setVariableValue('ColorMet5dot8', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MetWaarde, ColorMet5dot8, '#ff2a2a')");
+end
+
