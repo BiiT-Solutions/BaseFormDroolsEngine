@@ -1,0 +1,43 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.engine.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "BMRValue_row_0_406f025aa34a4310a45d77f431c7bc5d"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMR : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMR_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMR.getChildren(ISubmittedCategory.class) 
+	$formLECBMR_Category1Formulas_question0BMR : DroolsSubmittedQuestion( getText() == 'BMR') from $formLECBMR_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECBMR_Category0BMR : DroolsSubmittedCategory( getText() == 'BMR') from $formLECBMR.getChildren(ISubmittedCategory.class) 
+	$formLECBMR_Category0BMR_question0BMR : DroolsSubmittedQuestion( getText() == 'BMR') from $formLECBMR_Category0BMR.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMR_Category1Formulas_question0BMR.setVariableValue('value', (Double)$formLECBMR_Category0BMR_question0BMR.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMR, value, (Double)$formLECBMR_Category0BMR_question0BMR.getAnswer('NUMBER'))");
+end
+
