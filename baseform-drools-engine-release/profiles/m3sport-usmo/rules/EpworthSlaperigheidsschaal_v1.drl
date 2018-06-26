@@ -28,7 +28,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "EssImage_0bad1b75621f4aa99e61ce21b902664b"
+rule "EssImage_4165091d9954430db0f48f7c8d8d7848"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -39,7 +39,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Image, 'sleep.svg')");
 end
 
-rule "EssTranslation_b9134ce4a3284290b97298bb2927bd73"
+rule "EssTranslation_ebe27d90adab416f96a6707fa5b79225"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -50,31 +50,31 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Translation, 'EpworthSlaperigheidsschaal')");
 end
 
-rule "EssGoalDescription_0c44c5e137b64e789bc36ce7d899653b"
+rule "Ess Goal Text_f1d01e594f364ddd879f1a53a9046fca"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEpworthSlaperigheidsschaal_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
 	$formEpworthSlaperigheidsschaal_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formEpworthSlaperigheidsschaal_Category1Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'ess-goal-description');
-	$formEpworthSlaperigheidsschaal_Category1Formulas_question0ESS.setVariableValue('GoalDescription', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, GoalDescription, callResult)");
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'ess-goal-text');
+	$formEpworthSlaperigheidsschaal_Category1Formulas_question0ESS.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, GoalText, callResult)");
 end
 
-rule "EssDescription_6d3bf7ed0cef4f588d758cf27198e2e3"
+rule "Ess Score Text_1df032d81b6b4a669e49d935ff458c28"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEpworthSlaperigheidsschaal_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
 	$formEpworthSlaperigheidsschaal_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formEpworthSlaperigheidsschaal_Category1Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'ess-description');
-	$formEpworthSlaperigheidsschaal_Category1Formulas_question0ESS.setVariableValue('Description', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Description, callResult)");
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'ess-score-text');
+	$formEpworthSlaperigheidsschaal_Category1Formulas_question0ESS.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, ScoreText, callResult)");
 end
 
-rule "Bounds_row_0_dc36146c4a7a45afbb04f4fccafe2eff"
+rule "Bounds_row_0_01b41a9455834461a6de020bdf4a3bb4"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -85,7 +85,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundName1, 'Mild')");
 end
 
-rule "Bounds_row_1_325784c98f214817a51520278c67d23d"
+rule "Bounds_row_1_1c3e828c2d2c419bb70c7f2e17cd5c98"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -96,7 +96,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundName2, 'Moderate')");
 end
 
-rule "Bounds_row_2_1b5a3926b5c340d98a2dd93f509b7675"
+rule "Bounds_row_2_16a56344db724a3f9f0251de840db00f"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -107,7 +107,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundName3, 'Severe')");
 end
 
-rule "Bounds_row_3_aec03ded4fae4be1928a7ea8a5ef3ba9"
+rule "Bounds_row_3_621ab7c23df247cd9c4cfb178c08e561"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -118,7 +118,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundValue1, 11.0)");
 end
 
-rule "Bounds_row_4_2eca157d07f24834a73adc8dbe066c06"
+rule "Bounds_row_4_2e4394d6271844ad8aaeccd5bbd6bb11"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -129,7 +129,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundValue2, 15.0)");
 end
 
-rule "Bounds_row_5_fb10436efa854a0fbea56d6fbefdab53"
+rule "Bounds_row_5_5b3dbd9668e84b67860ec4e6580c5ddd"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -140,7 +140,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundValue3, 18.0)");
 end
 
-rule "Basic scoring model_row_0_b3c17e0c7bdc4013a2d818f03d796130"
+rule "Basic scoring model_row_0_49799572712e47ca9cc539f11681420f"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -151,7 +151,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensZittenEnLezen, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_1_e132841b083144cc939c62bbf274fb61"
+rule "Basic scoring model_row_1_138c5deac48049e6a3cade87d4e733bd"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -162,7 +162,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensZittenEnLezen, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_2_1919572ea5454eeabf9f945c55126fdb"
+rule "Basic scoring model_row_2_ecbb45953bae48ea9f0511795799ae02"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -173,7 +173,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensTelevisieKijken, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_3_2d53e35959504f66b1905f999d2290b7"
+rule "Basic scoring model_row_3_9457607c21084aef9198973f1968242b"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -184,7 +184,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensTelevisieKijken, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_4_5dabc5015fab4143b70da88c85bee21b"
+rule "Basic scoring model_row_4_9f6b6e5a7763445fa3ff841f73217976"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -195,7 +195,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensZittenEnLezen, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_5_596e8caf3d6644e497eea2fcca8aa2c7"
+rule "Basic scoring model_row_5_fb38e452322f4e648335b49f74ccf93d"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -206,7 +206,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensTelevisieKijken, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_6_9502493c44234076bf5db067d1b7d826"
+rule "Basic scoring model_row_6_df37022f9550424da9ea21a73677a795"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -217,7 +217,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensZittenEnLezen, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_7_7e452d299e9b4da6976e7434a87f70f0"
+rule "Basic scoring model_row_7_59fdd67f74d94d3f989ebac2acb525e3"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -228,7 +228,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensTelevisieKijken, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_8_e7df031f592641b1b55c7fd50af0aed0"
+rule "Basic scoring model_row_8_4e5461a760894b118ccaa9b880149ac1"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -239,7 +239,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Theater, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_9_15ab5ab4d7324d2095ad5062cda80ef6"
+rule "Basic scoring model_row_9_e9640824741645918bf94f283733f267"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -250,7 +250,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Theater, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_10_73d67d8a88714703a0cdc27d309c1d2e"
+rule "Basic scoring model_row_10_bd2ea4bb9ad54290862e58e4cb126822"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -261,7 +261,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Theater, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_11_7aef3ee079d047fa98d02edc3cd5b2b0"
+rule "Basic scoring model_row_11_0693183dbe0943b8bea0e757df0f57a9"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -272,7 +272,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Theater, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_12_20ade3e70ed4438191248d9d3d1c795f"
+rule "Basic scoring model_row_12_393ee9cbc03e439c9dcb4d062b869b26"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -283,7 +283,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PassagierInAuto, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_13_325937e5370c410d948aee43e99c1234"
+rule "Basic scoring model_row_13_f39d5007320941f9b496b5e1c930bedf"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -294,7 +294,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PassagierInAuto, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_14_64f679a06b3a45c298bf78b2238cdf6f"
+rule "Basic scoring model_row_14_331ce8f580244e3c8c338e85dff81771"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -305,7 +305,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PassagierInAuto, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_15_8daf3982be9d46a9a819726cfbd02ee6"
+rule "Basic scoring model_row_15_54499185eedc462182598a1966932c40"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -316,7 +316,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PassagierInAuto, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_16_700049ba508a407ca0a9a7a4d3409760"
+rule "Basic scoring model_row_16_920c0a0538cc47b7be5c807cb0a5af05"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -327,7 +327,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (RustNamiddag, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_17_401e73b9d7b54f2c96287559c03d9c76"
+rule "Basic scoring model_row_17_03eb3d62db9f4473ba40056e90168e8d"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -338,7 +338,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (RustNamiddag, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_18_47040dbd68504bdb8a5e30b439148253"
+rule "Basic scoring model_row_18_57d49146417e43aa915b3dca0972253c"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -349,7 +349,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (RustNamiddag, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_19_6e06f1663d5546b7b2b355e6f8d0a258"
+rule "Basic scoring model_row_19_b25a4c6bfec24c1cba4fc479c28f5593"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -360,7 +360,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (RustNamiddag, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_20_08e315187df04eaabc4127f6d7e191b5"
+rule "Basic scoring model_row_20_29e4cc7f638b4165ae603613f9fa2a08"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -371,7 +371,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZittenPraten, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_21_853e5fd712ba4b888b45dc468f90b7fd"
+rule "Basic scoring model_row_21_c798207db2a649c89771ab5c7198af5e"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -382,7 +382,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZittenPraten, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_22_8aed3793af7b4c34bd9ecfcae0600abd"
+rule "Basic scoring model_row_22_e1323721b4d840daaa84529313bff66f"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -393,7 +393,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZittenPraten, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_23_f63a0310ddba48ff930088c60aa35aaf"
+rule "Basic scoring model_row_23_5c365877c42a4529b72e226c487285c8"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -404,7 +404,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZittenPraten, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_24_932585d645ad445fa94fddf8dea0e5f5"
+rule "Basic scoring model_row_24_74a53f0ee81143e0b7f98e41e97613ae"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -415,7 +415,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NaDeLunch, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_25_7ed58acd3ec3444cb442fc6f42945dc0"
+rule "Basic scoring model_row_25_1b66839c33d442eb8e86d293a088a3ef"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -426,7 +426,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NaDeLunch, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_26_bbc5120972894cb9b73e70fe0afd5355"
+rule "Basic scoring model_row_26_947fb3b3110c4f47ae033f43679fe23f"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -437,7 +437,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NaDeLunch, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_27_02a5c8dc49c24b7f975f91a3de237301"
+rule "Basic scoring model_row_27_351292e67b3f4df987b2f3d29dafc9f1"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -448,7 +448,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NaDeLunch, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_28_0b04e87d0b074f4fad296f554e6b540a"
+rule "Basic scoring model_row_28_7eb54868a26743a5a671e3a90d861a79"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -459,7 +459,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (AutoStilstaand, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_29_6254818e0f244af8b29f60013736053a"
+rule "Basic scoring model_row_29_11e48477c45e4b2e889394ce33bfec3f"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -470,7 +470,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (AutoStilstaand, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_30_d893c35ac1df4b948a91b2c97244124a"
+rule "Basic scoring model_row_30_53cbf260fb1a4657bfaa66779bfb76e3"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -481,7 +481,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (AutoStilstaand, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_31_59756f86b6724dd4b39eb7cbd7747643"
+rule "Basic scoring model_row_31_b3c3e74ab14e470998234be9160c98c7"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -492,7 +492,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (AutoStilstaand, Score, 3.0)");
 end
 
-rule "calculateScore_8fde0c0df86b488a80d078a0ef5d9e2c"
+rule "calculateScore_8aea38202f5749e78c96ec7bad57a4b0"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -512,7 +512,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Value, ((((((((Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question0TijdensZittenEnLezen.getVariableValue('Score') + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question1TijdensTelevisieKijken.getVariableValue('Score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question2Theater.getVariableValue('Score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question3PassagierInAuto.getVariableValue('Score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question4RustNamiddag.getVariableValue('Score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question5ZittenPraten.getVariableValue('Score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question6NaDeLunch.getVariableValue('Score')) + (Double)$formEpworthSlaperigheidsschaal_Category0Situatie_question7AutoStilstaand.getVariableValue('Score')))");
 end
 
-rule "AvailableExercises_8fe0ff74189349d6b361e20f209530a8"
+rule "AvailableExercises_697fdb2aded648b1b7181d6d5d74ae70"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -521,7 +521,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Exercises, 'Short Naps, Sleep in Time, Sleep Out Time, No Exercise before Sleep, No Stay Awake in Bed, Not Taking Substances, No Keep Awake, No Stress Anger, Proper Use of Bed, Sleep in Comfortable Bed, Sleep in Comfortable Bedroom, No Work before Sleep, No Overthink in Bed')");
 end
 
-rule "Recomendation_77e00e459757461a8f06c2f5359e54fa"
+rule "Recomendation_0e7860e688e84a90892bb1c6dd25e1ea"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -533,7 +533,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Result, callResult)");
 end
 
-rule "Proposed Exercises_row_0_3e005fe598274fad8fd3f71a21289b6d"
+rule "Proposed Exercises_row_0_1ddfe946cbcc4d9089d5dbbed74647b4"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -559,7 +559,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formEpworthSlaperigheidsschaal.getVariableValue('ProposedExercises')+")");
 end
 
-rule "FormulaColors_row_0_897073b024ec49d1a4abea53c7eeaf62"
+rule "FormulaColors_row_0_3345507afa704c09a02ad564dcce4f2b"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -570,7 +570,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Color, '#00aa00')");
 end
 
-rule "FormulaColors_row_1_d82921f465b14d2799b1cd6362fbc1ff"
+rule "FormulaColors_row_1_968f1c53214f4a549aed499ceb52f2c7"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -581,34 +581,34 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Color, '#ff0000')");
 end
 
-rule "FormulaColors_row_2_d6c22744dd5e473e933c56e7a6295f53_0"
+rule "FormulaColors_row_2_c734833f577e4cdabeb8e1c4fb31e2da_0"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEpworthSlaperigheidsschaal_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
 	$formEpworthSlaperigheidsschaal_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS', isVariableDefined('Value'), getVariableValue('Value') >= 15.0 ) from $formEpworthSlaperigheidsschaal_Category1Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_2_d6c22744dd5e473e933c56e7a6295f53_0 fired");
-	insert ( new FiredRule("FormulaColors_row_2_d6c22744dd5e473e933c56e7a6295f53_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_2_c734833f577e4cdabeb8e1c4fb31e2da_0 fired");
+	insert ( new FiredRule("FormulaColors_row_2_c734833f577e4cdabeb8e1c4fb31e2da_0"));
 end
 
-rule "FormulaColors_row_2_d6c22744dd5e473e933c56e7a6295f53_1"
+rule "FormulaColors_row_2_c734833f577e4cdabeb8e1c4fb31e2da_1"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEpworthSlaperigheidsschaal_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
 	$formEpworthSlaperigheidsschaal_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS', isVariableDefined('Value'), getVariableValue('Value') < 18.0 ) from $formEpworthSlaperigheidsschaal_Category1Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_2_d6c22744dd5e473e933c56e7a6295f53_1 fired");
-	insert ( new FiredRule("FormulaColors_row_2_d6c22744dd5e473e933c56e7a6295f53_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_2_c734833f577e4cdabeb8e1c4fb31e2da_1 fired");
+	insert ( new FiredRule("FormulaColors_row_2_c734833f577e4cdabeb8e1c4fb31e2da_1"));
 end
 
-rule "FormulaColors_row_2_d6c22744dd5e473e933c56e7a6295f53_2"
+rule "FormulaColors_row_2_c734833f577e4cdabeb8e1c4fb31e2da_2"
 when
-	not( FiredRule( getRuleName() == 'FormulaColors_row_2_d6c22744dd5e473e933c56e7a6295f53_2') ) and
+	not( FiredRule( getRuleName() == 'FormulaColors_row_2_c734833f577e4cdabeb8e1c4fb31e2da_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'FormulaColors_row_2_d6c22744dd5e473e933c56e7a6295f53_0')
- and FiredRule( getRuleName() == 'FormulaColors_row_2_d6c22744dd5e473e933c56e7a6295f53_1')
+( FiredRule( getRuleName() == 'FormulaColors_row_2_c734833f577e4cdabeb8e1c4fb31e2da_0')
+ and FiredRule( getRuleName() == 'FormulaColors_row_2_c734833f577e4cdabeb8e1c4fb31e2da_1')
  ) and 
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$formEpworthSlaperigheidsschaal_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class)  and
@@ -616,38 +616,38 @@ when
 then
 	$formEpworthSlaperigheidsschaal_Category1Formulas_question0ESS.setVariableValue('Color', '#ff7b3b');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Color, '#ff7b3b')");
-	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_2_d6c22744dd5e473e933c56e7a6295f53_2 fired");
-	insert ( new FiredRule("FormulaColors_row_2_d6c22744dd5e473e933c56e7a6295f53_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_2_c734833f577e4cdabeb8e1c4fb31e2da_2 fired");
+	insert ( new FiredRule("FormulaColors_row_2_c734833f577e4cdabeb8e1c4fb31e2da_2"));
 end
 
-rule "FormulaColors_row_3_c165fba345ee49fe803c93c9b48a1f67_0"
+rule "FormulaColors_row_3_a1acb6dd6a134cbfa99ce488487bf9af_0"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEpworthSlaperigheidsschaal_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
 	$formEpworthSlaperigheidsschaal_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS', isVariableDefined('Value'), getVariableValue('Value') > 10.0 ) from $formEpworthSlaperigheidsschaal_Category1Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_3_c165fba345ee49fe803c93c9b48a1f67_0 fired");
-	insert ( new FiredRule("FormulaColors_row_3_c165fba345ee49fe803c93c9b48a1f67_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_3_a1acb6dd6a134cbfa99ce488487bf9af_0 fired");
+	insert ( new FiredRule("FormulaColors_row_3_a1acb6dd6a134cbfa99ce488487bf9af_0"));
 end
 
-rule "FormulaColors_row_3_c165fba345ee49fe803c93c9b48a1f67_1"
+rule "FormulaColors_row_3_a1acb6dd6a134cbfa99ce488487bf9af_1"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formEpworthSlaperigheidsschaal_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class) 
 	$formEpworthSlaperigheidsschaal_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS', isVariableDefined('Value'), getVariableValue('Value') < 15.0 ) from $formEpworthSlaperigheidsschaal_Category1Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_3_c165fba345ee49fe803c93c9b48a1f67_1 fired");
-	insert ( new FiredRule("FormulaColors_row_3_c165fba345ee49fe803c93c9b48a1f67_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_3_a1acb6dd6a134cbfa99ce488487bf9af_1 fired");
+	insert ( new FiredRule("FormulaColors_row_3_a1acb6dd6a134cbfa99ce488487bf9af_1"));
 end
 
-rule "FormulaColors_row_3_c165fba345ee49fe803c93c9b48a1f67_2"
+rule "FormulaColors_row_3_a1acb6dd6a134cbfa99ce488487bf9af_2"
 when
-	not( FiredRule( getRuleName() == 'FormulaColors_row_3_c165fba345ee49fe803c93c9b48a1f67_2') ) and
+	not( FiredRule( getRuleName() == 'FormulaColors_row_3_a1acb6dd6a134cbfa99ce488487bf9af_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'FormulaColors_row_3_c165fba345ee49fe803c93c9b48a1f67_0')
- and FiredRule( getRuleName() == 'FormulaColors_row_3_c165fba345ee49fe803c93c9b48a1f67_1')
+( FiredRule( getRuleName() == 'FormulaColors_row_3_a1acb6dd6a134cbfa99ce488487bf9af_0')
+ and FiredRule( getRuleName() == 'FormulaColors_row_3_a1acb6dd6a134cbfa99ce488487bf9af_1')
  ) and 
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$formEpworthSlaperigheidsschaal_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formEpworthSlaperigheidsschaal.getChildren(ISubmittedCategory.class)  and
@@ -655,11 +655,11 @@ when
 then
 	$formEpworthSlaperigheidsschaal_Category1Formulas_question0ESS.setVariableValue('Color', '#ffb33b');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Color, '#ffb33b')");
-	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_3_c165fba345ee49fe803c93c9b48a1f67_2 fired");
-	insert ( new FiredRule("FormulaColors_row_3_c165fba345ee49fe803c93c9b48a1f67_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_3_a1acb6dd6a134cbfa99ce488487bf9af_2 fired");
+	insert ( new FiredRule("FormulaColors_row_3_a1acb6dd6a134cbfa99ce488487bf9af_2"));
 end
 
-rule "Goals_row_0_f39847e49bf6451696c514160629c6a2"
+rule "Goals_row_0_b94d8e52f75a4fbe9cbe98aab80548ef"
 when
 	$droolsForm: DroolsForm()
 	$formEpworthSlaperigheidsschaal : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 

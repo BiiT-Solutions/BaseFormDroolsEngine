@@ -1,0 +1,2217 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.engine.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "Goals_row_0_78efc833206843f696c8ede0976b6c1d"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Goal, 'Number')");
+end
+
+rule "Goals_row_1_e1e374d5b74547f6ab324af6f889472a"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question1FatPercentage : DroolsSubmittedQuestion( getText() == 'FatPercentage') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question1FatPercentage.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FatPercentage, Goal, 'Number')");
+end
+
+rule "Goals_row_2_8728811ad96c4bf2a57bac96a932c306"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Goal, 'Number')");
+end
+
+rule "Goals_row_3_3352d30887a34e159cd9cdb7f4cc9928"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question3Diastolic.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Goal, 'Number')");
+end
+
+rule "BmiBounds_row_0_7dabe014e4fb4857a9b99a445096b423"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category0Biometrie_question4Weight.setVariableValue('UpperBoundName1', 'Obese');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundName1, 'Obese')");
+end
+
+rule "BmiBounds_row_1_29a7959c46c14960af55ecf12f608b6e"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category0Biometrie_question4Weight.setVariableValue('UpperBoundValue1', 110.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundValue1, 110.0)");
+end
+
+rule "BmiBounds_row_2_ca624bfa2c794f7083793e3c836bd33d"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category0Biometrie_question4Weight.setVariableValue('LowerBoundValue1', 65.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, LowerBoundValue1, 65.0)");
+end
+
+rule "BmiBounds_row_3_d3596e4c35e04765bc6f09f82857ecc7"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category0Biometrie_question4Weight.setVariableValue('LowerBoundName1', 'Underweight');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, LowerBoundName1, 'Underweight')");
+end
+
+rule "BmiBounds_row_4_536ad3268292490d9ea681183a5fc570"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question3Height : DroolsSubmittedQuestion( getText() == 'Height') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category0Biometrie_question3Height.setVariableValue('LowerBoundValue1', 165.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, LowerBoundValue1, 165.0)");
+end
+
+rule "BmiBounds_row_5_2bd9e41335e44698b0321901ee25390d"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question3Height : DroolsSubmittedQuestion( getText() == 'Height') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category0Biometrie_question3Height.setVariableValue('LowerBoundName1', 'Short');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, LowerBoundName1, 'Short')");
+end
+
+rule "BmiBounds_row_6_8cf717b20a5f48d3a7cbc32b8b1f4ddb"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category0Biometrie_question4Weight.setVariableValue('UpperBoundValue2', 95.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundValue2, 95.0)");
+end
+
+rule "BmiBounds_row_7_874cadeb61044d9b8353e054146050d8"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question3Height : DroolsSubmittedQuestion( getText() == 'Height') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category0Biometrie_question3Height.setVariableValue('UpperBoundName1', 'Tail');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, UpperBoundName1, 'Tail')");
+end
+
+rule "BmiBounds_row_8_7cbbcbc583784691806fb17911a28a25"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category0Biometrie_question4Weight.setVariableValue('UpperBoundName2', 'Overweight');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundName2, 'Overweight')");
+end
+
+rule "BmiBounds_row_9_fdcbdc9695fc4c18a15f8ab3d79dfa16"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question3Height : DroolsSubmittedQuestion( getText() == 'Height') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category0Biometrie_question3Height.setVariableValue('UpperBoundValue1', 190.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, UpperBoundValue1, 190.0)");
+end
+
+rule "BmiBounds_row_10_8207ad43c6eb45c792ab0bc965a3ea5e"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('LowerBoundValue1', 16.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundValue1, 16.0)");
+end
+
+rule "BmiBounds_row_11_fa4af3dc51b84209ae4ed0fe3a5c56c5"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('LowerBoundName1', 'Severe thinness');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundName1, 'Severe thinness')");
+end
+
+rule "BmiBounds_row_12_b9a4fa0ae3784a0fa8e86dd5c999491e"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('LowerBoundValue2', 16.99);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundValue2, 16.99)");
+end
+
+rule "BmiBounds_row_13_e1753f99d3fd4e78982315cb94eda0a9"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('LowerBoundName2', 'Moderate thinness');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundName2, 'Moderate thinness')");
+end
+
+rule "BmiBounds_row_14_82f3b97695ab4a11bad21d2a73e1e337"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('LowerBoundValue3', 18.49);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundValue3, 18.49)");
+end
+
+rule "BmiBounds_row_15_b2febb47b54c4619826cc90b2b82e897"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('LowerBoundName3', 'Mild thinness');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundName3, 'Mild thinness')");
+end
+
+rule "BmiBounds_row_16_428846ee4d1c4f9ba565c520609515cb"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('UpperBoundValue1', 25.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue1, 25.0)");
+end
+
+rule "BmiBounds_row_17_f9e1d1bc374f4075a0751e552e0737a3"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('UpperBoundName1', 'Pre-obese');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName1, 'Pre-obese')");
+end
+
+rule "BmiBounds_row_18_4d55204ff4b743718de69f8f28a9e124"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('UpperBoundValue2', 30.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue2, 30.0)");
+end
+
+rule "BmiBounds_row_19_e7a995677e344382832480eae35dce32"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('UpperBoundName2', 'Obese class I');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName2, 'Obese class I')");
+end
+
+rule "BmiBounds_row_20_5f5cc32e17174dad9ab7166cfb441be9"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('UpperBoundValue3', 35.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue3, 35.0)");
+end
+
+rule "BmiBounds_row_21_819fb4f82d374c0bbd5ffe9782571fed"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('UpperBoundName3', 'Obese class II');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName3, 'Obese class II')");
+end
+
+rule "BmiBounds_row_22_a4ef10f80cee4e0581007fcb8c3993c1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('UpperBoundValue4', 40.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue4, 40.0)");
+end
+
+rule "BmiBounds_row_23_725704893c90433bbdc3e74cfda9ea69"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('UpperBoundName4', 'Obese class III');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName4, 'Obese class III')");
+end
+
+rule "CalculateBMI_52d299da830741088bb58d441d52aa3f"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question4Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category0Biometrie_question3Height : DroolsSubmittedQuestion( getText() == 'Height') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('Value', ((Double)$formBiometrie_Category0Biometrie_question4Weight.getAnswer('NUMBER') / (((Double)$formBiometrie_Category0Biometrie_question3Height.getAnswer('NUMBER') / 100.0) * ((Double)$formBiometrie_Category0Biometrie_question3Height.getAnswer('NUMBER') / 100.0))));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Value, ((Double)$formBiometrie_Category0Biometrie_question4Weight.getAnswer('NUMBER') / (((Double)$formBiometrie_Category0Biometrie_question3Height.getAnswer('NUMBER') / 100.0) * ((Double)$formBiometrie_Category0Biometrie_question3Height.getAnswer('NUMBER') / 100.0))))");
+end
+
+rule "BmiImages_row_0_240a973b583e4a5dac581a1614c1fa05_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('LowerBoundValue3')) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') <= (Double)$formBiometrie_Category1Formulas_question0BMI.getVariableValue('LowerBoundValue3') ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_0_240a973b583e4a5dac581a1614c1fa05_0 fired");
+	insert ( new FiredRule("BmiImages_row_0_240a973b583e4a5dac581a1614c1fa05_0"));
+end
+
+rule "BmiImages_row_0_240a973b583e4a5dac581a1614c1fa05_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('LowerBoundValue2')) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') > (Double)$formBiometrie_Category1Formulas_question0BMI.getVariableValue('LowerBoundValue2') ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_0_240a973b583e4a5dac581a1614c1fa05_1 fired");
+	insert ( new FiredRule("BmiImages_row_0_240a973b583e4a5dac581a1614c1fa05_1"));
+end
+
+rule "BmiImages_row_0_240a973b583e4a5dac581a1614c1fa05_2"
+when
+	not( FiredRule( getRuleName() == 'BmiImages_row_0_240a973b583e4a5dac581a1614c1fa05_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BmiImages_row_0_240a973b583e4a5dac581a1614c1fa05_0')
+ and FiredRule( getRuleName() == 'BmiImages_row_0_240a973b583e4a5dac581a1614c1fa05_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_50.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_50.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_0_240a973b583e4a5dac581a1614c1fa05_2 fired");
+	insert ( new FiredRule("BmiImages_row_0_240a973b583e4a5dac581a1614c1fa05_2"));
+end
+
+rule "BmiImages_row_1_9d0615a8259b4d4396e74f3ef9b364ff"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('LowerBoundValue1')) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') <= (Double)$formBiometrie_Category1Formulas_question0BMI.getVariableValue('LowerBoundValue1') ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_10.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_10.svg')");
+end
+
+rule "BmiImages_row_2_03c63c54d91c459496d229fd8b3120da_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('LowerBoundValue3')) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') > (Double)$formBiometrie_Category1Formulas_question0BMI.getVariableValue('LowerBoundValue3') ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_2_03c63c54d91c459496d229fd8b3120da_0 fired");
+	insert ( new FiredRule("BmiImages_row_2_03c63c54d91c459496d229fd8b3120da_0"));
+end
+
+rule "BmiImages_row_2_03c63c54d91c459496d229fd8b3120da_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('UpperBoundValue1')) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') < (Double)$formBiometrie_Category1Formulas_question0BMI.getVariableValue('UpperBoundValue1') ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_2_03c63c54d91c459496d229fd8b3120da_1 fired");
+	insert ( new FiredRule("BmiImages_row_2_03c63c54d91c459496d229fd8b3120da_1"));
+end
+
+rule "BmiImages_row_2_03c63c54d91c459496d229fd8b3120da_2"
+when
+	not( FiredRule( getRuleName() == 'BmiImages_row_2_03c63c54d91c459496d229fd8b3120da_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BmiImages_row_2_03c63c54d91c459496d229fd8b3120da_0')
+ and FiredRule( getRuleName() == 'BmiImages_row_2_03c63c54d91c459496d229fd8b3120da_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_90.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_90.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_2_03c63c54d91c459496d229fd8b3120da_2 fired");
+	insert ( new FiredRule("BmiImages_row_2_03c63c54d91c459496d229fd8b3120da_2"));
+end
+
+rule "BmiImages_row_3_a11415e9252b4a2ca09bb1b23b2a8451_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('UpperBoundValue1')) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') >= (Double)$formBiometrie_Category1Formulas_question0BMI.getVariableValue('UpperBoundValue1') ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_3_a11415e9252b4a2ca09bb1b23b2a8451_0 fired");
+	insert ( new FiredRule("BmiImages_row_3_a11415e9252b4a2ca09bb1b23b2a8451_0"));
+end
+
+rule "BmiImages_row_3_a11415e9252b4a2ca09bb1b23b2a8451_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('UpperBoundValue2')) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') < (Double)$formBiometrie_Category1Formulas_question0BMI.getVariableValue('UpperBoundValue2') ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_3_a11415e9252b4a2ca09bb1b23b2a8451_1 fired");
+	insert ( new FiredRule("BmiImages_row_3_a11415e9252b4a2ca09bb1b23b2a8451_1"));
+end
+
+rule "BmiImages_row_3_a11415e9252b4a2ca09bb1b23b2a8451_2"
+when
+	not( FiredRule( getRuleName() == 'BmiImages_row_3_a11415e9252b4a2ca09bb1b23b2a8451_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BmiImages_row_3_a11415e9252b4a2ca09bb1b23b2a8451_0')
+ and FiredRule( getRuleName() == 'BmiImages_row_3_a11415e9252b4a2ca09bb1b23b2a8451_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_50.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_50.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_3_a11415e9252b4a2ca09bb1b23b2a8451_2 fired");
+	insert ( new FiredRule("BmiImages_row_3_a11415e9252b4a2ca09bb1b23b2a8451_2"));
+end
+
+rule "BmiImages_row_4_3116bc06bbb441009921d82129d2398e_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('UpperBoundValue2')) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') >= (Double)$formBiometrie_Category1Formulas_question0BMI.getVariableValue('UpperBoundValue2') ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_4_3116bc06bbb441009921d82129d2398e_0 fired");
+	insert ( new FiredRule("BmiImages_row_4_3116bc06bbb441009921d82129d2398e_0"));
+end
+
+rule "BmiImages_row_4_3116bc06bbb441009921d82129d2398e_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('UpperBoundValue3')) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') < (Double)$formBiometrie_Category1Formulas_question0BMI.getVariableValue('UpperBoundValue3') ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_4_3116bc06bbb441009921d82129d2398e_1 fired");
+	insert ( new FiredRule("BmiImages_row_4_3116bc06bbb441009921d82129d2398e_1"));
+end
+
+rule "BmiImages_row_4_3116bc06bbb441009921d82129d2398e_2"
+when
+	not( FiredRule( getRuleName() == 'BmiImages_row_4_3116bc06bbb441009921d82129d2398e_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BmiImages_row_4_3116bc06bbb441009921d82129d2398e_0')
+ and FiredRule( getRuleName() == 'BmiImages_row_4_3116bc06bbb441009921d82129d2398e_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_30.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_30.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_4_3116bc06bbb441009921d82129d2398e_2 fired");
+	insert ( new FiredRule("BmiImages_row_4_3116bc06bbb441009921d82129d2398e_2"));
+end
+
+rule "BmiImages_row_5_2955f6326e5e45d4ac4a32eadc8df401"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('UpperBoundValue3')) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') >= (Double)$formBiometrie_Category1Formulas_question0BMI.getVariableValue('UpperBoundValue3') ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_10.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_10.svg')");
+end
+
+rule "BmiImages_row_6_5287bd6df49647a0abc5dc1ada967053_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('LowerBoundValue2')) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') <= (Double)$formBiometrie_Category1Formulas_question0BMI.getVariableValue('LowerBoundValue2') ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_6_5287bd6df49647a0abc5dc1ada967053_0 fired");
+	insert ( new FiredRule("BmiImages_row_6_5287bd6df49647a0abc5dc1ada967053_0"));
+end
+
+rule "BmiImages_row_6_5287bd6df49647a0abc5dc1ada967053_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('LowerBoundValue1')) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') > (Double)$formBiometrie_Category1Formulas_question0BMI.getVariableValue('LowerBoundValue1') ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_6_5287bd6df49647a0abc5dc1ada967053_1 fired");
+	insert ( new FiredRule("BmiImages_row_6_5287bd6df49647a0abc5dc1ada967053_1"));
+end
+
+rule "BmiImages_row_6_5287bd6df49647a0abc5dc1ada967053_2"
+when
+	not( FiredRule( getRuleName() == 'BmiImages_row_6_5287bd6df49647a0abc5dc1ada967053_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BmiImages_row_6_5287bd6df49647a0abc5dc1ada967053_0')
+ and FiredRule( getRuleName() == 'BmiImages_row_6_5287bd6df49647a0abc5dc1ada967053_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_30.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_30.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_6_5287bd6df49647a0abc5dc1ada967053_2 fired");
+	insert ( new FiredRule("BmiImages_row_6_5287bd6df49647a0abc5dc1ada967053_2"));
+end
+
+rule "Bmi Goal Text_a2a4c17bbd7048d385500832ecc94f99"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bmi-goal-text');
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, GoalText, callResult)");
+end
+
+rule "Bmi Score Text_41059f147c204f9a9c8c2f7ceb85d81b"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bmi-score-text');
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, ScoreText, callResult)");
+end
+
+rule "BiometryTranslation_83d465705aaf482cb8c4bb50503a9d14"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question1FatPercentage : DroolsSubmittedQuestion( getText() == 'FatPercentage') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question1FatPercentage.setVariableValue('Translation', 'Fat percentage');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FatPercentage, Translation, 'Fat percentage')");
+end
+
+rule "BiometryImage_5a4180934d0f48b08fc020acd5371726"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question1FatPercentage : DroolsSubmittedQuestion( getText() == 'FatPercentage') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question1FatPercentage.setVariableValue('Image', 'folds_2.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FatPercentage, Image, 'folds_2.svg')");
+end
+
+rule "BiometryUnit_e0e0ec6985814e1882fe23fab8f2e64e"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question1FatPercentage : DroolsSubmittedQuestion( getText() == 'FatPercentage') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question1FatPercentage.setVariableValue('Unit', '%');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FatPercentage, Unit, '%')");
+end
+
+rule "BiometryGoalDescription_cd9f862dc7944264bf3dc38bf9a93fd5"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question1FatPercentage : DroolsSubmittedQuestion( getText() == 'FatPercentage') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'fat-goal-description');
+	$formBiometrie_Category1Formulas_question1FatPercentage.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FatPercentage, GoalText, callResult)");
+end
+
+rule "BmiTranslation_e82fdc46cabe4100bf614870a390411e"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question0BMI.setVariableValue('Translation', 'Body Mass Index');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Translation, 'Body Mass Index')");
+end
+
+rule "BiometryDescription_23a48677e40a4172a45fcc20f81f59fe"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question1FatPercentage : DroolsSubmittedQuestion( getText() == 'FatPercentage') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'fat-description');
+	$formBiometrie_Category1Formulas_question1FatPercentage.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FatPercentage, ScoreText, callResult)");
+end
+
+rule "BloodPressureValue_row_0_ffc4db6de3254a64bd9133d23b48a082"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion( getText() == 'BloodPressureSystolic') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Value', (Double)$formBiometrie_Category0Biometrie_question5BloodPressureSystolic.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Value, (Double)$formBiometrie_Category0Biometrie_question5BloodPressureSystolic.getAnswer('NUMBER'))");
+end
+
+rule "BloodPressureValue_row_1_ce6118b0124c4af29fbfd0309eb188af"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion( getText() == 'BloodPressureDiastolic') from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question3Diastolic.setVariableValue('Value', (Double)$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Value, (Double)$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic.getAnswer('NUMBER'))");
+end
+
+rule "BloodPressureTranslation_row_0_c9f1f1bc0ae7429294eb9f4e8519ec22"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_1_e6bedec858ca4797bd52eaae416f3bb6"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 90.0 && <= 115.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Gezonde Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Gezonde Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_2_1bcf2277cff24baaba57840df364761f"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 115.0 && <= 125.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Optimale Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Optimale Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_3_08d2c785efef4e679c0d8b03d73c97cc"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 125.0 && <= 140.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Gezonde Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Gezonde Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_4_64c3b5d1b69c40338239d6dd39a822c3"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 && <= 160.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Hoge Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_5_5a32dc7890db448db655303b774012a5"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') > 160.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Zeer Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Zeer Hoge Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_6_504f7cef77754430bf29c23e79300ef6"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question3Diastolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Translation, 'Lage Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_7_f31c82a13a644162bdcf8c20dabd0547"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 60.0 && <= 75.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question3Diastolic.setVariableValue('Translation', 'Gezonde Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Translation, 'Gezonde Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_8_2d4371f2811341da8d098b8e6ccd50a4"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 75.0 && <= 85.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question3Diastolic.setVariableValue('Translation', 'Optimale Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Translation, 'Optimale Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_9_d66a974c3b474229a96ff128c1548fa0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 85.0 && <= 90.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question3Diastolic.setVariableValue('Translation', 'Gezonde Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Translation, 'Gezonde Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_10_e346f1ebde964f7895c606c4823b041a"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 && <= 100.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question3Diastolic.setVariableValue('Translation', 'Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Translation, 'Hoge Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_11_062756943484413b80f866ef03d3a909"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') > 100.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question3Diastolic.setVariableValue('Translation', 'Zeer Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Translation, 'Zeer Hoge Bloeddruk')");
+end
+
+rule "BloodPressureFinalTranslation_row_0_714c655dee2041d1b2a540af6bde9c7f"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Zeer Hoge Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Zeer Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Zeer Hoge Bloeddruk')");
+end
+
+rule "BloodPressureFinalTranslation_row_1_ea5167cb497a4ff2ab51171768adf50c_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_1_ea5167cb497a4ff2ab51171768adf50c_0 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_1_ea5167cb497a4ff2ab51171768adf50c_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_1_ea5167cb497a4ff2ab51171768adf50c_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_1_ea5167cb497a4ff2ab51171768adf50c_1 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_1_ea5167cb497a4ff2ab51171768adf50c_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_1_ea5167cb497a4ff2ab51171768adf50c_2"
+when
+	not( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_1_ea5167cb497a4ff2ab51171768adf50c_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_1_ea5167cb497a4ff2ab51171768adf50c_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_1_ea5167cb497a4ff2ab51171768adf50c_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_1_ea5167cb497a4ff2ab51171768adf50c_2 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_1_ea5167cb497a4ff2ab51171768adf50c_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_2_2a94fe5b522b4998ac6e3f5b1ba41a26_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_2_2a94fe5b522b4998ac6e3f5b1ba41a26_0 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_2_2a94fe5b522b4998ac6e3f5b1ba41a26_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_2_2a94fe5b522b4998ac6e3f5b1ba41a26_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_2_2a94fe5b522b4998ac6e3f5b1ba41a26_1 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_2_2a94fe5b522b4998ac6e3f5b1ba41a26_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_2_2a94fe5b522b4998ac6e3f5b1ba41a26_2"
+when
+	not( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_2_2a94fe5b522b4998ac6e3f5b1ba41a26_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_2_2a94fe5b522b4998ac6e3f5b1ba41a26_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_2_2a94fe5b522b4998ac6e3f5b1ba41a26_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_2_2a94fe5b522b4998ac6e3f5b1ba41a26_2 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_2_2a94fe5b522b4998ac6e3f5b1ba41a26_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_3_28c7a4ad007a46a9a52ea74da276b3df_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_3_28c7a4ad007a46a9a52ea74da276b3df_0 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_3_28c7a4ad007a46a9a52ea74da276b3df_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_3_28c7a4ad007a46a9a52ea74da276b3df_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_3_28c7a4ad007a46a9a52ea74da276b3df_1 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_3_28c7a4ad007a46a9a52ea74da276b3df_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_3_28c7a4ad007a46a9a52ea74da276b3df_2"
+when
+	not( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_3_28c7a4ad007a46a9a52ea74da276b3df_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_3_28c7a4ad007a46a9a52ea74da276b3df_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_3_28c7a4ad007a46a9a52ea74da276b3df_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_3_28c7a4ad007a46a9a52ea74da276b3df_2 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_3_28c7a4ad007a46a9a52ea74da276b3df_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_4_f4b818779d584e3b8c4f3d2a0ee0fdbc_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_4_f4b818779d584e3b8c4f3d2a0ee0fdbc_0 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_4_f4b818779d584e3b8c4f3d2a0ee0fdbc_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_4_f4b818779d584e3b8c4f3d2a0ee0fdbc_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_4_f4b818779d584e3b8c4f3d2a0ee0fdbc_1 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_4_f4b818779d584e3b8c4f3d2a0ee0fdbc_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_4_f4b818779d584e3b8c4f3d2a0ee0fdbc_2"
+when
+	not( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_4_f4b818779d584e3b8c4f3d2a0ee0fdbc_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_4_f4b818779d584e3b8c4f3d2a0ee0fdbc_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_4_f4b818779d584e3b8c4f3d2a0ee0fdbc_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_4_f4b818779d584e3b8c4f3d2a0ee0fdbc_2 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_4_f4b818779d584e3b8c4f3d2a0ee0fdbc_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_5_37c3076b22b541f09d4a6dc01b8dd384_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_5_37c3076b22b541f09d4a6dc01b8dd384_0 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_5_37c3076b22b541f09d4a6dc01b8dd384_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_5_37c3076b22b541f09d4a6dc01b8dd384_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_5_37c3076b22b541f09d4a6dc01b8dd384_1 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_5_37c3076b22b541f09d4a6dc01b8dd384_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_5_37c3076b22b541f09d4a6dc01b8dd384_2"
+when
+	not( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_5_37c3076b22b541f09d4a6dc01b8dd384_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_5_37c3076b22b541f09d4a6dc01b8dd384_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_5_37c3076b22b541f09d4a6dc01b8dd384_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Hoge Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_5_37c3076b22b541f09d4a6dc01b8dd384_2 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_5_37c3076b22b541f09d4a6dc01b8dd384_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_6_ad1de090d65f4c59a1741b94afe2cd8f_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_6_ad1de090d65f4c59a1741b94afe2cd8f_0 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_6_ad1de090d65f4c59a1741b94afe2cd8f_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_6_ad1de090d65f4c59a1741b94afe2cd8f_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_6_ad1de090d65f4c59a1741b94afe2cd8f_1 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_6_ad1de090d65f4c59a1741b94afe2cd8f_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_6_ad1de090d65f4c59a1741b94afe2cd8f_2"
+when
+	not( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_6_ad1de090d65f4c59a1741b94afe2cd8f_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_6_ad1de090d65f4c59a1741b94afe2cd8f_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_6_ad1de090d65f4c59a1741b94afe2cd8f_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Hoge Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_6_ad1de090d65f4c59a1741b94afe2cd8f_2 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_6_ad1de090d65f4c59a1741b94afe2cd8f_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_7_f00d2b55c1004caaa227dae71d9601b5_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_7_f00d2b55c1004caaa227dae71d9601b5_0 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_7_f00d2b55c1004caaa227dae71d9601b5_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_7_f00d2b55c1004caaa227dae71d9601b5_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_7_f00d2b55c1004caaa227dae71d9601b5_1 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_7_f00d2b55c1004caaa227dae71d9601b5_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_7_f00d2b55c1004caaa227dae71d9601b5_2"
+when
+	not( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_7_f00d2b55c1004caaa227dae71d9601b5_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_7_f00d2b55c1004caaa227dae71d9601b5_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_7_f00d2b55c1004caaa227dae71d9601b5_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_7_f00d2b55c1004caaa227dae71d9601b5_2 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_7_f00d2b55c1004caaa227dae71d9601b5_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_8_a35511b2e2c64f6ba0165cb54b3970c0_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_8_a35511b2e2c64f6ba0165cb54b3970c0_0 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_8_a35511b2e2c64f6ba0165cb54b3970c0_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_8_a35511b2e2c64f6ba0165cb54b3970c0_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_8_a35511b2e2c64f6ba0165cb54b3970c0_1 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_8_a35511b2e2c64f6ba0165cb54b3970c0_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_8_a35511b2e2c64f6ba0165cb54b3970c0_2"
+when
+	not( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_8_a35511b2e2c64f6ba0165cb54b3970c0_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_8_a35511b2e2c64f6ba0165cb54b3970c0_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_8_a35511b2e2c64f6ba0165cb54b3970c0_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Hoge Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_8_a35511b2e2c64f6ba0165cb54b3970c0_2 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_8_a35511b2e2c64f6ba0165cb54b3970c0_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_9_414cb7eb485549f0a29a6a43bea3c02b_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_9_414cb7eb485549f0a29a6a43bea3c02b_0 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_9_414cb7eb485549f0a29a6a43bea3c02b_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_9_414cb7eb485549f0a29a6a43bea3c02b_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_9_414cb7eb485549f0a29a6a43bea3c02b_1 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_9_414cb7eb485549f0a29a6a43bea3c02b_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_9_414cb7eb485549f0a29a6a43bea3c02b_2"
+when
+	not( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_9_414cb7eb485549f0a29a6a43bea3c02b_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_9_414cb7eb485549f0a29a6a43bea3c02b_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_9_414cb7eb485549f0a29a6a43bea3c02b_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Gezonde Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Gezonde Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_9_414cb7eb485549f0a29a6a43bea3c02b_2 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_9_414cb7eb485549f0a29a6a43bea3c02b_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_10_67bd5c046f6d434aabc49c627da4dc41_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_10_67bd5c046f6d434aabc49c627da4dc41_0 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_10_67bd5c046f6d434aabc49c627da4dc41_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_10_67bd5c046f6d434aabc49c627da4dc41_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_10_67bd5c046f6d434aabc49c627da4dc41_1 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_10_67bd5c046f6d434aabc49c627da4dc41_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_10_67bd5c046f6d434aabc49c627da4dc41_2"
+when
+	not( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_10_67bd5c046f6d434aabc49c627da4dc41_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_10_67bd5c046f6d434aabc49c627da4dc41_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_10_67bd5c046f6d434aabc49c627da4dc41_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_10_67bd5c046f6d434aabc49c627da4dc41_2 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_10_67bd5c046f6d434aabc49c627da4dc41_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_11_870ba20852564f51a712990adb4bedbf_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_11_870ba20852564f51a712990adb4bedbf_0 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_11_870ba20852564f51a712990adb4bedbf_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_11_870ba20852564f51a712990adb4bedbf_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_11_870ba20852564f51a712990adb4bedbf_1 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_11_870ba20852564f51a712990adb4bedbf_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_11_870ba20852564f51a712990adb4bedbf_2"
+when
+	not( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_11_870ba20852564f51a712990adb4bedbf_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_11_870ba20852564f51a712990adb4bedbf_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_11_870ba20852564f51a712990adb4bedbf_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Hoge Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_11_870ba20852564f51a712990adb4bedbf_2 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_11_870ba20852564f51a712990adb4bedbf_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_12_99da61a4ae73483485ada79d6a8caef8_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_12_99da61a4ae73483485ada79d6a8caef8_0 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_12_99da61a4ae73483485ada79d6a8caef8_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_12_99da61a4ae73483485ada79d6a8caef8_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question3Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_12_99da61a4ae73483485ada79d6a8caef8_1 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_12_99da61a4ae73483485ada79d6a8caef8_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_12_99da61a4ae73483485ada79d6a8caef8_2"
+when
+	not( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_12_99da61a4ae73483485ada79d6a8caef8_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_12_99da61a4ae73483485ada79d6a8caef8_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_12_99da61a4ae73483485ada79d6a8caef8_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('Translation', 'Gezonde Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Gezonde Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_12_99da61a4ae73483485ada79d6a8caef8_2 fired");
+	insert ( new FiredRule("BloodPressureFinalTranslation_row_12_99da61a4ae73483485ada79d6a8caef8_2"));
+end
+
+rule "BloodPressureScoreText_row_0_456ffd16e93046bab0a077fa2932ec27"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bloodpressure-low-score-text');
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ScoreText, callResult)");
+end
+
+rule "BloodPressureScoreText_row_1_7bdebfaaecaf4988990ee0585009e6b9"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Zeer Hoge Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bloodpressure-very-high-score-text');
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ScoreText, callResult)");
+end
+
+rule "BloodPressureScoreText_row_2_8a8de5ee7baa4b698ed60a2b5b637bcc"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bloodpressure-normal-score-text');
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ScoreText, callResult)");
+end
+
+rule "BloodPressureScoreText_row_3_76213163c2ad4d329efd8d23eaa3c265"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bloodpressure-high-score-text');
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ScoreText, callResult)");
+end
+
+rule "BloodPressureScoreText_row_4_6681d63a72e54d0b82b0f205ac587e06"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bloodpressure-optimal-score-text');
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ScoreText, callResult)");
+end
+
+rule "BloodPressureGeneralText_row_0_47cad24f31f0497f85937e99af4f06be"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bloodpressure-general-text');
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, GeneralText, callResult)");
+end
+
+rule "BloodPressureGoalText_row_0_56d1a306e9bc406894b6952b284b23aa"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bloodpressure-low-goal-text');
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, GoalText, callResult)");
+end
+
+rule "BloodPressureGoalText_row_1_99f872bee0524c0b94e4afe25353cd81"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Zeer Hoge Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bloodpressure-very-high-goal-text');
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, GoalText, callResult)");
+end
+
+rule "BloodPressureGoalText_row_2_1bb39838767c411ba073f42d3a56cf1d"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bloodpressure-normal-goal-text');
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, GoalText, callResult)");
+end
+
+rule "BloodPressureGoalText_row_3_2f0e5732494f42f5a38ea11a93d1f146"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bloodpressure-high-goal-text');
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, GoalText, callResult)");
+end
+
+rule "BloodPressureGoalText_row_4_a2ee75b0ac6444f29131eb2a57229eeb"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bloodpressure-optimal-goal-text');
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, GoalText, callResult)");
+end
+
+rule "DefineExercises_row_0_5d0863d670164f2aa6d7142247181b90"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ExercisesScore1', 'Ga naar huisarts en laat uw bloeddruk opnieuw meten, Meer bewegen, Stress controleren, Gezonder eten, Minder alcohol,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ExercisesScore1, 'Ga naar huisarts en laat uw bloeddruk opnieuw meten, Meer bewegen, Stress controleren, Gezonder eten, Minder alcohol,')");
+end
+
+rule "DefineExercises_row_1_12833b58e8934e85a03e52c7059ca2f2"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ExercisesScore2', 'Ga naar huisarts en laat uw bloeddruk opnieuw meten, Gezonder eten,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ExercisesScore2, 'Ga naar huisarts en laat uw bloeddruk opnieuw meten, Gezonder eten,')");
+end
+
+rule "ProposedExercises_row_0_705705f4875549669289f52393bd2dd8_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_705705f4875549669289f52393bd2dd8_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_705705f4875549669289f52393bd2dd8_0"));
+end
+
+rule "ProposedExercises_row_0_705705f4875549669289f52393bd2dd8_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 && <= 100.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_705705f4875549669289f52393bd2dd8_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_705705f4875549669289f52393bd2dd8_1"));
+end
+
+rule "ProposedExercises_row_0_705705f4875549669289f52393bd2dd8_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_0_705705f4875549669289f52393bd2dd8_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_0_705705f4875549669289f52393bd2dd8_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_0_705705f4875549669289f52393bd2dd8_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore2'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_705705f4875549669289f52393bd2dd8_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_705705f4875549669289f52393bd2dd8_2"));
+end
+
+rule "ProposedExercises_row_1_7ef8723094de415290acfad18b802a1d_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_1_7ef8723094de415290acfad18b802a1d_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_1_7ef8723094de415290acfad18b802a1d_0"));
+end
+
+rule "ProposedExercises_row_1_7ef8723094de415290acfad18b802a1d_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 75.0 && <= 85.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_1_7ef8723094de415290acfad18b802a1d_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_1_7ef8723094de415290acfad18b802a1d_1"));
+end
+
+rule "ProposedExercises_row_1_7ef8723094de415290acfad18b802a1d_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_1_7ef8723094de415290acfad18b802a1d_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_1_7ef8723094de415290acfad18b802a1d_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_1_7ef8723094de415290acfad18b802a1d_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore2'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_1_7ef8723094de415290acfad18b802a1d_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_1_7ef8723094de415290acfad18b802a1d_2"));
+end
+
+rule "ProposedExercises_row_2_50de601b7c6348e291b0a1971955c024_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_50de601b7c6348e291b0a1971955c024_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_50de601b7c6348e291b0a1971955c024_0"));
+end
+
+rule "ProposedExercises_row_2_50de601b7c6348e291b0a1971955c024_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 60.0 && <= 75.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_50de601b7c6348e291b0a1971955c024_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_50de601b7c6348e291b0a1971955c024_1"));
+end
+
+rule "ProposedExercises_row_2_50de601b7c6348e291b0a1971955c024_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_2_50de601b7c6348e291b0a1971955c024_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_2_50de601b7c6348e291b0a1971955c024_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_2_50de601b7c6348e291b0a1971955c024_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore2'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_50de601b7c6348e291b0a1971955c024_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_50de601b7c6348e291b0a1971955c024_2"));
+end
+
+rule "ProposedExercises_row_3_6306de5eef1a42e1b2f6e1c7e5f779f5_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_3_6306de5eef1a42e1b2f6e1c7e5f779f5_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_3_6306de5eef1a42e1b2f6e1c7e5f779f5_0"));
+end
+
+rule "ProposedExercises_row_3_6306de5eef1a42e1b2f6e1c7e5f779f5_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 85.0 && <= 90.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_3_6306de5eef1a42e1b2f6e1c7e5f779f5_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_3_6306de5eef1a42e1b2f6e1c7e5f779f5_1"));
+end
+
+rule "ProposedExercises_row_3_6306de5eef1a42e1b2f6e1c7e5f779f5_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_3_6306de5eef1a42e1b2f6e1c7e5f779f5_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_3_6306de5eef1a42e1b2f6e1c7e5f779f5_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_3_6306de5eef1a42e1b2f6e1c7e5f779f5_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore2'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_3_6306de5eef1a42e1b2f6e1c7e5f779f5_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_3_6306de5eef1a42e1b2f6e1c7e5f779f5_2"));
+end
+
+rule "ProposedExercises_row_4_d9297e1b95464775aec4f8291e459758"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') > 100.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore1'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+end
+
+rule "ProposedExercises_row_5_f0ab0dc5cafb483296cc621aa6771705"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') > 160.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore1'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+end
+
+rule "ProposedExercises_row_6_0a99b76480e340bd9102e72d8502fab6_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 && <= 160.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_6_0a99b76480e340bd9102e72d8502fab6_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_6_0a99b76480e340bd9102e72d8502fab6_0"));
+end
+
+rule "ProposedExercises_row_6_0a99b76480e340bd9102e72d8502fab6_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_6_0a99b76480e340bd9102e72d8502fab6_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_6_0a99b76480e340bd9102e72d8502fab6_1"));
+end
+
+rule "ProposedExercises_row_6_0a99b76480e340bd9102e72d8502fab6_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_6_0a99b76480e340bd9102e72d8502fab6_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_6_0a99b76480e340bd9102e72d8502fab6_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_6_0a99b76480e340bd9102e72d8502fab6_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore2'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_6_0a99b76480e340bd9102e72d8502fab6_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_6_0a99b76480e340bd9102e72d8502fab6_2"));
+end
+
+rule "ProposedExercises_row_7_1ad580983bd84512a614ae48ae110e3c_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 && <= 160.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_7_1ad580983bd84512a614ae48ae110e3c_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_7_1ad580983bd84512a614ae48ae110e3c_0"));
+end
+
+rule "ProposedExercises_row_7_1ad580983bd84512a614ae48ae110e3c_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 60.0 && <= 75.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_7_1ad580983bd84512a614ae48ae110e3c_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_7_1ad580983bd84512a614ae48ae110e3c_1"));
+end
+
+rule "ProposedExercises_row_7_1ad580983bd84512a614ae48ae110e3c_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_7_1ad580983bd84512a614ae48ae110e3c_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_7_1ad580983bd84512a614ae48ae110e3c_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_7_1ad580983bd84512a614ae48ae110e3c_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore1'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_7_1ad580983bd84512a614ae48ae110e3c_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_7_1ad580983bd84512a614ae48ae110e3c_2"));
+end
+
+rule "ProposedExercises_row_8_757b158300a94d4b9d1014408ccbc1bf_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 && <= 160.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_8_757b158300a94d4b9d1014408ccbc1bf_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_8_757b158300a94d4b9d1014408ccbc1bf_0"));
+end
+
+rule "ProposedExercises_row_8_757b158300a94d4b9d1014408ccbc1bf_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 85.0 && <= 90.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_8_757b158300a94d4b9d1014408ccbc1bf_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_8_757b158300a94d4b9d1014408ccbc1bf_1"));
+end
+
+rule "ProposedExercises_row_8_757b158300a94d4b9d1014408ccbc1bf_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_8_757b158300a94d4b9d1014408ccbc1bf_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_8_757b158300a94d4b9d1014408ccbc1bf_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_8_757b158300a94d4b9d1014408ccbc1bf_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore1'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_8_757b158300a94d4b9d1014408ccbc1bf_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_8_757b158300a94d4b9d1014408ccbc1bf_2"));
+end
+
+rule "ProposedExercises_row_9_1fdc19fd86da468bbd77207b173c73e1_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 && <= 160.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_9_1fdc19fd86da468bbd77207b173c73e1_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_9_1fdc19fd86da468bbd77207b173c73e1_0"));
+end
+
+rule "ProposedExercises_row_9_1fdc19fd86da468bbd77207b173c73e1_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 75.0 && <= 85.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_9_1fdc19fd86da468bbd77207b173c73e1_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_9_1fdc19fd86da468bbd77207b173c73e1_1"));
+end
+
+rule "ProposedExercises_row_9_1fdc19fd86da468bbd77207b173c73e1_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_9_1fdc19fd86da468bbd77207b173c73e1_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_9_1fdc19fd86da468bbd77207b173c73e1_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_9_1fdc19fd86da468bbd77207b173c73e1_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore1'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_9_1fdc19fd86da468bbd77207b173c73e1_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_9_1fdc19fd86da468bbd77207b173c73e1_2"));
+end
+
+rule "ProposedExercises_row_10_72224fce7d244e6496d5dd8a8948bb9b_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 90.0 && <= 115.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_10_72224fce7d244e6496d5dd8a8948bb9b_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_10_72224fce7d244e6496d5dd8a8948bb9b_0"));
+end
+
+rule "ProposedExercises_row_10_72224fce7d244e6496d5dd8a8948bb9b_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_10_72224fce7d244e6496d5dd8a8948bb9b_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_10_72224fce7d244e6496d5dd8a8948bb9b_1"));
+end
+
+rule "ProposedExercises_row_10_72224fce7d244e6496d5dd8a8948bb9b_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_10_72224fce7d244e6496d5dd8a8948bb9b_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_10_72224fce7d244e6496d5dd8a8948bb9b_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_10_72224fce7d244e6496d5dd8a8948bb9b_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore2'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_10_72224fce7d244e6496d5dd8a8948bb9b_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_10_72224fce7d244e6496d5dd8a8948bb9b_2"));
+end
+
+rule "ProposedExercises_row_11_28f5009b26f34ebd83943bb5658dd76a_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 125.0 && <= 140.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_11_28f5009b26f34ebd83943bb5658dd76a_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_11_28f5009b26f34ebd83943bb5658dd76a_0"));
+end
+
+rule "ProposedExercises_row_11_28f5009b26f34ebd83943bb5658dd76a_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_11_28f5009b26f34ebd83943bb5658dd76a_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_11_28f5009b26f34ebd83943bb5658dd76a_1"));
+end
+
+rule "ProposedExercises_row_11_28f5009b26f34ebd83943bb5658dd76a_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_11_28f5009b26f34ebd83943bb5658dd76a_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_11_28f5009b26f34ebd83943bb5658dd76a_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_11_28f5009b26f34ebd83943bb5658dd76a_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore2'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_11_28f5009b26f34ebd83943bb5658dd76a_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_11_28f5009b26f34ebd83943bb5658dd76a_2"));
+end
+
+rule "ProposedExercises_row_12_cbed2d48a9e041fab6d38648e27d860f_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 90.0 && <= 115.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_12_cbed2d48a9e041fab6d38648e27d860f_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_12_cbed2d48a9e041fab6d38648e27d860f_0"));
+end
+
+rule "ProposedExercises_row_12_cbed2d48a9e041fab6d38648e27d860f_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 && <= 100.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_12_cbed2d48a9e041fab6d38648e27d860f_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_12_cbed2d48a9e041fab6d38648e27d860f_1"));
+end
+
+rule "ProposedExercises_row_12_cbed2d48a9e041fab6d38648e27d860f_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_12_cbed2d48a9e041fab6d38648e27d860f_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_12_cbed2d48a9e041fab6d38648e27d860f_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_12_cbed2d48a9e041fab6d38648e27d860f_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore1'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_12_cbed2d48a9e041fab6d38648e27d860f_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_12_cbed2d48a9e041fab6d38648e27d860f_2"));
+end
+
+rule "ProposedExercises_row_13_a106e02c1e7b473c98d16d64865438b2_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 125.0 && <= 140.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_13_a106e02c1e7b473c98d16d64865438b2_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_13_a106e02c1e7b473c98d16d64865438b2_0"));
+end
+
+rule "ProposedExercises_row_13_a106e02c1e7b473c98d16d64865438b2_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 && <= 100.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_13_a106e02c1e7b473c98d16d64865438b2_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_13_a106e02c1e7b473c98d16d64865438b2_1"));
+end
+
+rule "ProposedExercises_row_13_a106e02c1e7b473c98d16d64865438b2_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_13_a106e02c1e7b473c98d16d64865438b2_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_13_a106e02c1e7b473c98d16d64865438b2_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_13_a106e02c1e7b473c98d16d64865438b2_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore1'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_13_a106e02c1e7b473c98d16d64865438b2_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_13_a106e02c1e7b473c98d16d64865438b2_2"));
+end
+
+rule "ProposedExercises_row_14_4864a858279444d5aa5b5227345ad437_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 115.0 && <= 125.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_14_4864a858279444d5aa5b5227345ad437_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_14_4864a858279444d5aa5b5227345ad437_0"));
+end
+
+rule "ProposedExercises_row_14_4864a858279444d5aa5b5227345ad437_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_14_4864a858279444d5aa5b5227345ad437_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_14_4864a858279444d5aa5b5227345ad437_1"));
+end
+
+rule "ProposedExercises_row_14_4864a858279444d5aa5b5227345ad437_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_14_4864a858279444d5aa5b5227345ad437_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_14_4864a858279444d5aa5b5227345ad437_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_14_4864a858279444d5aa5b5227345ad437_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore2'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_14_4864a858279444d5aa5b5227345ad437_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_14_4864a858279444d5aa5b5227345ad437_2"));
+end
+
+rule "ProposedExercises_row_15_d21f27371403406bb670a3dd59588c0c_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 115.0 && <= 125.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_15_d21f27371403406bb670a3dd59588c0c_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_15_d21f27371403406bb670a3dd59588c0c_0"));
+end
+
+rule "ProposedExercises_row_15_d21f27371403406bb670a3dd59588c0c_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 && <= 100.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_15_d21f27371403406bb670a3dd59588c0c_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_15_d21f27371403406bb670a3dd59588c0c_1"));
+end
+
+rule "ProposedExercises_row_15_d21f27371403406bb670a3dd59588c0c_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_15_d21f27371403406bb670a3dd59588c0c_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_15_d21f27371403406bb670a3dd59588c0c_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_15_d21f27371403406bb670a3dd59588c0c_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore1'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_15_d21f27371403406bb670a3dd59588c0c_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_15_d21f27371403406bb670a3dd59588c0c_2"));
+end
+
+rule "ProposedExercises_row_16_bf00ec256961445eaa3e2ef788494b18_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_16_bf00ec256961445eaa3e2ef788494b18_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_16_bf00ec256961445eaa3e2ef788494b18_0"));
+end
+
+rule "ProposedExercises_row_16_bf00ec256961445eaa3e2ef788494b18_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_16_bf00ec256961445eaa3e2ef788494b18_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_16_bf00ec256961445eaa3e2ef788494b18_1"));
+end
+
+rule "ProposedExercises_row_16_bf00ec256961445eaa3e2ef788494b18_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_16_bf00ec256961445eaa3e2ef788494b18_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_16_bf00ec256961445eaa3e2ef788494b18_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_16_bf00ec256961445eaa3e2ef788494b18_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore2'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_16_bf00ec256961445eaa3e2ef788494b18_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_16_bf00ec256961445eaa3e2ef788494b18_2"));
+end
+
+rule "ProposedExercises_row_17_6be9e367fe284a2f930bd0992aa3fc78_0"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question5BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 && <= 160.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_17_6be9e367fe284a2f930bd0992aa3fc78_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_17_6be9e367fe284a2f930bd0992aa3fc78_0"));
+end
+
+rule "ProposedExercises_row_17_6be9e367fe284a2f930bd0992aa3fc78_1"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category0Biometrie_question6BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 && <= 100.0) from $formBiometrie_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_17_6be9e367fe284a2f930bd0992aa3fc78_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_17_6be9e367fe284a2f930bd0992aa3fc78_1"));
+end
+
+rule "ProposedExercises_row_17_6be9e367fe284a2f930bd0992aa3fc78_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_17_6be9e367fe284a2f930bd0992aa3fc78_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_17_6be9e367fe284a2f930bd0992aa3fc78_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_17_6be9e367fe284a2f930bd0992aa3fc78_1')
+ ) and 
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class)  and
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore1'));}
+	$formBiometrie_Category1Formulas_question2Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_17_6be9e367fe284a2f930bd0992aa3fc78_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_17_6be9e367fe284a2f930bd0992aa3fc78_2"));
+end
+
+rule "AvailableExercises_19fb38d3ac874b4191993429be80bc63"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ExercisesScore1'));}
+	$formBiometrie.setVariableValue('Exercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formBiometrie.getVariableValue('Exercises')+")");
+end
+
+rule "ExercisesSet_e6ff3eb71f4547acb1c4fb762fb7d4cf"
+when
+	$droolsForm: DroolsForm()
+	$formBiometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBiometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formBiometrie.getChildren(ISubmittedCategory.class) 
+	$formBiometrie_Category1Formulas_question2Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formBiometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formBiometrie_Category1Formulas_question2Systolic.isVariableDefined('ProposedExercisesQuestion')){variablesList.add((String)$formBiometrie_Category1Formulas_question2Systolic.getVariableValue('ProposedExercisesQuestion'));}
+	$formBiometrie.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formBiometrie.getVariableValue('ProposedExercises')+")");
+end
+

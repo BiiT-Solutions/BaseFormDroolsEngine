@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Set;
 
 import com.biit.baseform.drools.logger.BaseFormDroolsEngineLogger;
+import com.biit.liferay.security.AuthenticationService;
 import com.biit.liferay.security.BaseAuthenticationService;
 import com.biit.usermanager.entity.IGroup;
 import com.biit.usermanager.entity.IRole;
@@ -28,7 +29,9 @@ public class BaseFormDroolsEngineAuthorizationService extends BaseAuthentication
 	}
 
 	protected BaseFormDroolsEngineAuthorizationService() {
-		super();
+		super(new AuthenticationService());
+		createBeans();
+		getAuthenticationService().createBeans();
 	}
 
 	public static BaseFormDroolsEngineAuthorizationService getInstance() {

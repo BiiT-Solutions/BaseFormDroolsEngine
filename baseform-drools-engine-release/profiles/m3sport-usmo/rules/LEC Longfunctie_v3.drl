@@ -1,0 +1,790 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.engine.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "Questions Values_row_0_26023600f9874ef29e98f33e6457844b"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question0FVC : DroolsSubmittedQuestion( getText() == 'FVC') from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	$formLECLongfunctie_Category0LFW_question0FVC.setVariableValue('Value', (Double)$formLECLongfunctie_Category0LFW_question0FVC.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FVC, Value, (Double)$formLECLongfunctie_Category0LFW_question0FVC.getAnswer('NUMBER'))");
+end
+
+rule "Questions Values_row_1_b3487facdb3c45e1bf7b6e17c94afbe4"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question1FEV1 : DroolsSubmittedQuestion( getText() == 'FEV1') from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	$formLECLongfunctie_Category0LFW_question1FEV1.setVariableValue('Value', (Double)$formLECLongfunctie_Category0LFW_question1FEV1.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FEV1, Value, (Double)$formLECLongfunctie_Category0LFW_question1FEV1.getAnswer('NUMBER'))");
+end
+
+rule "Questions Values_row_2_f624bea010854d2bbc3c6082f1da44ed"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question2FVCz : DroolsSubmittedQuestion( getText() == 'FVCz') from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	$formLECLongfunctie_Category0LFW_question2FVCz.setVariableValue('Value', (Double)$formLECLongfunctie_Category0LFW_question2FVCz.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FVCz, Value, (Double)$formLECLongfunctie_Category0LFW_question2FVCz.getAnswer('NUMBER'))");
+end
+
+rule "Questions Values_row_3_1e737f6b05ea4a28aad5d31941d7469b"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question3FEV1z : DroolsSubmittedQuestion( getText() == 'FEV1z') from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	$formLECLongfunctie_Category0LFW_question3FEV1z.setVariableValue('Value', (Double)$formLECLongfunctie_Category0LFW_question3FEV1z.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FEV1z, Value, (Double)$formLECLongfunctie_Category0LFW_question3FEV1z.getAnswer('NUMBER'))");
+end
+
+rule "Questions Values_row_4_d414326a0bc341cba759b8f6e5717710"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question4FEV1FVCz : DroolsSubmittedQuestion( getText() == 'FEV1FVCz') from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	$formLECLongfunctie_Category0LFW_question4FEV1FVCz.setVariableValue('Value', (Double)$formLECLongfunctie_Category0LFW_question4FEV1FVCz.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FEV1FVCz, Value, (Double)$formLECLongfunctie_Category0LFW_question4FEV1FVCz.getAnswer('NUMBER'))");
+end
+
+rule "LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question0ROKEN : DroolsSubmittedQuestion(getText() == 'ROKEN', getAnswer('MULTI_TEXT')  contains  'Ja') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_0 fired");
+	insert ( new FiredRule("LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_0"));
+end
+
+rule "LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question1ARTS : DroolsSubmittedQuestion(getText() == 'ARTS', getAnswer('MULTI_TEXT')  contains  'Nee') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_1 fired");
+	insert ( new FiredRule("LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_1"));
+end
+
+rule "LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_2"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question2FVCz : DroolsSubmittedQuestion(getText() == 'FVCz', getAnswer('NUMBER') > -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_2 fired");
+	insert ( new FiredRule("LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_2"));
+end
+
+rule "LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_3"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question3FEV1z : DroolsSubmittedQuestion(getText() == 'FEV1z', getAnswer('NUMBER') > -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_3 fired");
+	insert ( new FiredRule("LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_3"));
+end
+
+rule "LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_4"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question4FEV1FVCz : DroolsSubmittedQuestion(getText() == 'FEV1FVCz', getAnswer('NUMBER') > -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_4 fired");
+	insert ( new FiredRule("LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_4"));
+end
+
+rule "LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_5"
+when
+	not( FiredRule( getRuleName() == 'LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_5') ) and
+	$droolsForm: DroolsForm() and
+( ( ( ( FiredRule( getRuleName() == 'LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_0')
+ and FiredRule( getRuleName() == 'LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_1')
+ ) and FiredRule( getRuleName() == 'LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_2')
+ ) and FiredRule( getRuleName() == 'LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_3')
+ ) and FiredRule( getRuleName() == 'LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_4')
+ ) and 
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECLongfunctie_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECLongfunctie.getChildren(ISubmittedCategory.class)  and
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formLECLongfunctie_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_50.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_50.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_5 fired");
+	insert ( new FiredRule("LungsRiskImage_row_0_8668c84c02d243d48f05949f46bdb829_5"));
+end
+
+rule "LungsRiskImage_row_1_4f31e68e3b0843fc8fd88690cf008b1a_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question0ROKEN : DroolsSubmittedQuestion(getText() == 'ROKEN', getAnswer('MULTI_TEXT')  contains  'Ja') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_1_4f31e68e3b0843fc8fd88690cf008b1a_0 fired");
+	insert ( new FiredRule("LungsRiskImage_row_1_4f31e68e3b0843fc8fd88690cf008b1a_0"));
+end
+
+rule "LungsRiskImage_row_1_4f31e68e3b0843fc8fd88690cf008b1a_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question1ARTS : DroolsSubmittedQuestion(getText() == 'ARTS', getAnswer('MULTI_TEXT')  contains  'Ja') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_1_4f31e68e3b0843fc8fd88690cf008b1a_1 fired");
+	insert ( new FiredRule("LungsRiskImage_row_1_4f31e68e3b0843fc8fd88690cf008b1a_1"));
+end
+
+rule "LungsRiskImage_row_1_4f31e68e3b0843fc8fd88690cf008b1a_2"
+when
+	not( FiredRule( getRuleName() == 'LungsRiskImage_row_1_4f31e68e3b0843fc8fd88690cf008b1a_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'LungsRiskImage_row_1_4f31e68e3b0843fc8fd88690cf008b1a_0')
+ and FiredRule( getRuleName() == 'LungsRiskImage_row_1_4f31e68e3b0843fc8fd88690cf008b1a_1')
+ ) and 
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECLongfunctie_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECLongfunctie.getChildren(ISubmittedCategory.class)  and
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formLECLongfunctie_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_10.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_10.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_1_4f31e68e3b0843fc8fd88690cf008b1a_2 fired");
+	insert ( new FiredRule("LungsRiskImage_row_1_4f31e68e3b0843fc8fd88690cf008b1a_2"));
+end
+
+rule "LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question0ROKEN : DroolsSubmittedQuestion(getText() == 'ROKEN', getAnswer('MULTI_TEXT')  contains  'Nee') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_0 fired");
+	insert ( new FiredRule("LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_0"));
+end
+
+rule "LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question1ARTS : DroolsSubmittedQuestion(getText() == 'ARTS', getAnswer('MULTI_TEXT')  contains  'Nee') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_1 fired");
+	insert ( new FiredRule("LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_1"));
+end
+
+rule "LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_2"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question2FVCz : DroolsSubmittedQuestion(getText() == 'FVCz', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_2 fired");
+	insert ( new FiredRule("LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_2"));
+end
+
+rule "LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_3"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question3FEV1z : DroolsSubmittedQuestion(getText() == 'FEV1z', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_3 fired");
+	insert ( new FiredRule("LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_3"));
+end
+
+rule "LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_4"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question4FEV1FVCz : DroolsSubmittedQuestion(getText() == 'FEV1FVCz', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_4 fired");
+	insert ( new FiredRule("LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_4"));
+end
+
+rule "LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_5"
+when
+	not( FiredRule( getRuleName() == 'LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_5') ) and
+	$droolsForm: DroolsForm() and
+( ( ( ( FiredRule( getRuleName() == 'LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_0')
+ and FiredRule( getRuleName() == 'LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_1')
+ ) and FiredRule( getRuleName() == 'LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_2')
+ ) or FiredRule( getRuleName() == 'LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_3')
+ ) or FiredRule( getRuleName() == 'LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_4')
+ ) and 
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECLongfunctie_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECLongfunctie.getChildren(ISubmittedCategory.class)  and
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formLECLongfunctie_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_10.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_10.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_5 fired");
+	insert ( new FiredRule("LungsRiskImage_row_2_09168c4aa2bd43d98bf8f8aed8c991e1_5"));
+end
+
+rule "LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question0ROKEN : DroolsSubmittedQuestion(getText() == 'ROKEN', getAnswer('MULTI_TEXT')  contains  'Nee') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_0 fired");
+	insert ( new FiredRule("LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_0"));
+end
+
+rule "LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question1ARTS : DroolsSubmittedQuestion(getText() == 'ARTS', getAnswer('MULTI_TEXT')  contains  'Nee') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_1 fired");
+	insert ( new FiredRule("LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_1"));
+end
+
+rule "LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_2"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question2FVCz : DroolsSubmittedQuestion(getText() == 'FVCz', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_2 fired");
+	insert ( new FiredRule("LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_2"));
+end
+
+rule "LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_3"
+when
+	not( FiredRule( getRuleName() == 'LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_3') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_0')
+ and FiredRule( getRuleName() == 'LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_1')
+ ) and FiredRule( getRuleName() == 'LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_2')
+ ) and 
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECLongfunctie_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECLongfunctie.getChildren(ISubmittedCategory.class)  and
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formLECLongfunctie_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_50.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_50.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_3 fired");
+	insert ( new FiredRule("LungsRiskImage_row_3_467e551f4f66405b8e18a11be42f7546_3"));
+end
+
+rule "LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question0ROKEN : DroolsSubmittedQuestion(getText() == 'ROKEN', getAnswer('MULTI_TEXT')  contains  'Nee') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_0 fired");
+	insert ( new FiredRule("LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_0"));
+end
+
+rule "LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question1ARTS : DroolsSubmittedQuestion(getText() == 'ARTS', getAnswer('MULTI_TEXT')  contains  'Nee') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_1 fired");
+	insert ( new FiredRule("LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_1"));
+end
+
+rule "LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_2"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question2FVCz : DroolsSubmittedQuestion(getText() == 'FVCz', getAnswer('NUMBER') > -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_2 fired");
+	insert ( new FiredRule("LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_2"));
+end
+
+rule "LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_3"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question3FEV1z : DroolsSubmittedQuestion(getText() == 'FEV1z', getAnswer('NUMBER') > -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_3 fired");
+	insert ( new FiredRule("LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_3"));
+end
+
+rule "LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_4"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question4FEV1FVCz : DroolsSubmittedQuestion(getText() == 'FEV1FVCz', getAnswer('NUMBER') > -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_4 fired");
+	insert ( new FiredRule("LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_4"));
+end
+
+rule "LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_5"
+when
+	not( FiredRule( getRuleName() == 'LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_5') ) and
+	$droolsForm: DroolsForm() and
+( ( ( ( FiredRule( getRuleName() == 'LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_0')
+ and FiredRule( getRuleName() == 'LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_1')
+ ) and FiredRule( getRuleName() == 'LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_2')
+ ) and FiredRule( getRuleName() == 'LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_3')
+ ) and FiredRule( getRuleName() == 'LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_4')
+ ) and 
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECLongfunctie_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECLongfunctie.getChildren(ISubmittedCategory.class)  and
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formLECLongfunctie_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_90.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_90.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_5 fired");
+	insert ( new FiredRule("LungsRiskImage_row_4_d302770861824f2daa0632e945af0a3e_5"));
+end
+
+rule "LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question0ROKEN : DroolsSubmittedQuestion(getText() == 'ROKEN', getAnswer('MULTI_TEXT')  contains  'Nee') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_0 fired");
+	insert ( new FiredRule("LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_0"));
+end
+
+rule "LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question1ARTS : DroolsSubmittedQuestion(getText() == 'ARTS', getAnswer('MULTI_TEXT')  contains  'Ja') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_1 fired");
+	insert ( new FiredRule("LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_1"));
+end
+
+rule "LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_2"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question2FVCz : DroolsSubmittedQuestion(getText() == 'FVCz', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_2 fired");
+	insert ( new FiredRule("LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_2"));
+end
+
+rule "LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_3"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question3FEV1z : DroolsSubmittedQuestion(getText() == 'FEV1z', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_3 fired");
+	insert ( new FiredRule("LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_3"));
+end
+
+rule "LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_4"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question4FEV1FVCz : DroolsSubmittedQuestion(getText() == 'FEV1FVCz', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_4 fired");
+	insert ( new FiredRule("LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_4"));
+end
+
+rule "LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_5"
+when
+	not( FiredRule( getRuleName() == 'LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_5') ) and
+	$droolsForm: DroolsForm() and
+( ( ( ( FiredRule( getRuleName() == 'LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_0')
+ and FiredRule( getRuleName() == 'LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_1')
+ ) and FiredRule( getRuleName() == 'LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_2')
+ ) or FiredRule( getRuleName() == 'LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_3')
+ ) or FiredRule( getRuleName() == 'LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_4')
+ ) and 
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECLongfunctie_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECLongfunctie.getChildren(ISubmittedCategory.class)  and
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formLECLongfunctie_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_50.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_50.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_5 fired");
+	insert ( new FiredRule("LungsRiskImage_row_5_96eb94254a8d4fb9a8c92d6dbc8631a0_5"));
+end
+
+rule "LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question0ROKEN : DroolsSubmittedQuestion(getText() == 'ROKEN', getAnswer('MULTI_TEXT')  contains  'Ja') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_0 fired");
+	insert ( new FiredRule("LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_0"));
+end
+
+rule "LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question1ARTS : DroolsSubmittedQuestion(getText() == 'ARTS', getAnswer('MULTI_TEXT')  contains  'Nee') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_1 fired");
+	insert ( new FiredRule("LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_1"));
+end
+
+rule "LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_2"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question2FVCz : DroolsSubmittedQuestion(getText() == 'FVCz', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_2 fired");
+	insert ( new FiredRule("LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_2"));
+end
+
+rule "LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_3"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question3FEV1z : DroolsSubmittedQuestion(getText() == 'FEV1z', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_3 fired");
+	insert ( new FiredRule("LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_3"));
+end
+
+rule "LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_4"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question4FEV1FVCz : DroolsSubmittedQuestion(getText() == 'FEV1FVCz', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_4 fired");
+	insert ( new FiredRule("LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_4"));
+end
+
+rule "LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_5"
+when
+	not( FiredRule( getRuleName() == 'LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_5') ) and
+	$droolsForm: DroolsForm() and
+( ( ( ( FiredRule( getRuleName() == 'LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_0')
+ and FiredRule( getRuleName() == 'LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_1')
+ ) and FiredRule( getRuleName() == 'LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_2')
+ ) or FiredRule( getRuleName() == 'LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_3')
+ ) or FiredRule( getRuleName() == 'LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_4')
+ ) and 
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECLongfunctie_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECLongfunctie.getChildren(ISubmittedCategory.class)  and
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formLECLongfunctie_Category2Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_10.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_10.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_5 fired");
+	insert ( new FiredRule("LungsRiskImage_row_6_49bed1f375c04cef999c8df204c6dbff_5"));
+end
+
+rule "Define Exercises_row_0_cbcae72a01274ab89f16d2529d9f2b93"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formLECLongfunctie.setVariableValue('Exercises', 'Wandel minimaal anderhalf uur');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Exercises, 'Wandel minimaal anderhalf uur')");
+end
+
+rule "LungsRiskGeneralText_cefda8c151404598b38f006e614a41ca"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formLECLongfunctie_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'lungs-risk-general-text');
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, GeneralText, callResult)");
+end
+
+rule "LungsRiskGoalText_8ef6e401ed7c494e82299eb2e7009e7a"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formLECLongfunctie_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'lungs-risk-goal-text');
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, GoalText, callResult)");
+end
+
+rule "LungsRiskScoreText_3f729dc2f75c42e0864ae67db50e0458"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formLECLongfunctie_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'lungs-risk-score-text');
+	$formLECLongfunctie_Category2Formulas_question0LungsRisk.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, ScoreText, callResult)");
+end
+
+rule "ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question0ROKEN : DroolsSubmittedQuestion(getText() == 'ROKEN', getAnswer('MULTI_TEXT')  contains  'Nee') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_0"));
+end
+
+rule "ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question1ARTS : DroolsSubmittedQuestion(getText() == 'ARTS', getAnswer('MULTI_TEXT')  contains  'Ja') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_1"));
+end
+
+rule "ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_2"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question2FVCz : DroolsSubmittedQuestion(getText() == 'FVCz', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_2"));
+end
+
+rule "ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_3"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question3FEV1z : DroolsSubmittedQuestion(getText() == 'FEV1z', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_3 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_3"));
+end
+
+rule "ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_4"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question4FEV1FVCz : DroolsSubmittedQuestion(getText() == 'FEV1FVCz', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_4 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_4"));
+end
+
+rule "ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_5"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_5') ) and
+	$droolsForm: DroolsForm() and
+( ( ( ( FiredRule( getRuleName() == 'ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_1')
+ ) and FiredRule( getRuleName() == 'ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_2')
+ ) or FiredRule( getRuleName() == 'ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_3')
+ ) or FiredRule( getRuleName() == 'ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_4')
+ ) and 
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
+then
+	$formLECLongfunctie.setVariableValue('ProposedExercises', 'Wandel minimaal anderhalf uur,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, ProposedExercises, 'Wandel minimaal anderhalf uur,')");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_5 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_1b8d72fbec0b48d4ad1a8634b2741847_5"));
+end
+
+rule "ProposedExercises_row_1_cdf286d77da746da95813e34bad14439_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question0ROKEN : DroolsSubmittedQuestion(getText() == 'ROKEN', getAnswer('MULTI_TEXT')  contains  'Ja') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_1_cdf286d77da746da95813e34bad14439_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_1_cdf286d77da746da95813e34bad14439_0"));
+end
+
+rule "ProposedExercises_row_1_cdf286d77da746da95813e34bad14439_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question1ARTS : DroolsSubmittedQuestion(getText() == 'ARTS', getAnswer('MULTI_TEXT')  contains  'Ja') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_1_cdf286d77da746da95813e34bad14439_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_1_cdf286d77da746da95813e34bad14439_1"));
+end
+
+rule "ProposedExercises_row_1_cdf286d77da746da95813e34bad14439_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_1_cdf286d77da746da95813e34bad14439_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_1_cdf286d77da746da95813e34bad14439_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_1_cdf286d77da746da95813e34bad14439_1')
+ ) and 
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
+then
+	$formLECLongfunctie.setVariableValue('ProposedExercises', 'Wandel minimaal anderhalf uur,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, ProposedExercises, 'Wandel minimaal anderhalf uur,')");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_1_cdf286d77da746da95813e34bad14439_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_1_cdf286d77da746da95813e34bad14439_2"));
+end
+
+rule "ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question2FVCz : DroolsSubmittedQuestion(getText() == 'FVCz', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_0"));
+end
+
+rule "ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question3FEV1z : DroolsSubmittedQuestion(getText() == 'FEV1z', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_1"));
+end
+
+rule "ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_2"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question4FEV1FVCz : DroolsSubmittedQuestion(getText() == 'FEV1FVCz', getAnswer('NUMBER') < -1.64 ) from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_2"));
+end
+
+rule "ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_3"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category1LFA : DroolsSubmittedCategory( getText() == 'LFA') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category1LFA_question1ARTS : DroolsSubmittedQuestion(getText() == 'ARTS', getAnswer('MULTI_TEXT')  contains  'Nee') from $formLECLongfunctie_Category1LFA.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_3 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_3"));
+end
+
+rule "ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_4"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_4') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_0')
+ or FiredRule( getRuleName() == 'ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_1')
+ ) or ( FiredRule( getRuleName() == 'ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_2')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_3')
+ ) ) and 
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  
+then
+	$formLECLongfunctie.setVariableValue('ProposedExercises', 'Wandel minimaal anderhalf uur,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, ProposedExercises, 'Wandel minimaal anderhalf uur,')");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_4 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_39fe779163fe4afb87c8978a3d6955d2_4"));
+end
+
+rule "FormScoresTexts_row_0_2106668fb0ff4260bcb6876049a3c9bc"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question1FEV1 : DroolsSubmittedQuestion( getText() == 'FEV1') from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'spirometrie-fev1-score-text');
+	$formLECLongfunctie_Category0LFW_question1FEV1.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FEV1, ScoreText, callResult)");
+end
+
+rule "FormScoresTexts_row_1_0779239b2a4c4f2daf4f66bb3292937e"
+when
+	$droolsForm: DroolsForm()
+	$formLECLongfunctie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECLongfunctie_Category0LFW : DroolsSubmittedCategory( getText() == 'LFW') from $formLECLongfunctie.getChildren(ISubmittedCategory.class) 
+	$formLECLongfunctie_Category0LFW_question0FVC : DroolsSubmittedQuestion( getText() == 'FVC') from $formLECLongfunctie_Category0LFW.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'spirometrie-fvc-score-text');
+	$formLECLongfunctie_Category0LFW_question0FVC.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FVC, ScoreText, callResult)");
+end
+
