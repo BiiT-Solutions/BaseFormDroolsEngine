@@ -28,16 +28,16 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "valueHRV_row_0_71d3c5ec5c884730bfc04f0b4c0e8413"
+rule "valueHRV_row_0_1ca42575e96b44c7b788e19ad87435a4"
 when
 	$droolsForm: DroolsForm()
 	$formLECHRV : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECHRV_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECHRV.getChildren(ISubmittedCategory.class) 
 	$formLECHRV_Category1Formulas_question0HRV : DroolsSubmittedQuestion( getText() == 'HRV') from $formLECHRV_Category1Formulas.getChildren(ISubmittedQuestion.class)
 	$formLECHRV_Category0HeartRV : DroolsSubmittedCategory( getText() == 'HeartRV') from $formLECHRV.getChildren(ISubmittedCategory.class) 
-	$formLECHRV_Category0HeartRV_question0hrv : DroolsSubmittedQuestion( getText() == 'hrv') from $formLECHRV_Category0HeartRV.getChildren(ISubmittedQuestion.class)
+	$formLECHRV_Category0HeartRV_question0hrvScore : DroolsSubmittedQuestion( getText() == 'hrvScore') from $formLECHRV_Category0HeartRV.getChildren(ISubmittedQuestion.class)
 then
-	$formLECHRV_Category1Formulas_question0HRV.setVariableValue('value', (Double)$formLECHRV_Category0HeartRV_question0hrv.getAnswer('NUMBER'));
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (HRV, value, (Double)$formLECHRV_Category0HeartRV_question0hrv.getAnswer('NUMBER'))");
+	$formLECHRV_Category1Formulas_question0HRV.setVariableValue('value', (Double)$formLECHRV_Category0HeartRV_question0hrvScore.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HRV, value, (Double)$formLECHRV_Category0HeartRV_question0hrvScore.getAnswer('NUMBER'))");
 end
 
