@@ -28,16 +28,16 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "BMRValue_row_0_406f025aa34a4310a45d77f431c7bc5d"
+rule "BMRValue_row_0_c2260efb2e844c7d8bb28ff9dd72502c"
 when
 	$droolsForm: DroolsForm()
 	$formLECBMR : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECBMR_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMR.getChildren(ISubmittedCategory.class) 
 	$formLECBMR_Category1Formulas_question0BMR : DroolsSubmittedQuestion( getText() == 'BMR') from $formLECBMR_Category1Formulas.getChildren(ISubmittedQuestion.class)
-	$formLECBMR_Category0BMR : DroolsSubmittedCategory( getText() == 'BMR') from $formLECBMR.getChildren(ISubmittedCategory.class) 
-	$formLECBMR_Category0BMR_question0BMR : DroolsSubmittedQuestion( getText() == 'BMR') from $formLECBMR_Category0BMR.getChildren(ISubmittedQuestion.class)
+	$formLECBMR_Category0BMRCat : DroolsSubmittedCategory( getText() == 'BMRCat') from $formLECBMR.getChildren(ISubmittedCategory.class) 
+	$formLECBMR_Category0BMRCat_question0BMRQuestion : DroolsSubmittedQuestion( getText() == 'BMRQuestion') from $formLECBMR_Category0BMRCat.getChildren(ISubmittedQuestion.class)
 then
-	$formLECBMR_Category1Formulas_question0BMR.setVariableValue('value', (Double)$formLECBMR_Category0BMR_question0BMR.getAnswer('NUMBER'));
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMR, value, (Double)$formLECBMR_Category0BMR_question0BMR.getAnswer('NUMBER'))");
+	$formLECBMR_Category1Formulas_question0BMR.setVariableValue('Value', (Double)$formLECBMR_Category0BMRCat_question0BMRQuestion.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMR, Value, (Double)$formLECBMR_Category0BMRCat_question0BMRQuestion.getAnswer('NUMBER'))");
 end
 
