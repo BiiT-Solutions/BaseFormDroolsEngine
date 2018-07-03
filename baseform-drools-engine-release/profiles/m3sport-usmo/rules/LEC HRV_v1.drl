@@ -28,7 +28,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "hrvValue_row_0_19f8e13186b847af95aee7aa7915b729"
+rule "hrvValue_row_0_c02c83fdc6a548bf91f19a8ecea9d900"
 when
 	$droolsForm: DroolsForm()
 	$formLECHRV : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -41,7 +41,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (HRV, Value, (Double)$formLECHRV_Category0hrvCat_question0hrvQuestion.getAnswer('NUMBER'))");
 end
 
-rule "hrvValue_row_1_5af4bdd4c72447159db4e496a1d40720"
+rule "hrvValue_row_1_ef2b3ec791d149ea96d6aaad006afb8d"
 when
 	$droolsForm: DroolsForm()
 	$formLECHRV : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -51,5 +51,17 @@ then
 	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'hrv-general-text');
 	$formLECHRV_Category1Formulas_question0HRV.setVariableValue('GeneralText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (HRV, GeneralText, callResult)");
+end
+
+rule "hrvValue_row_2_5bae220e610e45a0bdab7f2b21234657"
+when
+	$droolsForm: DroolsForm()
+	$formLECHRV : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECHRV_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECHRV.getChildren(ISubmittedCategory.class) 
+	$formLECHRV_Category1Formulas_question0HRV : DroolsSubmittedQuestion( getText() == 'HRV') from $formLECHRV_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'hrv-score-text');
+	$formLECHRV_Category1Formulas_question0HRV.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HRV, ScoreText, callResult)");
 end
 
