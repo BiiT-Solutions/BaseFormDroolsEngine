@@ -1,0 +1,86 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.engine.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "setVO2Value_row_0_1d3dcee1df9445779833b392a2b86f3d"
+when
+	$droolsForm: DroolsForm()
+	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECVO2MAX_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
+	$formLECVO2MAX_Category0EnduranceTest_question0Type : DroolsSubmittedQuestion(getText() == 'Type', getAnswer('MULTI_TEXT')  contains  'Treadmill') from $formLECVO2MAX_Category0EnduranceTest.getChildren(ISubmittedQuestion.class)
+	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
+	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECVO2MAX_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formLECVO2MAX_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formLECVO2MAX_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum_question2VO2 : DroolsSubmittedQuestion( getText() == 'VO2') from $formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum.getChildren(ISubmittedQuestion.class)
+then
+	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('Value', (Double)$formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum_question2VO2.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Value, (Double)$formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum_question2VO2.getAnswer('NUMBER'))");
+end
+
+rule "setVO2Value_row_1_95c7879326ef4b04b3112a933bd38b02"
+when
+	$droolsForm: DroolsForm()
+	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECVO2MAX_Category0EnduranceTest : DroolsSubmittedCategory( getText() == 'EnduranceTest') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
+	$formLECVO2MAX_Category0EnduranceTest_question0Type : DroolsSubmittedQuestion(getText() == 'Type', getAnswer('MULTI_TEXT')  contains  'Bike') from $formLECVO2MAX_Category0EnduranceTest.getChildren(ISubmittedQuestion.class)
+	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
+	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECVO2MAX_Category0EnduranceTest_group1Bike : DroolsSubmittedGroup( getText() == 'Bike') from $formLECVO2MAX_Category0EnduranceTest.getChildren(ISubmittedGroup.class)
+	$formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum : DroolsSubmittedGroup( getText() == 'Maximum') from $formLECVO2MAX_Category0EnduranceTest_group1Bike.getChildren(ISubmittedGroup.class)
+	$formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum_question2VO2 : DroolsSubmittedQuestion( getText() == 'VO2') from $formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum.getChildren(ISubmittedQuestion.class)
+then
+	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('Value', (Double)$formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum_question2VO2.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Value, (Double)$formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum_question2VO2.getAnswer('NUMBER'))");
+end
+
+rule "setVO2Value_row_2_6f8cf390f75149a6992bbf8738b82b89"
+when
+	$droolsForm: DroolsForm()
+	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
+	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'vo2-general-text');
+	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, GeneralText, callResult)");
+end
+
+rule "setVO2Value_row_3_44a93b35cc54461b9e100006d21eb442"
+when
+	$droolsForm: DroolsForm()
+	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
+	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'vo2-score-text');
+	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreText, callResult)");
+end
+
