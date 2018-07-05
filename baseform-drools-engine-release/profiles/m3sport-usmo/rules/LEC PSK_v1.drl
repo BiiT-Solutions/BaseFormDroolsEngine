@@ -1,0 +1,40 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.engine.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "ReadDescriptionText_4a87d7841b614b14bb7d25f81713e330"
+when
+	$droolsForm: DroolsForm()
+	$formLECPSK : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'psk-description-text');
+	$formLECPSK.setVariableValue('DescriptionText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, DescriptionText, callResult)");
+end
+
