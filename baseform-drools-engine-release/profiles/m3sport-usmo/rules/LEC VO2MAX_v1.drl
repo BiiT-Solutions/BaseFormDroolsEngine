@@ -28,7 +28,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "setVO2Value_row_0_e8fb1aad63904189ba7280b4f7e9855b"
+rule "setVO2Value_row_0_1d198079ef504d74b6e77f4cdb895afd"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -44,7 +44,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Value, (Double)$formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum_question2VO2.getAnswer('NUMBER'))");
 end
 
-rule "setVO2Value_row_1_3329fec411cf4c6c9c63ecfeba1efe67"
+rule "setVO2Value_row_1_2833876a10764162813b62396f399952"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -60,7 +60,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Value, (Double)$formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum_question2VO2.getAnswer('NUMBER'))");
 end
 
-rule "setVO2Value_row_2_54a433f0adfe44408fe218cad188611a"
+rule "setVO2Value_row_2_49320567722b447cb798a66da7141207"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -72,7 +72,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, GeneralText, callResult)");
 end
 
-rule "setVO2Value_row_3_2af3e54cb3e340c382c399f832d9e47a"
+rule "setVO2Value_row_3_34c1bea00c8a4bdf98403ca696f85666"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -84,7 +84,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreText, callResult)");
 end
 
-rule "setSliderTexts_row_0_9891e47484e74366aa37ae5d2dcddfb2"
+rule "setSliderTexts_row_0_91aa5a53a8d04b358a6baf3f5ff170e4"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -96,19 +96,19 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreTerrible, callResult)");
 end
 
-rule "setSliderTexts_row_1_85ca694ad3fd4dc1882de2c1612b8569"
+rule "setSliderTexts_row_1_cdfeded89c514314841c8accf2876d43"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'score-average');
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'score-average2');
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('ScoreAverage', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreAverage, callResult)");
 end
 
-rule "setSliderTexts_row_2_807bdb44408140359e94e36d5ff9d7fc"
+rule "setSliderTexts_row_2_af7289c2499f4814a4c4ac1c4f428fce"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -120,7 +120,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreExcellent, callResult)");
 end
 
-rule "setSliderTexts_row_3_584ef6b9a3ff437f8d4c8d7ad15aeac3"
+rule "setSliderTexts_row_3_8e240f924cd849b5be88b89974bff6d0"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -132,7 +132,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreGood, callResult)");
 end
 
-rule "setSliderTexts_row_4_8b7201b77bea48b19fe6ae2e790fa0af"
+rule "setSliderTexts_row_4_90a6a9bd2080455bb67b59f5eb7818e7"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -144,7 +144,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreBad, callResult)");
 end
 
-rule "setSliderTexts_row_5_85714778f06644c09a41e5a58df60b2e"
+rule "setSliderTexts_row_5_3a1e57e961ee40ffaae43ecf5266480e"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
