@@ -28,14 +28,14 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "GeneralTextDescription_731a10e451cf485c8b758b251246ada9"
+rule "GeneralTextDescription_70a4e4dab380486baed81c03267ee6b2"
 when
 	$droolsForm: DroolsForm()
 	$formLECParq : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECParq_Category1PersonalDetails : DroolsSubmittedCategory( getText() == 'PersonalDetails') from $formLECParq.getChildren(ISubmittedCategory.class) 
 then
 	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'par-q-description');
-	$formLECParq_Category1PersonalDetails.setVariableValue('DescriptionText', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (PersonalDetails, DescriptionText, callResult)");
+	$formLECParq_Category1PersonalDetails.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PersonalDetails, GeneralText, callResult)");
 end
 
