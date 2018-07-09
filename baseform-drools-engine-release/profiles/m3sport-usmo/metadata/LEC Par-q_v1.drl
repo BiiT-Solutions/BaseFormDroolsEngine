@@ -1,0 +1,41 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.engine.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "GeneralTextDescription_731a10e451cf485c8b758b251246ada9"
+when
+	$droolsForm: DroolsForm()
+	$formLECParq : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECParq_Category1PersonalDetails : DroolsSubmittedCategory( getText() == 'PersonalDetails') from $formLECParq.getChildren(ISubmittedCategory.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'par-q-description');
+	$formLECParq_Category1PersonalDetails.setVariableValue('DescriptionText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PersonalDetails, DescriptionText, callResult)");
+end
+
