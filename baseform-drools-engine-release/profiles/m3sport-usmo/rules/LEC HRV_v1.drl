@@ -28,7 +28,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "hrvValue_row_0_c02c83fdc6a548bf91f19a8ecea9d900"
+rule "hrvValue_row_0_a3dd039e491f48c09331fb0c7d306ca3"
 when
 	$droolsForm: DroolsForm()
 	$formLECHRV : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -41,7 +41,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (HRV, Value, (Double)$formLECHRV_Category0hrvCat_question0hrvQuestion.getAnswer('NUMBER'))");
 end
 
-rule "hrvValue_row_1_ef2b3ec791d149ea96d6aaad006afb8d"
+rule "hrvValue_row_1_59c7595c133c4905aae9b01303e1f2a6"
 when
 	$droolsForm: DroolsForm()
 	$formLECHRV : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -53,7 +53,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (HRV, GeneralText, callResult)");
 end
 
-rule "hrvValue_row_2_5bae220e610e45a0bdab7f2b21234657"
+rule "hrvValue_row_2_3f05b8eea67044949927c8ecadea08ee"
 when
 	$droolsForm: DroolsForm()
 	$formLECHRV : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -63,5 +63,15 @@ then
 	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'hrv-score-text');
 	$formLECHRV_Category1Formulas_question0HRV.setVariableValue('ScoreText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (HRV, ScoreText, callResult)");
+end
+
+rule "AvailableCorrectiveExercises_665a4b9413b840d1847bc26a1eb09ded"
+when
+	$droolsForm: DroolsForm()
+	$formLECHRV : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'hrv-corrective-exercises-nl');
+	$formLECHRV.setVariableValue('Exercises', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Exercises, callResult)");
 end
 
