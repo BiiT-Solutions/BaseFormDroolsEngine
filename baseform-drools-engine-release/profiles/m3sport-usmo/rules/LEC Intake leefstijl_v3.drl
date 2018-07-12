@@ -1,0 +1,1089 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.engine.plugins.PluginController 
+import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "SpiritGoalText_08dd2eb0db53476c97d1dfb1deb55c4c"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-spirit-goal-text');
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, GoalText, callResult)");
+end
+
+rule "BodyGoalText_5f60dbe1a2ce4e08924c66fea54694e8"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-body-goal-text');
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, GoalText, callResult)");
+end
+
+rule "EnergyBalanceGeneralText_76f0f957cebb4c45a017760822e74803"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-balance-general-text');
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, GeneralText, callResult)");
+end
+
+rule "EnergyBalanceGoalText_657644369ed24b1ab321b60be9a3c783"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-balance-goal-text');
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, GoalText, callResult)");
+end
+
+rule "SpiritGeneralText_27915655e39f4d18b974327ac5dc8e5a"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-spirit-general-text');
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, GeneralText, callResult)");
+end
+
+rule "EmotionsGeneralText_eecc2cb0fe944958a6e0d6b170469843"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-emotions-general-text');
+	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, GeneralText, callResult)");
+end
+
+rule "MindGoalText_1985f19f4c014e9988213a1776ea3f3c"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-emotions-goal-text');
+	$formLECIntakeleefstijl_Category2Mind.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, GoalText, callResult)");
+end
+
+rule "BodyGeneralText_5137308b57f14911bdfbc9b096cd5e59"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-body-general-text');
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, GeneralText, callResult)");
+end
+
+rule "EmotionsGoalText_96983b25efce4247a5bdc302241c949d"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-emotions-goal-text');
+	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, GoalText, callResult)");
+end
+
+rule "CategoriesTranslation_row_0_5f303ca367d847bc8db1f90861eb47e4"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('Translation', 'Body');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Translation, 'Body')");
+end
+
+rule "CategoriesTranslation_row_1_1d0725bd8d6742efa9722f41e60cbddf"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('Translation', 'Emotions');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Translation, 'Emotions')");
+end
+
+rule "CategoriesTranslation_row_2_932ee3a38d404bbda91fefc4d234ee93"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category2Mind.setVariableValue('Translation', 'Mind');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Translation, 'Mind')");
+end
+
+rule "CategoriesTranslation_row_3_177ff277839345538af80b48d716ab5b"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category3Spirit.setVariableValue('Translation', 'Spirit');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Translation, 'Spirit')");
+end
+
+rule "CategoriesTranslation_row_4_6dd31ac36928417eb0ecb8008c61c19d"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.setVariableValue('Translation', 'Energy Balance');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Translation, 'Energy Balance')");
+end
+
+rule "MindGeneralText_1c151fe744d746d09406bdd9e647afc1"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-emotions-general-text');
+	$formLECIntakeleefstijl_Category2Mind.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, GeneralText, callResult)");
+end
+
+rule "BasicScoreModel_row_0_ec96d72fa256476bbe3aba3bdd1c6fff"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category0Body_question0SleepTime : DroolsSubmittedQuestion(getText() == 'SleepTime', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category0Body_question0SleepTime.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (SleepTime, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_1_404eec096e934560abcce7244d563dc9"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category0Body_question0SleepTime : DroolsSubmittedQuestion(getText() == 'SleepTime', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category0Body_question0SleepTime.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (SleepTime, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_2_ce0227acbd9945bd90da73bd3cef016d"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category0Body_question1Food : DroolsSubmittedQuestion(getText() == 'Food', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category0Body_question1Food.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Food, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_3_3c1062e3277a469188100f782e511378"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category0Body_question1Food : DroolsSubmittedQuestion(getText() == 'Food', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category0Body_question1Food.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Food, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_4_00a92e78fa984fea99e643f8405f09c6"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category0Body_question2WorkOut : DroolsSubmittedQuestion(getText() == 'WorkOut', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category0Body_question2WorkOut.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (WorkOut, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_5_70d9f73b96ef46db9fcaf2aed0aaa20d"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category0Body_question2WorkOut : DroolsSubmittedQuestion(getText() == 'WorkOut', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category0Body_question2WorkOut.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (WorkOut, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_6_8f38d2771dd14da6ad04b06e15357dbb"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category0Body_question3Recharge : DroolsSubmittedQuestion(getText() == 'Recharge', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category0Body_question3Recharge.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Recharge, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_7_2abc0eb5cab34c6f8aaf7fa93ab793c5"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category0Body_question3Recharge : DroolsSubmittedQuestion(getText() == 'Recharge', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category0Body_question3Recharge.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Recharge, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_8_075e97367a4f4df98d572c1c255127ea"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions_question3Appreciation : DroolsSubmittedQuestion(getText() == 'Appreciation', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category1Emotions_question3Appreciation.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Appreciation, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_9_2085082f08a24e51833dea667aa08e71"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind_question2Prioritize : DroolsSubmittedQuestion(getText() == 'Prioritize', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category2Mind_question2Prioritize.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Prioritize, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_10_ca8f76a8fb154b588b9915b32bb4a5f9"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions_question2EnjoyTime : DroolsSubmittedQuestion(getText() == 'EnjoyTime', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category1Emotions_question2EnjoyTime.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnjoyTime, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_11_7b9425d289234ce8ac219728f27fa98f"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind_question3QuietMind : DroolsSubmittedQuestion(getText() == 'QuietMind', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category2Mind_question3QuietMind.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (QuietMind, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_12_138c3e7f4b9a4fa0b2db07c91f692b25"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind_question2Prioritize : DroolsSubmittedQuestion(getText() == 'Prioritize', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category2Mind_question2Prioritize.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Prioritize, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_13_d23dbbb2659646d1b60557a15c88cd6a"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit_question0Commitment : DroolsSubmittedQuestion(getText() == 'Commitment', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category3Spirit_question0Commitment.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Commitment, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_14_291579260ce6447e93bae4f64d57822c"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions_question1FamilyTime : DroolsSubmittedQuestion(getText() == 'FamilyTime', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category1Emotions_question1FamilyTime.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FamilyTime, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_15_9fe26ef158664560a32715b2c1b0ca85"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind_question3QuietMind : DroolsSubmittedQuestion(getText() == 'QuietMind', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category2Mind_question3QuietMind.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (QuietMind, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_16_68dba86beb364542b1df5be90e3642e5"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions_question1FamilyTime : DroolsSubmittedQuestion(getText() == 'FamilyTime', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category1Emotions_question1FamilyTime.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FamilyTime, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_17_f7182e4c463b44b6bfddc2ad196be598"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit_question1SenseOfPurpose : DroolsSubmittedQuestion(getText() == 'SenseOfPurpose', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category3Spirit_question1SenseOfPurpose.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (SenseOfPurpose, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_18_537bb5069e164dee8eb5c69f4b59d46f"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions_question2EnjoyTime : DroolsSubmittedQuestion(getText() == 'EnjoyTime', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category1Emotions_question2EnjoyTime.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnjoyTime, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_19_08a755aef2b5454f8b46a59ddef28786"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit_question0Commitment : DroolsSubmittedQuestion(getText() == 'Commitment', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category3Spirit_question0Commitment.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Commitment, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_20_be83c4dca38b4721b592a097736b0742"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind_question1FollowProgram : DroolsSubmittedQuestion(getText() == 'FollowProgram', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category2Mind_question1FollowProgram.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FollowProgram, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_21_cfe80e67bb7e4494bb4e75aa836cc1df"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit_question1SenseOfPurpose : DroolsSubmittedQuestion(getText() == 'SenseOfPurpose', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category3Spirit_question1SenseOfPurpose.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (SenseOfPurpose, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_22_63f4eb8d708b4c03bb589b1acf913089"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind_question1FollowProgram : DroolsSubmittedQuestion(getText() == 'FollowProgram', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category2Mind_question1FollowProgram.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FollowProgram, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_23_901901f4331748fab293d90d624ce40d"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit_question2Care : DroolsSubmittedQuestion(getText() == 'Care', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category3Spirit_question2Care.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Care, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_24_7527f4fc95274befa0e8e91f10860d39"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions_question0EnthusiasticWork : DroolsSubmittedQuestion(getText() == 'EnthusiasticWork', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category1Emotions_question0EnthusiasticWork.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnthusiasticWork, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_25_b4bd10c893834e49ac540fae0f6a68c5"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit_question2Care : DroolsSubmittedQuestion(getText() == 'Care', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category3Spirit_question2Care.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Care, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_26_49a702e719b04b2bbf90ae40d3e2c90f"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions_question3Appreciation : DroolsSubmittedQuestion(getText() == 'Appreciation', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category1Emotions_question3Appreciation.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Appreciation, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_27_3bd705581ced4757b237e526d0fe253f"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit_question3ImportanceAttribution : DroolsSubmittedQuestion(getText() == 'ImportanceAttribution', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category3Spirit_question3ImportanceAttribution.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ImportanceAttribution, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_28_29185908cc694673bcb0dc77928c4cf4"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind_question0Focus : DroolsSubmittedQuestion(getText() == 'Focus', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category2Mind_question0Focus.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Focus, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_29_229a8f42dd3d4624aee47a508858443f"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit_question4PositiveDifference : DroolsSubmittedQuestion(getText() == 'PositiveDifference', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category3Spirit_question4PositiveDifference.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PositiveDifference, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_30_314901eb876e436bb0ecb604df0a4658"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind_question0Focus : DroolsSubmittedQuestion(getText() == 'Focus', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category2Mind_question0Focus.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Focus, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_31_6400c25863804bf7b4ad73d8f2cdf87f"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions_question0EnthusiasticWork : DroolsSubmittedQuestion(getText() == 'EnthusiasticWork', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category1Emotions_question0EnthusiasticWork.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnthusiasticWork, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_32_9aee4940a8b04064ba5237c26115d2c2"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category0Body_question4WorkTime : DroolsSubmittedQuestion(getText() == 'WorkTime', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category0Body_question4WorkTime.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (WorkTime, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_33_bdecd402d0614a238e6480f5b5efe613"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category0Body_question4WorkTime : DroolsSubmittedQuestion(getText() == 'WorkTime', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category0Body_question4WorkTime.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (WorkTime, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_34_7b3a2dcebd2d401a864a548e54487905"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions_question4CalmAndPositive : DroolsSubmittedQuestion(getText() == 'CalmAndPositive', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category1Emotions_question4CalmAndPositive.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (CalmAndPositive, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_35_e7d6dc9671124daab9fb72d0378d1771"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions_question4CalmAndPositive : DroolsSubmittedQuestion(getText() == 'CalmAndPositive', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category1Emotions_question4CalmAndPositive.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (CalmAndPositive, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_36_c5cf0154a1d948c488ca1906bed7c975"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind_question4Reflection : DroolsSubmittedQuestion(getText() == 'Reflection', getAnswer('MULTI_TEXT')  contains  '0') from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category2Mind_question4Reflection.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Reflection, Score, 0.0)");
+end
+
+rule "BasicScoreModel_row_37_839d1610871f4fb6a970cb9d03923771"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind_question4Reflection : DroolsSubmittedQuestion(getText() == 'Reflection', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category2Mind_question4Reflection.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Reflection, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_38_29e5e8de69774a40998a8e947a2d3665"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit_question3ImportanceAttribution : DroolsSubmittedQuestion(getText() == 'ImportanceAttribution', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category3Spirit_question3ImportanceAttribution.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ImportanceAttribution, Score, 1.0)");
+end
+
+rule "BasicScoreModel_row_39_a33fd01fa944439993306fb41b9279df"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit_question4PositiveDifference : DroolsSubmittedQuestion(getText() == 'PositiveDifference', getAnswer('MULTI_TEXT')  contains  '1') from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category3Spirit_question4PositiveDifference.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PositiveDifference, Score, 1.0)");
+end
+
+rule "CalculateScore_row_0_7846a42ab964430f85e83f3b0009577b"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category0Body_question0SleepTime : DroolsSubmittedQuestion( getText() == 'SleepTime', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category0Body_question1Food : DroolsSubmittedQuestion( getText() == 'Food', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category0Body_question2WorkOut : DroolsSubmittedQuestion( getText() == 'WorkOut', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category0Body_question3Recharge : DroolsSubmittedQuestion( getText() == 'Recharge', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category0Body_question4WorkTime : DroolsSubmittedQuestion( getText() == 'WorkTime', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category0Body.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('Value', (((((Double)$formLECIntakeleefstijl_Category0Body_question0SleepTime.getVariableValue('Score') + (Double)$formLECIntakeleefstijl_Category0Body_question1Food.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category0Body_question2WorkOut.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category0Body_question3Recharge.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category0Body_question4WorkTime.getVariableValue('Score')));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Value, (((((Double)$formLECIntakeleefstijl_Category0Body_question0SleepTime.getVariableValue('Score') + (Double)$formLECIntakeleefstijl_Category0Body_question1Food.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category0Body_question2WorkOut.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category0Body_question3Recharge.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category0Body_question4WorkTime.getVariableValue('Score')))");
+end
+
+rule "CalculateScore_row_1_01da3a9ceb764504bd96ef9b8b30d47e"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions_question0EnthusiasticWork : DroolsSubmittedQuestion( getText() == 'EnthusiasticWork', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category1Emotions_question1FamilyTime : DroolsSubmittedQuestion( getText() == 'FamilyTime', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category1Emotions_question2EnjoyTime : DroolsSubmittedQuestion( getText() == 'EnjoyTime', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category1Emotions_question3Appreciation : DroolsSubmittedQuestion( getText() == 'Appreciation', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category1Emotions_question4CalmAndPositive : DroolsSubmittedQuestion( getText() == 'CalmAndPositive', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category1Emotions.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('Value', (((((Double)$formLECIntakeleefstijl_Category1Emotions_question0EnthusiasticWork.getVariableValue('Score') + (Double)$formLECIntakeleefstijl_Category1Emotions_question1FamilyTime.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category1Emotions_question2EnjoyTime.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category1Emotions_question3Appreciation.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category1Emotions_question4CalmAndPositive.getVariableValue('Score')));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Value, (((((Double)$formLECIntakeleefstijl_Category1Emotions_question0EnthusiasticWork.getVariableValue('Score') + (Double)$formLECIntakeleefstijl_Category1Emotions_question1FamilyTime.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category1Emotions_question2EnjoyTime.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category1Emotions_question3Appreciation.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category1Emotions_question4CalmAndPositive.getVariableValue('Score')))");
+end
+
+rule "CalculateScore_row_2_df55937ad2444b3abd8475abef4a2c5c"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind_question0Focus : DroolsSubmittedQuestion( getText() == 'Focus', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category2Mind_question1FollowProgram : DroolsSubmittedQuestion( getText() == 'FollowProgram', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category2Mind_question2Prioritize : DroolsSubmittedQuestion( getText() == 'Prioritize', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category2Mind_question3QuietMind : DroolsSubmittedQuestion( getText() == 'QuietMind', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category2Mind_question4Reflection : DroolsSubmittedQuestion( getText() == 'Reflection', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category2Mind.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category2Mind.setVariableValue('Value', (((((Double)$formLECIntakeleefstijl_Category2Mind_question0Focus.getVariableValue('Score') + (Double)$formLECIntakeleefstijl_Category2Mind_question1FollowProgram.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category2Mind_question2Prioritize.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category2Mind_question3QuietMind.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category2Mind_question4Reflection.getVariableValue('Score')));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Value, (((((Double)$formLECIntakeleefstijl_Category2Mind_question0Focus.getVariableValue('Score') + (Double)$formLECIntakeleefstijl_Category2Mind_question1FollowProgram.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category2Mind_question2Prioritize.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category2Mind_question3QuietMind.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category2Mind_question4Reflection.getVariableValue('Score')))");
+end
+
+rule "CalculateScore_row_3_2409a8f1bedb438c8694cfc04982bf05"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit_question0Commitment : DroolsSubmittedQuestion( getText() == 'Commitment', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category3Spirit_question1SenseOfPurpose : DroolsSubmittedQuestion( getText() == 'SenseOfPurpose', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category3Spirit_question2Care : DroolsSubmittedQuestion( getText() == 'Care', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category3Spirit_question3ImportanceAttribution : DroolsSubmittedQuestion( getText() == 'ImportanceAttribution', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category3Spirit_question4PositiveDifference : DroolsSubmittedQuestion( getText() == 'PositiveDifference', isVariableDefined('Score')) from $formLECIntakeleefstijl_Category3Spirit.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category3Spirit.setVariableValue('Value', (((((Double)$formLECIntakeleefstijl_Category3Spirit_question0Commitment.getVariableValue('Score') + (Double)$formLECIntakeleefstijl_Category3Spirit_question1SenseOfPurpose.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category3Spirit_question2Care.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category3Spirit_question3ImportanceAttribution.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category3Spirit_question4PositiveDifference.getVariableValue('Score')));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Value, (((((Double)$formLECIntakeleefstijl_Category3Spirit_question0Commitment.getVariableValue('Score') + (Double)$formLECIntakeleefstijl_Category3Spirit_question1SenseOfPurpose.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category3Spirit_question2Care.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category3Spirit_question3ImportanceAttribution.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category3Spirit_question4PositiveDifference.getVariableValue('Score')))");
+end
+
+rule "CalculateScore_row_4_de2843e71567475db358c58b4d6d6601"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body', isVariableDefined('Value')) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions', isVariableDefined('Value')) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind', isVariableDefined('Value')) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit', isVariableDefined('Value')) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.setVariableValue('Value', ((((Double)$formLECIntakeleefstijl_Category0Body.getVariableValue('Value') + (Double)$formLECIntakeleefstijl_Category1Emotions.getVariableValue('Value')) + (Double)$formLECIntakeleefstijl_Category2Mind.getVariableValue('Value')) + (Double)$formLECIntakeleefstijl_Category3Spirit.getVariableValue('Value')));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Value, ((((Double)$formLECIntakeleefstijl_Category0Body.getVariableValue('Value') + (Double)$formLECIntakeleefstijl_Category1Emotions.getVariableValue('Value')) + (Double)$formLECIntakeleefstijl_Category2Mind.getVariableValue('Value')) + (Double)$formLECIntakeleefstijl_Category3Spirit.getVariableValue('Value')))");
+end
+
+rule "DefineCorrectiveExercises_277bc7fd5dea4b6ab7a0835db94b77f4"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'leefstijl-corrective-exercises-nl');
+	$formLECIntakeleefstijl.setVariableValue('Exercises', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Exercises, callResult)");
+end
+
+rule "ProposedExercises_row_0_d266dc3fd82d4a4f9efb0182326d0fe8"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('ProposedExercises', 'Take a power nap, Walk around the block, Stretch,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ProposedExercises, 'Take a power nap, Walk around the block, Stretch,')");
+end
+
+rule "ProposedExercises_row_1_264afc23dfe34bbda2a1c3d52b9afbf7"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('ProposedExercises', 'Write a note of appreciation, Call a loved one, Walk around the block, Make a list of everything going right,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ProposedExercises, 'Write a note of appreciation, Call a loved one, Walk around the block, Make a list of everything going right,')");
+end
+
+rule "ProposedExercises_row_2_9445e429550b4739a20f58f7a438d5ca"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category2Mind.setVariableValue('ProposedExercises', 'Breath, Walk around the block, Take 5 minutes to draw freely, Turn on your favorite music,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ProposedExercises, 'Breath, Walk around the block, Take 5 minutes to draw freely, Turn on your favorite music,')");
+end
+
+rule "ProposedExercises_row_3_d5a9a1fc525a49b7bd5f29a82b0a60bb"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category3Spirit.setVariableValue('ProposedExercises', 'Consider your key values,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ProposedExercises, 'Consider your key values,')");
+end
+
+rule "Concat Proposed Exercises_c223f125025f4e02be3fba961a0dbc62"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECIntakeleefstijl_Category0Body.isVariableDefined('ProposedExercises')){variablesList.add((String)$formLECIntakeleefstijl_Category0Body.getVariableValue('ProposedExercises'));}
+	if($formLECIntakeleefstijl_Category1Emotions.isVariableDefined('ProposedExercises')){variablesList.add((String)$formLECIntakeleefstijl_Category1Emotions.getVariableValue('ProposedExercises'));}
+	if($formLECIntakeleefstijl_Category2Mind.isVariableDefined('ProposedExercises')){variablesList.add((String)$formLECIntakeleefstijl_Category2Mind.getVariableValue('ProposedExercises'));}
+	if($formLECIntakeleefstijl_Category3Spirit.isVariableDefined('ProposedExercises')){variablesList.add((String)$formLECIntakeleefstijl_Category3Spirit.getVariableValue('ProposedExercises'));}
+	if($formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.isVariableDefined('ProposedExercises')){variablesList.add((String)$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.getVariableValue('ProposedExercises'));}
+	$formLECIntakeleefstijl.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formLECIntakeleefstijl.getVariableValue('ProposedExercises')+")");
+end
+
+rule "Goals_row_0_d193656a2840410babc410b8b534aee7"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Goal, 'Number')");
+end
+
+rule "Goals_row_1_4607f34b9bbd4b158023c5e87f2d3c0f"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Goal, 'Number')");
+end
+
+rule "Goals_row_2_4b0113614fc24222a6bc634791ad588f"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category2Mind.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Goal, 'Number')");
+end
+
+rule "Goals_row_3_430311ff176645b29631a39b1db2e0f7"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category3Spirit.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Goal, 'Number')");
+end
+
+rule "Goals_row_4_15a77aa88e7948f5b5d514e4f399429a"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Goal, 'Number')");
+end
+
+rule "Score description_row_0_ad7bb593b77f4f4e9b995472f544ab63"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions', isVariableDefined('Value'), getVariableValue('Value') == 5.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('ScoreText', 'Fully energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Fully energized')");
+end
+
+rule "Score description_row_1_864f356c28a445c3af3a6bb2cdf41ab0"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body', isVariableDefined('Value'), getVariableValue('Value') == 2.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('ScoreText', 'Fading');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Fading')");
+end
+
+rule "Score description_row_2_de645031ccfc4937bca23f66baf42c76"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance', isVariableDefined('Value'), getVariableValue('Value') < 5.0 ) from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.setVariableValue('ScoreText', 'Burned out');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Burned out')");
+end
+
+rule "Score description_row_3_46a12af6ee924ef8858fea2e5b7664b9"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind', isVariableDefined('Value'), getVariableValue('Value') <= 1.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category2Mind.setVariableValue('ScoreText', 'Burned out');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Burned out')");
+end
+
+rule "Score description_row_4_4dfa4597cce042efa276c9d89946111b"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit', isVariableDefined('Value'), getVariableValue('Value') == 5.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category3Spirit.setVariableValue('ScoreText', 'Fully energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Fully energized')");
+end
+
+rule "Score description_row_5_f17382cc75d144a2ad2988bd63ae3f58"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body', isVariableDefined('Value'), getVariableValue('Value') == 5.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('ScoreText', 'Fully energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Fully energized')");
+end
+
+rule "Score description_row_6_b6e778d5406b48df9647f2de9ea2c668"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body', isVariableDefined('Value'), getVariableValue('Value') == 3.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('ScoreText', 'Somewhat energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Somewhat energized')");
+end
+
+rule "Score description_row_7_3a124a103dfe4108b3c7daf83ff6ae5d"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions', isVariableDefined('Value'), getVariableValue('Value') <= 1.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('ScoreText', 'Fully energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Fully energized')");
+end
+
+rule "Score description_row_8_c2796d2ffee74f1285033d8d252e6502"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions', isVariableDefined('Value'), getVariableValue('Value') == 2.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('ScoreText', 'Fading');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Fading')");
+end
+
+rule "Score description_row_9_28487db5d16b4306b74a53e9e09013ab"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions', isVariableDefined('Value'), getVariableValue('Value') == 4.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('ScoreText', 'Moderately energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Moderately energized')");
+end
+
+rule "Score description_row_10_6c99c25b91c044c2b5db5d0096fd30e2"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind', isVariableDefined('Value'), getVariableValue('Value') == 5.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category2Mind.setVariableValue('ScoreText', 'Fully energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Fully energized')");
+end
+
+rule "Score description_row_11_7f3422cbe51243398f0b01897a449d3e"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind', isVariableDefined('Value'), getVariableValue('Value') == 2.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category2Mind.setVariableValue('ScoreText', 'Fading');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Fading')");
+end
+
+rule "Score description_row_12_30bad8d7cd574a59bbb1dbfbace12316"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind', isVariableDefined('Value'), getVariableValue('Value') == 4.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category2Mind.setVariableValue('ScoreText', 'Moderately energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Moderately energized')");
+end
+
+rule "Score description_row_13_f30ba9ad20c8416a929cea1d701810f8"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit', isVariableDefined('Value'), getVariableValue('Value') <= 1.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category3Spirit.setVariableValue('ScoreText', 'Burned out');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Burned out')");
+end
+
+rule "Score description_row_14_119668dffeae42c3858232152d518a81"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit', isVariableDefined('Value'), getVariableValue('Value') == 2.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category3Spirit.setVariableValue('ScoreText', 'Fading');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Fading')");
+end
+
+rule "Score description_row_15_320669053a8d4e1eb60e6a4b38a34ec1"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit', isVariableDefined('Value'), getVariableValue('Value') == 3.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category3Spirit.setVariableValue('ScoreText', 'Somewhat energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Somewhat energized')");
+end
+
+rule "Score description_row_16_2c67d028422c4037ba9bc0d8b1e2de6b"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body', isVariableDefined('Value'), getVariableValue('Value') == 4.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('ScoreText', 'Moderately energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Moderately energized')");
+end
+
+rule "Score description_row_17_648e33ce19e24899a91615121364c944"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions', isVariableDefined('Value'), getVariableValue('Value') == 3.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('ScoreText', 'Somewhat energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Somewhat energized')");
+end
+
+rule "Score description_row_18_7f27fdbade844c2d8809993023936a85"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind', isVariableDefined('Value'), getVariableValue('Value') == 3.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category2Mind.setVariableValue('ScoreText', 'Somewhat energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Somewhat energized')");
+end
+
+rule "Score description_row_19_3bd687c348924f8181b547265bd45574"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category3Spirit : DroolsSubmittedCategory( getText() == 'Spirit', isVariableDefined('Value'), getVariableValue('Value') == 4.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category3Spirit.setVariableValue('ScoreText', 'Moderately energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Moderately energized')");
+end
+
+rule "Score description_row_20_4df2ab1c2fa941c8a1cc1650e132d4a8"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body', isVariableDefined('Value'), getVariableValue('Value') <= 1.0 ) from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+then
+	$formLECIntakeleefstijl_Category0Body.setVariableValue('ScoreText', 'Burned out');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Burned out')");
+end
+
+rule "Score description_row_21_1aad4ed3f9c9415cb4c669eba9f12a63"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance', isVariableDefined('Value'), getVariableValue('Value') >= 9.0 && <= 12.0) from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.setVariableValue('ScoreText', 'Somewhat energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Somewhat energized')");
+end
+
+rule "Score description_row_22_1a80343ef54242b8bdd00c903a469e07"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance', isVariableDefined('Value'), getVariableValue('Value') >= 5.0 && <= 8.0) from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.setVariableValue('ScoreText', 'Fading');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Fading')");
+end
+
+rule "Score description_row_23_7c4f4df90b63487a91e0a0e6d468dd1c"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance', isVariableDefined('Value'), getVariableValue('Value') >= 13.0 && <= 16.0) from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.setVariableValue('ScoreText', 'Moderately energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Moderately energized')");
+end
+
+rule "Score description_row_24_93728aa077794b618eb03fc048854cb7"
+when
+	$droolsForm: DroolsForm()
+	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance', isVariableDefined('Value'), getVariableValue('Value') >= 17.0 && <= 20.0) from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.setVariableValue('ScoreText', 'Fully energized');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Fully energized')");
+end
+
