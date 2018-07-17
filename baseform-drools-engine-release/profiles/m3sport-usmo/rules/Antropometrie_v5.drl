@@ -2803,7 +2803,7 @@ when
 	$formAntropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formAntropometrie.getChildren(ISubmittedCategory.class) 
 	$formAntropometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formAntropometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bmi-goal-description');
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bmi-goal-text');
 	$formAntropometrie_Category1Formulas_question0BMI.setVariableValue('GoalDescription', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, GoalDescription, callResult)");
 end
@@ -2827,7 +2827,7 @@ when
 	$formAntropometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formAntropometrie.getChildren(ISubmittedCategory.class) 
 	$formAntropometrie_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formAntropometrie_Category1Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bmi-description');
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bmi-description-text');
 	$formAntropometrie_Category1Formulas_question0BMI.setVariableValue('Description', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Description, callResult)");
 end
