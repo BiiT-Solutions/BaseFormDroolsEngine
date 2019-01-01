@@ -163,7 +163,7 @@ public class BaseFormDroolsRulesManager {
 					return null;
 				}
 			} else {
-				BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), "No linked form found for '"
+				BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), "No linked form defined for '"
 						+ (submittedFormMetadata != null ? submittedFormMetadata.getFormLabel() : null) + "'!");
 				return null;
 			}
