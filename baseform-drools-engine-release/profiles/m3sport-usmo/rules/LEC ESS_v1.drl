@@ -8,8 +8,7 @@ import com.biit.form.submitted.*
 import com.biit.drools.form.* 
 import com.biit.orbeon.form.* 
 import com.biit.drools.utils.* 
-import com.biit.drools.engine.plugins.PluginController 
-import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.PluginController 
 import com.biit.plugins.interfaces.IPlugin 
 import java.lang.reflect.Method 
 import com.biit.drools.logger.DroolsEngineLogger 
@@ -28,7 +27,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "EssImage_87ab16630e714f238e39d654b244c9d6"
+rule "EssImage_e909659218a44eebafd95f33eba740b4"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -39,7 +38,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Image, 'sleep.svg')");
 end
 
-rule "EssTranslation_80966c482465485fb22d87e98d6a1369"
+rule "EssTranslation_8e81d126592c4502800eb7b515744a2a"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -50,97 +49,31 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Translation, 'EpworthSlaperigheidsschaal')");
 end
 
-rule "Ess Goal Text_a26f3d8e490843859c1940383a55ecb8"
+rule "Ess Goal Text_7a1c4856e1eb47ef8a6779d1cfe43822"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
 	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'ess-goal-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'ess-goal-text');
 	$formLECESS_Category1Formulas_question0ESS.setVariableValue('GoalText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, GoalText, callResult)");
 end
 
-rule "Ess Score Text_aaf4429adcdf4ebfa23cd16a037ec7b0"
+rule "Ess Score Text_89a64b17bd2845cfb4ca07aa828fc2a2"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
 	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'ess-score-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'ess-score-text');
 	$formLECESS_Category1Formulas_question0ESS.setVariableValue('ScoreText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, ScoreText, callResult)");
 end
 
-rule "Bounds_row_0_fdeae4e9aff54f368d7108fcdddc0e26"
-when
-	$droolsForm: DroolsForm()
-	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
-	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
-then
-	$formLECESS_Category1Formulas_question0ESS.setVariableValue('UpperBoundName1', 'Mild');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundName1, 'Mild')");
-end
-
-rule "Bounds_row_1_5952677957be4dafa8ee11fa406b466c"
-when
-	$droolsForm: DroolsForm()
-	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
-	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
-then
-	$formLECESS_Category1Formulas_question0ESS.setVariableValue('UpperBoundName2', 'Moderate');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundName2, 'Moderate')");
-end
-
-rule "Bounds_row_2_f88e37d17dda4efcb57b6a613d0b443c"
-when
-	$droolsForm: DroolsForm()
-	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
-	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
-then
-	$formLECESS_Category1Formulas_question0ESS.setVariableValue('UpperBoundName3', 'Severe');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundName3, 'Severe')");
-end
-
-rule "Bounds_row_3_d1ff1ab4d49a405c89fd31ff9d500aa7"
-when
-	$droolsForm: DroolsForm()
-	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
-	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
-then
-	$formLECESS_Category1Formulas_question0ESS.setVariableValue('UpperBoundValue1', 11.0);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundValue1, 11.0)");
-end
-
-rule "Bounds_row_4_41e16d85765a4395a34b4394c5add763"
-when
-	$droolsForm: DroolsForm()
-	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
-	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
-then
-	$formLECESS_Category1Formulas_question0ESS.setVariableValue('UpperBoundValue2', 15.0);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundValue2, 15.0)");
-end
-
-rule "Bounds_row_5_77acba54ef904b2fb66e68901efc0320"
-when
-	$droolsForm: DroolsForm()
-	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
-	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
-then
-	$formLECESS_Category1Formulas_question0ESS.setVariableValue('UpperBoundValue3', 18.0);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundValue3, 18.0)");
-end
-
-rule "Basic scoring model_row_0_e50f851e687f4b92845f746433fb70fc"
+rule "Basic scoring model_row_0_8afbababd6244ce1a03714bab467f65f"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -151,7 +84,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensZittenEnLezen, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_1_a2b7803c9ffd4b22a586dfa258b1aa9c"
+rule "Basic scoring model_row_1_09433a21c89241299c559be3ab3f6961"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -162,7 +95,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensZittenEnLezen, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_2_08b44f67cabc4619bb9ee0976c32d7d0"
+rule "Basic scoring model_row_2_ba393a37aa0641ba94511a4dce4e4ae3"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -173,7 +106,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensTelevisieKijken, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_3_bda1ca983c774853be6c1d2a7ccc9511"
+rule "Basic scoring model_row_3_732c5b432cbe40c2a53d7e7ea2452c92"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -184,7 +117,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensTelevisieKijken, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_4_09908653ade844229b3ddbacf091e0e2"
+rule "Basic scoring model_row_4_4ddeab11ea1f4e658fa456871a9f4e91"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -195,7 +128,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensZittenEnLezen, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_5_903a5380fdae4c58bdcc2ee60e71753d"
+rule "Basic scoring model_row_5_7fd2bf1207604f84b66db6a03c02ce59"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -206,7 +139,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensTelevisieKijken, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_6_fdd9fd1bdff648b5af37b736e8558f1e"
+rule "Basic scoring model_row_6_ef3dac079ae0487d80aa2fccc9f2632c"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -217,7 +150,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensZittenEnLezen, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_7_2afc8e38c0fd40dba6ee623dd0ef3a25"
+rule "Basic scoring model_row_7_2d4bbc6273c441db99c8ad5cd0051e6d"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -228,7 +161,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (TijdensTelevisieKijken, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_8_31d5c67a8b224ae39a2c6ded32f190c3"
+rule "Basic scoring model_row_8_6e64e530e5e6457bbb757385b48679a4"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -239,7 +172,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Theater, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_9_90615de9cca745c29f6e6459a986e810"
+rule "Basic scoring model_row_9_88a451436b4044689a933c2dfbe362a1"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -250,7 +183,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Theater, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_10_5ba721cc1407460b9a0c8eda4fd9abc3"
+rule "Basic scoring model_row_10_56f0a2642695448bbce3f8e1bf518f42"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -261,7 +194,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Theater, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_11_1520032f331142c1818eaf30a140d76b"
+rule "Basic scoring model_row_11_ee154f37ae6740208db64f5028b75598"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -272,7 +205,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Theater, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_12_abac1ef7a450406d91c9ccf3915e54e3"
+rule "Basic scoring model_row_12_8d75c13cf35e40048876490142b6b908"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -283,7 +216,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PassagierInAuto, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_13_dc860105129b416d98eacc9f0c07d92b"
+rule "Basic scoring model_row_13_7b890dbbfefa43759f27b36f45a4bd46"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -294,7 +227,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PassagierInAuto, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_14_77aacaee8b7d4cbd81575c0de7e845d3"
+rule "Basic scoring model_row_14_2423aebb1294440e9c8e8659a0d35210"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -305,7 +238,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PassagierInAuto, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_15_a1348c2d4e9f47e9a6dbf171652d8f8d"
+rule "Basic scoring model_row_15_aca432b9ac124bea883a9a1fef81fca8"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -316,7 +249,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PassagierInAuto, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_16_bccb4ad24319426ab3a7b2dc0b1c9728"
+rule "Basic scoring model_row_16_611852a1b8904b1a8b1c3e4dd40a8f25"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -327,7 +260,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (RustNamiddag, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_17_77b5c811bd3a466c939e119a736b5b41"
+rule "Basic scoring model_row_17_4c8310ebcb1a4958bf0bcff1a96d747d"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -338,7 +271,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (RustNamiddag, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_18_17ee7e46a0234c33b5543c944ed6d82b"
+rule "Basic scoring model_row_18_5ed7ae2f6cbb40a1986fc4d7ae36a25b"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -349,7 +282,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (RustNamiddag, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_19_a8d35ba456b94e12b66ebcf3069e0a04"
+rule "Basic scoring model_row_19_a7f9c53ff32e4b97af50ca2dbdad14c8"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -360,7 +293,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (RustNamiddag, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_20_c56ffcd9d0b84e3b84ed83507ec43196"
+rule "Basic scoring model_row_20_e9f1f85888004673beaefb651d6900cf"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -371,7 +304,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZittenPraten, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_21_18f29772d2504a61ae01ea06dd7db0aa"
+rule "Basic scoring model_row_21_645bf0f48ea84b008ebbccc21338496c"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -382,7 +315,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZittenPraten, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_22_125ab036051f4933b7604b9d72e990ad"
+rule "Basic scoring model_row_22_61298d28dee94f8ea1acfa0bb8e2917d"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -393,7 +326,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZittenPraten, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_23_da6bdf8f999340e58347f49d554ad9b2"
+rule "Basic scoring model_row_23_19d9658803e64539920acc0fa24546ca"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -404,7 +337,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZittenPraten, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_24_539d719d47c8455ab088be9bbd14aa69"
+rule "Basic scoring model_row_24_4342aa09a0c04a0aa81ffce9dbebf9ef"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -415,7 +348,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NaDeLunch, Score, 3.0)");
 end
 
-rule "Basic scoring model_row_25_13ecf75c457d4bbc9da8018c7f9d37fc"
+rule "Basic scoring model_row_25_ff1f259df2c54946813a3b3645dedf4f"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -426,7 +359,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NaDeLunch, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_26_738c9a07ab4246dfbf57cbab3545cc23"
+rule "Basic scoring model_row_26_0ccd88ce011f4f28987d3f1da8b5c55e"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -437,7 +370,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NaDeLunch, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_27_e4f25f03a06c49fd888627865c681f1d"
+rule "Basic scoring model_row_27_116e3bf2dc5e43338b1a9d83c4c2cdfb"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -448,7 +381,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NaDeLunch, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_28_4bdcf96a2c5c40d7b67363703b7f9b78"
+rule "Basic scoring model_row_28_42c90f2d108644ab973c0fc2ee21ed5b"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -459,7 +392,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (AutoStilstaand, Score, 2.0)");
 end
 
-rule "Basic scoring model_row_29_b2111f5b4e634485bc41b953628f9ae5"
+rule "Basic scoring model_row_29_ed0d35945533487395e2501995049a77"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -470,7 +403,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (AutoStilstaand, Score, 1.0)");
 end
 
-rule "Basic scoring model_row_30_85463cf065b3484494e43fae38ef1370"
+rule "Basic scoring model_row_30_2870e6fad255466f944dc1169c56bca4"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -481,7 +414,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (AutoStilstaand, Score, 0.0)");
 end
 
-rule "Basic scoring model_row_31_25cf620739b44c96a7c5efe56387617c"
+rule "Basic scoring model_row_31_4b1303bf5bef4c5fbcd337e93b11aded"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -492,7 +425,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (AutoStilstaand, Score, 3.0)");
 end
 
-rule "calculateScore_8d9b4f888c9a4a62b45eb1038595ad90"
+rule "calculateScore_f8fd00029a634f72924ba9b327db704d"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -512,7 +445,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Value, ((((((((Double)$formLECESS_Category0Situatie_question0TijdensZittenEnLezen.getVariableValue('Score') + (Double)$formLECESS_Category0Situatie_question1TijdensTelevisieKijken.getVariableValue('Score')) + (Double)$formLECESS_Category0Situatie_question2Theater.getVariableValue('Score')) + (Double)$formLECESS_Category0Situatie_question3PassagierInAuto.getVariableValue('Score')) + (Double)$formLECESS_Category0Situatie_question4RustNamiddag.getVariableValue('Score')) + (Double)$formLECESS_Category0Situatie_question5ZittenPraten.getVariableValue('Score')) + (Double)$formLECESS_Category0Situatie_question6NaDeLunch.getVariableValue('Score')) + (Double)$formLECESS_Category0Situatie_question7AutoStilstaand.getVariableValue('Score')))");
 end
 
-rule "AvailableExercises_bc9a8f8f742744008d62f343dbf7ed0d"
+rule "AvailableExercises_961f81fcbbfd4523ba8201f31977ab87"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -521,19 +454,19 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Exercises, 'Short Naps, Sleep in Time, Sleep Out Time, No Exercise before Sleep, No Stay Awake in Bed, Not Taking Substances, No Keep Awake, No Stress Anger, Proper Use of Bed, Sleep in Comfortable Bed, Sleep in Comfortable Bedroom, No Work before Sleep, No Overthink in Bed')");
 end
 
-rule "Recomendation_70cd0a0e74604287b3ae67c506f80c24"
+rule "Recomendation_7e97273e02aa4e71b93574bf9439fa54"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
 	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS', isVariableDefined('Value'), getVariableValue('Value') >= 10.0 ) from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'ess-greater10');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'ess-greater10');
 	$formLECESS.setVariableValue('Result', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Result, callResult)");
 end
 
-rule "Proposed Exercises_row_0_f41cfcbfc2414dfc84c1a811b6655f1b"
+rule "Proposed Exercises_row_0_c5f389b5829f4ff6b584c7146a0b49a7"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -559,7 +492,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formLECESS.getVariableValue('ProposedExercises')+")");
 end
 
-rule "FormulaColors_row_0_0bda0b30bea64052b7c699099135416a"
+rule "FormulaColors_row_0_6889ef90c7c040128c0e67ad32949eb8"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -570,7 +503,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Color, '#00aa00')");
 end
 
-rule "FormulaColors_row_1_d4b75913f3d94fcc99b8f4b76af104f7"
+rule "FormulaColors_row_1_68bdd8a3324445ca934e71e224a5cac6"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -581,34 +514,34 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Color, '#ff0000')");
 end
 
-rule "FormulaColors_row_2_42311d997fb34a3a9757b044e4177db5_0"
+rule "FormulaColors_row_2_db18e6899d664988af354639360b8a55_0"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
 	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS', isVariableDefined('Value'), getVariableValue('Value') >= 15.0 ) from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_2_42311d997fb34a3a9757b044e4177db5_0 fired");
-	insert ( new FiredRule("FormulaColors_row_2_42311d997fb34a3a9757b044e4177db5_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_2_db18e6899d664988af354639360b8a55_0 fired");
+	insert ( new FiredRule("FormulaColors_row_2_db18e6899d664988af354639360b8a55_0"));
 end
 
-rule "FormulaColors_row_2_42311d997fb34a3a9757b044e4177db5_1"
+rule "FormulaColors_row_2_db18e6899d664988af354639360b8a55_1"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
 	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS', isVariableDefined('Value'), getVariableValue('Value') < 18.0 ) from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_2_42311d997fb34a3a9757b044e4177db5_1 fired");
-	insert ( new FiredRule("FormulaColors_row_2_42311d997fb34a3a9757b044e4177db5_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_2_db18e6899d664988af354639360b8a55_1 fired");
+	insert ( new FiredRule("FormulaColors_row_2_db18e6899d664988af354639360b8a55_1"));
 end
 
-rule "FormulaColors_row_2_42311d997fb34a3a9757b044e4177db5_2"
+rule "FormulaColors_row_2_db18e6899d664988af354639360b8a55_2"
 when
-	not( FiredRule( getRuleName() == 'FormulaColors_row_2_42311d997fb34a3a9757b044e4177db5_2') ) and
+	not( FiredRule( getRuleName() == 'FormulaColors_row_2_db18e6899d664988af354639360b8a55_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'FormulaColors_row_2_42311d997fb34a3a9757b044e4177db5_0')
- and FiredRule( getRuleName() == 'FormulaColors_row_2_42311d997fb34a3a9757b044e4177db5_1')
+( FiredRule( getRuleName() == 'FormulaColors_row_2_db18e6899d664988af354639360b8a55_0')
+ and FiredRule( getRuleName() == 'FormulaColors_row_2_db18e6899d664988af354639360b8a55_1')
  ) and 
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class)  and
@@ -616,38 +549,38 @@ when
 then
 	$formLECESS_Category1Formulas_question0ESS.setVariableValue('Color', '#ff7b3b');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Color, '#ff7b3b')");
-	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_2_42311d997fb34a3a9757b044e4177db5_2 fired");
-	insert ( new FiredRule("FormulaColors_row_2_42311d997fb34a3a9757b044e4177db5_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_2_db18e6899d664988af354639360b8a55_2 fired");
+	insert ( new FiredRule("FormulaColors_row_2_db18e6899d664988af354639360b8a55_2"));
 end
 
-rule "FormulaColors_row_3_0e59e1a877254e05ab61c102a4bfd4d0_0"
+rule "FormulaColors_row_3_0bdcb97315b047908e10b056a9bf260e_0"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
 	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS', isVariableDefined('Value'), getVariableValue('Value') > 10.0 ) from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_3_0e59e1a877254e05ab61c102a4bfd4d0_0 fired");
-	insert ( new FiredRule("FormulaColors_row_3_0e59e1a877254e05ab61c102a4bfd4d0_0"));
+	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_3_0bdcb97315b047908e10b056a9bf260e_0 fired");
+	insert ( new FiredRule("FormulaColors_row_3_0bdcb97315b047908e10b056a9bf260e_0"));
 end
 
-rule "FormulaColors_row_3_0e59e1a877254e05ab61c102a4bfd4d0_1"
+rule "FormulaColors_row_3_0bdcb97315b047908e10b056a9bf260e_1"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
 	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS', isVariableDefined('Value'), getVariableValue('Value') < 15.0 ) from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class) 
 then
-	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_3_0e59e1a877254e05ab61c102a4bfd4d0_1 fired");
-	insert ( new FiredRule("FormulaColors_row_3_0e59e1a877254e05ab61c102a4bfd4d0_1"));
+	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_3_0bdcb97315b047908e10b056a9bf260e_1 fired");
+	insert ( new FiredRule("FormulaColors_row_3_0bdcb97315b047908e10b056a9bf260e_1"));
 end
 
-rule "FormulaColors_row_3_0e59e1a877254e05ab61c102a4bfd4d0_2"
+rule "FormulaColors_row_3_0bdcb97315b047908e10b056a9bf260e_2"
 when
-	not( FiredRule( getRuleName() == 'FormulaColors_row_3_0e59e1a877254e05ab61c102a4bfd4d0_2') ) and
+	not( FiredRule( getRuleName() == 'FormulaColors_row_3_0bdcb97315b047908e10b056a9bf260e_2') ) and
 	$droolsForm: DroolsForm() and
-( FiredRule( getRuleName() == 'FormulaColors_row_3_0e59e1a877254e05ab61c102a4bfd4d0_0')
- and FiredRule( getRuleName() == 'FormulaColors_row_3_0e59e1a877254e05ab61c102a4bfd4d0_1')
+( FiredRule( getRuleName() == 'FormulaColors_row_3_0bdcb97315b047908e10b056a9bf260e_0')
+ and FiredRule( getRuleName() == 'FormulaColors_row_3_0bdcb97315b047908e10b056a9bf260e_1')
  ) and 
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
 	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class)  and
@@ -655,11 +588,11 @@ when
 then
 	$formLECESS_Category1Formulas_question0ESS.setVariableValue('Color', '#ffb33b');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Color, '#ffb33b')");
-	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_3_0e59e1a877254e05ab61c102a4bfd4d0_2 fired");
-	insert ( new FiredRule("FormulaColors_row_3_0e59e1a877254e05ab61c102a4bfd4d0_2"));
+	DroolsEngineLogger.debug("RuleFired", "Rule FormulaColors_row_3_0bdcb97315b047908e10b056a9bf260e_2 fired");
+	insert ( new FiredRule("FormulaColors_row_3_0bdcb97315b047908e10b056a9bf260e_2"));
 end
 
-rule "Goals_row_0_d2176b7893ef4fa88ab5838651bed091"
+rule "Goals_row_0_936f476f43fe48869aea27211458bf29"
 when
 	$droolsForm: DroolsForm()
 	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -668,5 +601,71 @@ when
 then
 	$formLECESS_Category1Formulas_question0ESS.setVariableValue('Goal', 'Number');
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, Goal, 'Number')");
+end
+
+rule "Bounds_row_0_0ad1f85b1fab4d26aa33e9b76b3def1b"
+when
+	$droolsForm: DroolsForm()
+	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
+	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECESS_Category1Formulas_question0ESS.setVariableValue('UpperBoundName1', 'Mild');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundName1, 'Mild')");
+end
+
+rule "Bounds_row_1_c151b5a7ab624b5faac0446bd74d7857"
+when
+	$droolsForm: DroolsForm()
+	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
+	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECESS_Category1Formulas_question0ESS.setVariableValue('UpperBoundName2', 'Moderate');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundName2, 'Moderate')");
+end
+
+rule "Bounds_row_2_b6ded032269c46978dada57aaa15ca8d"
+when
+	$droolsForm: DroolsForm()
+	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
+	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECESS_Category1Formulas_question0ESS.setVariableValue('UpperBoundName3', 'Severe');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundName3, 'Severe')");
+end
+
+rule "Bounds_row_3_ee94bcd112cd4dff87b7dc5e1f53394e"
+when
+	$droolsForm: DroolsForm()
+	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
+	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECESS_Category1Formulas_question0ESS.setVariableValue('UpperBoundValue1', 11.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundValue1, 11.0)");
+end
+
+rule "Bounds_row_4_cb8f2603380d48b6bd4c10d7f76e4369"
+when
+	$droolsForm: DroolsForm()
+	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
+	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECESS_Category1Formulas_question0ESS.setVariableValue('UpperBoundValue2', 15.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundValue2, 15.0)");
+end
+
+rule "Bounds_row_5_014cff464d594e6c836fd9661a1a8d7b"
+when
+	$droolsForm: DroolsForm()
+	$formLECESS : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECESS_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECESS.getChildren(ISubmittedCategory.class) 
+	$formLECESS_Category1Formulas_question0ESS : DroolsSubmittedQuestion( getText() == 'ESS') from $formLECESS_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECESS_Category1Formulas_question0ESS.setVariableValue('UpperBoundValue3', 18.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ESS, UpperBoundValue3, 18.0)");
 end
 

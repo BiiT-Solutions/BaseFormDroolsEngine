@@ -8,8 +8,7 @@ import com.biit.form.submitted.*
 import com.biit.drools.form.* 
 import com.biit.orbeon.form.* 
 import com.biit.drools.utils.* 
-import com.biit.drools.engine.plugins.PluginController 
-import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.PluginController 
 import com.biit.plugins.interfaces.IPlugin 
 import java.lang.reflect.Method 
 import com.biit.drools.logger.DroolsEngineLogger 
@@ -28,13 +27,13 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "DescriptionText_ded6e55d549b49b6b773668fe7613a79"
+rule "DescriptionText_eccc7fdde9794139a606ad3bf290ba58"
 when
 	$droolsForm: DroolsForm()
 	$formLECPSK : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECPSK_Category0IND : DroolsSubmittedCategory( getText() == 'IND') from $formLECPSK.getChildren(ISubmittedCategory.class) 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'psk-description-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'psk-description-text');
 	$formLECPSK_Category0IND.setVariableValue('DescriptionText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (IND, DescriptionText, callResult)");
 end

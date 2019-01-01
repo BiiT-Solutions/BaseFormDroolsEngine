@@ -8,8 +8,7 @@ import com.biit.form.submitted.*
 import com.biit.drools.form.* 
 import com.biit.orbeon.form.* 
 import com.biit.drools.utils.* 
-import com.biit.drools.engine.plugins.PluginController 
-import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.PluginController 
 import com.biit.plugins.interfaces.IPlugin 
 import java.lang.reflect.Method 
 import com.biit.drools.logger.DroolsEngineLogger 
@@ -28,7 +27,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "setVO2Value_row_0_8aeee9f0dd784979ae7a7f3fa329c2db"
+rule "setVO2Value_row_0_ba3c465f5d3e455084ff12bf32f8807c"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -44,7 +43,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Value, (Double)$formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum_question2VO2.getAnswer('NUMBER'))");
 end
 
-rule "setVO2Value_row_1_ae66a1ac117c4b098b3af2938e31d35e"
+rule "setVO2Value_row_1_91fa8ff67faa4677a137a8a1c47dcf8f"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -60,98 +59,98 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, Value, (Double)$formLECVO2MAX_Category0EnduranceTest_group1Bike_group3Maximum_question2VO2.getAnswer('NUMBER'))");
 end
 
-rule "setVO2Value_row_2_c0d831df8af341e5ae56e7c2bc7878c2"
+rule "setVO2Value_row_2_93a01493bea9457aa8d6d90dfe6f7cba"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'vo2-general-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'vo2-general-text');
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('GeneralText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, GeneralText, callResult)");
 end
 
-rule "setVO2Value_row_3_e4e4966399b1421faf2adfee12f1befb"
+rule "setVO2Value_row_3_670e1e4c524b4d7c846a151df106c036"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'vo2-score-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'vo2-score-text');
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('ScoreText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreText, callResult)");
 end
 
-rule "setSliderTexts_row_0_ce448056da194a888b58cec76dcce0b4"
+rule "setSliderTexts_row_0_8407d068be1d444d8c87c762321a2284"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'score-terrible');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'score-terrible');
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('ScoreTerrible', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreTerrible, callResult)");
 end
 
-rule "setSliderTexts_row_1_30025f6dad304470bce81ceb64219873"
+rule "setSliderTexts_row_1_56f2023d872e427a93f36e1cc9ba855f"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'score-average');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'score-average');
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('ScoreAverage', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreAverage, callResult)");
 end
 
-rule "setSliderTexts_row_2_9626eabed12f4a61a1e90aac72e02ef9"
+rule "setSliderTexts_row_2_a9ca64a151cc4d479ecdd5bcc8a25bde"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'score-excellent');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'score-excellent');
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('ScoreExcellent', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreExcellent, callResult)");
 end
 
-rule "setSliderTexts_row_3_70a04247b2f0484dae9d87107fa496c0"
+rule "setSliderTexts_row_3_b219465a8cf24374b018eb39ec3c82c8"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'score-good');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'score-good');
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('ScoreGood', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreGood, callResult)");
 end
 
-rule "setSliderTexts_row_4_a5e4e08564834efca8f16a7d6f336ed7"
+rule "setSliderTexts_row_4_54bde1dd52bd40499d9be8df5c282e24"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'score-bad');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'score-bad');
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('ScoreBad', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreBad, callResult)");
 end
 
-rule "setSliderTexts_row_5_913e86f485da4896a34bb334d1ef668a"
+rule "setSliderTexts_row_5_c3bc484f826145d7a7ca6abab70a98a6"
 when
 	$droolsForm: DroolsForm()
 	$formLECVO2MAX : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECVO2MAX_Category2Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECVO2MAX.getChildren(ISubmittedCategory.class) 
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2 : DroolsSubmittedQuestion( getText() == 'MaximumVO2') from $formLECVO2MAX_Category2Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'score-superior');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'score-superior');
 	$formLECVO2MAX_Category2Formulas_question1MaximumVO2.setVariableValue('ScoreSuperior', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (MaximumVO2, ScoreSuperior, callResult)");
 end

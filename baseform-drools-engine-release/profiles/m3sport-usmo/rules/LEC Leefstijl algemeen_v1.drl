@@ -8,8 +8,7 @@ import com.biit.form.submitted.*
 import com.biit.drools.form.* 
 import com.biit.orbeon.form.* 
 import com.biit.drools.utils.* 
-import com.biit.drools.engine.plugins.PluginController 
-import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.PluginController 
 import com.biit.plugins.interfaces.IPlugin 
 import java.lang.reflect.Method 
 import com.biit.drools.logger.DroolsEngineLogger 
@@ -28,32 +27,32 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "GeneralText_a62e8dfb0a3c4f9b82af9fedc34df158"
+rule "GeneralText_6a81a4808ba34480b9cbe46e14bce536"
 when
 	$droolsForm: DroolsForm()
 	$formLECLeefstijlalgemeen : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'leefstijl-algemeen-general-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'leefstijl-algemeen-general-text');
 	$formLECLeefstijlalgemeen.setVariableValue('GeneralText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, GeneralText, callResult)");
 end
 
-rule "ScoreText_98b2ddfd31f0418abd4b1a496c5d2e52"
+rule "ScoreText_fa062ca2f71848a8bdcdbfd46b319cf7"
 when
 	$droolsForm: DroolsForm()
 	$formLECLeefstijlalgemeen : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'leefstijl-algemeen-score-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'leefstijl-algemeen-score-text');
 	$formLECLeefstijlalgemeen.setVariableValue('ScoreText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, ScoreText, callResult)");
 end
 
-rule "Exercises_b6325988ae534687b37759be9fa71d4d"
+rule "Exercises_330da7bbc848412aab3fcdcb3b8435f6"
 when
 	$droolsForm: DroolsForm()
 	$formLECLeefstijlalgemeen : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'leefstijl-algemeen-corrective-exercises');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'leefstijl-algemeen-corrective-exercises');
 	$formLECLeefstijlalgemeen.setVariableValue('Exercises', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Exercises, callResult)");
 end

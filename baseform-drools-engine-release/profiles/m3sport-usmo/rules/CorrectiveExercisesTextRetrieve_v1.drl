@@ -8,8 +8,7 @@ import com.biit.form.submitted.*
 import com.biit.drools.form.* 
 import com.biit.orbeon.form.* 
 import com.biit.drools.utils.* 
-import com.biit.drools.engine.plugins.PluginController 
-import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.PluginController 
 import com.biit.plugins.interfaces.IPlugin 
 import java.lang.reflect.Method 
 import com.biit.drools.logger.DroolsEngineLogger 
@@ -28,475 +27,343 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "EnergyBalanceExplanations_row_0_d17a87b7f7164fe9a892e84e937df1ae"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question34WriteANoteOfAppreciation : DroolsSubmittedQuestion(getText() == 'WriteANoteOfAppreciation', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'write-a-note-of-appreciation');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question34WriteANoteOfAppreciation.setVariableValue('proposedExercise', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (WriteANoteOfAppreciation, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_1_e9e9f7b6f5384fc3895030217c68d8c0"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question35Breath : DroolsSubmittedQuestion(getText() == 'Breath', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'breath');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question35Breath.setVariableValue('proposedExercise', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Breath, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_2_0036d0012dca452db5d3ddbd63ca9a6b"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question36CallALovedOne : DroolsSubmittedQuestion(getText() == 'CallALovedOne', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'call-a-loved-one');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question36CallALovedOne.setVariableValue('proposedExercise', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (CallALovedOne, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_3_f4943c815fbb462ba799a4153718190c"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question37GrabAHealthySnack : DroolsSubmittedQuestion(getText() == 'GrabAHealthySnack', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'grab-a-healthy-snack');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question37GrabAHealthySnack.setVariableValue('proposedExercise', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (GrabAHealthySnack, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_4_97fde612489d424092d8bcc548457ba6"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question38TakeAPowerNap : DroolsSubmittedQuestion(getText() == 'TakeAPowerNap', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'take-a-power-nap');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question38TakeAPowerNap.setVariableValue('proposedExercise', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (TakeAPowerNap, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_5_d5a0fe081b374b9aad8f869b10b75e6f"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question39WalkAroundTheBlock : DroolsSubmittedQuestion(getText() == 'WalkAroundTheBlock', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'walk-around-the-block');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question39WalkAroundTheBlock.setVariableValue('proposedExercise', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (WalkAroundTheBlock, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_6_b0d406f0dddd4f379809373b19e74a75"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question40Stretch : DroolsSubmittedQuestion(getText() == 'Stretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'stretch');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question40Stretch.setVariableValue('proposedExercise', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Stretch, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_7_3d8f40704c294727866ff020c9e07237"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question41Take5MinutesToDrawFreely : DroolsSubmittedQuestion(getText() == 'Take5MinutesToDrawFreely', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'take-5-minutes-to-draw-freely');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question41Take5MinutesToDrawFreely.setVariableValue('proposedExercise', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (Take5MinutesToDrawFreely, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_8_eb6c4c2ecaa44aafbbb6b9ed51661cab"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question42MakeAListOfEverythingGoingRight : DroolsSubmittedQuestion(getText() == 'MakeAListOfEverythingGoingRight', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'make-a-list-of-everything-going-right');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question42MakeAListOfEverythingGoingRight.setVariableValue('proposedExercise', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (MakeAListOfEverythingGoingRight, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_9_93febd3f8035405b83b628920cf90368"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question43TurnOnYourFavoriteMusic : DroolsSubmittedQuestion(getText() == 'TurnOnYourFavoriteMusic', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'turn-on-your-favorite-music');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question43TurnOnYourFavoriteMusic.setVariableValue('proposedExercise', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (TurnOnYourFavoriteMusic, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_10_9326d3840c304153bad7def262cab01c"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question44ConsiderYourKeyValues : DroolsSubmittedQuestion(getText() == 'ConsiderYourKeyValues', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'consider-your-key-values');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question44ConsiderYourKeyValues.setVariableValue('proposedExercise', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (ConsiderYourKeyValues, proposedExercise, callResult)");
-end
-
-rule "proposedExercisesExplanation_row_0_eed7f0898eef4dbf8a80fb6a5ac30439"
+rule "proposedExercisesExplanation_row_0_b8f10f2e782a4a1f9435d33b525382ca"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question0Rolling : DroolsSubmittedQuestion(getText() == 'Rolling', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'rolling');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'rolling');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question0Rolling.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Rolling, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_1_e1720667b38c4317a856416d2f27773a"
+rule "proposedExercisesExplanation_row_1_c0c1da95a5994f1a8680fe35703743ad"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question11SingleLegLowering2 : DroolsSubmittedQuestion(getText() == 'SingleLegLowering2', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'single-leg-lowering-2');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'single-leg-lowering-2');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question11SingleLegLowering2.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SingleLegLowering2, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_2_6d561e1da51f4c6c923938af611ebb18"
+rule "proposedExercisesExplanation_row_2_d9367288886e48a9a7bb2fc49908828e"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question12InclinePushUpProgression : DroolsSubmittedQuestion(getText() == 'InclinePushUpProgression', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'incline-push-up-progression');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'incline-push-up-progression');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question12InclinePushUpProgression.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (InclinePushUpProgression, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_3_4a3377079a0b43128e5e8fe79356101b"
+rule "proposedExercisesExplanation_row_3_e1fb986fc7c6493fb20ca96a5c6b3317"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question10SingleLegLowering1 : DroolsSubmittedQuestion(getText() == 'SingleLegLowering1', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'single-leg-lowering-1');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'single-leg-lowering-1');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question10SingleLegLowering1.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SingleLegLowering1, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_4_a56d52375b9e47f7a380300977ac6171"
+rule "proposedExercisesExplanation_row_4_30b68ddabf154857a5fa3d2ce3b2f57a"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question13PushUpWalkout : DroolsSubmittedQuestion(getText() == 'PushUpWalkout', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'push-up-walkout');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'push-up-walkout');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question13PushUpWalkout.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PushUpWalkout, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_5_c62430db25084e81973b4614f892afbb"
+rule "proposedExercisesExplanation_row_5_f164be8989174f14ac74763602fbe358"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question9PartnerStretchLatissmusDorsiExternalRotationStretch : DroolsSubmittedQuestion(getText() == 'PartnerStretchLatissmusDorsiExternalRotationStretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-latissmus-dorsi-external-rotation-stretch');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'partner-stretch-latissmus-dorsi-external-rotation-stretch');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question9PartnerStretchLatissmusDorsiExternalRotationStretch.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchLatissmusDorsiExternalRotationStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_6_b0a64c178a0a45b5b3ae7578096297cd"
+rule "proposedExercisesExplanation_row_6_caf8e667c07945df8feedcdefc140992"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question14BilateralHipFlexedRotation : DroolsSubmittedQuestion(getText() == 'BilateralHipFlexedRotation', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bilateral-hip-flexed-rotation');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bilateral-hip-flexed-rotation');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question14BilateralHipFlexedRotation.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BilateralHipFlexedRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_7_8d9c26db82e74639a1b0372fee448b48"
+rule "proposedExercisesExplanation_row_7_d122ba3d94f24346a610e99bc5e8bc2e"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question8GastrocSoleusStretch : DroolsSubmittedQuestion(getText() == 'GastrocSoleusStretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'gastroc-soleus-stretch');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'gastroc-soleus-stretch');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question8GastrocSoleusStretch.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (GastrocSoleusStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_8_256a7c7b10e14a2ea8125242c4f3e665"
+rule "proposedExercisesExplanation_row_8_924d2f4da3bc4ffea6ad58cdf0ae1a91"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question15WallSitWithShoulderPress : DroolsSubmittedQuestion(getText() == 'WallSitWithShoulderPress', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'wall-sit-with-shoulder-press');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'wall-sit-with-shoulder-press');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question15WallSitWithShoulderPress.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (WallSitWithShoulderPress, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_9_c1df99c8d5464c31ac4b3eef02004118"
+rule "proposedExercisesExplanation_row_9_2dc3819a9f3e4a4faeb2a9d532132202"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question7StandingRectusStretch : DroolsSubmittedQuestion(getText() == 'StandingRectusStretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'standing-rectus-stretch');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'standing-rectus-stretch');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question7StandingRectusStretch.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (StandingRectusStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_10_0f7f152ba53d4df08cae086dee7e6456"
+rule "proposedExercisesExplanation_row_10_6bd8e3f51c99475299fa23fe0e55f82d"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question16PartnerStretchStraightLegRaise : DroolsSubmittedQuestion(getText() == 'PartnerStretchStraightLegRaise', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-straight-leg-raise');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'partner-stretch-straight-leg-raise');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question16PartnerStretchStraightLegRaise.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchStraightLegRaise, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_11_9ce99fc962e44384bee0e54bf166e329"
+rule "proposedExercisesExplanation_row_11_cd578bc5c54b4f83ac6244e18736af84"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question6SelfStretchesStrideWithHipExternalRotation : DroolsSubmittedQuestion(getText() == 'SelfStretchesStrideWithHipExternalRotation', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'self-stretches-stride-with-hip-external-rotation');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'self-stretches-stride-with-hip-external-rotation');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question6SelfStretchesStrideWithHipExternalRotation.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SelfStretchesStrideWithHipExternalRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_12_3cf0b0861e1a442488f474bc23e0742d"
+rule "proposedExercisesExplanation_row_12_ab1f286b3d784a82955438a01d460312"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question17PartnerStretchModifiedThomasTestStretch : DroolsSubmittedQuestion(getText() == 'PartnerStretchModifiedThomasTestStretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-modified-thomas-test-stretch');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'partner-stretch-modified-thomas-test-stretch');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question17PartnerStretchModifiedThomasTestStretch.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchModifiedThomasTestStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_13_b06a56f945ab4f7eb96186135c059c27"
+rule "proposedExercisesExplanation_row_13_e4e26e42b42b4adb90e3b3c755918c71"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question5StrideWithSpinalRotation : DroolsSubmittedQuestion(getText() == 'StrideWithSpinalRotation', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'stride-with-spinal-rotation');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'stride-with-spinal-rotation');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question5StrideWithSpinalRotation.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (StrideWithSpinalRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_14_e6d47d8613e4459b9a6e47eeadc1bea6"
+rule "proposedExercisesExplanation_row_14_562e1aca6ec24e6b9362bfc9f8ecb4fc"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question18LegLockBridge : DroolsSubmittedQuestion(getText() == 'LegLockBridge', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'leg-lock-bridge');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'leg-lock-bridge');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question18LegLockBridge.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (LegLockBridge, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_15_c8125020c92d499bb8921f797f94ff92"
+rule "proposedExercisesExplanation_row_15_0b2d96b4a2094d20b082e9d04a2efcc9"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question4PartnerStretchProneHipFlexorStretch : DroolsSubmittedQuestion(getText() == 'PartnerStretchProneHipFlexorStretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-prone-hip-flexor-stretch');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'partner-stretch-prone-hip-flexor-stretch');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question4PartnerStretchProneHipFlexorStretch.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchProneHipFlexorStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_16_3f6ec5b2fbe84b5386d389f3e98b610c"
+rule "proposedExercisesExplanation_row_16_a79405f57839481da8f43cafc8191964"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question19PartnerStretchTrunkRotationWithShoulderInternalExternal : DroolsSubmittedQuestion(getText() == 'PartnerStretchTrunkRotationWithShoulderInternalExternal', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-trunk-rotation-with-shoulder-internal-external');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'partner-stretch-trunk-rotation-with-shoulder-internal-external');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question19PartnerStretchTrunkRotationWithShoulderInternalExternal.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchTrunkRotationWithShoulderInternalExternal, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_17_c8df7fc7412d4e1f8dca46f142f3b178"
+rule "proposedExercisesExplanation_row_17_688265522f6844bf8c5de608337d8d2c"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question3KneelingDorsiflexion : DroolsSubmittedQuestion(getText() == 'KneelingDorsiflexion', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'kneeling-dorsiflexion');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'kneeling-dorsiflexion');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question3KneelingDorsiflexion.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (KneelingDorsiflexion, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_18_187ad4cb0f3d4864aab3d41dc033aba0"
+rule "proposedExercisesExplanation_row_18_6b1dd5f9a54340b892bb58dd7c265dfa"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question20HipFlexedTorsoRotation : DroolsSubmittedQuestion(getText() == 'HipFlexedTorsoRotation', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'hip-flexed-torso-rotation');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'hip-flexed-torso-rotation');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question20HipFlexedTorsoRotation.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (HipFlexedTorsoRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_19_63c7ac2abbfc4bc9a77f5c2be0c4591e"
+rule "proposedExercisesExplanation_row_19_57b54c7aa80e4e9c81e2b0164fc25f0b"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question2SelfStretchesWallSitWithDorsiflexion : DroolsSubmittedQuestion(getText() == 'SelfStretchesWallSitWithDorsiflexion', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'self-stretches-wall-sit-with-dorsiflexion');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'self-stretches-wall-sit-with-dorsiflexion');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question2SelfStretchesWallSitWithDorsiflexion.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SelfStretchesWallSitWithDorsiflexion, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_20_c2c104e26c7f45008ef9f87d6506a001"
+rule "proposedExercisesExplanation_row_20_21a90dc2079444b98a52b49284baea84"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question1PartnerStretchProneQuadricepsStretch : DroolsSubmittedQuestion(getText() == 'PartnerStretchProneQuadricepsStretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-prone-quadriceps-stretch');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'partner-stretch-prone-quadriceps-stretch');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question1PartnerStretchProneQuadricepsStretch.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchProneQuadricepsStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_21_a9e1dac656234d4d9e6869a7454677d3"
+rule "proposedExercisesExplanation_row_21_ecb5b20f55de4940934ce2eb83a7da3c"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question22SleepInTime : DroolsSubmittedQuestion(getText() == 'SleepInTime', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'sleep-in-time');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'sleep-in-time');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question22SleepInTime.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SleepInTime, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_22_db33ecef17cd4cd480f4a91eef19d247"
+rule "proposedExercisesExplanation_row_22_3aa22f060ab6432490629e2bc3bf29a8"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question21ShortNaps : DroolsSubmittedQuestion(getText() == 'ShortNaps', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'short-naps');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'short-naps');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question21ShortNaps.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ShortNaps, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_23_d6d4e2b1b20d48168d60663ae76f7746"
+rule "proposedExercisesExplanation_row_23_2cd2f24a41344feb94455dff86926fe0"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question23SleepOutTime : DroolsSubmittedQuestion(getText() == 'SleepOutTime', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'sleep-out-time');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'sleep-out-time');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question23SleepOutTime.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SleepOutTime, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_24_87def79f10a94081a1654badaccc82a9"
+rule "proposedExercisesExplanation_row_24_ccea3e6bddd54df9aed194d04a35e95f"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question24NoExerciseBeforeSleep : DroolsSubmittedQuestion(getText() == 'NoExerciseBeforeSleep', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'no-exercise-before-sleep');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'no-exercise-before-sleep');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question24NoExerciseBeforeSleep.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NoExerciseBeforeSleep, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_25_c53631d9827140dbb867f612cdbf9bce"
+rule "proposedExercisesExplanation_row_25_6631b7f290a949be91ec2ba7ed041c19"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question25NoStayAwakeInBed : DroolsSubmittedQuestion(getText() == 'NoStayAwakeInBed', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'no-stay-awake-in-bed');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'no-stay-awake-in-bed');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question25NoStayAwakeInBed.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NoStayAwakeInBed, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_26_460dc96093e148fd86abb13b19a2ea4f"
+rule "proposedExercisesExplanation_row_26_dff747a1adb34b849953aae74d6fbb15"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question26NoTakingSubstances : DroolsSubmittedQuestion(getText() == 'NoTakingSubstances', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'no-taking-substances');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'no-taking-substances');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question26NoTakingSubstances.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NoTakingSubstances, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_27_60dbab9b6e3448448cd9ed2d0672ca6b"
+rule "proposedExercisesExplanation_row_27_63936947f2254d7682787242e72b8bf9"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question27NoKeepAwake : DroolsSubmittedQuestion(getText() == 'NoKeepAwake', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'no-keep-awake');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'no-keep-awake');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question27NoKeepAwake.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NoKeepAwake, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_28_5677ab6e31d44c82ac12e959385ee1b9"
+rule "proposedExercisesExplanation_row_28_f34f9b1210824b92b326fd1cd6b3e181"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -504,84 +371,84 @@ when
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question28NoStressAnger : DroolsSubmittedQuestion(getText() == 'NoStressAnger', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question29ProperUseOfBed : DroolsSubmittedQuestion( getText() == 'ProperUseOfBed') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'proper-use-of-bed');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'proper-use-of-bed');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question29ProperUseOfBed.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ProperUseOfBed, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_29_15a766ed9ebb498483ac5fe0971bf88f"
+rule "proposedExercisesExplanation_row_29_5dd37c4e809447b89a762ff3d1e81c13"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question29ProperUseOfBed : DroolsSubmittedQuestion(getText() == 'ProperUseOfBed', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'proper-use-of-bed');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'proper-use-of-bed');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question29ProperUseOfBed.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ProperUseOfBed, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_30_257cf771e0984002b2bc32a8bdd2d073"
+rule "proposedExercisesExplanation_row_30_7baf097333b741bcb2e227407c2883ba"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question30SleepInComfortableBed : DroolsSubmittedQuestion(getText() == 'SleepInComfortableBed', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'sleep-in-comfortable-bed');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'sleep-in-comfortable-bed');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question30SleepInComfortableBed.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SleepInComfortableBed, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_31_0fb4ca83aac648a9aacd431b68ad0eec"
+rule "proposedExercisesExplanation_row_31_5b1e860e0b2c4e7c91766f44f7abb3af"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question31SleepInComfortableBedroom : DroolsSubmittedQuestion(getText() == 'SleepInComfortableBedroom', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'sleep-in-comfortable-bedroom');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'sleep-in-comfortable-bedroom');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question31SleepInComfortableBedroom.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SleepInComfortableBedroom, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_32_8fce3ef821f14be08410a21f188081b4"
+rule "proposedExercisesExplanation_row_32_2340e84766334fe6ad4467d969dcf58f"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question32NoWorkBeforeSleep : DroolsSubmittedQuestion(getText() == 'NoWorkBeforeSleep', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'no-work-before-sleep');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'no-work-before-sleep');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question32NoWorkBeforeSleep.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NoWorkBeforeSleep, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_33_dde804943af94459852da8949a00623e"
+rule "proposedExercisesExplanation_row_33_5bb3f0c7c5214203bc02c2137ff3cbfc"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question33NoOverthinkInBed : DroolsSubmittedQuestion(getText() == 'NoOverthinkInBed', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'no-overthink-in-bed');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'no-overthink-in-bed');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question33NoOverthinkInBed.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (NoOverthinkInBed, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_34_966fdfe8f3ed4f529605e73c7642cb1e"
+rule "proposedExercisesExplanation_row_34_a510c2fad7344abd8d02dc53297d5f33"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question45WandelElkeDagMetHartslagmeter : DroolsSubmittedQuestion(getText() == 'WandelElkeDagMetHartslagmeter', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'wandel-elke-dag-met-hartslagmete');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'wandel-elke-dag-met-hartslagmete');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question45WandelElkeDagMetHartslagmeter.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (WandelElkeDagMetHartslagmeter, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_0_3823cb36074146798df64fcb875ec859"
+rule "proposedExercisesVideo_row_0_bb65d1b148674659a8cfe1b2b1cf886a"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -592,103 +459,103 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Rolling, videoUrl, 'https://www.youtube.com/embed/PmxpXW_vWLw')");
 end
 
-rule "proposedExercisesVideo_row_1_cbf821841f6c41f19503f141464d8c04"
+rule "proposedExercisesVideo_row_1_858f2905ef4a4816a0e08dfbcfbcc582"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question11SingleLegLowering2 : DroolsSubmittedQuestion(getText() == 'SingleLegLowering2', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'single-leg-lowering-2');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'single-leg-lowering-2');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question11SingleLegLowering2.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SingleLegLowering2, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_2_817444af222541e697f37684bef1ae10"
+rule "proposedExercisesVideo_row_2_3013c9df2aa24593840a2dd3c9cd61c8"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question12InclinePushUpProgression : DroolsSubmittedQuestion(getText() == 'InclinePushUpProgression', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'incline-push-up-progression');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'incline-push-up-progression');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question12InclinePushUpProgression.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (InclinePushUpProgression, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_3_5702284db0084e71b1a07f9c132a25f3"
+rule "proposedExercisesVideo_row_3_004a405bce864718882933e175f69142"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question10SingleLegLowering1 : DroolsSubmittedQuestion(getText() == 'SingleLegLowering1', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'single-leg-lowering-1');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'single-leg-lowering-1');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question10SingleLegLowering1.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SingleLegLowering1, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_4_de45a2aa511b4cdaaf68fda1f388a19a"
+rule "proposedExercisesVideo_row_4_f0d5b6793f8c4067beeeb7f44eb641c9"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question13PushUpWalkout : DroolsSubmittedQuestion(getText() == 'PushUpWalkout', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'push-up-walkout');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'push-up-walkout');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question13PushUpWalkout.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PushUpWalkout, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_5_20d6e4c0185f4844945ad804cb9f31d2"
+rule "proposedExercisesVideo_row_5_25ce6fde11df49e9b393e9a382e8450b"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question9PartnerStretchLatissmusDorsiExternalRotationStretch : DroolsSubmittedQuestion(getText() == 'PartnerStretchLatissmusDorsiExternalRotationStretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-latissmus-dorsi-external-rotation-stretch');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'partner-stretch-latissmus-dorsi-external-rotation-stretch');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question9PartnerStretchLatissmusDorsiExternalRotationStretch.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchLatissmusDorsiExternalRotationStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_6_a90a660aaf7c48a3ac2829eebabc7697"
+rule "proposedExercisesVideo_row_6_8e426446f78949d892c4c0d674499b34"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question14BilateralHipFlexedRotation : DroolsSubmittedQuestion(getText() == 'BilateralHipFlexedRotation', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bilateral-hip-flexed-rotation');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bilateral-hip-flexed-rotation');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question14BilateralHipFlexedRotation.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (BilateralHipFlexedRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_7_b136639ab508422ab7ec304d699c7b44"
+rule "proposedExercisesVideo_row_7_f4054004cb8e4b109f9f83d511589c70"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question8GastrocSoleusStretch : DroolsSubmittedQuestion(getText() == 'GastrocSoleusStretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'gastroc-soleus-stretch');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'gastroc-soleus-stretch');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question8GastrocSoleusStretch.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (GastrocSoleusStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_8_9a6209dfee6945738e9f41829b88673c"
+rule "proposedExercisesVideo_row_8_7207294ccee34cc088bf41e0f7a6b597"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question15WallSitWithShoulderPress : DroolsSubmittedQuestion(getText() == 'WallSitWithShoulderPress', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'wall-sit-with-shoulder-press');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'wall-sit-with-shoulder-press');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question15WallSitWithShoulderPress.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (WallSitWithShoulderPress, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_9_6d8e5a442b1e4a27b99b02b822f56b1a"
+rule "proposedExercisesVideo_row_9_67d9bc3f9b2946f19c297940d49f685f"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -699,127 +566,127 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (StandingRectusStretch, videoUrl, 'https://www.youtube.com/embed/5-0I6DfeSvo')");
 end
 
-rule "proposedExercisesVideo_row_10_137e9040012f4b52a19ed592143b06b2"
+rule "proposedExercisesVideo_row_10_2cd65f52a75a4a56ad5b0d9d0763ad7d"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question16PartnerStretchStraightLegRaise : DroolsSubmittedQuestion(getText() == 'PartnerStretchStraightLegRaise', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-straight-leg-raise');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'partner-stretch-straight-leg-raise');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question16PartnerStretchStraightLegRaise.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchStraightLegRaise, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_11_81390fc030e34dd5855da42e0084174f"
+rule "proposedExercisesVideo_row_11_0669e3c00cb24c8ab58b9db071dffe26"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question6SelfStretchesStrideWithHipExternalRotation : DroolsSubmittedQuestion(getText() == 'SelfStretchesStrideWithHipExternalRotation', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'self-stretches-stride-with-hip-external-rotation');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'self-stretches-stride-with-hip-external-rotation');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question6SelfStretchesStrideWithHipExternalRotation.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SelfStretchesStrideWithHipExternalRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_12_caa6fdb9ebd54d72969bf39b53e5d902"
+rule "proposedExercisesVideo_row_12_d0d62e7ca81d4992a30749527deebcf0"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question17PartnerStretchModifiedThomasTestStretch : DroolsSubmittedQuestion(getText() == 'PartnerStretchModifiedThomasTestStretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-modified-thomas-test-stretch');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'partner-stretch-modified-thomas-test-stretch');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question17PartnerStretchModifiedThomasTestStretch.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchModifiedThomasTestStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_13_1687ed96acea47d5bcd8becfa147175a"
+rule "proposedExercisesVideo_row_13_46aae1eee9ed410798c247721dd03ee5"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question5StrideWithSpinalRotation : DroolsSubmittedQuestion(getText() == 'StrideWithSpinalRotation', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'stride-with-spinal-rotation');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'stride-with-spinal-rotation');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question5StrideWithSpinalRotation.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (StrideWithSpinalRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_14_0dc745ed5ef94b288fc111b8df3de04b"
+rule "proposedExercisesVideo_row_14_8c88915c9b6c4e1680889b96eb8782b7"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question18LegLockBridge : DroolsSubmittedQuestion(getText() == 'LegLockBridge', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'leg-lock-bridge');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'leg-lock-bridge');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question18LegLockBridge.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (LegLockBridge, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_15_a4b27d5df1914feb95b6ce19851c042f"
+rule "proposedExercisesVideo_row_15_815dd494c8d8457a855a5679f0df6ad3"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question4PartnerStretchProneHipFlexorStretch : DroolsSubmittedQuestion(getText() == 'PartnerStretchProneHipFlexorStretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-prone-hip-flexor-stretch');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'partner-stretch-prone-hip-flexor-stretch');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question4PartnerStretchProneHipFlexorStretch.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchProneHipFlexorStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_16_03f575a7064f4f16b7c27cdf7ee189ee"
+rule "proposedExercisesVideo_row_16_be68ae430eb249a0a6603c1a60159bf3"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question19PartnerStretchTrunkRotationWithShoulderInternalExternal : DroolsSubmittedQuestion(getText() == 'PartnerStretchTrunkRotationWithShoulderInternalExternal', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-trunk-rotation-with-shoulder-internal-external');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'partner-stretch-trunk-rotation-with-shoulder-internal-external');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question19PartnerStretchTrunkRotationWithShoulderInternalExternal.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchTrunkRotationWithShoulderInternalExternal, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_17_76fb357bbd0e4f28ac2a0e24fe8a5630"
+rule "proposedExercisesVideo_row_17_62c2701f29504142886a012487f27cc8"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question3KneelingDorsiflexion : DroolsSubmittedQuestion(getText() == 'KneelingDorsiflexion', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'kneeling-dorsiflexion');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'kneeling-dorsiflexion');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question3KneelingDorsiflexion.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (KneelingDorsiflexion, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_18_236d5d7e597042a68ae328fb1efbf354"
+rule "proposedExercisesVideo_row_18_3a6cd9518a9c42a3b70568384b403363"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question20HipFlexedTorsoRotation : DroolsSubmittedQuestion(getText() == 'HipFlexedTorsoRotation', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'hip-flexed-torso-rotation');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'hip-flexed-torso-rotation');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question20HipFlexedTorsoRotation.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (HipFlexedTorsoRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_19_76a672f43934476dacf66e371e93a22a"
+rule "proposedExercisesVideo_row_19_6b52b7a0ae204934a26f902539815ffe"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question2SelfStretchesWallSitWithDorsiflexion : DroolsSubmittedQuestion(getText() == 'SelfStretchesWallSitWithDorsiflexion', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'self-stretches-wall-sit-with-dorsiflexion');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'self-stretches-wall-sit-with-dorsiflexion');
 	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question2SelfStretchesWallSitWithDorsiflexion.setVariableValue('proposedExercise', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SelfStretchesWallSitWithDorsiflexion, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_20_4f85cb5431304c6597c5eaf39e468cff"
+rule "proposedExercisesVideo_row_20_063add381dae466d90895e907ec64e84"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -830,7 +697,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchProneQuadricepsStretch, videoUrl, 'https://www.youtube.com/embed/sesXc7GIU1A')");
 end
 
-rule "reportExercises_8ad3b7a4c8d04325a89eafb0f95e2e4c"
+rule "reportExercises_7d6b5ad6f445453cb864232f738a011f"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -881,5 +748,137 @@ then
 	if($formCorrectiveExercisesTextRetrieve_Category0Exercises_question20HipFlexedTorsoRotation.isVariableDefined('proposedExercise')){variablesList.add((String)$formCorrectiveExercisesTextRetrieve_Category0Exercises_question20HipFlexedTorsoRotation.getVariableValue('proposedExercise'));}
 	$formCorrectiveExercisesTextRetrieve.setVariableValue('reportExercises', RulesOperators.concatenateStringsFunction(variablesList));
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formCorrectiveExercisesTextRetrieve.getVariableValue('reportExercises')+")");
+end
+
+rule "EnergyBalanceExplanations_row_0_ca0a1aa56e16421ab6a4c2e63b2ab4e3"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question34WriteANoteOfAppreciation : DroolsSubmittedQuestion(getText() == 'WriteANoteOfAppreciation', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'write-a-note-of-appreciation');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question34WriteANoteOfAppreciation.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (WriteANoteOfAppreciation, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_1_0fbda53432ce4dbba5bfbb6142f63c53"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question35Breath : DroolsSubmittedQuestion(getText() == 'Breath', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'breath');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question35Breath.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Breath, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_2_25c53d4a6d1a48afa184f5c56733f9fc"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question36CallALovedOne : DroolsSubmittedQuestion(getText() == 'CallALovedOne', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'call-a-loved-one');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question36CallALovedOne.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (CallALovedOne, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_3_eaa3a6e8dea24c098ee63cea3855ed6f"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question37GrabAHealthySnack : DroolsSubmittedQuestion(getText() == 'GrabAHealthySnack', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'grab-a-healthy-snack');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question37GrabAHealthySnack.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (GrabAHealthySnack, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_4_f321e197b7bd46d9b2d0c08be5da2da5"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question38TakeAPowerNap : DroolsSubmittedQuestion(getText() == 'TakeAPowerNap', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'take-a-power-nap');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question38TakeAPowerNap.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TakeAPowerNap, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_5_67aaf176f12b41b2b7ec1f02770930b0"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question39WalkAroundTheBlock : DroolsSubmittedQuestion(getText() == 'WalkAroundTheBlock', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'walk-around-the-block');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question39WalkAroundTheBlock.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (WalkAroundTheBlock, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_6_a63c40352d364023b88fe20a546d1315"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question40Stretch : DroolsSubmittedQuestion(getText() == 'Stretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'stretch');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question40Stretch.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Stretch, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_7_4d94d9241e0d4639a7b1172d44b78f43"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question41Take5MinutesToDrawFreely : DroolsSubmittedQuestion(getText() == 'Take5MinutesToDrawFreely', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'take-5-minutes-to-draw-freely');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question41Take5MinutesToDrawFreely.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Take5MinutesToDrawFreely, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_8_0fd0b79ad00f4151b099b588fa36852f"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question42MakeAListOfEverythingGoingRight : DroolsSubmittedQuestion(getText() == 'MakeAListOfEverythingGoingRight', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'make-a-list-of-everything-going-right');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question42MakeAListOfEverythingGoingRight.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MakeAListOfEverythingGoingRight, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_9_d4f45247fac64120be43de42691709d7"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question43TurnOnYourFavoriteMusic : DroolsSubmittedQuestion(getText() == 'TurnOnYourFavoriteMusic', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'turn-on-your-favorite-music');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question43TurnOnYourFavoriteMusic.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TurnOnYourFavoriteMusic, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_10_0a734faf10dd483faae3a443bb47c54f"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question44ConsiderYourKeyValues : DroolsSubmittedQuestion(getText() == 'ConsiderYourKeyValues', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'consider-your-key-values');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question44ConsiderYourKeyValues.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ConsiderYourKeyValues, proposedExercise, callResult)");
 end
 

@@ -8,8 +8,7 @@ import com.biit.form.submitted.*
 import com.biit.drools.form.* 
 import com.biit.orbeon.form.* 
 import com.biit.drools.utils.* 
-import com.biit.drools.engine.plugins.PluginController 
-import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.PluginController 
 import com.biit.plugins.interfaces.IPlugin 
 import java.lang.reflect.Method 
 import com.biit.drools.logger.DroolsEngineLogger 
@@ -25,19 +24,19 @@ end
 //******************************************************************************
 //*                           DEFAULT VALUE VARIABLES                          *
 //******************************************************************************
-rule "advisedExamination_default_value_3f205d95c4e54ed49793198cbed738f4"
-when
+rule "advisedExamination_default_value_01de873fc8004cdaaed69727ba6db68b"
+ salience 1000when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 then
 	$formLECIntakeleefstijl.setVariableValue('advisedExamination', 'Energy');
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, advisedExamination, 'Energy')");
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (form, advisedExamination, 'Energy')");
 end
 
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "AdvisedExamination_0587dcf1345f492ab7d0db59028e32d1"
+rule "AdvisedExamination_bf960aeff4864088afa160ef6640b774"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -46,108 +45,108 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, advisedExamination, 'Energy 2')");
 end
 
-rule "SpiritGoalText_c8cf0848b5a842d986db79a0251930bd"
+rule "SpiritGoalText_fa93785c2a7740a88b0a1e18762f4ae8"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-spirit-goal-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'energy-spirit-goal-text');
 	$formLECIntakeleefstijl_Category0Body.setVariableValue('GoalText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, GoalText, callResult)");
 end
 
-rule "BodyGoalText_d75dbc43d4264a94981ddf2f3ecf99c6"
+rule "BodyGoalText_b70bd8eff5bc4ce0b973a3b6a6926f32"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-body-goal-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'energy-body-goal-text');
 	$formLECIntakeleefstijl_Category0Body.setVariableValue('GoalText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, GoalText, callResult)");
 end
 
-rule "EnergyBalanceGeneralText_2d1007553e5e4f75a3f683b91e6a2ff1"
+rule "EnergyBalanceGeneralText_cbc18cdf76694c938bc239b8e9eece07"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
 	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-balance-general-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'energy-balance-general-text');
 	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.setVariableValue('GeneralText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, GeneralText, callResult)");
 end
 
-rule "EnergyBalanceGoalText_27dc7d562a3c45f383d6c167f188a56d"
+rule "EnergyBalanceGoalText_5f820f41428345d39ed1245e4e5dfb2a"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECIntakeleefstijl_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
 	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance : DroolsSubmittedQuestion( getText() == 'EnergyBalance') from $formLECIntakeleefstijl_Category4Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-balance-goal-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'energy-balance-goal-text');
 	$formLECIntakeleefstijl_Category4Formulas_question0EnergyBalance.setVariableValue('GoalText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, GoalText, callResult)");
 end
 
-rule "SpiritGeneralText_7247904d27b14b12a04faaba1e2e6b6b"
+rule "SpiritGeneralText_ac132b9d556446b1b94f6171fedf3e13"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-spirit-general-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'energy-spirit-general-text');
 	$formLECIntakeleefstijl_Category0Body.setVariableValue('GeneralText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, GeneralText, callResult)");
 end
 
-rule "EmotionsGeneralText_a726d472e3404db28a5cff24b3bbfbc0"
+rule "EmotionsGeneralText_bfc8dc65475e49b5b07f39e1a8723f62"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-emotions-general-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'energy-emotions-general-text');
 	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('GeneralText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, GeneralText, callResult)");
 end
 
-rule "MindGoalText_e1e6b2b77f754bb9b2477c7fa6ea8803"
+rule "MindGoalText_090751b6d1374fc182998ab730495110"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-emotions-goal-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'energy-emotions-goal-text');
 	$formLECIntakeleefstijl_Category2Mind.setVariableValue('GoalText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, GoalText, callResult)");
 end
 
-rule "BodyGeneralText_4e38aff58a3140bdb0e898040b2f5c77"
+rule "BodyGeneralText_6f1e7aaaf19943f8b33e0f19e5c11aa1"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECIntakeleefstijl_Category0Body : DroolsSubmittedCategory( getText() == 'Body') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-body-general-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'energy-body-general-text');
 	$formLECIntakeleefstijl_Category0Body.setVariableValue('GeneralText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, GeneralText, callResult)");
 end
 
-rule "EmotionsGoalText_e2807dd8099f4a97b08289c0baa1712e"
+rule "EmotionsGoalText_bbec0bb2fc904af29f7c389b287dfd8d"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECIntakeleefstijl_Category1Emotions : DroolsSubmittedCategory( getText() == 'Emotions') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-emotions-goal-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'energy-emotions-goal-text');
 	$formLECIntakeleefstijl_Category1Emotions.setVariableValue('GoalText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, GoalText, callResult)");
 end
 
-rule "CategoriesTranslation_row_0_d7d41d9114304359ad8b5b4490e40d6a"
+rule "CategoriesTranslation_row_0_731a34578baa4bd18320b89fe729c8d8"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -157,7 +156,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Translation, 'Body')");
 end
 
-rule "CategoriesTranslation_row_1_3a397f2eaa2744bca81809b176dc4681"
+rule "CategoriesTranslation_row_1_ad2cee9487934f15a2c975d4f564cb7d"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -167,7 +166,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Translation, 'Emotions')");
 end
 
-rule "CategoriesTranslation_row_2_b1af88387b724ad88c4b05c6b2c9cd3e"
+rule "CategoriesTranslation_row_2_2e35365348674ce4a8890ff4199ffb71"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -177,7 +176,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Translation, 'Mind')");
 end
 
-rule "CategoriesTranslation_row_3_831b3d7065c44aa490790e9e3ef81906"
+rule "CategoriesTranslation_row_3_ad260a9e584d4778b4a54bf473d2129a"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -187,7 +186,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Translation, 'Spirit')");
 end
 
-rule "CategoriesTranslation_row_4_f8d4f20ed88f4da98e86a5dabeb2eece"
+rule "CategoriesTranslation_row_4_25dee2fe7bdd4f3ebf97ce4f953aac2c"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -198,18 +197,18 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Translation, 'Energy Balance')");
 end
 
-rule "MindGeneralText_3de287bd325141a58ce3c86494786ee1"
+rule "MindGeneralText_c82a705c42ef43cea9a84d9689087f86"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECIntakeleefstijl_Category2Mind : DroolsSubmittedCategory( getText() == 'Mind') from $formLECIntakeleefstijl.getChildren(ISubmittedCategory.class) 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'energy-emotions-general-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'energy-emotions-general-text');
 	$formLECIntakeleefstijl_Category2Mind.setVariableValue('GeneralText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, GeneralText, callResult)");
 end
 
-rule "BasicScoreModel_row_0_00e524939bd64be4a95cd830c9b0825c"
+rule "BasicScoreModel_row_0_6d76d03e685c4ccd9226cdd4dff679a3"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -220,7 +219,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SleepTime, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_1_aa7f9a98496441e6baf0d9e74290039b"
+rule "BasicScoreModel_row_1_a1ef18e6142543808011cff7846551d3"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -231,7 +230,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SleepTime, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_2_a7ddf4ecf6554031b9f6f4b5d90f9384"
+rule "BasicScoreModel_row_2_a6d0d87bced24496a835192263f7cfc6"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -242,7 +241,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Food, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_3_cb493823ca064099a77c371b123dab07"
+rule "BasicScoreModel_row_3_2e10f2f8b6384f888ac8129625de5b97"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -253,7 +252,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Food, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_4_d9ac1a08b1134d43b02d5997f23f6d18"
+rule "BasicScoreModel_row_4_6535c8c0f4f4433bb06c3b827f80bf07"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -264,7 +263,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (WorkOut, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_5_b4e4e8f1a3b44863a546ca6eac43a386"
+rule "BasicScoreModel_row_5_aadfffcfc62f427e89e005693105cf58"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -275,7 +274,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (WorkOut, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_6_fcc681c1f43f40299878741f9f1ac0b7"
+rule "BasicScoreModel_row_6_d3fafd1f5123423fa55b895d1a954b94"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -286,7 +285,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Recharge, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_7_f748b7520e6e4e0db7ec9acc8438b7b0"
+rule "BasicScoreModel_row_7_2dfdd43e778f4cb5a7b68eec931d756d"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -297,7 +296,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Recharge, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_8_b0a027b8a4454bf1b70db0edaa012279"
+rule "BasicScoreModel_row_8_4b195f0fe0dc4ed39ce94c3b8140ffd4"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -308,7 +307,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Appreciation, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_9_b609f107e5ea421f9d7de4373a475261"
+rule "BasicScoreModel_row_9_7f380e038db04474b37f74cc0fbeb935"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -319,7 +318,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Prioritize, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_10_335ac60991824c7780ddb87cbc7d92ef"
+rule "BasicScoreModel_row_10_5d124432df8f41879f97e08e34c9f7b5"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -330,7 +329,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnjoyTime, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_11_868275de165d4ea48914e624dfe5f7d4"
+rule "BasicScoreModel_row_11_997028a924334a72acfa82b2aacd6bef"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -341,7 +340,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (QuietMind, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_12_6ec1114185054584a1ac8c7af7d67ff9"
+rule "BasicScoreModel_row_12_73c1d30cb15b41078518cdaa25dfaa5e"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -352,7 +351,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Prioritize, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_13_f9fc8042c21f481bb59fb514cfe47d5e"
+rule "BasicScoreModel_row_13_160a6bc1eaad4772937af73ef1c00dea"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -363,7 +362,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Commitment, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_14_b558016b7bc843deac8f2a6fb80d40a6"
+rule "BasicScoreModel_row_14_1cd174d1d3e84b239f13d4085dfd7cf4"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -374,7 +373,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (FamilyTime, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_15_f94dff229a3a4e9d93176dbf79a2a2ee"
+rule "BasicScoreModel_row_15_96b33397eb26433c8a98c82de5a8767d"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -385,7 +384,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (QuietMind, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_16_9ee5ba50a22d4970a2413a0230d58e7a"
+rule "BasicScoreModel_row_16_35b7e3ab11ed46a884abb1f839bf874f"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -396,7 +395,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (FamilyTime, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_17_668afdf08b3842f987cedda76e8839ab"
+rule "BasicScoreModel_row_17_aa4a1b1fa5d146099f2aeaae9e83da9a"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -407,7 +406,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SenseOfPurpose, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_18_a4032966357e4e0cb5b344d3c60e0fcf"
+rule "BasicScoreModel_row_18_fc8756f955e14439800625f67a81f01c"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -418,7 +417,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnjoyTime, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_19_fbb00f88ab1b494da083f203015cac6d"
+rule "BasicScoreModel_row_19_6060f681d1644439b93eb1bfd701a328"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -429,7 +428,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Commitment, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_20_864fc893f5e64373a5de917335856af1"
+rule "BasicScoreModel_row_20_414cebb51f154c3b9841b2740863e1cd"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -440,7 +439,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (FollowProgram, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_21_9e5fe5dc8df146439c5913cd81773de5"
+rule "BasicScoreModel_row_21_ef47704d30a048a1a1f271be00210c14"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -451,7 +450,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (SenseOfPurpose, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_22_f9248b4d18914a29abdad90525f4b379"
+rule "BasicScoreModel_row_22_cdae570f99554c6d97518747de4fd680"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -462,7 +461,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (FollowProgram, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_23_04caa25f6472411981455e8a6e6ca463"
+rule "BasicScoreModel_row_23_9beaa2b1b1a2457c8c8f5f75ce386726"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -473,7 +472,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Care, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_24_f4bab7a8ef33415098a4aec382b787a7"
+rule "BasicScoreModel_row_24_ee55c9c3c9e24ebebd24e8b619c11b6f"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -484,7 +483,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnthusiasticWork, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_25_ae730f8e9781432c90da55e03be595b2"
+rule "BasicScoreModel_row_25_f849a9a7949d4bb5a709bd201b6a9161"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -495,7 +494,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Care, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_26_77fb242149e646928eed74ebc6d344b3"
+rule "BasicScoreModel_row_26_85182a72530447afbe594995e3632f25"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -506,7 +505,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Appreciation, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_27_0471f1d5d3a74222883ca8245251750d"
+rule "BasicScoreModel_row_27_aa667a42d91840619093a61f052119c0"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -517,7 +516,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ImportanceAttribution, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_28_2962315e9ab54587bb2413d3c3b432c3"
+rule "BasicScoreModel_row_28_729be9a0a8db41849502f4b9a469a1ae"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -528,7 +527,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Focus, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_29_6e443bb781ce464ab16b8b9dfd0c61ba"
+rule "BasicScoreModel_row_29_4e3b4763310943d886d52cc500a22e59"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -539,7 +538,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PositiveDifference, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_30_1a6c27d4a17b443c877d42acea9c4bb6"
+rule "BasicScoreModel_row_30_f8c499440869430dbdb2de44ea9e3d9f"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -550,7 +549,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Focus, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_31_f550b3290ea446319053eb4973650924"
+rule "BasicScoreModel_row_31_e215f2d3ff394e3099737c8d24b0c464"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -561,7 +560,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnthusiasticWork, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_32_c31455ded9c74e038bbf5687675f1500"
+rule "BasicScoreModel_row_32_46a77476a7994ff1ad9df79406fb0e93"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -572,7 +571,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (WorkTime, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_33_74aeaa2b22ff408985da172fe8b134ce"
+rule "BasicScoreModel_row_33_51228138b2824498b380bca33bb8d449"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -583,7 +582,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (WorkTime, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_34_0a53a02c70a040c7888f4d4c4ff100b6"
+rule "BasicScoreModel_row_34_5160d17668494133a24ee9b837ebddcb"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -594,7 +593,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (CalmAndPositive, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_35_5114fba820614404a6a1aea1af862b1b"
+rule "BasicScoreModel_row_35_db302433c07e4ba6999205130b9c3c81"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -605,7 +604,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (CalmAndPositive, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_36_5c9c129f52e54d44998cafe8d704e563"
+rule "BasicScoreModel_row_36_06ef3b8796e947749a34fae5c9b486f6"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -616,7 +615,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Reflection, Score, 0.0)");
 end
 
-rule "BasicScoreModel_row_37_a83685ad24194d1783504985329280d1"
+rule "BasicScoreModel_row_37_46121d026dff44ba93e8bdfaffbf0151"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -627,7 +626,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Reflection, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_38_3d048b1579104655a91ab628b7cb3878"
+rule "BasicScoreModel_row_38_1e19c9fd357d4c998614a1ef8857a713"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -638,7 +637,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (ImportanceAttribution, Score, 1.0)");
 end
 
-rule "BasicScoreModel_row_39_d616f516c3084c11882510c173c2ab31"
+rule "BasicScoreModel_row_39_24b4d1dbc78c46d49b29c3a5a6e40476"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -649,7 +648,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (PositiveDifference, Score, 1.0)");
 end
 
-rule "CalculateScore_row_0_717d3782ff4540b3958e8e52398ed19f"
+rule "CalculateScore_row_0_de5eaf0a55d44d79a36b2adff0a7f35f"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -664,7 +663,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Value, (((((Double)$formLECIntakeleefstijl_Category0Body_question0SleepTime.getVariableValue('Score') + (Double)$formLECIntakeleefstijl_Category0Body_question1Food.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category0Body_question2WorkOut.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category0Body_question3Recharge.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category0Body_question4WorkTime.getVariableValue('Score')))");
 end
 
-rule "CalculateScore_row_1_39e0a0c6d84b4e0aa4952c3680c82f44"
+rule "CalculateScore_row_1_c0d15b5591784a1e9b0abed3df9bd82c"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -679,7 +678,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Value, (((((Double)$formLECIntakeleefstijl_Category1Emotions_question0EnthusiasticWork.getVariableValue('Score') + (Double)$formLECIntakeleefstijl_Category1Emotions_question1FamilyTime.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category1Emotions_question2EnjoyTime.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category1Emotions_question3Appreciation.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category1Emotions_question4CalmAndPositive.getVariableValue('Score')))");
 end
 
-rule "CalculateScore_row_2_781b1abe25544542b4bf79817e3daf73"
+rule "CalculateScore_row_2_ec5382f950be4364ad538236790c733d"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -694,7 +693,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Value, (((((Double)$formLECIntakeleefstijl_Category2Mind_question0Focus.getVariableValue('Score') + (Double)$formLECIntakeleefstijl_Category2Mind_question1FollowProgram.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category2Mind_question2Prioritize.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category2Mind_question3QuietMind.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category2Mind_question4Reflection.getVariableValue('Score')))");
 end
 
-rule "CalculateScore_row_3_e3aabcf1054c474081e904bff8731030"
+rule "CalculateScore_row_3_e0700bf91a5044d4b2325dbd442778fd"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -709,7 +708,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Value, (((((Double)$formLECIntakeleefstijl_Category3Spirit_question0Commitment.getVariableValue('Score') + (Double)$formLECIntakeleefstijl_Category3Spirit_question1SenseOfPurpose.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category3Spirit_question2Care.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category3Spirit_question3ImportanceAttribution.getVariableValue('Score')) + (Double)$formLECIntakeleefstijl_Category3Spirit_question4PositiveDifference.getVariableValue('Score')))");
 end
 
-rule "CalculateScore_row_4_c284467783324e588945ca08ac0e03b8"
+rule "CalculateScore_row_4_47079072a7624b7d86bdb1146c04ed15"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -724,17 +723,17 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Value, ((((Double)$formLECIntakeleefstijl_Category0Body.getVariableValue('Value') + (Double)$formLECIntakeleefstijl_Category1Emotions.getVariableValue('Value')) + (Double)$formLECIntakeleefstijl_Category2Mind.getVariableValue('Value')) + (Double)$formLECIntakeleefstijl_Category3Spirit.getVariableValue('Value')))");
 end
 
-rule "DefineCorrectiveExercises_4ed1f9f142cf43869d46e8f3fca6b7a2"
+rule "DefineCorrectiveExercises_522342c8f45e40b0a5e8946f0b55da9b"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'leefstijl-intake-corrective-exercises');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'leefstijl-intake-corrective-exercises');
 	$formLECIntakeleefstijl.setVariableValue('Exercises', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Exercises, callResult)");
 end
 
-rule "ProposedExercises_row_0_ed002595dc0647e1be108aec2b4d7a58"
+rule "ProposedExercises_row_0_7972193e8b9c44fa9f6655b44c646360"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -744,7 +743,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ProposedExercises, 'Take a power nap, Walk around the block, Stretch,')");
 end
 
-rule "ProposedExercises_row_1_e30502d979ca4e6d850b93ca0df696f2"
+rule "ProposedExercises_row_1_450baf1b8dfa4acd8f30f505a09991ea"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -754,7 +753,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ProposedExercises, 'Write a note of appreciation, Call a loved one, Walk around the block, Make a list of everything going right,')");
 end
 
-rule "ProposedExercises_row_2_e4841ace35c345ce96614af0306e64a0"
+rule "ProposedExercises_row_2_efdd7dda1c184ed6954873909a36bdbc"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -764,7 +763,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ProposedExercises, 'Breath, Walk around the block, Take 5 minutes to draw freely, Turn on your favorite music,')");
 end
 
-rule "ProposedExercises_row_3_73b69d334f30478c8a23a2a9fc3378fd"
+rule "ProposedExercises_row_3_39b3a6a9b18240728e21c6416db47dce"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -774,7 +773,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ProposedExercises, 'Consider your key values,')");
 end
 
-rule "Concat Proposed Exercises_1ae0b8a0d88a4d71bb0415579216808e"
+rule "Concat Proposed Exercises_47f05f1414c04865b56a38244291f1bc"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -795,7 +794,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formLECIntakeleefstijl.getVariableValue('ProposedExercises')+")");
 end
 
-rule "Goals_row_0_ae0f36e6ce56439e84b3739b298cd1ba"
+rule "Goals_row_0_21902de57a1847428ef2520619f08b8f"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -805,7 +804,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, Goal, 'Number')");
 end
 
-rule "Goals_row_1_b9c155e7607b4ce4a92a23291b7f41cc"
+rule "Goals_row_1_2a1684ed8a2b490da5a9bb10f0953653"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -815,7 +814,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, Goal, 'Number')");
 end
 
-rule "Goals_row_2_830d3527012b4b8980920f215f94a499"
+rule "Goals_row_2_b5b797420f224007a75ca698698c1e41"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -825,7 +824,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, Goal, 'Number')");
 end
 
-rule "Goals_row_3_6aaf1a832e874f158dd0a53f19c745e0"
+rule "Goals_row_3_ff71035b16f440cebd1fdf4985862fdf"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -835,7 +834,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, Goal, 'Number')");
 end
 
-rule "Goals_row_4_803e420e5880422baf96edc7448d3e6d"
+rule "Goals_row_4_48208a0e14ed423293ba91dd6412f4dd"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -846,7 +845,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, Goal, 'Number')");
 end
 
-rule "Score description_row_0_340dd54d75fb4da0bf29353768176d6d"
+rule "Score description_row_0_d8c1fb5292524c9cab9ccdd541989efa"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -856,7 +855,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Fully energized')");
 end
 
-rule "Score description_row_1_5272cee3a11343a9bd614a7fbe4dcdee"
+rule "Score description_row_1_73a79cc5e2b34ad6bc8f4386c4610f25"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -866,7 +865,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Fading')");
 end
 
-rule "Score description_row_2_03d2db695e8b4222ade2064168ea861b"
+rule "Score description_row_2_0f4277a6f6a743619b9234f8ec842490"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -877,7 +876,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Burned out')");
 end
 
-rule "Score description_row_3_cf51730b21b04d7495673cbd52c4a611"
+rule "Score description_row_3_7b26f134838348e2a76eddf3ead4ee40"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -887,7 +886,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Burned out')");
 end
 
-rule "Score description_row_4_a7aef5239b2747ab850ec19ffe4f6591"
+rule "Score description_row_4_9b0984713d9d4e639b35ae21eb1f5c0b"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -897,7 +896,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Fully energized')");
 end
 
-rule "Score description_row_5_7f52f12475dd4b54b7d0a6dbe2297767"
+rule "Score description_row_5_9d9a0e98dc404b3da136d9190420d5f0"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -907,7 +906,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Fully energized')");
 end
 
-rule "Score description_row_6_8ee2daebaee04e46866efc4d5debd803"
+rule "Score description_row_6_ccb940c8db9045b49698170e964baaa6"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -917,7 +916,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Somewhat energized')");
 end
 
-rule "Score description_row_7_18836ef259db42978d651e34e6e14b4a"
+rule "Score description_row_7_eca01f89be844e4e9cd76202221b2278"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -927,7 +926,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Fully energized')");
 end
 
-rule "Score description_row_8_a933afedb80b4129b8ce15bbee15a2af"
+rule "Score description_row_8_798214ff47914c71b57e02cf3225e9de"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -937,7 +936,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Fading')");
 end
 
-rule "Score description_row_9_3c2f2b4dd3074b7cb212311d895d5f73"
+rule "Score description_row_9_810d971a3a4c4e648dd0a0b7be983e29"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -947,7 +946,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Moderately energized')");
 end
 
-rule "Score description_row_10_ef8e2c19d5494f22b45753793df789ca"
+rule "Score description_row_10_c37c49d4cb024481988942bdd28c783a"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -957,7 +956,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Fully energized')");
 end
 
-rule "Score description_row_11_d58ff657f8174b3880f5572fc1276ce6"
+rule "Score description_row_11_23e8989a8e174e14a02f956b21c8120c"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -967,7 +966,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Fading')");
 end
 
-rule "Score description_row_12_8097fa8aa7734772b01ae2e2124906ca"
+rule "Score description_row_12_e922f61f4e4f4540897aafe51bcf834f"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -977,7 +976,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Moderately energized')");
 end
 
-rule "Score description_row_13_633606c65eee492c84f61029a94904a9"
+rule "Score description_row_13_7a48c0e5bd6a4197b718cc24ba76c5d6"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -987,7 +986,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Burned out')");
 end
 
-rule "Score description_row_14_6714f4e64db445feafca7b26c2a6a674"
+rule "Score description_row_14_d3bcea7c5d9b47e68a8fc17a70418e77"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -997,7 +996,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Fading')");
 end
 
-rule "Score description_row_15_0e64a7249c174cf6ae7d394fef7fba4e"
+rule "Score description_row_15_9f424c4d25b24175ac44773d369ac905"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1007,7 +1006,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Somewhat energized')");
 end
 
-rule "Score description_row_16_ff6b94ed61b94348be2675d40f9272ea"
+rule "Score description_row_16_a90268f8cb3b4c18ac205fdc5b6015f7"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1017,7 +1016,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Moderately energized')");
 end
 
-rule "Score description_row_17_0156c0d998e34490af709cec2541d267"
+rule "Score description_row_17_9ff5e888d7d24aa5a5bf0dcedf999875"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1027,7 +1026,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Emotions, ScoreText, 'Somewhat energized')");
 end
 
-rule "Score description_row_18_81a18462920449ea979b702aec561176"
+rule "Score description_row_18_72d1f34eb3ca45109aab52219203b10a"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1037,7 +1036,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Mind, ScoreText, 'Somewhat energized')");
 end
 
-rule "Score description_row_19_37ee5a5dc3cc446387a2c3145fc73892"
+rule "Score description_row_19_78179546e1c04981904f067e924f92c6"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1047,7 +1046,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Spirit, ScoreText, 'Moderately energized')");
 end
 
-rule "Score description_row_20_7d291c50acd74027877ea4e989221d4d"
+rule "Score description_row_20_46a2737729a14d94890f1113bf669c95"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1057,7 +1056,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (Body, ScoreText, 'Burned out')");
 end
 
-rule "Score description_row_21_c495157b805e4536975b478b27876571"
+rule "Score description_row_21_3074776df06f4d73bdc6d87cacc0d106"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1069,7 +1068,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Somewhat energized')");
 end
 
-rule "Score description_row_22_fb41573f279d4c4d8b0fac7af4087c6b"
+rule "Score description_row_22_eacf65fcd6484902bcec581ce5fe91fb"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1081,7 +1080,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Fading')");
 end
 
-rule "Score description_row_23_c158af6134604f7e9d3bcbf3bbf3772b"
+rule "Score description_row_23_55ea58d1c80a411cbb60252e85fd9998"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -1093,7 +1092,7 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (EnergyBalance, ScoreText, 'Moderately energized')");
 end
 
-rule "Score description_row_24_27b36b1560be45fb974f2cafb6f97536"
+rule "Score description_row_24_2137ae5588804712b42da37e82653041"
 when
 	$droolsForm: DroolsForm()
 	$formLECIntakeleefstijl : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 

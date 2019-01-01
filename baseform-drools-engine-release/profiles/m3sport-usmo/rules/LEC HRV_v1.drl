@@ -8,8 +8,7 @@ import com.biit.form.submitted.*
 import com.biit.drools.form.* 
 import com.biit.orbeon.form.* 
 import com.biit.drools.utils.* 
-import com.biit.drools.engine.plugins.PluginController 
-import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.PluginController 
 import com.biit.plugins.interfaces.IPlugin 
 import java.lang.reflect.Method 
 import com.biit.drools.logger.DroolsEngineLogger 
@@ -28,7 +27,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "hrvValue_row_0_a3dd039e491f48c09331fb0c7d306ca3"
+rule "hrvValue_row_0_af18ed9820c2420ab55f9f88daf82cd2"
 when
 	$droolsForm: DroolsForm()
 	$formLECHRV : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -41,36 +40,36 @@ then
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (HRV, Value, (Double)$formLECHRV_Category0hrvCat_question0hrvQuestion.getAnswer('NUMBER'))");
 end
 
-rule "hrvValue_row_1_59c7595c133c4905aae9b01303e1f2a6"
+rule "hrvValue_row_1_158bbb610e024d13b0b992c47e3fe78a"
 when
 	$droolsForm: DroolsForm()
 	$formLECHRV : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECHRV_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECHRV.getChildren(ISubmittedCategory.class) 
 	$formLECHRV_Category1Formulas_question0HRV : DroolsSubmittedQuestion( getText() == 'HRV') from $formLECHRV_Category1Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'hrv-general-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'hrv-general-text');
 	$formLECHRV_Category1Formulas_question0HRV.setVariableValue('GeneralText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (HRV, GeneralText, callResult)");
 end
 
-rule "hrvValue_row_2_3f05b8eea67044949927c8ecadea08ee"
+rule "hrvValue_row_2_f0883834266a4f108729f89e167d16be"
 when
 	$droolsForm: DroolsForm()
 	$formLECHRV : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formLECHRV_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECHRV.getChildren(ISubmittedCategory.class) 
 	$formLECHRV_Category1Formulas_question0HRV : DroolsSubmittedQuestion( getText() == 'HRV') from $formLECHRV_Category1Formulas.getChildren(ISubmittedQuestion.class)
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'hrv-score-text');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'hrv-score-text');
 	$formLECHRV_Category1Formulas_question0HRV.setVariableValue('ScoreText', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (HRV, ScoreText, callResult)");
 end
 
-rule "AvailableCorrectiveExercises_665a4b9413b840d1847bc26a1eb09ded"
+rule "AvailableCorrectiveExercises_bcffc11869d64331b70739e7b964ecf1"
 when
 	$droolsForm: DroolsForm()
 	$formLECHRV : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 then
-	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'hrv-corrective-exercises-nl');
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'hrv-corrective-exercises-nl');
 	$formLECHRV.setVariableValue('Exercises', callResult);
 	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Exercises, callResult)");
 end
