@@ -6,7 +6,12 @@ import java.lang.reflect.Method;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import com.biit.drools.engine.plugins.PluginController;
+import com.biit.plugins.PluginController;
+import com.biit.plugins.exceptions.DuplicatedPluginFoundException;
+import com.biit.plugins.exceptions.InvalidMethodParametersException;
+import com.biit.plugins.exceptions.MethodInvocationException;
+import com.biit.plugins.exceptions.NoMethodFoundException;
+import com.biit.plugins.exceptions.NoPluginFoundException;
 import com.biit.plugins.interfaces.IPlugin;
 
 /**
@@ -14,37 +19,32 @@ import com.biit.plugins.interfaces.IPlugin;
  * path by the settings.conf file
  * 
  */
+@Test(groups = { "helloWorldpluginTest" })
 public class PluginsTests {
-
-	private final static Class<?> PLUGIN_INTERFACE = com.biit.plugins.interfaces.IPlugin.class;
-	private final static String HELLO_WORLD_PLUGIN_NAME = "HelloWorld";
+	private final static String HELLO_WORLD_PLUGIN_NAME = "hello-world";
 	private final static String HELLO_WORLD_PLUGIN_RETURN = "Hello World";
 	private final static String HELLO_WORLD_PLUGIN_METHOD = "methodHelloWorld";
-	private final static String LIFERAY_PLUGIN_NAME = "LiferayKnowledgeBasePlugin";
-	private final static String LIFERAY_PLUGIN_METHOD = "methodGetLatestArticleContentByProperty";
-	private final static String LIFERAY_ARTICLE_PROPERTY = "Article1";
-	private final static String LIFERAY_PLUGIN_RETURN = "Basis Sportmedisch OnderzoekWhy to read this article...only if you want to know everything about the Basic Examination...";
 
-	@Test(groups = { "helloWorldpluginTest" })
-	public void helloWorldPluginSelectionTest1() throws NoSuchMethodException, IllegalAccessException, IllegalArgumentException, InvocationTargetException {
+	private final static String PLUGIN_ID = "hello-world";
+	
+	@Test
+	public void helloWorldPluginSelectionTest1() throws NoSuchMethodException, IllegalAccessException, IllegalArgumentException, InvocationTargetException,
+			NoPluginFoundException, DuplicatedPluginFoundException {
 		// Calling the first plugin
-		IPlugin pluginInterface = PluginController.getInstance().getPlugin(PLUGIN_INTERFACE, HELLO_WORLD_PLUGIN_NAME);
+		IPlugin pluginInterface = PluginController.getInstance().getPlugin(IPlugin.class, PLUGIN_ID);
+		Assert.assertNotNull(pluginInterface);
 		Method method = ((IPlugin) pluginInterface).getPluginMethod(HELLO_WORLD_PLUGIN_METHOD);
 		Assert.assertEquals(method.invoke(pluginInterface), HELLO_WORLD_PLUGIN_RETURN);
 	}
 
-	@Test(groups = { "helloWorldpluginTest" })
-	public void helloWorldPluginOneCallTest() {
+	@Test
+	public void helloWorldPluginOneCallTest() throws NoPluginFoundException, DuplicatedPluginFoundException, NoMethodFoundException, InvalidMethodParametersException, MethodInvocationException {
 		// Calling the hello world plugin with only one call
-		Assert.assertEquals(PluginController.getInstance().executePluginMethod(PLUGIN_INTERFACE, HELLO_WORLD_PLUGIN_NAME, HELLO_WORLD_PLUGIN_METHOD),
-				HELLO_WORLD_PLUGIN_RETURN);
+		Assert.assertEquals(PluginController.getInstance().executePluginMethod(IPlugin.class,
+				HELLO_WORLD_PLUGIN_NAME, HELLO_WORLD_PLUGIN_METHOD), HELLO_WORLD_PLUGIN_RETURN);
 	}
 
-	@Test(groups = { "pluginsTest" })
-	public void liferayPluginDroolsCallWithParametersTest() {
-		// Calling the hello world plugin with only one call
-		Assert.assertEquals(
-				PluginController.getInstance().executePluginMethod(PLUGIN_INTERFACE, LIFERAY_PLUGIN_NAME, LIFERAY_PLUGIN_METHOD, LIFERAY_ARTICLE_PROPERTY),
-				LIFERAY_PLUGIN_RETURN);
-	}
+
+	
+	
 }
