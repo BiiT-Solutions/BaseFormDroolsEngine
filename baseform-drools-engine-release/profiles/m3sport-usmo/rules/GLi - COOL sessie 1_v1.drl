@@ -1,0 +1,49 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.plugins.PluginController 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "AddDescription_9aab883e0ced4edc9b777f87842df195"
+when
+	$droolsForm: DroolsForm()
+	$formGLiCOOLsessie1 : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'gli-cool-description');
+	$formGLiCOOLsessie1.setVariableValue('Description', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Description, callResult)");
+end
+
+rule "AddExercises_891e25f739f5419fa93a18f527e99576"
+when
+	$droolsForm: DroolsForm()
+	$formGLiCOOLsessie1 : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'gli-cool-recomended-action');
+	$formGLiCOOLsessie1.setVariableValue('Excercises', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Excercises, callResult)");
+end
+
