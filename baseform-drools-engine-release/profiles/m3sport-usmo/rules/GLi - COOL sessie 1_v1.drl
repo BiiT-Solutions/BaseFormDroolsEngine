@@ -27,23 +27,23 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "AddDescription_9aab883e0ced4edc9b777f87842df195"
+rule "AddDescription_763ce9091f4b4a0caee103820cfafc49"
 when
 	$droolsForm: DroolsForm()
 	$formGLiCOOLsessie1 : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 then
 	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'gli-cool-description');
-	$formGLiCOOLsessie1.setVariableValue('Description', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Description, callResult)");
+	$formGLiCOOLsessie1.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, GeneralText, callResult)");
 end
 
-rule "AddExercises_891e25f739f5419fa93a18f527e99576"
+rule "AddExercises_0847ce11a67b45418372315b7b747c48"
 when
 	$droolsForm: DroolsForm()
 	$formGLiCOOLsessie1 : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 then
 	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'gli-cool-recomended-action');
-	$formGLiCOOLsessie1.setVariableValue('Excercises', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Excercises, callResult)");
+	$formGLiCOOLsessie1.setVariableValue('ProposedExercises', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, ProposedExercises, callResult)");
 end
 
