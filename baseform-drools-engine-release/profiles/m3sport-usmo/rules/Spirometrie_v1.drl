@@ -8,8 +8,7 @@ import com.biit.form.submitted.*
 import com.biit.drools.form.* 
 import com.biit.orbeon.form.* 
 import com.biit.drools.utils.* 
-import com.biit.drools.engine.plugins.PluginController 
-import net.xeoh.plugins.base.Plugin 
+import com.biit.plugins.PluginController 
 import com.biit.plugins.interfaces.IPlugin 
 import java.lang.reflect.Method 
 import com.biit.drools.logger.DroolsEngineLogger 
@@ -21,4 +20,626 @@ end
 //******************************************************************************
 //*                              GLOBAL VARIABLES                              *
 //******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "Questions Values_row_0_4bba2cbacbf642f58d6cc9a035dec56f"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question2FVC : DroolsSubmittedQuestion( getText() == 'FVC') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	$formSpirometrie_Category0GLI_question2FVC.setVariableValue('Value', (Double)$formSpirometrie_Category0GLI_question2FVC.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FVC, Value, (Double)$formSpirometrie_Category0GLI_question2FVC.getAnswer('NUMBER'))");
+end
+
+rule "Questions Values_row_1_8977c40243b24934a8ff39cc536ad587"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question3FEV1 : DroolsSubmittedQuestion( getText() == 'FEV1') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	$formSpirometrie_Category0GLI_question3FEV1.setVariableValue('Value', (Double)$formSpirometrie_Category0GLI_question3FEV1.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FEV1, Value, (Double)$formSpirometrie_Category0GLI_question3FEV1.getAnswer('NUMBER'))");
+end
+
+rule "Questions Values_row_2_2cb354b1d1d6486388bb739ae52fe02a"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question4ZS1 : DroolsSubmittedQuestion( getText() == 'ZS1') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	$formSpirometrie_Category0GLI_question4ZS1.setVariableValue('Value', (Double)$formSpirometrie_Category0GLI_question4ZS1.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZS1, Value, (Double)$formSpirometrie_Category0GLI_question4ZS1.getAnswer('NUMBER'))");
+end
+
+rule "Questions Values_row_3_d00a5d8c89fb4308984581c1518f0879"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question5ZS2 : DroolsSubmittedQuestion( getText() == 'ZS2') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	$formSpirometrie_Category0GLI_question5ZS2.setVariableValue('Value', (Double)$formSpirometrie_Category0GLI_question5ZS2.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZS2, Value, (Double)$formSpirometrie_Category0GLI_question5ZS2.getAnswer('NUMBER'))");
+end
+
+rule "Questions Values_row_4_ca2859df87b64804ab51059b949c32f1"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question6ZS3 : DroolsSubmittedQuestion( getText() == 'ZS3') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	$formSpirometrie_Category0GLI_question6ZS3.setVariableValue('Value', (Double)$formSpirometrie_Category0GLI_question6ZS3.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ZS3, Value, (Double)$formSpirometrie_Category0GLI_question6ZS3.getAnswer('NUMBER'))");
+end
+
+rule "LungsRisk_0"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question0RKN : DroolsSubmittedQuestion(getText() == 'RKN', getAnswer('MULTI_TEXT')  contains  'Ja') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_0 fired");
+	insert ( new FiredRule("LungsRisk_0"));
+end
+
+rule "LungsRisk_1"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question1BAL : DroolsSubmittedQuestion(getText() == 'BAL', getAnswer('MULTI_TEXT')  contains  'Nee') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_1 fired");
+	insert ( new FiredRule("LungsRisk_1"));
+end
+
+rule "LungsRisk_2"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question4ZS1 : DroolsSubmittedQuestion(getText() == 'ZS1', getAnswer('NUMBER') > -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_2 fired");
+	insert ( new FiredRule("LungsRisk_2"));
+end
+
+rule "LungsRisk_3"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question5ZS2 : DroolsSubmittedQuestion(getText() == 'ZS2', getAnswer('NUMBER') > -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_3 fired");
+	insert ( new FiredRule("LungsRisk_3"));
+end
+
+rule "LungsRisk_4"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question6ZS3 : DroolsSubmittedQuestion(getText() == 'ZS3', getAnswer('NUMBER') > -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_4 fired");
+	insert ( new FiredRule("LungsRisk_4"));
+end
+
+rule "LungsRisk_5"
+when
+	not( FiredRule( getRuleName() == 'LungsRisk_5') ) and
+	$droolsForm: DroolsForm() and
+( ( ( ( FiredRule( getRuleName() == 'LungsRisk_0')
+ and FiredRule( getRuleName() == 'LungsRisk_1')
+ ) and FiredRule( getRuleName() == 'LungsRisk_2')
+ ) and FiredRule( getRuleName() == 'LungsRisk_3')
+ ) and FiredRule( getRuleName() == 'LungsRisk_4')
+ ) and 
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formSpirometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formSpirometrie.getChildren(ISubmittedCategory.class)  and
+	$formSpirometrie_Category1Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formSpirometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formSpirometrie_Category1Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_50.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_50.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_5 fired");
+	insert ( new FiredRule("LungsRisk_5"));
+end
+
+rule "LungsRisk_0"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question4ZS1 : DroolsSubmittedQuestion(getText() == 'ZS1', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_0 fired");
+	insert ( new FiredRule("LungsRisk_0"));
+end
+
+rule "LungsRisk_1"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question5ZS2 : DroolsSubmittedQuestion(getText() == 'ZS2', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_1 fired");
+	insert ( new FiredRule("LungsRisk_1"));
+end
+
+rule "LungsRisk_2"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question6ZS3 : DroolsSubmittedQuestion(getText() == 'ZS3', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_2 fired");
+	insert ( new FiredRule("LungsRisk_2"));
+end
+
+rule "LungsRisk_3"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question1BAL : DroolsSubmittedQuestion(getText() == 'BAL', getAnswer('MULTI_TEXT')  contains  'Nee') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_3 fired");
+	insert ( new FiredRule("LungsRisk_3"));
+end
+
+rule "LungsRisk_4"
+when
+	not( FiredRule( getRuleName() == 'LungsRisk_4') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'LungsRisk_0')
+ or FiredRule( getRuleName() == 'LungsRisk_1')
+ ) or ( FiredRule( getRuleName() == 'LungsRisk_2')
+ and FiredRule( getRuleName() == 'LungsRisk_3')
+ ) ) and 
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formSpirometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formSpirometrie.getChildren(ISubmittedCategory.class)  and
+	$formSpirometrie_Category1Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formSpirometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formSpirometrie_Category1Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_10.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_10.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_4 fired");
+	insert ( new FiredRule("LungsRisk_4"));
+end
+
+rule "LungsRisk_0"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question0RKN : DroolsSubmittedQuestion(getText() == 'RKN', getAnswer('MULTI_TEXT')  contains  'Ja') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_0 fired");
+	insert ( new FiredRule("LungsRisk_0"));
+end
+
+rule "LungsRisk_1"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question1BAL : DroolsSubmittedQuestion(getText() == 'BAL', getAnswer('MULTI_TEXT')  contains  'Ja') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_1 fired");
+	insert ( new FiredRule("LungsRisk_1"));
+end
+
+rule "LungsRisk_2"
+when
+	not( FiredRule( getRuleName() == 'LungsRisk_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'LungsRisk_0')
+ and FiredRule( getRuleName() == 'LungsRisk_1')
+ ) and 
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formSpirometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formSpirometrie.getChildren(ISubmittedCategory.class)  and
+	$formSpirometrie_Category1Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formSpirometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formSpirometrie_Category1Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_10.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_10.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_2 fired");
+	insert ( new FiredRule("LungsRisk_2"));
+end
+
+rule "LungsRisk_0"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question0RKN : DroolsSubmittedQuestion(getText() == 'RKN', getAnswer('MULTI_TEXT')  contains  'Nee') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_0 fired");
+	insert ( new FiredRule("LungsRisk_0"));
+end
+
+rule "LungsRisk_1"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question1BAL : DroolsSubmittedQuestion(getText() == 'BAL', getAnswer('MULTI_TEXT')  contains  'Ja') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_1 fired");
+	insert ( new FiredRule("LungsRisk_1"));
+end
+
+rule "LungsRisk_2"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question4ZS1 : DroolsSubmittedQuestion(getText() == 'ZS1', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_2 fired");
+	insert ( new FiredRule("LungsRisk_2"));
+end
+
+rule "LungsRisk_3"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question5ZS2 : DroolsSubmittedQuestion(getText() == 'ZS2', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_3 fired");
+	insert ( new FiredRule("LungsRisk_3"));
+end
+
+rule "LungsRisk_4"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question6ZS3 : DroolsSubmittedQuestion(getText() == 'ZS3', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_4 fired");
+	insert ( new FiredRule("LungsRisk_4"));
+end
+
+rule "LungsRisk_5"
+when
+	not( FiredRule( getRuleName() == 'LungsRisk_5') ) and
+	$droolsForm: DroolsForm() and
+( ( ( ( FiredRule( getRuleName() == 'LungsRisk_0')
+ and FiredRule( getRuleName() == 'LungsRisk_1')
+ ) and FiredRule( getRuleName() == 'LungsRisk_2')
+ ) or FiredRule( getRuleName() == 'LungsRisk_3')
+ ) or FiredRule( getRuleName() == 'LungsRisk_4')
+ ) and 
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formSpirometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formSpirometrie.getChildren(ISubmittedCategory.class)  and
+	$formSpirometrie_Category1Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formSpirometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formSpirometrie_Category1Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_50.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_50.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_5 fired");
+	insert ( new FiredRule("LungsRisk_5"));
+end
+
+rule "LungsRisk_0"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question0RKN : DroolsSubmittedQuestion(getText() == 'RKN', getAnswer('MULTI_TEXT')  contains  'Nee') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_0 fired");
+	insert ( new FiredRule("LungsRisk_0"));
+end
+
+rule "LungsRisk_1"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question1BAL : DroolsSubmittedQuestion(getText() == 'BAL', getAnswer('MULTI_TEXT')  contains  'Nee') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_1 fired");
+	insert ( new FiredRule("LungsRisk_1"));
+end
+
+rule "LungsRisk_2"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question4ZS1 : DroolsSubmittedQuestion(getText() == 'ZS1', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_2 fired");
+	insert ( new FiredRule("LungsRisk_2"));
+end
+
+rule "LungsRisk_3"
+when
+	not( FiredRule( getRuleName() == 'LungsRisk_3') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'LungsRisk_0')
+ and FiredRule( getRuleName() == 'LungsRisk_1')
+ ) and FiredRule( getRuleName() == 'LungsRisk_2')
+ ) and 
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formSpirometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formSpirometrie.getChildren(ISubmittedCategory.class)  and
+	$formSpirometrie_Category1Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formSpirometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formSpirometrie_Category1Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_50.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_50.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_3 fired");
+	insert ( new FiredRule("LungsRisk_3"));
+end
+
+rule "LungsRisk_0"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question0RKN : DroolsSubmittedQuestion(getText() == 'RKN', getAnswer('MULTI_TEXT')  contains  'Nee') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_0 fired");
+	insert ( new FiredRule("LungsRisk_0"));
+end
+
+rule "LungsRisk_1"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question1BAL : DroolsSubmittedQuestion(getText() == 'BAL', getAnswer('MULTI_TEXT')  contains  'Nee') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_1 fired");
+	insert ( new FiredRule("LungsRisk_1"));
+end
+
+rule "LungsRisk_2"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question4ZS1 : DroolsSubmittedQuestion(getText() == 'ZS1', getAnswer('NUMBER') > -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_2 fired");
+	insert ( new FiredRule("LungsRisk_2"));
+end
+
+rule "LungsRisk_3"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question5ZS2 : DroolsSubmittedQuestion(getText() == 'ZS2', getAnswer('NUMBER') > -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_3 fired");
+	insert ( new FiredRule("LungsRisk_3"));
+end
+
+rule "LungsRisk_4"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question6ZS3 : DroolsSubmittedQuestion(getText() == 'ZS3', getAnswer('NUMBER') > -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_4 fired");
+	insert ( new FiredRule("LungsRisk_4"));
+end
+
+rule "LungsRisk_5"
+when
+	not( FiredRule( getRuleName() == 'LungsRisk_5') ) and
+	$droolsForm: DroolsForm() and
+( ( ( ( FiredRule( getRuleName() == 'LungsRisk_0')
+ and FiredRule( getRuleName() == 'LungsRisk_1')
+ ) and FiredRule( getRuleName() == 'LungsRisk_2')
+ ) and FiredRule( getRuleName() == 'LungsRisk_3')
+ ) and FiredRule( getRuleName() == 'LungsRisk_4')
+ ) and 
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formSpirometrie_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formSpirometrie.getChildren(ISubmittedCategory.class)  and
+	$formSpirometrie_Category1Formulas_question0LungsRisk : DroolsSubmittedQuestion( getText() == 'LungsRisk') from $formSpirometrie_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formSpirometrie_Category1Formulas_question0LungsRisk.setVariableValue('Image', 'gauge_90.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LungsRisk, Image, 'gauge_90.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule LungsRisk_5 fired");
+	insert ( new FiredRule("LungsRisk_5"));
+end
+
+rule "Define Exercises_row_0_cf554dfb95094fd09c56c83f0631bc95"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formSpirometrie.setVariableValue('Exercises', 'Walk for at least one and a half hours');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Exercises, 'Walk for at least one and a half hours')");
+end
+
+rule "ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_0"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question0RKN : DroolsSubmittedQuestion(getText() == 'RKN', getAnswer('MULTI_TEXT')  contains  'Nee') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_0"));
+end
+
+rule "ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_1"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question1BAL : DroolsSubmittedQuestion(getText() == 'BAL', getAnswer('MULTI_TEXT')  contains  'Ja') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_1"));
+end
+
+rule "ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_2"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question4ZS1 : DroolsSubmittedQuestion(getText() == 'ZS1', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_2"));
+end
+
+rule "ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_3"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question5ZS2 : DroolsSubmittedQuestion(getText() == 'ZS2', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_3 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_3"));
+end
+
+rule "ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_4"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question6ZS3 : DroolsSubmittedQuestion(getText() == 'ZS3', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_4 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_4"));
+end
+
+rule "ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_5"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_5') ) and
+	$droolsForm: DroolsForm() and
+( ( ( ( FiredRule( getRuleName() == 'ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_1')
+ ) and FiredRule( getRuleName() == 'ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_2')
+ ) or FiredRule( getRuleName() == 'ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_3')
+ ) or FiredRule( getRuleName() == 'ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_4')
+ ) and 
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	DroolsSubmittedForm( isVariableDefined('Exercises')) from $droolsForm.getDroolsSubmittedForm()  
+then
+	$formSpirometrie.setVariableValue('ProposedExercises', $formSpirometrie.getVariableValue('Exercises'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, ProposedExercises, $formSpirometrie.getVariableValue('Exercises'))");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_5 fired");
+	insert ( new FiredRule("ProposedExercises_row_0_6b9aafa29fae44f6bcf839fce455b651_5"));
+end
+
+rule "ProposedExercises_row_1_c9f3c33e2d04428b98bc2bf0e101f294_0"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question0RKN : DroolsSubmittedQuestion(getText() == 'RKN', getAnswer('MULTI_TEXT')  contains  'Ja') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_1_c9f3c33e2d04428b98bc2bf0e101f294_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_1_c9f3c33e2d04428b98bc2bf0e101f294_0"));
+end
+
+rule "ProposedExercises_row_1_c9f3c33e2d04428b98bc2bf0e101f294_1"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question1BAL : DroolsSubmittedQuestion(getText() == 'BAL', getAnswer('MULTI_TEXT')  contains  'Ja') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_1_c9f3c33e2d04428b98bc2bf0e101f294_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_1_c9f3c33e2d04428b98bc2bf0e101f294_1"));
+end
+
+rule "ProposedExercises_row_1_c9f3c33e2d04428b98bc2bf0e101f294_2"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_1_c9f3c33e2d04428b98bc2bf0e101f294_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_1_c9f3c33e2d04428b98bc2bf0e101f294_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_1_c9f3c33e2d04428b98bc2bf0e101f294_1')
+ ) and 
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	DroolsSubmittedForm( isVariableDefined('Exercises')) from $droolsForm.getDroolsSubmittedForm()  
+then
+	$formSpirometrie.setVariableValue('ProposedExercises', $formSpirometrie.getVariableValue('Exercises'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, ProposedExercises, $formSpirometrie.getVariableValue('Exercises'))");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_1_c9f3c33e2d04428b98bc2bf0e101f294_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_1_c9f3c33e2d04428b98bc2bf0e101f294_2"));
+end
+
+rule "ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_0"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question4ZS1 : DroolsSubmittedQuestion(getText() == 'ZS1', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_0 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_0"));
+end
+
+rule "ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_1"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question5ZS2 : DroolsSubmittedQuestion(getText() == 'ZS2', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_1 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_1"));
+end
+
+rule "ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_2"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question6ZS3 : DroolsSubmittedQuestion(getText() == 'ZS3', getAnswer('NUMBER') < -1.64 ) from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_2 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_2"));
+end
+
+rule "ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_3"
+when
+	$droolsForm: DroolsForm()
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSpirometrie_Category0GLI : DroolsSubmittedCategory( getText() == 'GLI') from $formSpirometrie.getChildren(ISubmittedCategory.class) 
+	$formSpirometrie_Category0GLI_question1BAL : DroolsSubmittedQuestion(getText() == 'BAL', getAnswer('MULTI_TEXT')  contains  'Nee') from $formSpirometrie_Category0GLI.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_3 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_3"));
+end
+
+rule "ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_4"
+when
+	not( FiredRule( getRuleName() == 'ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_4') ) and
+	$droolsForm: DroolsForm() and
+( ( FiredRule( getRuleName() == 'ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_0')
+ or FiredRule( getRuleName() == 'ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_1')
+ ) or ( FiredRule( getRuleName() == 'ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_2')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_3')
+ ) ) and 
+	$formSpirometrie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	DroolsSubmittedForm( isVariableDefined('Exercises')) from $droolsForm.getDroolsSubmittedForm()  
+then
+	$formSpirometrie.setVariableValue('ProposedExercises', $formSpirometrie.getVariableValue('Exercises'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, ProposedExercises, $formSpirometrie.getVariableValue('Exercises'))");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_4 fired");
+	insert ( new FiredRule("ProposedExercises_row_2_f929b0d70650479db010363d0fb0208f_4"));
+end
 
