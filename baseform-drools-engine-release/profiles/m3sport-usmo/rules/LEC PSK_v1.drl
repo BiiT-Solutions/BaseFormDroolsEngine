@@ -22,19 +22,5 @@ end
 //******************************************************************************
 
 //******************************************************************************
-//*                           DEFAULT VALUE VARIABLES                          *
-//******************************************************************************
-//******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "DescriptionText_eccc7fdde9794139a606ad3bf290ba58"
-when
-	$droolsForm: DroolsForm()
-	$formLECPSK : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formLECPSK_Category0IND : DroolsSubmittedCategory( getText() == 'IND') from $formLECPSK.getChildren(ISubmittedCategory.class) 
-then
-	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'psk-description-text');
-	$formLECPSK_Category0IND.setVariableValue('DescriptionText', callResult);
-	DroolsEngineLogger.debug("DroolsRule", "Variable set (IND, DescriptionText, callResult)");
-end
-

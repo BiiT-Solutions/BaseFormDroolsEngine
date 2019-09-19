@@ -1,0 +1,2023 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.plugins.PluginController 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "Goals_row_0_ce2e7dd376a9435d8d345ee8ad3c990d"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Goal, 'Number')");
+end
+
+rule "Goals_row_1_49a5628be89449db9917087d0b0ebb45"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question1Diastolic.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Goal, 'Number')");
+end
+
+rule "BloodPressureValue_row_0_ac9161f493584d5e8998d87bd1e37933"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion( getText() == 'BloodPressureSystolic') from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Value', (Double)$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Value, (Double)$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic.getAnswer('NUMBER'))");
+end
+
+rule "BloodPressureValue_row_1_02ff08030648499ab17ad2c5bc94a8aa"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion( getText() == 'BloodPressureDiastolic') from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question1Diastolic.setVariableValue('Value', (Double)$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Value, (Double)$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic.getAnswer('NUMBER'))");
+end
+
+rule "BloodPressureTranslation_row_0_9317707ae48b4d968d4914c9e86953f9"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_1_dbf98e7d97f844ada528ca31a9f2a6f9"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 90.0 && <= 115.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Gezonde Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Gezonde Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_2_62135776e42540838800ac6d7c9b935a"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 115.0 && <= 125.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Optimale Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Optimale Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_3_e578ac0e0146422f87e3cab98847bc98"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 125.0 && <= 140.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Gezonde Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Gezonde Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_4_d5206fe78b314d548f7d4174440d7aa1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 && <= 160.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Hoge Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_5_938b8a821758448c9c0cbebb408e0585"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') > 160.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Zeer Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Zeer Hoge Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_6_81c8d9d0f0384eafa052d668905bf1c5"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question1Diastolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Translation, 'Lage Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_7_b36f5dd4ea5a452490b19daf0dbeeca6"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 60.0 && <= 75.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question1Diastolic.setVariableValue('Translation', 'Gezonde Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Translation, 'Gezonde Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_8_3ed2a4113641411991005672be5d4630"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 75.0 && <= 85.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question1Diastolic.setVariableValue('Translation', 'Optimale Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Translation, 'Optimale Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_9_b6d83850c56e4242afcde4450bef125f"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 85.0 && <= 90.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question1Diastolic.setVariableValue('Translation', 'Gezonde Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Translation, 'Gezonde Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_10_1664776c0f5f4d1fb1adb55ca73046dc"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 && <= 100.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question1Diastolic.setVariableValue('Translation', 'Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Translation, 'Hoge Bloeddruk')");
+end
+
+rule "BloodPressureTranslation_row_11_866548c8ce3b439a99d4825d45458a75"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') > 100.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question1Diastolic.setVariableValue('Translation', 'Zeer Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Diastolic, Translation, 'Zeer Hoge Bloeddruk')");
+end
+
+rule "BloodPressureFinalTranslation_row_0_74b794dd65e6445cbc60f9bbd6403705"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Zeer Hoge Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Zeer Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Zeer Hoge Bloeddruk')");
+end
+
+rule "BloodPressureFinalTranslation_row_1_de1e34af0b8a42a98f528e506b15583f_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_1_de1e34af0b8a42a98f528e506b15583f_0 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_1_de1e34af0b8a42a98f528e506b15583f_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_1_de1e34af0b8a42a98f528e506b15583f_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_1_de1e34af0b8a42a98f528e506b15583f_1 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_1_de1e34af0b8a42a98f528e506b15583f_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_1_de1e34af0b8a42a98f528e506b15583f_2"
+when
+	not(FiredRule(getRuleName() == 'BloodPressureFinalTranslation_row_1_de1e34af0b8a42a98f528e506b15583f_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_1_de1e34af0b8a42a98f528e506b15583f_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_1_de1e34af0b8a42a98f528e506b15583f_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_1_de1e34af0b8a42a98f528e506b15583f_2 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_1_de1e34af0b8a42a98f528e506b15583f_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_2_5b2b5abc852a4a5caafe01337abb69c9_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_2_5b2b5abc852a4a5caafe01337abb69c9_0 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_2_5b2b5abc852a4a5caafe01337abb69c9_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_2_5b2b5abc852a4a5caafe01337abb69c9_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_2_5b2b5abc852a4a5caafe01337abb69c9_1 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_2_5b2b5abc852a4a5caafe01337abb69c9_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_2_5b2b5abc852a4a5caafe01337abb69c9_2"
+when
+	not(FiredRule(getRuleName() == 'BloodPressureFinalTranslation_row_2_5b2b5abc852a4a5caafe01337abb69c9_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_2_5b2b5abc852a4a5caafe01337abb69c9_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_2_5b2b5abc852a4a5caafe01337abb69c9_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_2_5b2b5abc852a4a5caafe01337abb69c9_2 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_2_5b2b5abc852a4a5caafe01337abb69c9_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_3_8994a7b3563a4f639b3d18a005a2f9f7_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_3_8994a7b3563a4f639b3d18a005a2f9f7_0 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_3_8994a7b3563a4f639b3d18a005a2f9f7_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_3_8994a7b3563a4f639b3d18a005a2f9f7_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_3_8994a7b3563a4f639b3d18a005a2f9f7_1 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_3_8994a7b3563a4f639b3d18a005a2f9f7_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_3_8994a7b3563a4f639b3d18a005a2f9f7_2"
+when
+	not(FiredRule(getRuleName() == 'BloodPressureFinalTranslation_row_3_8994a7b3563a4f639b3d18a005a2f9f7_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_3_8994a7b3563a4f639b3d18a005a2f9f7_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_3_8994a7b3563a4f639b3d18a005a2f9f7_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_3_8994a7b3563a4f639b3d18a005a2f9f7_2 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_3_8994a7b3563a4f639b3d18a005a2f9f7_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_4_aa8626c523954ea891bfbe517dad4b51_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_4_aa8626c523954ea891bfbe517dad4b51_0 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_4_aa8626c523954ea891bfbe517dad4b51_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_4_aa8626c523954ea891bfbe517dad4b51_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_4_aa8626c523954ea891bfbe517dad4b51_1 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_4_aa8626c523954ea891bfbe517dad4b51_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_4_aa8626c523954ea891bfbe517dad4b51_2"
+when
+	not(FiredRule(getRuleName() == 'BloodPressureFinalTranslation_row_4_aa8626c523954ea891bfbe517dad4b51_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_4_aa8626c523954ea891bfbe517dad4b51_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_4_aa8626c523954ea891bfbe517dad4b51_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_4_aa8626c523954ea891bfbe517dad4b51_2 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_4_aa8626c523954ea891bfbe517dad4b51_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_5_43e7cad7fab640f2b8fd68ae8de8dee8_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_5_43e7cad7fab640f2b8fd68ae8de8dee8_0 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_5_43e7cad7fab640f2b8fd68ae8de8dee8_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_5_43e7cad7fab640f2b8fd68ae8de8dee8_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_5_43e7cad7fab640f2b8fd68ae8de8dee8_1 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_5_43e7cad7fab640f2b8fd68ae8de8dee8_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_5_43e7cad7fab640f2b8fd68ae8de8dee8_2"
+when
+	not(FiredRule(getRuleName() == 'BloodPressureFinalTranslation_row_5_43e7cad7fab640f2b8fd68ae8de8dee8_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_5_43e7cad7fab640f2b8fd68ae8de8dee8_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_5_43e7cad7fab640f2b8fd68ae8de8dee8_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Hoge Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_5_43e7cad7fab640f2b8fd68ae8de8dee8_2 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_5_43e7cad7fab640f2b8fd68ae8de8dee8_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_6_d47d489758b64b6588a7e780f3ed7b9a_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_6_d47d489758b64b6588a7e780f3ed7b9a_0 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_6_d47d489758b64b6588a7e780f3ed7b9a_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_6_d47d489758b64b6588a7e780f3ed7b9a_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_6_d47d489758b64b6588a7e780f3ed7b9a_1 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_6_d47d489758b64b6588a7e780f3ed7b9a_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_6_d47d489758b64b6588a7e780f3ed7b9a_2"
+when
+	not(FiredRule(getRuleName() == 'BloodPressureFinalTranslation_row_6_d47d489758b64b6588a7e780f3ed7b9a_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_6_d47d489758b64b6588a7e780f3ed7b9a_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_6_d47d489758b64b6588a7e780f3ed7b9a_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Hoge Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_6_d47d489758b64b6588a7e780f3ed7b9a_2 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_6_d47d489758b64b6588a7e780f3ed7b9a_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_7_4d2d843718ba4473976b08e254be3264_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_7_4d2d843718ba4473976b08e254be3264_0 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_7_4d2d843718ba4473976b08e254be3264_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_7_4d2d843718ba4473976b08e254be3264_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_7_4d2d843718ba4473976b08e254be3264_1 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_7_4d2d843718ba4473976b08e254be3264_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_7_4d2d843718ba4473976b08e254be3264_2"
+when
+	not(FiredRule(getRuleName() == 'BloodPressureFinalTranslation_row_7_4d2d843718ba4473976b08e254be3264_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_7_4d2d843718ba4473976b08e254be3264_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_7_4d2d843718ba4473976b08e254be3264_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_7_4d2d843718ba4473976b08e254be3264_2 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_7_4d2d843718ba4473976b08e254be3264_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_8_e5c0a19bc7074515999c256b9d484360_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_8_e5c0a19bc7074515999c256b9d484360_0 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_8_e5c0a19bc7074515999c256b9d484360_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_8_e5c0a19bc7074515999c256b9d484360_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_8_e5c0a19bc7074515999c256b9d484360_1 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_8_e5c0a19bc7074515999c256b9d484360_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_8_e5c0a19bc7074515999c256b9d484360_2"
+when
+	not(FiredRule(getRuleName() == 'BloodPressureFinalTranslation_row_8_e5c0a19bc7074515999c256b9d484360_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_8_e5c0a19bc7074515999c256b9d484360_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_8_e5c0a19bc7074515999c256b9d484360_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Hoge Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_8_e5c0a19bc7074515999c256b9d484360_2 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_8_e5c0a19bc7074515999c256b9d484360_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_9_b52d28c94a39412eaccb9e88158be54f_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_9_b52d28c94a39412eaccb9e88158be54f_0 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_9_b52d28c94a39412eaccb9e88158be54f_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_9_b52d28c94a39412eaccb9e88158be54f_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_9_b52d28c94a39412eaccb9e88158be54f_1 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_9_b52d28c94a39412eaccb9e88158be54f_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_9_b52d28c94a39412eaccb9e88158be54f_2"
+when
+	not(FiredRule(getRuleName() == 'BloodPressureFinalTranslation_row_9_b52d28c94a39412eaccb9e88158be54f_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_9_b52d28c94a39412eaccb9e88158be54f_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_9_b52d28c94a39412eaccb9e88158be54f_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Gezonde Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Gezonde Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_9_b52d28c94a39412eaccb9e88158be54f_2 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_9_b52d28c94a39412eaccb9e88158be54f_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_10_64d86a2e4dce4abe892cfde3c5097e0f_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_10_64d86a2e4dce4abe892cfde3c5097e0f_0 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_10_64d86a2e4dce4abe892cfde3c5097e0f_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_10_64d86a2e4dce4abe892cfde3c5097e0f_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_10_64d86a2e4dce4abe892cfde3c5097e0f_1 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_10_64d86a2e4dce4abe892cfde3c5097e0f_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_10_64d86a2e4dce4abe892cfde3c5097e0f_2"
+when
+	not(FiredRule(getRuleName() == 'BloodPressureFinalTranslation_row_10_64d86a2e4dce4abe892cfde3c5097e0f_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_10_64d86a2e4dce4abe892cfde3c5097e0f_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_10_64d86a2e4dce4abe892cfde3c5097e0f_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Lage Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Lage Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_10_64d86a2e4dce4abe892cfde3c5097e0f_2 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_10_64d86a2e4dce4abe892cfde3c5097e0f_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_11_80b91676537c4639906af9266b31ce7e_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_11_80b91676537c4639906af9266b31ce7e_0 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_11_80b91676537c4639906af9266b31ce7e_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_11_80b91676537c4639906af9266b31ce7e_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_11_80b91676537c4639906af9266b31ce7e_1 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_11_80b91676537c4639906af9266b31ce7e_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_11_80b91676537c4639906af9266b31ce7e_2"
+when
+	not(FiredRule(getRuleName() == 'BloodPressureFinalTranslation_row_11_80b91676537c4639906af9266b31ce7e_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_11_80b91676537c4639906af9266b31ce7e_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_11_80b91676537c4639906af9266b31ce7e_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Hoge Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Hoge Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_11_80b91676537c4639906af9266b31ce7e_2 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_11_80b91676537c4639906af9266b31ce7e_2"));
+end
+
+rule "BloodPressureFinalTranslation_row_12_c5c7d7611b2343e990609fef5417cb1e_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_12_c5c7d7611b2343e990609fef5417cb1e_0 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_12_c5c7d7611b2343e990609fef5417cb1e_0"));
+end
+
+rule "BloodPressureFinalTranslation_row_12_c5c7d7611b2343e990609fef5417cb1e_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question1Diastolic : DroolsSubmittedQuestion( getText() == 'Diastolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_12_c5c7d7611b2343e990609fef5417cb1e_1 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_12_c5c7d7611b2343e990609fef5417cb1e_1"));
+end
+
+rule "BloodPressureFinalTranslation_row_12_c5c7d7611b2343e990609fef5417cb1e_2"
+when
+	not(FiredRule(getRuleName() == 'BloodPressureFinalTranslation_row_12_c5c7d7611b2343e990609fef5417cb1e_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_12_c5c7d7611b2343e990609fef5417cb1e_0')
+ and FiredRule( getRuleName() == 'BloodPressureFinalTranslation_row_12_c5c7d7611b2343e990609fef5417cb1e_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('Translation', 'Gezonde Bloeddruk');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, Translation, 'Gezonde Bloeddruk')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloodPressureFinalTranslation_row_12_c5c7d7611b2343e990609fef5417cb1e_2 fired");
+	insert(new FiredRule("BloodPressureFinalTranslation_row_12_c5c7d7611b2343e990609fef5417cb1e_2"));
+end
+
+rule "BloodPressureScoreText_row_0_17b8901726264febb3f2891ee72a33de"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bloodpressure-low-score-text');
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ScoreText, callResult)");
+end
+
+rule "BloodPressureScoreText_row_1_a83fe53aa5144d6da87a2bf02c05724b"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Zeer Hoge Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bloodpressure-very-high-score-text');
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ScoreText, callResult)");
+end
+
+rule "BloodPressureScoreText_row_2_fd31e48431f04da7884be658dcab5392"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bloodpressure-normal-score-text');
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ScoreText, callResult)");
+end
+
+rule "BloodPressureScoreText_row_3_a19748cff765440bb9f91302e2ef2f94"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bloodpressure-high-score-text');
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ScoreText, callResult)");
+end
+
+rule "BloodPressureScoreText_row_4_7095339f09d54430af78e11db71bfc1d"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bloodpressure-optimal-score-text');
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ScoreText, callResult)");
+end
+
+rule "BloodPressureGeneralText_row_0_47dc0a5b2287437b856c0af2d3fff654"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bloodpressure-general-text');
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, GeneralText, callResult)");
+end
+
+rule "BloodPressureGoalText_row_0_2df656640aa244e1b0fb1942a1c623fd"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Lage Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bloodpressure-low-goal-text');
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, GoalText, callResult)");
+end
+
+rule "BloodPressureGoalText_row_1_c7dc922010f44df8b194cd3f6456e910"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Zeer Hoge Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bloodpressure-very-high-goal-text');
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, GoalText, callResult)");
+end
+
+rule "BloodPressureGoalText_row_2_16f42b2bc53b469c87873570c1756248"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Gezonde Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bloodpressure-normal-goal-text');
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, GoalText, callResult)");
+end
+
+rule "BloodPressureGoalText_row_3_511f292f237845fb8f09a67ba6b5aa82"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Hoge Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bloodpressure-high-goal-text');
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, GoalText, callResult)");
+end
+
+rule "BloodPressureGoalText_row_4_07c12635c556415f85b26d93e9b4a393"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic', isVariableDefined('Translation'), getVariableValue('Translation') == 'Optimale Bloeddruk' ) from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bloodpressure-optimal-goal-text');
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, GoalText, callResult)");
+end
+
+rule "DefineExercises_row_0_a8605929844248ea81a8bd1ab3be423b"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bloeddruk-corrective-exercises');
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ExercisesScore1', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ExercisesScore1, callResult)");
+end
+
+rule "DefineExercises_row_1_51be88d680e344feab5e8be9628b003c"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ExercisesScore2', 'Ga naar huisarts en laat uw bloeddruk opnieuw meten, Gezonder eten,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, ExercisesScore2, 'Ga naar huisarts en laat uw bloeddruk opnieuw meten, Gezonder eten,')");
+end
+
+rule "ProposedExercises_row_0_67611ff828094a60ba9b842c918eb216_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_67611ff828094a60ba9b842c918eb216_0 fired");
+	insert(new FiredRule("ProposedExercises_row_0_67611ff828094a60ba9b842c918eb216_0"));
+end
+
+rule "ProposedExercises_row_0_67611ff828094a60ba9b842c918eb216_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 && <= 100.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_67611ff828094a60ba9b842c918eb216_1 fired");
+	insert(new FiredRule("ProposedExercises_row_0_67611ff828094a60ba9b842c918eb216_1"));
+end
+
+rule "ProposedExercises_row_0_67611ff828094a60ba9b842c918eb216_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_0_67611ff828094a60ba9b842c918eb216_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_0_67611ff828094a60ba9b842c918eb216_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_0_67611ff828094a60ba9b842c918eb216_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore2'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_0_67611ff828094a60ba9b842c918eb216_2 fired");
+	insert(new FiredRule("ProposedExercises_row_0_67611ff828094a60ba9b842c918eb216_2"));
+end
+
+rule "ProposedExercises_row_1_e5cd684ca7cc4e91aecbe4f1cfcebb64_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_1_e5cd684ca7cc4e91aecbe4f1cfcebb64_0 fired");
+	insert(new FiredRule("ProposedExercises_row_1_e5cd684ca7cc4e91aecbe4f1cfcebb64_0"));
+end
+
+rule "ProposedExercises_row_1_e5cd684ca7cc4e91aecbe4f1cfcebb64_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 75.0 && <= 85.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_1_e5cd684ca7cc4e91aecbe4f1cfcebb64_1 fired");
+	insert(new FiredRule("ProposedExercises_row_1_e5cd684ca7cc4e91aecbe4f1cfcebb64_1"));
+end
+
+rule "ProposedExercises_row_1_e5cd684ca7cc4e91aecbe4f1cfcebb64_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_1_e5cd684ca7cc4e91aecbe4f1cfcebb64_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_1_e5cd684ca7cc4e91aecbe4f1cfcebb64_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_1_e5cd684ca7cc4e91aecbe4f1cfcebb64_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore2'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_1_e5cd684ca7cc4e91aecbe4f1cfcebb64_2 fired");
+	insert(new FiredRule("ProposedExercises_row_1_e5cd684ca7cc4e91aecbe4f1cfcebb64_2"));
+end
+
+rule "ProposedExercises_row_2_4dc5d5216739442a98421f2ca6ce849a_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_4dc5d5216739442a98421f2ca6ce849a_0 fired");
+	insert(new FiredRule("ProposedExercises_row_2_4dc5d5216739442a98421f2ca6ce849a_0"));
+end
+
+rule "ProposedExercises_row_2_4dc5d5216739442a98421f2ca6ce849a_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 60.0 && <= 75.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_4dc5d5216739442a98421f2ca6ce849a_1 fired");
+	insert(new FiredRule("ProposedExercises_row_2_4dc5d5216739442a98421f2ca6ce849a_1"));
+end
+
+rule "ProposedExercises_row_2_4dc5d5216739442a98421f2ca6ce849a_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_2_4dc5d5216739442a98421f2ca6ce849a_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_2_4dc5d5216739442a98421f2ca6ce849a_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_2_4dc5d5216739442a98421f2ca6ce849a_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore2'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_2_4dc5d5216739442a98421f2ca6ce849a_2 fired");
+	insert(new FiredRule("ProposedExercises_row_2_4dc5d5216739442a98421f2ca6ce849a_2"));
+end
+
+rule "ProposedExercises_row_3_cc04b241564340039885cfd6e6b3f50d_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_3_cc04b241564340039885cfd6e6b3f50d_0 fired");
+	insert(new FiredRule("ProposedExercises_row_3_cc04b241564340039885cfd6e6b3f50d_0"));
+end
+
+rule "ProposedExercises_row_3_cc04b241564340039885cfd6e6b3f50d_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 85.0 && <= 90.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_3_cc04b241564340039885cfd6e6b3f50d_1 fired");
+	insert(new FiredRule("ProposedExercises_row_3_cc04b241564340039885cfd6e6b3f50d_1"));
+end
+
+rule "ProposedExercises_row_3_cc04b241564340039885cfd6e6b3f50d_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_3_cc04b241564340039885cfd6e6b3f50d_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_3_cc04b241564340039885cfd6e6b3f50d_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_3_cc04b241564340039885cfd6e6b3f50d_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore2'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_3_cc04b241564340039885cfd6e6b3f50d_2 fired");
+	insert(new FiredRule("ProposedExercises_row_3_cc04b241564340039885cfd6e6b3f50d_2"));
+end
+
+rule "ProposedExercises_row_4_39fd94e9bcfe405ba0e1cae766004de3"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') > 100.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore1'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+end
+
+rule "ProposedExercises_row_5_b2136aa8e3594f048d9729e899905faf"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') > 160.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore1'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+end
+
+rule "ProposedExercises_row_6_4689e8e6da7642f3b4af1b5c4f791a1a_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 && <= 160.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_6_4689e8e6da7642f3b4af1b5c4f791a1a_0 fired");
+	insert(new FiredRule("ProposedExercises_row_6_4689e8e6da7642f3b4af1b5c4f791a1a_0"));
+end
+
+rule "ProposedExercises_row_6_4689e8e6da7642f3b4af1b5c4f791a1a_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_6_4689e8e6da7642f3b4af1b5c4f791a1a_1 fired");
+	insert(new FiredRule("ProposedExercises_row_6_4689e8e6da7642f3b4af1b5c4f791a1a_1"));
+end
+
+rule "ProposedExercises_row_6_4689e8e6da7642f3b4af1b5c4f791a1a_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_6_4689e8e6da7642f3b4af1b5c4f791a1a_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_6_4689e8e6da7642f3b4af1b5c4f791a1a_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_6_4689e8e6da7642f3b4af1b5c4f791a1a_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore2'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_6_4689e8e6da7642f3b4af1b5c4f791a1a_2 fired");
+	insert(new FiredRule("ProposedExercises_row_6_4689e8e6da7642f3b4af1b5c4f791a1a_2"));
+end
+
+rule "ProposedExercises_row_7_f189cf6c49314a46b2fb5537c44c8cf7_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 && <= 160.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_7_f189cf6c49314a46b2fb5537c44c8cf7_0 fired");
+	insert(new FiredRule("ProposedExercises_row_7_f189cf6c49314a46b2fb5537c44c8cf7_0"));
+end
+
+rule "ProposedExercises_row_7_f189cf6c49314a46b2fb5537c44c8cf7_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 60.0 && <= 75.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_7_f189cf6c49314a46b2fb5537c44c8cf7_1 fired");
+	insert(new FiredRule("ProposedExercises_row_7_f189cf6c49314a46b2fb5537c44c8cf7_1"));
+end
+
+rule "ProposedExercises_row_7_f189cf6c49314a46b2fb5537c44c8cf7_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_7_f189cf6c49314a46b2fb5537c44c8cf7_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_7_f189cf6c49314a46b2fb5537c44c8cf7_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_7_f189cf6c49314a46b2fb5537c44c8cf7_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore1'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_7_f189cf6c49314a46b2fb5537c44c8cf7_2 fired");
+	insert(new FiredRule("ProposedExercises_row_7_f189cf6c49314a46b2fb5537c44c8cf7_2"));
+end
+
+rule "ProposedExercises_row_8_0ef1f11fbb8a4331bf0153c64a492230_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 && <= 160.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_8_0ef1f11fbb8a4331bf0153c64a492230_0 fired");
+	insert(new FiredRule("ProposedExercises_row_8_0ef1f11fbb8a4331bf0153c64a492230_0"));
+end
+
+rule "ProposedExercises_row_8_0ef1f11fbb8a4331bf0153c64a492230_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 85.0 && <= 90.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_8_0ef1f11fbb8a4331bf0153c64a492230_1 fired");
+	insert(new FiredRule("ProposedExercises_row_8_0ef1f11fbb8a4331bf0153c64a492230_1"));
+end
+
+rule "ProposedExercises_row_8_0ef1f11fbb8a4331bf0153c64a492230_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_8_0ef1f11fbb8a4331bf0153c64a492230_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_8_0ef1f11fbb8a4331bf0153c64a492230_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_8_0ef1f11fbb8a4331bf0153c64a492230_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore1'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_8_0ef1f11fbb8a4331bf0153c64a492230_2 fired");
+	insert(new FiredRule("ProposedExercises_row_8_0ef1f11fbb8a4331bf0153c64a492230_2"));
+end
+
+rule "ProposedExercises_row_9_8907644f8b674de5b88fb94d07dcf1cb_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 && <= 160.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_9_8907644f8b674de5b88fb94d07dcf1cb_0 fired");
+	insert(new FiredRule("ProposedExercises_row_9_8907644f8b674de5b88fb94d07dcf1cb_0"));
+end
+
+rule "ProposedExercises_row_9_8907644f8b674de5b88fb94d07dcf1cb_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 75.0 && <= 85.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_9_8907644f8b674de5b88fb94d07dcf1cb_1 fired");
+	insert(new FiredRule("ProposedExercises_row_9_8907644f8b674de5b88fb94d07dcf1cb_1"));
+end
+
+rule "ProposedExercises_row_9_8907644f8b674de5b88fb94d07dcf1cb_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_9_8907644f8b674de5b88fb94d07dcf1cb_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_9_8907644f8b674de5b88fb94d07dcf1cb_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_9_8907644f8b674de5b88fb94d07dcf1cb_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore1'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_9_8907644f8b674de5b88fb94d07dcf1cb_2 fired");
+	insert(new FiredRule("ProposedExercises_row_9_8907644f8b674de5b88fb94d07dcf1cb_2"));
+end
+
+rule "ProposedExercises_row_10_8ecb387282d1423bb53651f4b36ad773_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 90.0 && <= 115.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_10_8ecb387282d1423bb53651f4b36ad773_0 fired");
+	insert(new FiredRule("ProposedExercises_row_10_8ecb387282d1423bb53651f4b36ad773_0"));
+end
+
+rule "ProposedExercises_row_10_8ecb387282d1423bb53651f4b36ad773_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_10_8ecb387282d1423bb53651f4b36ad773_1 fired");
+	insert(new FiredRule("ProposedExercises_row_10_8ecb387282d1423bb53651f4b36ad773_1"));
+end
+
+rule "ProposedExercises_row_10_8ecb387282d1423bb53651f4b36ad773_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_10_8ecb387282d1423bb53651f4b36ad773_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_10_8ecb387282d1423bb53651f4b36ad773_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_10_8ecb387282d1423bb53651f4b36ad773_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore2'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_10_8ecb387282d1423bb53651f4b36ad773_2 fired");
+	insert(new FiredRule("ProposedExercises_row_10_8ecb387282d1423bb53651f4b36ad773_2"));
+end
+
+rule "ProposedExercises_row_11_b71360371e4947cb90666a4348b51d80_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 125.0 && <= 140.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_11_b71360371e4947cb90666a4348b51d80_0 fired");
+	insert(new FiredRule("ProposedExercises_row_11_b71360371e4947cb90666a4348b51d80_0"));
+end
+
+rule "ProposedExercises_row_11_b71360371e4947cb90666a4348b51d80_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_11_b71360371e4947cb90666a4348b51d80_1 fired");
+	insert(new FiredRule("ProposedExercises_row_11_b71360371e4947cb90666a4348b51d80_1"));
+end
+
+rule "ProposedExercises_row_11_b71360371e4947cb90666a4348b51d80_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_11_b71360371e4947cb90666a4348b51d80_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_11_b71360371e4947cb90666a4348b51d80_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_11_b71360371e4947cb90666a4348b51d80_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore2'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_11_b71360371e4947cb90666a4348b51d80_2 fired");
+	insert(new FiredRule("ProposedExercises_row_11_b71360371e4947cb90666a4348b51d80_2"));
+end
+
+rule "ProposedExercises_row_12_219804ff92054484a63e406fcd4e5cb2_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 90.0 && <= 115.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_12_219804ff92054484a63e406fcd4e5cb2_0 fired");
+	insert(new FiredRule("ProposedExercises_row_12_219804ff92054484a63e406fcd4e5cb2_0"));
+end
+
+rule "ProposedExercises_row_12_219804ff92054484a63e406fcd4e5cb2_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 && <= 100.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_12_219804ff92054484a63e406fcd4e5cb2_1 fired");
+	insert(new FiredRule("ProposedExercises_row_12_219804ff92054484a63e406fcd4e5cb2_1"));
+end
+
+rule "ProposedExercises_row_12_219804ff92054484a63e406fcd4e5cb2_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_12_219804ff92054484a63e406fcd4e5cb2_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_12_219804ff92054484a63e406fcd4e5cb2_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_12_219804ff92054484a63e406fcd4e5cb2_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore1'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_12_219804ff92054484a63e406fcd4e5cb2_2 fired");
+	insert(new FiredRule("ProposedExercises_row_12_219804ff92054484a63e406fcd4e5cb2_2"));
+end
+
+rule "ProposedExercises_row_13_9968cd3a9dd34de7b533a8712d12d1ba_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 125.0 && <= 140.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_13_9968cd3a9dd34de7b533a8712d12d1ba_0 fired");
+	insert(new FiredRule("ProposedExercises_row_13_9968cd3a9dd34de7b533a8712d12d1ba_0"));
+end
+
+rule "ProposedExercises_row_13_9968cd3a9dd34de7b533a8712d12d1ba_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 && <= 100.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_13_9968cd3a9dd34de7b533a8712d12d1ba_1 fired");
+	insert(new FiredRule("ProposedExercises_row_13_9968cd3a9dd34de7b533a8712d12d1ba_1"));
+end
+
+rule "ProposedExercises_row_13_9968cd3a9dd34de7b533a8712d12d1ba_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_13_9968cd3a9dd34de7b533a8712d12d1ba_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_13_9968cd3a9dd34de7b533a8712d12d1ba_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_13_9968cd3a9dd34de7b533a8712d12d1ba_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore1'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_13_9968cd3a9dd34de7b533a8712d12d1ba_2 fired");
+	insert(new FiredRule("ProposedExercises_row_13_9968cd3a9dd34de7b533a8712d12d1ba_2"));
+end
+
+rule "ProposedExercises_row_14_e6d29917e3214fd1ba2c51eacf3b9c48_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 115.0 && <= 125.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_14_e6d29917e3214fd1ba2c51eacf3b9c48_0 fired");
+	insert(new FiredRule("ProposedExercises_row_14_e6d29917e3214fd1ba2c51eacf3b9c48_0"));
+end
+
+rule "ProposedExercises_row_14_e6d29917e3214fd1ba2c51eacf3b9c48_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_14_e6d29917e3214fd1ba2c51eacf3b9c48_1 fired");
+	insert(new FiredRule("ProposedExercises_row_14_e6d29917e3214fd1ba2c51eacf3b9c48_1"));
+end
+
+rule "ProposedExercises_row_14_e6d29917e3214fd1ba2c51eacf3b9c48_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_14_e6d29917e3214fd1ba2c51eacf3b9c48_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_14_e6d29917e3214fd1ba2c51eacf3b9c48_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_14_e6d29917e3214fd1ba2c51eacf3b9c48_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore2'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_14_e6d29917e3214fd1ba2c51eacf3b9c48_2 fired");
+	insert(new FiredRule("ProposedExercises_row_14_e6d29917e3214fd1ba2c51eacf3b9c48_2"));
+end
+
+rule "ProposedExercises_row_15_0043535245fc4891a95e345faaacea53_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 115.0 && <= 125.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_15_0043535245fc4891a95e345faaacea53_0 fired");
+	insert(new FiredRule("ProposedExercises_row_15_0043535245fc4891a95e345faaacea53_0"));
+end
+
+rule "ProposedExercises_row_15_0043535245fc4891a95e345faaacea53_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 && <= 100.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_15_0043535245fc4891a95e345faaacea53_1 fired");
+	insert(new FiredRule("ProposedExercises_row_15_0043535245fc4891a95e345faaacea53_1"));
+end
+
+rule "ProposedExercises_row_15_0043535245fc4891a95e345faaacea53_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_15_0043535245fc4891a95e345faaacea53_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_15_0043535245fc4891a95e345faaacea53_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_15_0043535245fc4891a95e345faaacea53_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore1'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_15_0043535245fc4891a95e345faaacea53_2 fired");
+	insert(new FiredRule("ProposedExercises_row_15_0043535245fc4891a95e345faaacea53_2"));
+end
+
+rule "ProposedExercises_row_16_09fc286e9d3e46bb9568f6cb37cc5133_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_16_09fc286e9d3e46bb9568f6cb37cc5133_0 fired");
+	insert(new FiredRule("ProposedExercises_row_16_09fc286e9d3e46bb9568f6cb37cc5133_0"));
+end
+
+rule "ProposedExercises_row_16_09fc286e9d3e46bb9568f6cb37cc5133_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_16_09fc286e9d3e46bb9568f6cb37cc5133_1 fired");
+	insert(new FiredRule("ProposedExercises_row_16_09fc286e9d3e46bb9568f6cb37cc5133_1"));
+end
+
+rule "ProposedExercises_row_16_09fc286e9d3e46bb9568f6cb37cc5133_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_16_09fc286e9d3e46bb9568f6cb37cc5133_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_16_09fc286e9d3e46bb9568f6cb37cc5133_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_16_09fc286e9d3e46bb9568f6cb37cc5133_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore2'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_16_09fc286e9d3e46bb9568f6cb37cc5133_2 fired");
+	insert(new FiredRule("ProposedExercises_row_16_09fc286e9d3e46bb9568f6cb37cc5133_2"));
+end
+
+rule "ProposedExercises_row_17_c37ca6e7f9764b049c71dec82c2ccb31_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 && <= 160.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_17_c37ca6e7f9764b049c71dec82c2ccb31_0 fired");
+	insert(new FiredRule("ProposedExercises_row_17_c37ca6e7f9764b049c71dec82c2ccb31_0"));
+end
+
+rule "ProposedExercises_row_17_c37ca6e7f9764b049c71dec82c2ccb31_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 && <= 100.0) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_17_c37ca6e7f9764b049c71dec82c2ccb31_1 fired");
+	insert(new FiredRule("ProposedExercises_row_17_c37ca6e7f9764b049c71dec82c2ccb31_1"));
+end
+
+rule "ProposedExercises_row_17_c37ca6e7f9764b049c71dec82c2ccb31_2"
+when
+	not(FiredRule(getRuleName() == 'ProposedExercises_row_17_c37ca6e7f9764b049c71dec82c2ccb31_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ProposedExercises_row_17_c37ca6e7f9764b049c71dec82c2ccb31_0')
+ and FiredRule( getRuleName() == 'ProposedExercises_row_17_c37ca6e7f9764b049c71dec82c2ccb31_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) and
+	DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore1'));}
+	$formLECBloeddruk_Category1Formulas_question0Systolic.setVariableValue('ProposedExercisesQuestion', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Systolic, "+$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion')+")");
+	DroolsEngineLogger.debug("RuleFired", "Rule ProposedExercises_row_17_c37ca6e7f9764b049c71dec82c2ccb31_2 fired");
+	insert(new FiredRule("ProposedExercises_row_17_c37ca6e7f9764b049c71dec82c2ccb31_2"));
+end
+
+rule "AvailableExercises_8d61370d38304cfb9a7ef4604c704f60"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ExercisesScore1'));}
+	$formLECBloeddruk.setVariableValue('Exercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formLECBloeddruk.getVariableValue('Exercises')+")");
+end
+
+rule "ExercisesSet_23f7c62db4204760959b02d28c1729c1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category1Formulas_question0Systolic : DroolsSubmittedQuestion( getText() == 'Systolic') from $formLECBloeddruk_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECBloeddruk_Category1Formulas_question0Systolic.isVariableDefined('ProposedExercisesQuestion')){variablesList.add((String)$formLECBloeddruk_Category1Formulas_question0Systolic.getVariableValue('ProposedExercisesQuestion'));}
+	$formLECBloeddruk.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formLECBloeddruk.getVariableValue('ProposedExercises')+")");
+end
+
+rule "BloeddrukGeneralText_701b4d96c9ad40c4bccdceedb56f277b"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat : DroolsSubmittedQuestion( getText() == 'HeartBeat') from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-Bloeddruk-general-text');
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartBeat, GeneralText, callResult)");
+end
+
+rule "BloeddrukScoreText_row_0_c1a6cf16db7442f48764f48c113cb4fd_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') <= 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_0_c1a6cf16db7442f48764f48c113cb4fd_0 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_0_c1a6cf16db7442f48764f48c113cb4fd_0"));
+end
+
+rule "BloeddrukScoreText_row_0_c1a6cf16db7442f48764f48c113cb4fd_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') <= 60.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_0_c1a6cf16db7442f48764f48c113cb4fd_1 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_0_c1a6cf16db7442f48764f48c113cb4fd_1"));
+end
+
+rule "BloeddrukScoreText_row_0_c1a6cf16db7442f48764f48c113cb4fd_2"
+when
+	not(FiredRule(getRuleName() == 'BloeddrukScoreText_row_0_c1a6cf16db7442f48764f48c113cb4fd_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloeddrukScoreText_row_0_c1a6cf16db7442f48764f48c113cb4fd_0')
+ and FiredRule( getRuleName() == 'BloeddrukScoreText_row_0_c1a6cf16db7442f48764f48c113cb4fd_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat : DroolsSubmittedQuestion( getText() == 'HeartBeat') from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-Bloeddruk-yellow-score-text');
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartBeat, ScoreText, callResult)");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_0_c1a6cf16db7442f48764f48c113cb4fd_2 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_0_c1a6cf16db7442f48764f48c113cb4fd_2"));
+end
+
+rule "BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_0 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_0"));
+end
+
+rule "BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') <= 160.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_1 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_1"));
+end
+
+rule "BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_2"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_2 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_2"));
+end
+
+rule "BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_3"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') <= 100.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_3 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_3"));
+end
+
+rule "BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_4"
+when
+	not(FiredRule(getRuleName() == 'BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_4')) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_0')
+ and FiredRule( getRuleName() == 'BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_1')
+ ) and FiredRule( getRuleName() == 'BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_2')
+ ) and FiredRule( getRuleName() == 'BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_3')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat : DroolsSubmittedQuestion( getText() == 'HeartBeat') from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-Bloeddruk-orange-score-text');
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartBeat, ScoreText, callResult)");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_4 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_1_6be58537c4d74a6999f2bd340acc80d2_4"));
+end
+
+rule "BloeddrukScoreText_row_2_e2febcf250c044b78a9968214675b94b_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 140.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_2_e2febcf250c044b78a9968214675b94b_0 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_2_e2febcf250c044b78a9968214675b94b_0"));
+end
+
+rule "BloeddrukScoreText_row_2_e2febcf250c044b78a9968214675b94b_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_2_e2febcf250c044b78a9968214675b94b_1 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_2_e2febcf250c044b78a9968214675b94b_1"));
+end
+
+rule "BloeddrukScoreText_row_2_e2febcf250c044b78a9968214675b94b_2"
+when
+	not(FiredRule(getRuleName() == 'BloeddrukScoreText_row_2_e2febcf250c044b78a9968214675b94b_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloeddrukScoreText_row_2_e2febcf250c044b78a9968214675b94b_0')
+ and FiredRule( getRuleName() == 'BloeddrukScoreText_row_2_e2febcf250c044b78a9968214675b94b_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat : DroolsSubmittedQuestion( getText() == 'HeartBeat') from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-Bloeddruk-green-score-text');
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartBeat, ScoreText, callResult)");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_2_e2febcf250c044b78a9968214675b94b_2 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_2_e2febcf250c044b78a9968214675b94b_2"));
+end
+
+rule "BloeddrukScoreText_row_3_f8a81204aaa540aab3dd5b01c96118c5_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') > 160.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_3_f8a81204aaa540aab3dd5b01c96118c5_0 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_3_f8a81204aaa540aab3dd5b01c96118c5_0"));
+end
+
+rule "BloeddrukScoreText_row_3_f8a81204aaa540aab3dd5b01c96118c5_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') > 100.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_3_f8a81204aaa540aab3dd5b01c96118c5_1 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_3_f8a81204aaa540aab3dd5b01c96118c5_1"));
+end
+
+rule "BloeddrukScoreText_row_3_f8a81204aaa540aab3dd5b01c96118c5_2"
+when
+	not(FiredRule(getRuleName() == 'BloeddrukScoreText_row_3_f8a81204aaa540aab3dd5b01c96118c5_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloeddrukScoreText_row_3_f8a81204aaa540aab3dd5b01c96118c5_0')
+ and FiredRule( getRuleName() == 'BloeddrukScoreText_row_3_f8a81204aaa540aab3dd5b01c96118c5_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat : DroolsSubmittedQuestion( getText() == 'HeartBeat') from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-Bloeddruk-red-score-text');
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartBeat, ScoreText, callResult)");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukScoreText_row_3_f8a81204aaa540aab3dd5b01c96118c5_2 fired");
+	insert(new FiredRule("BloeddrukScoreText_row_3_f8a81204aaa540aab3dd5b01c96118c5_2"));
+end
+
+rule "BloeddrukValue_row_0_1f8967b289e747518339a2fe6d651f5c_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_0_1f8967b289e747518339a2fe6d651f5c_0 fired");
+	insert(new FiredRule("BloeddrukValue_row_0_1f8967b289e747518339a2fe6d651f5c_0"));
+end
+
+rule "BloeddrukValue_row_0_1f8967b289e747518339a2fe6d651f5c_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_0_1f8967b289e747518339a2fe6d651f5c_1 fired");
+	insert(new FiredRule("BloeddrukValue_row_0_1f8967b289e747518339a2fe6d651f5c_1"));
+end
+
+rule "BloeddrukValue_row_0_1f8967b289e747518339a2fe6d651f5c_2"
+when
+	not(FiredRule(getRuleName() == 'BloeddrukValue_row_0_1f8967b289e747518339a2fe6d651f5c_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloeddrukValue_row_0_1f8967b289e747518339a2fe6d651f5c_0')
+ and FiredRule( getRuleName() == 'BloeddrukValue_row_0_1f8967b289e747518339a2fe6d651f5c_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat : DroolsSubmittedQuestion( getText() == 'HeartBeat') from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat.setVariableValue('Value', 62.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartBeat, Value, 62.0)");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_0_1f8967b289e747518339a2fe6d651f5c_2 fired");
+	insert(new FiredRule("BloeddrukValue_row_0_1f8967b289e747518339a2fe6d651f5c_2"));
+end
+
+rule "BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') >= 140.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_0 fired");
+	insert(new FiredRule("BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_0"));
+end
+
+rule "BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') <= 160.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_1 fired");
+	insert(new FiredRule("BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_1"));
+end
+
+rule "BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_2"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') >= 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_2 fired");
+	insert(new FiredRule("BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_2"));
+end
+
+rule "BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_3"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') <= 100.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_3 fired");
+	insert(new FiredRule("BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_3"));
+end
+
+rule "BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_4"
+when
+	not(FiredRule(getRuleName() == 'BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_4')) and
+	$droolsForm: DroolsForm() and
+( ( ( FiredRule( getRuleName() == 'BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_0')
+ and FiredRule( getRuleName() == 'BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_1')
+ ) and FiredRule( getRuleName() == 'BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_2')
+ ) and FiredRule( getRuleName() == 'BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_3')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat : DroolsSubmittedQuestion( getText() == 'HeartBeat') from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat.setVariableValue('Value', 75.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartBeat, Value, 75.0)");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_4 fired");
+	insert(new FiredRule("BloeddrukValue_row_1_f3d86f6f04ff4ed7ad38c1fa78906e72_4"));
+end
+
+rule "BloeddrukValue_row_2_5b18ecf693094270a83af3f233c3e444_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 140.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_2_5b18ecf693094270a83af3f233c3e444_0 fired");
+	insert(new FiredRule("BloeddrukValue_row_2_5b18ecf693094270a83af3f233c3e444_0"));
+end
+
+rule "BloeddrukValue_row_2_5b18ecf693094270a83af3f233c3e444_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_2_5b18ecf693094270a83af3f233c3e444_1 fired");
+	insert(new FiredRule("BloeddrukValue_row_2_5b18ecf693094270a83af3f233c3e444_1"));
+end
+
+rule "BloeddrukValue_row_2_5b18ecf693094270a83af3f233c3e444_2"
+when
+	not(FiredRule(getRuleName() == 'BloeddrukValue_row_2_5b18ecf693094270a83af3f233c3e444_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloeddrukValue_row_2_5b18ecf693094270a83af3f233c3e444_0')
+ and FiredRule( getRuleName() == 'BloeddrukValue_row_2_5b18ecf693094270a83af3f233c3e444_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat : DroolsSubmittedQuestion( getText() == 'HeartBeat') from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat.setVariableValue('Value', 25.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartBeat, Value, 25.0)");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_2_5b18ecf693094270a83af3f233c3e444_2 fired");
+	insert(new FiredRule("BloeddrukValue_row_2_5b18ecf693094270a83af3f233c3e444_2"));
+end
+
+rule "BloeddrukValue_row_3_86e066ddf07e481dadd32a1c9afc71ef_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') > 160.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_3_86e066ddf07e481dadd32a1c9afc71ef_0 fired");
+	insert(new FiredRule("BloeddrukValue_row_3_86e066ddf07e481dadd32a1c9afc71ef_0"));
+end
+
+rule "BloeddrukValue_row_3_86e066ddf07e481dadd32a1c9afc71ef_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') > 100.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_3_86e066ddf07e481dadd32a1c9afc71ef_1 fired");
+	insert(new FiredRule("BloeddrukValue_row_3_86e066ddf07e481dadd32a1c9afc71ef_1"));
+end
+
+rule "BloeddrukValue_row_3_86e066ddf07e481dadd32a1c9afc71ef_2"
+when
+	not(FiredRule(getRuleName() == 'BloeddrukValue_row_3_86e066ddf07e481dadd32a1c9afc71ef_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BloeddrukValue_row_3_86e066ddf07e481dadd32a1c9afc71ef_0')
+ and FiredRule( getRuleName() == 'BloeddrukValue_row_3_86e066ddf07e481dadd32a1c9afc71ef_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat : DroolsSubmittedQuestion( getText() == 'HeartBeat') from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat.setVariableValue('Value', 87.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartBeat, Value, 87.0)");
+	DroolsEngineLogger.debug("RuleFired", "Rule BloeddrukValue_row_3_86e066ddf07e481dadd32a1c9afc71ef_2 fired");
+	insert(new FiredRule("BloeddrukValue_row_3_86e066ddf07e481dadd32a1c9afc71ef_2"));
+end
+
+rule "VariableGhost_263c872362ad48ceb394f0d6369452a8_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question1BloodPressureSystolic : DroolsSubmittedQuestion(getText() == 'BloodPressureSystolic', getAnswer('NUMBER') < 90.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule VariableGhost_263c872362ad48ceb394f0d6369452a8_0 fired");
+	insert(new FiredRule("VariableGhost_263c872362ad48ceb394f0d6369452a8_0"));
+end
+
+rule "VariableGhost_4a0c713507194fd0ad3dfb8e6e5437d4_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question2BloodPressureDiastolic : DroolsSubmittedQuestion(getText() == 'BloodPressureDiastolic', getAnswer('NUMBER') < 60.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule VariableGhost_4a0c713507194fd0ad3dfb8e6e5437d4_1 fired");
+	insert(new FiredRule("VariableGhost_4a0c713507194fd0ad3dfb8e6e5437d4_1"));
+end
+
+rule "VariableGhost_54f4fb315c1443d18ab53547aabb869d_2"
+when
+	not(FiredRule(getRuleName() == 'VariableGhost_54f4fb315c1443d18ab53547aabb869d_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'VariableGhost_263c872362ad48ceb394f0d6369452a8_0')
+ and FiredRule( getRuleName() == 'VariableGhost_4a0c713507194fd0ad3dfb8e6e5437d4_1')
+ ) and 
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class)  and
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat : DroolsSubmittedQuestion( getText() == 'HeartBeat') from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat.setVariableValue('Value', 62.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartBeat, Value, 62.0)");
+	DroolsEngineLogger.debug("RuleFired", "Rule VariableGhost_54f4fb315c1443d18ab53547aabb869d_2 fired");
+	insert(new FiredRule("VariableGhost_54f4fb315c1443d18ab53547aabb869d_2"));
+end
+
+rule "textGhost_6e1bf2f80a2e41a0932793ec7c20fd5e"
+when
+	$droolsForm: DroolsForm()
+	$formLECBloeddruk : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBloeddruk_Category0BloodPressure : DroolsSubmittedCategory( getText() == 'BloodPressure') from $formLECBloeddruk.getChildren(ISubmittedCategory.class) 
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat : DroolsSubmittedQuestion( getText() == 'HeartBeat', isVariableDefined('Value'), getVariableValue('Value') == 62.0 ) from $formLECBloeddruk_Category0BloodPressure.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-Bloeddruk-yellow-score-text');
+	$formLECBloeddruk_Category0BloodPressure_question0HeartBeat.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HeartBeat, ScoreText, callResult)");
+end
+
