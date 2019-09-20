@@ -37,15 +37,14 @@ public class BaseFormDroolsEngineTests {
 
 		Assert.assertNotNull(submittedForm);
 
-		Assert.assertEquals(DROOLS_ANSWER,
-				((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
-						.getVariableValue("FormBmi"));
+		Assert.assertEquals(DROOLS_ANSWER, ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+				.getVariableValue("FormBmi"));
 	}
 
 	@Test(groups = { "droolsResultGenerator" })
 	public void checkMultiSelectAnswer() throws IOException, UnexpectedDatabaseException {
-		BaseForm baseForm = FormResult.fromJson(FileReader.getResource(MULTI_ANSWER_FORM_FILE_PATH,
-				StandardCharsets.UTF_8));
+		BaseForm baseForm = FormResult
+				.fromJson(FileReader.getResource(MULTI_ANSWER_FORM_FILE_PATH, StandardCharsets.UTF_8));
 		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
 		BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
 		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
@@ -57,10 +56,11 @@ public class BaseFormDroolsEngineTests {
 			Assert.assertEquals(MULTI_SELECT_ANSWER,
 					((ISubmittedFormElement) ((DroolsSubmittedForm) ((DroolsForm) submittedForm)
 							.getDroolsSubmittedForm()).getChild(ISubmittedCategory.class, "Category1"))
-							.getVariableValue("score"));
+									.getVariableValue("score"));
 
 		} else {
 			Assert.fail();
 		}
 	}
+
 }

@@ -1,0 +1,2075 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.plugins.PluginController 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "Score_default_value_eaa6f98e816e4610bf5e43e848378ca8"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (TrunkStabilityPushup, Score, 0.0d)");
+end
+
+rule "Score_default_value_2c964ac904db40a495f641e674d3a005"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat : DroolsSubmittedQuestion( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (DeepSquat, Score, 0.0d)");
+end
+
+rule "Score_default_value_3c648b42eb4f4569865f3e80a44647c0"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft : DroolsSubmittedQuestion( getText() == 'HurdleStepLeft') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (HurdleStepLeft, Score, 0.0d)");
+end
+
+rule "Score_default_value_a54bba29b6204319ababd0c7c30a5c9f"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight : DroolsSubmittedQuestion( getText() == 'HurdleStepRight') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (HurdleStepRight, Score, 0.0d)");
+end
+
+rule "Score_default_value_8a3ba956e69d42d1ab6accc39f775dcf"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft : DroolsSubmittedQuestion( getText() == 'InlineLungeLeft') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (InlineLungeLeft, Score, 0.0d)");
+end
+
+rule "Score_default_value_ec06da2546034057a8b197693e2e3973"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight : DroolsSubmittedQuestion( getText() == 'InlineLungeRight') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (InlineLungeRight, Score, 0.0d)");
+end
+
+rule "Score_default_value_bf949b0054ca444abe9a404763a49035"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft : DroolsSubmittedQuestion( getText() == 'FistsDistanceLeft') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (FistsDistanceLeft, Score, 0.0d)");
+end
+
+rule "Score_default_value_2b9cb7d070b347ccbf0f77ea704cb9a0"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight : DroolsSubmittedQuestion( getText() == 'FistsDistanceRight') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (FistsDistanceRight, Score, 0.0d)");
+end
+
+rule "Score_default_value_be00709d850343d4b0715b043ee69736"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft : DroolsSubmittedQuestion( getText() == 'ActiveStraightLegRaiseLeft') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (ActiveStraightLegRaiseLeft, Score, 0.0d)");
+end
+
+rule "Score_default_value_83276f8cc33049e0b32dc3fc0ba31cb9"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight : DroolsSubmittedQuestion( getText() == 'ActiveStraightLegRaiseRight') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (ActiveStraightLegRaiseRight, Score, 0.0d)");
+end
+
+rule "Score_default_value_e9cd551b50374d3ba1df22cc7ae1e3bf"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft : DroolsSubmittedQuestion( getText() == 'RotaryStabilityLeft') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (RotaryStabilityLeft, Score, 0.0d)");
+end
+
+rule "Score_default_value_ae12373ba624455da5a305eea37f08c3"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight : DroolsSubmittedQuestion( getText() == 'RotaryStabilityRight') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (RotaryStabilityRight, Score, 0.0d)");
+end
+
+rule "Score_default_value_62ca6be212594eeea97d83935323fdc7"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (HurdleStep, Score, 0.0d)");
+end
+
+rule "Score_default_value_7fe4ff1ab896419da6f4b6cff5d3e33f"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (InlineLunge, Score, 0.0d)");
+end
+
+rule "Score_default_value_44917d5846a1417d88bc4067a3e5f7f5"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (ShoulderMobility, Score, 0.0d)");
+end
+
+rule "Score_default_value_af143e3255cf4203918fb8834d9ed5f3"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (ActiveStraightLegRaise, Score, 0.0d)");
+end
+
+rule "Score_default_value_55659af71d7b4300b9780f18c4e93abd"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (RotaryStability, Score, 0.0d)");
+end
+
+rule "Score_default_value_2e87395180a3424fb2484e54156ea371"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (DeepSquat, Score, 0.0d)");
+end
+
+rule "Score_default_value_7b87c5ae941744688043e9e37f183ae5"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (TrunkStabilityPushup, Score, 0.0d)");
+end
+
+rule "Score_default_value_e1d69a69721f4871be56b0706fbb1a1d"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest : DroolsSubmittedGroup( getText() == 'ImpingementClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (ImpingementClearingTest, Score, 0.0d)");
+end
+
+rule "Score_default_value_7628e232980c4ae5912206ebd43971b0"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest : DroolsSubmittedGroup( getText() == 'PressUpClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (PressUpClearingTest, Score, 0.0d)");
+end
+
+rule "Score_default_value_bc1880925c6f4feba2897ed651649e9c"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest : DroolsSubmittedGroup( getText() == 'PosteriorRockingClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest.setVariableValue('Score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (PosteriorRockingClearingTest, Score, 0.0d)");
+end
+
+rule "ProposedExercises_default_value_d7ee11aac2ae40ebbce7edcc98ea01b3"
+ salience 1000when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formFMSScoringForm.setVariableValue('ProposedExercises', 'None');
+	DroolsEngineLogger.debug("DroolsRule", "Default variable value set (form, ProposedExercises, 'None')");
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "ShowInReport_row_0_33b65348f5a54790ae0e71a3bb143e00"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat : DroolsSubmittedQuestion( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (DeepSquat, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_1_ae02c61854014c53b98ccbc81bc2328d"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft : DroolsSubmittedQuestion( getText() == 'HurdleStepLeft') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStepLeft, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_2_6ce091ffb16c4c92af037f1110d64654"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight : DroolsSubmittedQuestion( getText() == 'HurdleStepRight') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStepRight, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_3_79a9441337cd4fc7be0c18d524a4c3f0"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft : DroolsSubmittedQuestion( getText() == 'InlineLungeLeft') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLungeLeft, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_4_3dd04a7357604fe0845743d6a34ad5e6"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight : DroolsSubmittedQuestion( getText() == 'InlineLungeRight') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLungeRight, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_5_347ef64e1d7a44be8357f478e6536f6f"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft : DroolsSubmittedQuestion( getText() == 'FistsDistanceLeft') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FistsDistanceLeft, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_6_0eab09a502054caa8c6d614b2869fd7b"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight : DroolsSubmittedQuestion( getText() == 'FistsDistanceRight') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FistsDistanceRight, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_7_aeceb22fedae4ea7a63e945115589c89"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight : DroolsSubmittedQuestion( getText() == 'FistsDistanceRight') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FistsDistanceRight, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_8_b6afafec2d8e4a519653a630d98d568a"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest : DroolsSubmittedGroup( getText() == 'ImpingementClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest_question0ImpingementClearingTestLeft : DroolsSubmittedQuestion( getText() == 'ImpingementClearingTestLeft') from $formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest_question0ImpingementClearingTestLeft.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ImpingementClearingTestLeft, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_9_6f66b1fb51494b3487c8f074dee7546b"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest : DroolsSubmittedGroup( getText() == 'ImpingementClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest_question1ImpingementClearingTestRight : DroolsSubmittedQuestion( getText() == 'ImpingementClearingTestRight') from $formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest_question1ImpingementClearingTestRight.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ImpingementClearingTestRight, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_10_e418a955fcf942f181872931988b4ab1"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft : DroolsSubmittedQuestion( getText() == 'ActiveStraightLegRaiseLeft') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaiseLeft, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_11_bb3164772dc74ce08cfe565965561128"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight : DroolsSubmittedQuestion( getText() == 'ActiveStraightLegRaiseRight') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaiseRight, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_12_029d1a95e71c4c5dbc25a0cbfc5f547a"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_13_32a71423fd5a407ea6ac7bebf5511657"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest : DroolsSubmittedGroup( getText() == 'PressUpClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest_question0PressUpClearingTest : DroolsSubmittedQuestion( getText() == 'PressUpClearingTest') from $formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest_question0PressUpClearingTest.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PressUpClearingTest, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_14_4f89749cb0b343da8d611d4d7777776b"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft : DroolsSubmittedQuestion( getText() == 'RotaryStabilityLeft') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStabilityLeft, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_15_946f3317a7dd47c18572db2ae810ac7e"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest : DroolsSubmittedGroup( getText() == 'PosteriorRockingClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest_question0PosteriorRockingClearingTest : DroolsSubmittedQuestion( getText() == 'PosteriorRockingClearingTest') from $formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest_question0PosteriorRockingClearingTest.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PosteriorRockingClearingTest, ShowInReport, 1.0)");
+end
+
+rule "ShowInReport_row_16_d2676b7006a143c59a0b84c20c6a2a64"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight : DroolsSubmittedQuestion( getText() == 'RotaryStabilityRight') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight.setVariableValue('ShowInReport', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStabilityRight, ShowInReport, 1.0)");
+end
+
+rule "Basic scoring model_row_0_cc471c50abab4b3a8aaf679bcb83e1b1"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion(getText() == 'TrunkStabilityPushup', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup.setVariableValue('Score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, Score, 3.0)");
+end
+
+rule "Basic scoring model_row_1_068517da9d86421ca057400123973076"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion(getText() == 'TrunkStabilityPushup', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup.setVariableValue('Score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, Score, 2.0)");
+end
+
+rule "Basic scoring model_row_2_33bbe936f01347d69065cbbd43e84d3b"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat : DroolsSubmittedQuestion(getText() == 'DeepSquat', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat.setVariableValue('Score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (DeepSquat, Score, 2.0)");
+end
+
+rule "Basic scoring model_row_3_5d69e76f786e4041942f2b918584a3d4"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat : DroolsSubmittedQuestion(getText() == 'DeepSquat', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (DeepSquat, Score, 1.0)");
+end
+
+rule "Basic scoring model_row_4_cbabf1b7d4f74d1586ab4494861ab80e"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat : DroolsSubmittedQuestion(getText() == 'DeepSquat', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat.setVariableValue('Score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (DeepSquat, Score, 3.0)");
+end
+
+rule "Basic scoring model_row_5_0b6ce43d770b4c388d13670d819a24dd"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft : DroolsSubmittedQuestion(getText() == 'HurdleStepLeft', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStepLeft, Score, 1.0)");
+end
+
+rule "Basic scoring model_row_6_8190172235a34f7cb01203b5724395ec"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft : DroolsSubmittedQuestion(getText() == 'HurdleStepLeft', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft.setVariableValue('Score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStepLeft, Score, 2.0)");
+end
+
+rule "Basic scoring model_row_7_abf36c27d8f34fedbe3e4b2faebc7f3c"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft : DroolsSubmittedQuestion(getText() == 'HurdleStepLeft', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft.setVariableValue('Score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStepLeft, Score, 3.0)");
+end
+
+rule "Basic scoring model_row_8_9aafad8eb2b64bf1ad7eaf3995f73eb3"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight : DroolsSubmittedQuestion(getText() == 'HurdleStepRight', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStepRight, Score, 1.0)");
+end
+
+rule "Basic scoring model_row_9_4ea3d685057e4545a8374e23245e73d5"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft : DroolsSubmittedQuestion(getText() == 'InlineLungeLeft', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLungeLeft, Score, 1.0)");
+end
+
+rule "Basic scoring model_row_10_cfd8eb0346c04b91a9266c0be9ec74f5"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight : DroolsSubmittedQuestion(getText() == 'HurdleStepRight', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight.setVariableValue('Score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStepRight, Score, 3.0)");
+end
+
+rule "Basic scoring model_row_11_5d9bc041015d4879bdf26420ff9220e5"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight : DroolsSubmittedQuestion(getText() == 'HurdleStepRight', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight.setVariableValue('Score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStepRight, Score, 2.0)");
+end
+
+rule "Basic scoring model_row_12_60855f4ae47b46a19d1c1a8e1c88526c"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft : DroolsSubmittedQuestion(getText() == 'InlineLungeLeft', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft.setVariableValue('Score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLungeLeft, Score, 2.0)");
+end
+
+rule "Basic scoring model_row_13_8cc390dfdc344a95af9f6f39814d56e1"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight : DroolsSubmittedQuestion(getText() == 'InlineLungeRight', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight.setVariableValue('Score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLungeRight, Score, 3.0)");
+end
+
+rule "Basic scoring model_row_14_1d7c8c5d2193483b8e1525ef446c6b89"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft : DroolsSubmittedQuestion(getText() == 'FistsDistanceLeft', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FistsDistanceLeft, Score, 1.0)");
+end
+
+rule "Basic scoring model_row_15_1ba72f0576944b209333f7f52b4ae4be"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight : DroolsSubmittedQuestion(getText() == 'InlineLungeRight', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight.setVariableValue('Score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLungeRight, Score, 2.0)");
+end
+
+rule "Basic scoring model_row_16_c2e6302d7889477cafe2260ca47b0eec"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft : DroolsSubmittedQuestion(getText() == 'FistsDistanceLeft', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft.setVariableValue('Score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FistsDistanceLeft, Score, 2.0)");
+end
+
+rule "Basic scoring model_row_17_ce4549cfcd6a41df83b94f22d55d25f8"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight : DroolsSubmittedQuestion(getText() == 'InlineLungeRight', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLungeRight, Score, 1.0)");
+end
+
+rule "Basic scoring model_row_18_8bae6aaff0d648629d14d2f47f927895"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft : DroolsSubmittedQuestion(getText() == 'FistsDistanceLeft', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft.setVariableValue('Score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FistsDistanceLeft, Score, 3.0)");
+end
+
+rule "Basic scoring model_row_19_ff4df88b5af246e0b9979cb43b392519"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft : DroolsSubmittedQuestion(getText() == 'InlineLungeLeft', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft.setVariableValue('Score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLungeLeft, Score, 3.0)");
+end
+
+rule "Basic scoring model_row_20_8af177f1a4e7461aa12af62e56eb6402"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight : DroolsSubmittedQuestion(getText() == 'FistsDistanceRight', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight.setVariableValue('Score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FistsDistanceRight, Score, 3.0)");
+end
+
+rule "Basic scoring model_row_21_171902543b0048ad9c37462a9eb42f1e"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight : DroolsSubmittedQuestion(getText() == 'FistsDistanceRight', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight.setVariableValue('Score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FistsDistanceRight, Score, 2.0)");
+end
+
+rule "Basic scoring model_row_22_0b05ce36423f4534a55bab492c101477"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft : DroolsSubmittedQuestion(getText() == 'ActiveStraightLegRaiseLeft', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft.setVariableValue('Score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaiseLeft, Score, 2.0)");
+end
+
+rule "Basic scoring model_row_23_3bed8051177b437596b8e6555cece1b5"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight : DroolsSubmittedQuestion(getText() == 'FistsDistanceRight', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FistsDistanceRight, Score, 1.0)");
+end
+
+rule "Basic scoring model_row_24_75f7f1c89f5341e689e53b0d517f7f8f"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft : DroolsSubmittedQuestion(getText() == 'ActiveStraightLegRaiseLeft', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft.setVariableValue('Score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaiseLeft, Score, 3.0)");
+end
+
+rule "Basic scoring model_row_25_db31cedccda54372992bbf7fa5ce90a8"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft : DroolsSubmittedQuestion(getText() == 'ActiveStraightLegRaiseLeft', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaiseLeft, Score, 1.0)");
+end
+
+rule "Basic scoring model_row_26_f11fc94d00204ebdb27671476250634c"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight : DroolsSubmittedQuestion(getText() == 'ActiveStraightLegRaiseRight', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaiseRight, Score, 1.0)");
+end
+
+rule "Basic scoring model_row_27_9d811d3bda3441f29ef07c6d99430d22"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight : DroolsSubmittedQuestion(getText() == 'ActiveStraightLegRaiseRight', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight.setVariableValue('Score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaiseRight, Score, 3.0)");
+end
+
+rule "Basic scoring model_row_28_732ca46842d54401a31b38c440692d1f"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight : DroolsSubmittedQuestion(getText() == 'ActiveStraightLegRaiseRight', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight.setVariableValue('Score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaiseRight, Score, 2.0)");
+end
+
+rule "Basic scoring model_row_29_95b83e5b84d9474fb975031b22d87c5b"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft : DroolsSubmittedQuestion(getText() == 'RotaryStabilityLeft', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft.setVariableValue('Score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStabilityLeft, Score, 2.0)");
+end
+
+rule "Basic scoring model_row_30_852f7c8ed256483abe792442d5176cb2"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight : DroolsSubmittedQuestion(getText() == 'RotaryStabilityRight', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStabilityRight, Score, 1.0)");
+end
+
+rule "Basic scoring model_row_31_ccca356b499341eca87a59e9a123dee5"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft : DroolsSubmittedQuestion(getText() == 'RotaryStabilityLeft', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStabilityLeft, Score, 1.0)");
+end
+
+rule "Basic scoring model_row_32_3b875aac31454d6789bf534cdee58ff0"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight : DroolsSubmittedQuestion(getText() == 'RotaryStabilityRight', getAnswer('MULTI_TEXT')  contains  '2') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight.setVariableValue('Score', 2.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStabilityRight, Score, 2.0)");
+end
+
+rule "Basic scoring model_row_33_837179e62b2b4b31aafa37388d15a261"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft : DroolsSubmittedQuestion(getText() == 'RotaryStabilityLeft', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft.setVariableValue('Score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStabilityLeft, Score, 3.0)");
+end
+
+rule "Basic scoring model_row_34_0c5509c96c254d75acedf774e141a75e"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight : DroolsSubmittedQuestion(getText() == 'RotaryStabilityRight', getAnswer('MULTI_TEXT')  contains  '3') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight.setVariableValue('Score', 3.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStabilityRight, Score, 3.0)");
+end
+
+rule "Basic scoring model_row_35_a2a25700bf904eefb86b4e189550b55c"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion(getText() == 'TrunkStabilityPushup', getAnswer('MULTI_TEXT')  contains  '1') from $formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup.setVariableValue('Score', 1.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, Score, 1.0)");
+end
+
+rule "Composed scoring model_row_0_be53f64d14804cffadb00cd8f5fdfb41"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft : DroolsSubmittedQuestion( getText() == 'HurdleStepLeft') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight : DroolsSubmittedQuestion( getText() == 'HurdleStepRight') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	List<Double> variablesList = new ArrayList<Double>();
+	if($formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft.isVariableDefined('Score')){variablesList.add((Double)$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question0HurdleStepLeft.getVariableValue('Score'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight.isVariableDefined('Score')){variablesList.add((Double)$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question2HurdleStepRight.getVariableValue('Score'));}
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.setVariableValue('Score', RulesOperators.calculateMinValueFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStep, "+$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getVariableValue('Score')+")");
+end
+
+rule "Composed scoring model_row_1_6d496737242c4432b2a6edd08159f686"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft : DroolsSubmittedQuestion( getText() == 'InlineLungeLeft') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight : DroolsSubmittedQuestion( getText() == 'InlineLungeRight') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	List<Double> variablesList = new ArrayList<Double>();
+	if($formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft.isVariableDefined('Score')){variablesList.add((Double)$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question0InlineLungeLeft.getVariableValue('Score'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight.isVariableDefined('Score')){variablesList.add((Double)$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question2InlineLungeRight.getVariableValue('Score'));}
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.setVariableValue('Score', RulesOperators.calculateMinValueFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLunge, "+$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getVariableValue('Score')+")");
+end
+
+rule "Composed scoring model_row_2_2c38468ae3ae4ce8b382644ac97f5ae9"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft : DroolsSubmittedQuestion( getText() == 'FistsDistanceLeft') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight : DroolsSubmittedQuestion( getText() == 'FistsDistanceRight') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	List<Double> variablesList = new ArrayList<Double>();
+	if($formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft.isVariableDefined('Score')){variablesList.add((Double)$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question0FistsDistanceLeft.getVariableValue('Score'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight.isVariableDefined('Score')){variablesList.add((Double)$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question2FistsDistanceRight.getVariableValue('Score'));}
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.setVariableValue('Score', RulesOperators.calculateMinValueFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ShoulderMobility, "+$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getVariableValue('Score')+")");
+end
+
+rule "Composed scoring model_row_3_027fd419d7564fbfaab3cd8f22856cb8"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft : DroolsSubmittedQuestion( getText() == 'ActiveStraightLegRaiseLeft') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight : DroolsSubmittedQuestion( getText() == 'ActiveStraightLegRaiseRight') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	List<Double> variablesList = new ArrayList<Double>();
+	if($formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft.isVariableDefined('Score')){variablesList.add((Double)$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question0ActiveStraightLegRaiseLeft.getVariableValue('Score'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight.isVariableDefined('Score')){variablesList.add((Double)$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question2ActiveStraightLegRaiseRight.getVariableValue('Score'));}
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.setVariableValue('Score', RulesOperators.calculateMinValueFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaise, "+$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getVariableValue('Score')+")");
+end
+
+rule "Composed scoring model_row_4_622e41a994f741a780a0edfd68975d15"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft : DroolsSubmittedQuestion( getText() == 'RotaryStabilityLeft') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight : DroolsSubmittedQuestion( getText() == 'RotaryStabilityRight') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	List<Double> variablesList = new ArrayList<Double>();
+	if($formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft.isVariableDefined('Score')){variablesList.add((Double)$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question0RotaryStabilityLeft.getVariableValue('Score'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight.isVariableDefined('Score')){variablesList.add((Double)$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question2RotaryStabilityRight.getVariableValue('Score'));}
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.setVariableValue('Score', RulesOperators.calculateMinValueFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStability, "+$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getVariableValue('Score')+")");
+end
+
+rule "Composed scoring model_row_5_53b39ea5f8e84a2c977d97c6b021c63a"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat : DroolsSubmittedQuestion( getText() == 'DeepSquat', isVariableDefined('Score')) from $formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.setVariableValue('Score', (Double)$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat.getVariableValue('Score'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (DeepSquat, Score, (Double)$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question0DeepSquat.getVariableValue('Score'))");
+end
+
+rule "Composed scoring model_row_6_420c34342cc24206aa4080afd7f1e8b1"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup : DroolsSubmittedQuestion( getText() == 'TrunkStabilityPushup', isVariableDefined('Score')) from $formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.setVariableValue('Score', (Double)$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup.getVariableValue('Score'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, Score, (Double)$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question0TrunkStabilityPushup.getVariableValue('Score'))");
+end
+
+rule "Pain Scoring_row_0_cf66efe8efc04129b99fab9d39bb4b2e"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question1PainLeft : DroolsSubmittedQuestion(getText() == 'PainLeft', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLunge, Score, 0.0)");
+end
+
+rule "Pain Scoring_row_1_0ea46abf3d024e648c6d856827ac4c3c"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge_question3PainRight : DroolsSubmittedQuestion(getText() == 'PainRight', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLunge, Score, 0.0)");
+end
+
+rule "Pain Scoring_row_2_88a683d8ac974296bc93d4a251149d6b"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question3PainRight : DroolsSubmittedQuestion(getText() == 'PainRight', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStep, Score, 0.0)");
+end
+
+rule "Pain Scoring_row_3_b9e237bede1743a09fb72f9063e42425"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question1PainLeft : DroolsSubmittedQuestion(getText() == 'PainLeft', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStability, Score, 0.0)");
+end
+
+rule "Pain Scoring_row_4_645ba88c5c18463193afc35867b55356"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep_question1PainLeft : DroolsSubmittedQuestion(getText() == 'PainLeft', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStep, Score, 0.0)");
+end
+
+rule "Pain Scoring_row_5_55e243bfbe1c4971adca104be33306b5"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat_question1PainDS : DroolsSubmittedQuestion(getText() == 'PainDS', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (DeepSquat, Score, 0.0)");
+end
+
+rule "Pain Scoring_row_6_c8c961c86b8e48e88cc1f70143757202"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability_question3PainRight : DroolsSubmittedQuestion(getText() == 'PainRight', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStability, Score, 0.0)");
+end
+
+rule "Pain Scoring_row_7_b9fdc169ae474029a5fe32262ee94c7e"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question3PainRight : DroolsSubmittedQuestion(getText() == 'PainRight', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaise, Score, 0.0)");
+end
+
+rule "Pain Scoring_row_8_c17743e517b34f149a49e719b37ad3ba"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup_question1PainTr : DroolsSubmittedQuestion(getText() == 'PainTr', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, Score, 0.0)");
+end
+
+rule "Pain Scoring_row_9_3b2bf72dbc164510856679df79ded57e"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question3PainRight : DroolsSubmittedQuestion(getText() == 'PainRight', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ShoulderMobility, Score, 0.0)");
+end
+
+rule "Pain Scoring_row_10_a73c826d92b5480f8fc29a7071103e50"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility_question1PainLeft : DroolsSubmittedQuestion(getText() == 'PainLeft', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ShoulderMobility, Score, 0.0)");
+end
+
+rule "Pain Scoring_row_11_9ed38a00878a4f1a84559d5961a98b2a"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise_question1PainLeft : DroolsSubmittedQuestion(getText() == 'PainLeft', getAnswer('MULTI_TEXT')  contains  'Pain') from $formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.setVariableValue('Score', 0.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaise, Score, 0.0)");
+end
+
+rule "FmsValue_7423553179e040ff8c4ad5c1934be565"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat', isVariableDefined('Score')) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep', isVariableDefined('Score')) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge', isVariableDefined('Score')) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility', isVariableDefined('Score')) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest : DroolsSubmittedGroup( getText() == 'ImpingementClearingTest', isVariableDefined('Score')) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise', isVariableDefined('Score')) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup', isVariableDefined('Score')) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest : DroolsSubmittedGroup( getText() == 'PressUpClearingTest', isVariableDefined('Score')) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability', isVariableDefined('Score')) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest : DroolsSubmittedGroup( getText() == 'PosteriorRockingClearingTest', isVariableDefined('Score')) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Value', ((((((((((Double)$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getVariableValue('Score') + (Double)$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest.getVariableValue('Score')));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Value, ((((((((((Double)$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getVariableValue('Score') + (Double)$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getVariableValue('Score')) + (Double)$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest.getVariableValue('Score')))");
+end
+
+rule "Define Exercises_row_0_5331636e939e4d67aed2536f978ad4a2"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.setVariableValue('ExercisesScore1', 'Partner Stretch Prone Quadriceps Stretch,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (DeepSquat, ExercisesScore1, 'Partner Stretch Prone Quadriceps Stretch,')");
+end
+
+rule "Define Exercises_row_1_568feb64e6694b23a623276aee00e6c5"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.setVariableValue('ExercisesScore2', 'Self-Stretches Wall Sit with Dorsiflexion, Kneeling Dorsiflexion, Wall Sit with Shoulder Press,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (DeepSquat, ExercisesScore2, 'Self-Stretches Wall Sit with Dorsiflexion, Kneeling Dorsiflexion, Wall Sit with Shoulder Press,')");
+end
+
+rule "Define Exercises_row_2_f9bc14932c014c53bf14269954d4e135"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.setVariableValue('ExercisesScore1', 'Partner Stretch Prone Hip Flexor Stretch,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStep, ExercisesScore1, 'Partner Stretch Prone Hip Flexor Stretch,')");
+end
+
+rule "Define Exercises_row_3_c010703885fa48bea51c80b3a6ee842b"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.setVariableValue('ExercisesScore2', 'Self-Stretches Stride with Hip External Rotation, Stride with Spinal Rotation,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStep, ExercisesScore2, 'Self-Stretches Stride with Hip External Rotation, Stride with Spinal Rotation,')");
+end
+
+rule "Define Exercises_row_4_f3d1a3fc7ee049d6b7374231ef1eaba7"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.setVariableValue('ExercisesScore1', 'Partner Stretch Modified Thomas Test Stretch, Partner Stretch Latissmus Dorsi/External Rotation Stretch,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLunge, ExercisesScore1, 'Partner Stretch Modified Thomas Test Stretch, Partner Stretch Latissmus Dorsi/External Rotation Stretch,')");
+end
+
+rule "Define Exercises_row_5_d16b97ed1e29463ca70cc6abfd95836a"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.setVariableValue('ExercisesScore2', 'Gastroc/Soleus Stretch, Leg Lock Bridge,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLunge, ExercisesScore2, 'Gastroc/Soleus Stretch, Leg Lock Bridge,')");
+end
+
+rule "Define Exercises_row_6_aa96a5eefd00488591e5f8d7f54ae3a4"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.setVariableValue('ExercisesScore1', 'Partner Stretch Straight Leg Raise,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaise, ExercisesScore1, 'Partner Stretch Straight Leg Raise,')");
+end
+
+rule "Define Exercises_row_7_f6a56a96e10e4837a1b5ddd585018c74"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.setVariableValue('ExercisesScore2', 'Single Leg Lowering 1, Single Leg Lowering 2,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaise, ExercisesScore2, 'Single Leg Lowering 1, Single Leg Lowering 2,')");
+end
+
+rule "Define Exercises_row_8_e17fe576506c4296bf8bd10a2ea61b1f"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.setVariableValue('ExercisesScore1', 'Partner Stretch Trunk Rotation with Shoulder Internal/External,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ShoulderMobility, ExercisesScore1, 'Partner Stretch Trunk Rotation with Shoulder Internal/External,')");
+end
+
+rule "Define Exercises_row_9_90bdcea1b1474470baa9b5b5b7173904"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.setVariableValue('ExercisesScore1', 'Incline Push-up Progression,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, ExercisesScore1, 'Incline Push-up Progression,')");
+end
+
+rule "Define Exercises_row_10_1513dfdd41874efc8e35e46f73c5aafd"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.setVariableValue('ExercisesScore2', 'Push-up Walkout,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, ExercisesScore2, 'Push-up Walkout,')");
+end
+
+rule "Define Exercises_row_11_7a46dbf889374d3996e4103a63ab6057"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.setVariableValue('ExercisesScore1', 'Bilateral Hip Flexed Rotation, Rolling,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStability, ExercisesScore1, 'Bilateral Hip Flexed Rotation, Rolling,')");
+end
+
+rule "Define Exercises_row_12_c6355dbb08c94ab48a48c5a6f977b3a8"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.setVariableValue('ExercisesScore2', 'Hip Flexed Torso Rotation,');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStability, ExercisesScore2, 'Hip Flexed Torso Rotation,')");
+end
+
+rule "AvailableExercises_625bd124eeb64983a4ecf814eae61c9a"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest : DroolsSubmittedGroup( getText() == 'ImpingementClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest : DroolsSubmittedGroup( getText() == 'PressUpClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest : DroolsSubmittedGroup( getText() == 'PosteriorRockingClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getVariableValue('ExercisesScore1'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getVariableValue('ExercisesScore1'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getVariableValue('ExercisesScore1'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getVariableValue('ExercisesScore1'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest.getVariableValue('ExercisesScore1'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getVariableValue('ExercisesScore1'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getVariableValue('ExercisesScore1'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest.getVariableValue('ExercisesScore1'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getVariableValue('ExercisesScore1'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest.getVariableValue('ExercisesScore1'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getVariableValue('ExercisesScore2'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getVariableValue('ExercisesScore2'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getVariableValue('ExercisesScore2'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getVariableValue('ExercisesScore2'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest.getVariableValue('ExercisesScore2'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getVariableValue('ExercisesScore2'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getVariableValue('ExercisesScore2'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest.getVariableValue('ExercisesScore2'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getVariableValue('ExercisesScore2'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest.getVariableValue('ExercisesScore2'));}
+	variablesList.add('Standing Rectus Stretch');
+	$formFMSScoringForm.setVariableValue('Exercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formFMSScoringForm.getVariableValue('Exercises')+")");
+end
+
+rule "Proposed Exercises_row_0_a003b03552ae452e8e4b05926a32e36a"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat', isVariableDefined('Score'), getVariableValue('Score') == 1.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'DeepSquat', isVariableDefined('ExercisesScore1')) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.setVariableValue('ProposedExercises', $formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getVariableValue('ExercisesScore1'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (DeepSquat, ProposedExercises, $formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getVariableValue('ExercisesScore1'))");
+end
+
+rule "Proposed Exercises_row_1_f13deed179c24018b4dc8b3c4190fcd3"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat', isVariableDefined('Score'), getVariableValue('Score') == 2.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'DeepSquat', isVariableDefined('ExercisesScore2')) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.setVariableValue('ProposedExercises', $formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getVariableValue('ExercisesScore2'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (DeepSquat, ProposedExercises, $formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getVariableValue('ExercisesScore2'))");
+end
+
+rule "Proposed Exercises_row_2_e653d93ad42c4ed9b08c2829784d1143"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep', isVariableDefined('Score'), getVariableValue('Score') == 1.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getVariableValue('ExercisesScore1'));}
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStep, "+$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getVariableValue('ProposedExercises')+")");
+end
+
+rule "Proposed Exercises_row_3_8d1931b26ac64ab2b7111cd3cb852117"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep', isVariableDefined('Score'), getVariableValue('Score') == 2.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getVariableValue('ExercisesScore2'));}
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStep, "+$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getVariableValue('ProposedExercises')+")");
+end
+
+rule "Proposed Exercises_row_4_789c6e5bccc041a98355d70af2e50951"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge', isVariableDefined('Score'), getVariableValue('Score') == 1.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getVariableValue('ExercisesScore1'));}
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLunge, "+$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getVariableValue('ProposedExercises')+")");
+end
+
+rule "Proposed Exercises_row_5_a11251e6ce5048799280f504d412aec3"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge', isVariableDefined('Score'), getVariableValue('Score') == 2.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getVariableValue('ExercisesScore2'));}
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLunge, "+$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getVariableValue('ProposedExercises')+")");
+end
+
+rule "Proposed Exercises_row_6_89cc78ba9b984a5f9992c8bab9b00ff0"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise', isVariableDefined('Score'), getVariableValue('Score') == 1.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getVariableValue('ExercisesScore1'));}
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaise, "+$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getVariableValue('ProposedExercises')+")");
+end
+
+rule "Proposed Exercises_row_7_4601d24fdb7540e0b5b0067070f149d8"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise', isVariableDefined('Score'), getVariableValue('Score') == 2.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getVariableValue('ExercisesScore2'));}
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaise, "+$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getVariableValue('ProposedExercises')+")");
+end
+
+rule "Proposed Exercises_row_8_0b960310aece4a57a2914141d266beba"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility', isVariableDefined('Score'), getVariableValue('Score') == 1.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getVariableValue('ExercisesScore1'));}
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ShoulderMobility, "+$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getVariableValue('ProposedExercises')+")");
+end
+
+rule "Proposed Exercises_row_9_2b6424443bdc48789180198b9eb4875d"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup', isVariableDefined('Score'), getVariableValue('Score') == 1.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getVariableValue('ExercisesScore1'));}
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, "+$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getVariableValue('ProposedExercises')+")");
+end
+
+rule "Proposed Exercises_row_10_9ce30417697945e79682640baddfc545"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup', isVariableDefined('Score'), getVariableValue('Score') == 2.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getVariableValue('ExercisesScore2'));}
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, "+$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getVariableValue('ProposedExercises')+")");
+end
+
+rule "Proposed Exercises_row_11_d0a299f637d24475bf029bedb5ebb3bd"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability', isVariableDefined('Score'), getVariableValue('Score') == 1.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.isVariableDefined('ExercisesScore1')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getVariableValue('ExercisesScore1'));}
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStability, "+$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getVariableValue('ProposedExercises')+")");
+end
+
+rule "Proposed Exercises_row_12_eb7461a61aaf4831b2aa0c6eeda74b7c"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability', isVariableDefined('Score'), getVariableValue('Score') == 2.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.isVariableDefined('ExercisesScore2')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getVariableValue('ExercisesScore2'));}
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStability, "+$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getVariableValue('ProposedExercises')+")");
+end
+
+rule "ExercisesSet_6d0e493496394f3e8ad36c7cbb3dc755"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest : DroolsSubmittedGroup( getText() == 'ImpingementClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest : DroolsSubmittedGroup( getText() == 'PressUpClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+	$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest : DroolsSubmittedGroup( getText() == 'PosteriorRockingClearingTest') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.isVariableDefined('ProposedExercises')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.getVariableValue('ProposedExercises'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.isVariableDefined('ProposedExercises')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.getVariableValue('ProposedExercises'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.isVariableDefined('ProposedExercises')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.getVariableValue('ProposedExercises'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.isVariableDefined('ProposedExercises')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.getVariableValue('ProposedExercises'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest.isVariableDefined('ProposedExercises')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group4ImpingementClearingTest.getVariableValue('ProposedExercises'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.isVariableDefined('ProposedExercises')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.getVariableValue('ProposedExercises'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.isVariableDefined('ProposedExercises')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.getVariableValue('ProposedExercises'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest.isVariableDefined('ProposedExercises')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group7PressUpClearingTest.getVariableValue('ProposedExercises'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.isVariableDefined('ProposedExercises')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.getVariableValue('ProposedExercises'));}
+	if($formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest.isVariableDefined('ProposedExercises')){variablesList.add((String)$formFMSScoringForm_Category0ScoringSheet_group9PosteriorRockingClearingTest.getVariableValue('ProposedExercises'));}
+	$formFMSScoringForm.setVariableValue('ProposedExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formFMSScoringForm.getVariableValue('ProposedExercises')+")");
+end
+
+rule "Goals_row_0_92f06123a03f4010ad9e765eecb8ad1b"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Goal, 'Number')");
+end
+
+rule "Goals_row_1_c4c6991795c54369b832afa791197022"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ShoulderMobility, Goal, 'Number')");
+end
+
+rule "Goals_row_2_3d4069a88cce4d9e9a70b09cf993e06e"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (ActiveStraightLegRaise, Goal, 'Number')");
+end
+
+rule "Goals_row_3_6a03f04ff17c463c99d3e1e28d98c723"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InlineLunge, Goal, 'Number')");
+end
+
+rule "Goals_row_4_bb1741765eca4854ac580e557c4b6c32"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (TrunkStabilityPushup, Goal, 'Number')");
+end
+
+rule "Goals_row_5_2b634a95330d4969b19af65244abe4ab"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (DeepSquat, Goal, 'Number')");
+end
+
+rule "Goals_row_6_b54816f2b4d349d9865750430d1e18e5"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HurdleStep, Goal, 'Number')");
+end
+
+rule "Goals_row_7_8879dd6022dc4cd89f0041e6476989e4"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability') from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class)
+then
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RotaryStability, Goal, 'Number')");
+end
+
+rule "Color base_row_0_ceca707549fb4222ac37e32558005196"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#00aa00');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#00aa00')");
+end
+
+rule "Color for score 3_row_0_9b9963cdd1a9498298b2fcb2ded1cf94"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for score 3_row_1_82a01c2115254ace97360bc3e6447e5e"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for score 3_row_2_5561477d4ca1475485a856e47b4218d3"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for score 3_row_3_5f7b46415262499391888ae21634eb51"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for score 3_row_4_308610ca6b6f49f599d0965e0d37d522"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for score 3_row_5_108ca9b8ee0b41988489f7481ce32ba8"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for score 3_row_6_172cfd38544c4300ba60dc5a587e21d6"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for score 3_row_7_038dae0b60ea4edfa979b9a2a7b112f0"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for score 3_row_8_bc829498692741269dba8597e88442e1"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for score 3_row_9_d06ce76474784a8aadd140b8287cf192"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for score 3_row_10_d63dcf0d79c44857bbd4fdd127e26b55"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for score 3_row_11_68e6dc4fca9545b2b2ba46c5fd20b8a4"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for score 3_row_12_29b16beebdf14ec59d4d7cdd0ba18211"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability', isVariableDefined('Score'), getVariableValue('Score') == 3.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ffb33b');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ffb33b')");
+end
+
+rule "Color for pain_row_0_2fa28024b2334601bfbf32f5fb29ad3b"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "Color for pain_row_1_5243cb29fef54b378b8fb020c79c4570"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group0DeepSquat : DroolsSubmittedGroup( getText() == 'DeepSquat', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "Color for pain_row_2_08fe6540ceb54da08540193e036689aa"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "Color for pain_row_3_3a602c7c19934bbcb00895f298388c5f"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group1HurdleStep : DroolsSubmittedGroup( getText() == 'HurdleStep', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "Color for pain_row_4_d8cc32b4aef044c89b72d5261eed32cb"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "Color for pain_row_5_3582a56253d94d08b2fe5ad8dae56cbc"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group2InlineLunge : DroolsSubmittedGroup( getText() == 'InlineLunge', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "Color for pain_row_6_c77ce02057a54ae3bb987f4b43b5d7c2"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "Color for pain_row_7_c09bb313a2cd45dd82b92a309f100dcb"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group5ActiveStraightLegRaise : DroolsSubmittedGroup( getText() == 'ActiveStraightLegRaise', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "Color for pain_row_8_25b4a74c469742799325202f4f69a105"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group3ShoulderMobility : DroolsSubmittedGroup( getText() == 'ShoulderMobility', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "Color for pain_row_9_8a5d889808fa4df49985c51d25c49342"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "Color for pain_row_10_1a81a16b280a456788c8954ce29b9f8e"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group6TrunkStabilityPushup : DroolsSubmittedGroup( getText() == 'TrunkStabilityPushup', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "Color for pain_row_11_00c4beccfdd549278f151184110e4c16"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "Color for pain_row_12_b2d2ebf875de48dda981071e5d392fcb"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category0ScoringSheet : DroolsSubmittedCategory( getText() == 'ScoringSheet') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category0ScoringSheet_group8RotaryStability : DroolsSubmittedGroup( getText() == 'RotaryStability', isVariableDefined('Score'), getVariableValue('Score') == 0.0 ) from $formFMSScoringForm_Category0ScoringSheet.getChildren(ISubmittedGroup.class) 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Color', '#ff0000');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Color, '#ff0000')");
+end
+
+rule "FmsDescription_3342ca20f10c41aab282ba005d1214ce"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'fms-score-text');
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, ScoreText, callResult)");
+end
+
+rule "FmsGoalDescription_bcc65646dd4b4fd095b00e18902b3fef"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'fms-goal-text');
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, GoalText, callResult)");
+end
+
+rule "FmsTranslation_fbc7249837544b0fa68811574438b628"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Translation', 'FMS');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Translation, 'FMS')");
+end
+
+rule "FmsImage_047f962bd67b465f896c21a4cb6acba0"
+when
+	$droolsForm: DroolsForm()
+	$formFMSScoringForm : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formFMSScoringForm_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formFMSScoringForm.getChildren(ISubmittedCategory.class) 
+	$formFMSScoringForm_Category1Formulas_question0FMS : DroolsSubmittedQuestion( getText() == 'FMS') from $formFMSScoringForm_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formFMSScoringForm_Category1Formulas_question0FMS.setVariableValue('Image', 'gauge.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FMS, Image, 'gauge.svg')");
+end
+

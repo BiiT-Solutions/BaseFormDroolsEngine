@@ -20,13 +20,20 @@ import com.google.gson.JsonSyntaxException;
 @Path("/")
 public class DroolsEngineRestService {
 
+	@GET
+	@Produces(MediaType.TEXT_PLAIN)
+	@Path("/checkHealth")
+	public Response checkHealth() {
+		return Response.ok().build();
+	}
+
 	@POST
 	@Consumes(MediaType.APPLICATION_JSON)
 	@Produces(MediaType.APPLICATION_XML)
 	@Path("/droolsEngineService")
 	public Response executeDroolsEngine(String baseFormJson) {
-		BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Getting request from webservice 'droolsEngineService' with parameters '" + baseFormJson
-				+ "'.");
+		BaseFormDroolsEngineLogger.debug(this.getClass().getName(),
+				"Getting request from webservice 'droolsEngineService' with parameters '" + baseFormJson + "'.");
 		ISubmittedForm submittedForm = null;
 		BaseForm baseForm = null;
 		try {
@@ -48,18 +55,11 @@ public class DroolsEngineRestService {
 
 		return generateResult(submittedForm);
 	}
-	
-
-	@GET
-	@Produces(MediaType.TEXT_PLAIN)
-	@Path("/checkHealth")
-	public Response checkHealth() {
-		return Response.ok().build();
-	}
 
 	private Response generateResult(ISubmittedForm submittedForm) {
 		if (submittedForm != null) {
-			String resultXML = ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm()).generateXML();
+			String resultXML = ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+					.generateXML();
 			return Response.ok(resultXML, MediaType.APPLICATION_XML).build();
 		} else {
 			BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result genereated! " + submittedForm);
