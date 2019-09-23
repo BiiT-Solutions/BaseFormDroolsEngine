@@ -27,7 +27,6 @@ public class DroolsExaminationsTest {
 		String baseFormJson = FileReader.getResource(FMS_SUBMITTED_FORM, StandardCharsets.UTF_8);
 		// Execution of the rules
 		String result = executeDroolsEngine(baseFormJson);
-		System.out.println(result);
 		Assert.assertTrue(result.contains("<Exercises>"));
 	}
 
