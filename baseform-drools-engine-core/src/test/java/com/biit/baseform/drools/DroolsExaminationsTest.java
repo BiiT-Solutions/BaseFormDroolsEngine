@@ -20,15 +20,7 @@ import com.biit.utils.file.FileReader;
 @Test(groups = { "examinationsTests" })
 public class DroolsExaminationsTest {
 	private final static String FMS_SUBMITTED_FORM = "FMS_Submitted.json";
-
-	@Test(groups = { "droolsResultGenerator" })
-	public void fmsHasCorrectiveExercisesTest() throws DroolsRuleExecutionException, FileNotFoundException,
-			UnsupportedEncodingException, DocumentException {
-		String baseFormJson = FileReader.getResource(FMS_SUBMITTED_FORM, StandardCharsets.UTF_8);
-		// Execution of the rules
-		String result = executeDroolsEngine(baseFormJson);
-		Assert.assertTrue(result.contains("<Exercises>"));
-	}
+	private final static String FMS_INCOMPLETE_SUBMITTED_FORM = "FMS_incompleted_submitted.json";
 
 	public String executeDroolsEngine(String baseFormJson) {
 		ISubmittedForm submittedForm = null;
@@ -40,4 +32,24 @@ public class DroolsExaminationsTest {
 
 		return ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm()).generateXML();
 	}
+
+	@Test(groups = { "droolsResultGenerator" })
+	public void fmsHasCorrectiveExercisesTest() throws DroolsRuleExecutionException, FileNotFoundException,
+			UnsupportedEncodingException, DocumentException {
+		String baseFormJson = FileReader.getResource(FMS_SUBMITTED_FORM, StandardCharsets.UTF_8);
+		// Execution of the rules
+		String result = executeDroolsEngine(baseFormJson);
+		Assert.assertTrue(result.contains("<Exercises>"));
+	}
+	
+	@Test(groups = { "droolsResultGenerator" })
+	public void fmsIncompleteHasCorrectiveExercisesTest() throws DroolsRuleExecutionException, FileNotFoundException,
+			UnsupportedEncodingException, DocumentException {
+		String baseFormJson = FileReader.getResource(FMS_INCOMPLETE_SUBMITTED_FORM, StandardCharsets.UTF_8);
+		// Execution of the rules
+		String result = executeDroolsEngine(baseFormJson);
+		System.out.println(result);
+		Assert.assertTrue(result.contains("<Exercises>"));
+	}
+
 }
