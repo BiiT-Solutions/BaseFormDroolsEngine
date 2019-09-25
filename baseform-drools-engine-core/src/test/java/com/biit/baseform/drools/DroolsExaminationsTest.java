@@ -43,13 +43,12 @@ public class DroolsExaminationsTest {
 	}
 	
 	@Test(groups = { "droolsResultGenerator" })
-	public void fmsIncompleteHasCorrectiveExercisesTest() throws DroolsRuleExecutionException, FileNotFoundException,
+	public void fmsIncompleteHasNotCorrectiveExercisesTest() throws DroolsRuleExecutionException, FileNotFoundException,
 			UnsupportedEncodingException, DocumentException {
 		String baseFormJson = FileReader.getResource(FMS_INCOMPLETE_SUBMITTED_FORM, StandardCharsets.UTF_8);
 		// Execution of the rules
 		String result = executeDroolsEngine(baseFormJson);
-		System.out.println(result);
-		Assert.assertTrue(result.contains("<Exercises>"));
+		Assert.assertFalse(result.contains("<Exercises>"));
 	}
 
 }
