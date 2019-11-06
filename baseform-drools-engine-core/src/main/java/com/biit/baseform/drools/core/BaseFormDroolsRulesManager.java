@@ -73,6 +73,28 @@ public class BaseFormDroolsRulesManager {
 		}
 	}
 
+	public ISubmittedForm executeDroolsEngine(SubmittedForm submittedForm) {
+		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading drools information");
+		DroolsInformation droolsInformation = getDroolsInformation(submittedForm);
+
+		if ((droolsInformation != null) && (submittedForm != null)) {
+			BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools information loaded");
+			try {
+				return executeDroolsEngine(submittedForm, droolsInformation.getDroolsRules(),
+						droolsInformation.getGlobalVariables());
+			} catch (IOException | UnexpectedDatabaseException e) {
+				BaseFormDroolsEngineLogger.errorMessage(BaseFormDroolsRulesManager.class.getName(), e);
+				return null;
+			}
+		} else if (submittedForm != null) {
+			return new DroolsForm((SubmittedForm) submittedForm);
+		} else {
+			BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(),
+					"Drools information and submitted form not found. Drools engine execution aborted.");
+			return null;
+		}
+	}
+
 	/**
 	 * Converts a base form in a submitted form
 	 * 
@@ -115,6 +137,18 @@ public class BaseFormDroolsRulesManager {
 	 */
 	private DroolsInformation getDroolsInformation(BaseForm submittedBaseForm) {
 		return getDroolsInformation(submittedBaseForm.getLabel(), submittedBaseForm.getVersion());
+	}
+
+	/**
+	 * Retrieves the drools rules as a string and the drools global variables as a
+	 * list.<br>
+	 * If some of the files needed are not found, returns null.
+	 * 
+	 * @param submittedBaseForm
+	 * @return
+	 */
+	private DroolsInformation getDroolsInformation(SubmittedForm submittedBaseForm) {
+		return getDroolsInformation(submittedBaseForm.getName(), submittedBaseForm.getVersion());
 	}
 
 	private DroolsInformation getDroolsInformation(String submittedFormLabel, Integer submittedFormVersion) {
