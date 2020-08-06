@@ -25,139 +25,7 @@ end
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "EnergyBalanceExplanations_row_0_d49c523438134d068b6d686d46fd7727"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question34WriteANoteOfAppreciation : DroolsSubmittedQuestion(getText() == 'WriteANoteOfAppreciation', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'write-a-note-of-appreciation');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question34WriteANoteOfAppreciation.setVariableValue('proposedExercise', callResult);
-	DroolsRulesLogger.info("DroolsRule", "Variable set (WriteANoteOfAppreciation, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_1_6f70fc36a0d9422c8dab12995781d3c8"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question35Breath : DroolsSubmittedQuestion(getText() == 'Breath', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'breath');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question35Breath.setVariableValue('proposedExercise', callResult);
-	DroolsRulesLogger.info("DroolsRule", "Variable set (Breath, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_2_7ca75a6c90d645ba8fcdb0f390dbb750"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question36CallALovedOne : DroolsSubmittedQuestion(getText() == 'CallALovedOne', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'call-a-loved-one');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question36CallALovedOne.setVariableValue('proposedExercise', callResult);
-	DroolsRulesLogger.info("DroolsRule", "Variable set (CallALovedOne, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_3_af44ef30d5dc4f87b232c89a15fefb32"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question37GrabAHealthySnack : DroolsSubmittedQuestion(getText() == 'GrabAHealthySnack', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'grab-a-healthy-snack');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question37GrabAHealthySnack.setVariableValue('proposedExercise', callResult);
-	DroolsRulesLogger.info("DroolsRule", "Variable set (GrabAHealthySnack, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_4_d33e25f27b2c4ae19d313f24c482d138"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question38TakeAPowerNap : DroolsSubmittedQuestion(getText() == 'TakeAPowerNap', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'take-a-power-nap');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question38TakeAPowerNap.setVariableValue('proposedExercise', callResult);
-	DroolsRulesLogger.info("DroolsRule", "Variable set (TakeAPowerNap, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_5_28bd5e6ffa964aada4ac2e1f0d7c117b"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question39WalkAroundTheBlock : DroolsSubmittedQuestion(getText() == 'WalkAroundTheBlock', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'walk-around-the-block');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question39WalkAroundTheBlock.setVariableValue('proposedExercise', callResult);
-	DroolsRulesLogger.info("DroolsRule", "Variable set (WalkAroundTheBlock, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_6_593a428fc03b48b4b5bcdf111da20208"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question40Stretch : DroolsSubmittedQuestion(getText() == 'Stretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'stretch');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question40Stretch.setVariableValue('proposedExercise', callResult);
-	DroolsRulesLogger.info("DroolsRule", "Variable set (Stretch, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_7_d8ededb4df294a0681b2880efcc54e6a"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question41Take5MinutesToDrawFreely : DroolsSubmittedQuestion(getText() == 'Take5MinutesToDrawFreely', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'take-5-minutes-to-draw-freely');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question41Take5MinutesToDrawFreely.setVariableValue('proposedExercise', callResult);
-	DroolsRulesLogger.info("DroolsRule", "Variable set (Take5MinutesToDrawFreely, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_8_998a8231404d458089d4a3020e5e3561"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question42MakeAListOfEverythingGoingRight : DroolsSubmittedQuestion(getText() == 'MakeAListOfEverythingGoingRight', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'make-a-list-of-everything-going-right');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question42MakeAListOfEverythingGoingRight.setVariableValue('proposedExercise', callResult);
-	DroolsRulesLogger.info("DroolsRule", "Variable set (MakeAListOfEverythingGoingRight, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_9_50edd461b0f24d1c9e28af4108121441"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question43TurnOnYourFavoriteMusic : DroolsSubmittedQuestion(getText() == 'TurnOnYourFavoriteMusic', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'turn-on-your-favorite-music');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question43TurnOnYourFavoriteMusic.setVariableValue('proposedExercise', callResult);
-	DroolsRulesLogger.info("DroolsRule", "Variable set (TurnOnYourFavoriteMusic, proposedExercise, callResult)");
-end
-
-rule "EnergyBalanceExplanations_row_10_33e507dd3d7946109674b3a881a99f85"
-when
-	$droolsForm: DroolsForm()
-	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question44ConsiderYourKeyValues : DroolsSubmittedQuestion(getText() == 'ConsiderYourKeyValues', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
-then
-	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'consider-your-key-values');
-	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question44ConsiderYourKeyValues.setVariableValue('proposedExercise', callResult);
-	DroolsRulesLogger.info("DroolsRule", "Variable set (ConsiderYourKeyValues, proposedExercise, callResult)");
-end
-
-rule "proposedExercisesExplanation_row_0_eb027e69f45f496c89f5905d1b667d2e"
+rule "proposedExercisesExplanation_row_0_861da439aa834c6f8caff9015561bd8a"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -169,7 +37,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (Rolling, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_1_4c01276fcb23414b94cea9cab8185257"
+rule "proposedExercisesExplanation_row_1_73335cb544514b8eb90cce83153d5c28"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -181,7 +49,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (SingleLegLowering2, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_2_0fba906cea5e45c18d53368537a3b9d3"
+rule "proposedExercisesExplanation_row_2_aee06f1cb41e42d193252b7b0efa7608"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -193,7 +61,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (InclinePushUpProgression, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_3_0c5bafb7d46747dcb66b367be4fdf581"
+rule "proposedExercisesExplanation_row_3_aeb01d2924ed483f91707920774165b8"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -205,7 +73,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (SingleLegLowering1, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_4_cde1f1a273714d92a4dd6880771ebca4"
+rule "proposedExercisesExplanation_row_4_198030e42fa9416e8e5ca58fd599a152"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -217,7 +85,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PushUpWalkout, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_5_47fb2659c54348e5ad77782c82a9d097"
+rule "proposedExercisesExplanation_row_5_6ceab7e092ca4f9faf1c599b963e2e88"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -229,7 +97,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PartnerStretchLatissmusDorsiExternalRotationStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_6_68d55ecec91c4479b07cfefa92c84d1a"
+rule "proposedExercisesExplanation_row_6_6ec117692d154220b06c13e67f29cf6b"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -241,7 +109,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (BilateralHipFlexedRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_7_ab2c9266084442de8a6f3440057a27bc"
+rule "proposedExercisesExplanation_row_7_ce13d6f9982a4cfabce903c347c22dfa"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -253,7 +121,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (GastrocSoleusStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_8_6b3c19a3a15c46cd985bfc5ac3b359e7"
+rule "proposedExercisesExplanation_row_8_afe65d6d09a944f2a4eafa497bdb26d1"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -265,7 +133,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (WallSitWithShoulderPress, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_9_308c88d252194e57944375e4dce565c8"
+rule "proposedExercisesExplanation_row_9_3933a1ed27b44aa6a2667e85c77ed5db"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -277,7 +145,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (StandingRectusStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_10_00641722d6794245bbf7065fe4743131"
+rule "proposedExercisesExplanation_row_10_8fcbaf07312347d9a593d77ea8d26437"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -289,7 +157,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PartnerStretchStraightLegRaise, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_11_1447667e22014cfcba0588b5ec2dfc3d"
+rule "proposedExercisesExplanation_row_11_1ea2b719049741c0a6b97c4b83a75309"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -301,7 +169,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (SelfStretchesStrideWithHipExternalRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_12_4da5c379a67d48b7948af4af6182c39a"
+rule "proposedExercisesExplanation_row_12_4a49f11f246741c99b461c90ba844b92"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -313,7 +181,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PartnerStretchModifiedThomasTestStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_13_00f869797ac640c6baff7fb02266499a"
+rule "proposedExercisesExplanation_row_13_3d6cb3c5956d407da4f606422bb6fb04"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -325,7 +193,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (StrideWithSpinalRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_14_61d5fc0267c14ecfaf1d38e3c3695113"
+rule "proposedExercisesExplanation_row_14_da1ba06acb6f4070a79cf987bf3d89fa"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -337,7 +205,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (LegLockBridge, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_15_7c88ffcb5a854b48aff38b40a3b79144"
+rule "proposedExercisesExplanation_row_15_209bddbd65e14887a55575a220ed068a"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -349,7 +217,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PartnerStretchProneHipFlexorStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_16_2c4e24314b0e433aad7aa0154e93f68d"
+rule "proposedExercisesExplanation_row_16_fbf53cb5bb84442a83f235903d2922ac"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -361,7 +229,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PartnerStretchTrunkRotationWithShoulderInternalExternal, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_17_2cffc97eaa034d8caef8d8f920751888"
+rule "proposedExercisesExplanation_row_17_623fd8dead344e049cda612e43864b7c"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -373,7 +241,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (KneelingDorsiflexion, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_18_f7a03beb72c54dcc923ae6db34bbb31b"
+rule "proposedExercisesExplanation_row_18_9f93f13b2fc240c0a35a34cb34bd9539"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -385,7 +253,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (HipFlexedTorsoRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_19_d7672704053b4c488f11ecbfabd6ba86"
+rule "proposedExercisesExplanation_row_19_847dafd9ff5f4566af658af26704bbe9"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -397,7 +265,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (SelfStretchesWallSitWithDorsiflexion, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_20_c2623531499d4f97b3d650e3cb487b57"
+rule "proposedExercisesExplanation_row_20_ce0c43e9b2fd4d4f8d3bad9c7c974c41"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -409,7 +277,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PartnerStretchProneQuadricepsStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_21_927066519e734b698e7bff13ca9adcc0"
+rule "proposedExercisesExplanation_row_21_c39a508c52d643399a226ee0b69ebc7d"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -421,7 +289,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (SleepInTime, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_22_bad48881336e420080303af84015634e"
+rule "proposedExercisesExplanation_row_22_6b12e53455434cb791ffb9321f81a99d"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -433,7 +301,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (ShortNaps, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_23_9d14463544bb40219c086264d7baed32"
+rule "proposedExercisesExplanation_row_23_33fe4df8b4c848b6ba36475ee7aa631f"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -445,7 +313,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (SleepOutTime, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_24_194871b7493f4031998d3e8fe2269018"
+rule "proposedExercisesExplanation_row_24_439f92d342fd48f98cc3962c102c16c0"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -457,7 +325,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (NoExerciseBeforeSleep, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_25_b914920bd841448588a58647ecb39681"
+rule "proposedExercisesExplanation_row_25_c230679d510546daae39e0097811556d"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -469,7 +337,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (NoStayAwakeInBed, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_26_62aa53fae0ea43298e797a3cc8b22149"
+rule "proposedExercisesExplanation_row_26_6485265f42cb4a43b767f6273b96662f"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -481,7 +349,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (NoTakingSubstances, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_27_11eb9327f2424eb8afeb45d1a44ee17a"
+rule "proposedExercisesExplanation_row_27_86ac12f1867843f297669b8be4bfb9b1"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -493,7 +361,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (NoKeepAwake, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_28_ac29d21a8eac4f06a6e11af6c15b0493"
+rule "proposedExercisesExplanation_row_28_b1d0b96e0b7b4254bc74a207a21cbf85"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -506,7 +374,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (ProperUseOfBed, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_29_3411e36cfd5741e4bbe430d8351b933e"
+rule "proposedExercisesExplanation_row_29_c26c5a880b594798be98ae11b79d3207"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -518,7 +386,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (ProperUseOfBed, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_30_f3fcd9db1176454b97c043eecc40fd59"
+rule "proposedExercisesExplanation_row_30_d3bf3a29947d44a6bba9f22d971c6320"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -530,7 +398,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (SleepInComfortableBed, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_31_18c81447198b48f191429625bea85fd5"
+rule "proposedExercisesExplanation_row_31_1c87ad1421394673b3cb180ae5159c34"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -542,7 +410,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (SleepInComfortableBedroom, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_32_20e74575981d4472a904ef839a1ea405"
+rule "proposedExercisesExplanation_row_32_b3cefa9a2d85454d83b29c507d19f4a6"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -554,7 +422,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (NoWorkBeforeSleep, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_33_fd7ffe68520540968599bfd32c744bab"
+rule "proposedExercisesExplanation_row_33_2c21dbf1dee741fc8f70210571312159"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -566,7 +434,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (NoOverthinkInBed, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesExplanation_row_34_b66efaf20aa54c528dc27db91984d582"
+rule "proposedExercisesExplanation_row_34_188fa1291cae4a469cd12ee1cf35561c"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -578,7 +446,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (WandelElkeDagMetHartslagmeter, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_0_fa90bf2bddef4ad0b5b5bc4043706102"
+rule "proposedExercisesVideo_row_0_c33e0328e62345edb7479b0d247144b3"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -589,7 +457,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (Rolling, videoUrl, 'https://www.youtube.com/embed/PmxpXW_vWLw')");
 end
 
-rule "proposedExercisesVideo_row_1_c30d4b5782ce48d08d330f31c9a1efd4"
+rule "proposedExercisesVideo_row_1_d0946db0c1834f7ca244baad111753fe"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -601,7 +469,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (SingleLegLowering2, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_2_3d48c35d0f9b4f17aa098c05795e560b"
+rule "proposedExercisesVideo_row_2_09a2a5efe0394481aa88a7d27736810b"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -613,7 +481,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (InclinePushUpProgression, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_3_bef229e8021a4dff908775c16913d8b7"
+rule "proposedExercisesVideo_row_3_506bd1d63a904ec58e0e14e812073db3"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -625,7 +493,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (SingleLegLowering1, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_4_46158506836f49c5810bfbff8787d47a"
+rule "proposedExercisesVideo_row_4_44afcf822fdf4ca3a1636144d2dd11b7"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -637,7 +505,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PushUpWalkout, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_5_d18663245ea447fba3672ff418f5a091"
+rule "proposedExercisesVideo_row_5_6d78f2dad2f04415a42ac51f91f13e22"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -649,7 +517,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PartnerStretchLatissmusDorsiExternalRotationStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_6_02387f20f5374695afdd65d437c6f6e4"
+rule "proposedExercisesVideo_row_6_cd9f4357991a4bb1945b59171eb527d2"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -661,7 +529,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (BilateralHipFlexedRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_7_a208c4d9b1564c0485ed4b74d4cd1f8a"
+rule "proposedExercisesVideo_row_7_b4134302bbc84dfc82822dfb2f6d73fd"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -673,7 +541,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (GastrocSoleusStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_8_3177c328f8da4ae59c045996ef0af767"
+rule "proposedExercisesVideo_row_8_11908479fa5842e398cb6d15d302858e"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -685,7 +553,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (WallSitWithShoulderPress, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_9_0a71e7d4cbd4498291f7f10427727230"
+rule "proposedExercisesVideo_row_9_003ae67db2174b4e9bc6eedfb571b309"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -696,7 +564,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (StandingRectusStretch, videoUrl, 'https://www.youtube.com/embed/5-0I6DfeSvo')");
 end
 
-rule "proposedExercisesVideo_row_10_0ab352c7b65343cd950a73fd3ac41dd2"
+rule "proposedExercisesVideo_row_10_960b7c3cf6644216bc0e33340a8e7a66"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -708,7 +576,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PartnerStretchStraightLegRaise, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_11_ce5616d57d6c422f8e09e874b22aeb83"
+rule "proposedExercisesVideo_row_11_c2fddb801db242ed9141b8193a650663"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -720,7 +588,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (SelfStretchesStrideWithHipExternalRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_12_396446ada7a2498c9bb28d27dc27a8ac"
+rule "proposedExercisesVideo_row_12_5833a240d70d422dbea401c6f06157b0"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -732,7 +600,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PartnerStretchModifiedThomasTestStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_13_e18c98eb358d4b9095f2c3193bb74f21"
+rule "proposedExercisesVideo_row_13_440a2ed38f40432e816ea8d8ebfc2dd3"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -744,7 +612,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (StrideWithSpinalRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_14_233189269b93428ba32fd389ddaf5d7f"
+rule "proposedExercisesVideo_row_14_194c2723a8874cbd89258eabc6428ae2"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -756,7 +624,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (LegLockBridge, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_15_58b886f347eb4822b574f6c1d0911ce2"
+rule "proposedExercisesVideo_row_15_adf9f877d4d94dda8ea035b10cb67c69"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -768,7 +636,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PartnerStretchProneHipFlexorStretch, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_16_0650fc406ed2450e8e5ee7c35ce62077"
+rule "proposedExercisesVideo_row_16_0fc02997f17c446f8b1d24cd0793e0c7"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -780,7 +648,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PartnerStretchTrunkRotationWithShoulderInternalExternal, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_17_d4162e4061b94766a7a7c669ce03a0db"
+rule "proposedExercisesVideo_row_17_a0aff64f285c48579f155574d10fa276"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -792,7 +660,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (KneelingDorsiflexion, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_18_abb411d5e8f64f59b28cdb82ae55aa10"
+rule "proposedExercisesVideo_row_18_1d745980348b46fa947987bd39aa2f60"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -804,7 +672,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (HipFlexedTorsoRotation, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_19_26cc684f82064b2a92982987b403e3f8"
+rule "proposedExercisesVideo_row_19_aad9bcc93c2145038eb26654a2980d6f"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -816,7 +684,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (SelfStretchesWallSitWithDorsiflexion, proposedExercise, callResult)");
 end
 
-rule "proposedExercisesVideo_row_20_b80d9f256865475aa6a9c0e173305349"
+rule "proposedExercisesVideo_row_20_ca57f33e96614be4b36cf5e45e5c5972"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -827,7 +695,7 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (PartnerStretchProneQuadricepsStretch, videoUrl, 'https://www.youtube.com/embed/sesXc7GIU1A')");
 end
 
-rule "proposedExercisesExternalUrl_row_0_8091f3a079104f7eb06418301d11c2a7"
+rule "proposedExercisesExternalUrl_row_0_1a23a4ffd5624cdc9fb83b44cd801235"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -838,7 +706,18 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Variable set (Rolling, externalLink, '{{SERVER_URL}}/formrunner/?form=LEC%20Cool%20Intake&organization=Centrum%20voor%20Bewegen&appointment_type=Leefstijlcoach&user_code={{USER_CODE}}')");
 end
 
-rule "reportExercises_6bf562e1ebb0416c931a0b17f34c0780"
+rule "proposedExercisesExternalUrl_row_1_a37076b1208346fb8b9b123bc448882d"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question47CoolIntake2 : DroolsSubmittedQuestion(getText() == 'CoolIntake2', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question47CoolIntake2.setVariableValue('externalLink', '{{SERVER_URL}}/formrunner/?form=LEC%20Cool%20Intake%202&organization=Centrum%20voor%20Bewegen&appointment_type=Cool2&user_code={{USER_CODE}}');
+	DroolsRulesLogger.info("DroolsRule", "Variable set (CoolIntake2, externalLink, '{{SERVER_URL}}/formrunner/?form=LEC%20Cool%20Intake%202&organization=Centrum%20voor%20Bewegen&appointment_type=Cool2&user_code={{USER_CODE}}')");
+end
+
+rule "reportExercises_bd60e209d2d94031a03223a888de5432"
 when
 	$droolsForm: DroolsForm()
 	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
@@ -889,5 +768,137 @@ then
 	if($formCorrectiveExercisesTextRetrieve_Category0Exercises_question20HipFlexedTorsoRotation.isVariableDefined('proposedExercise')){variablesList.add((String)$formCorrectiveExercisesTextRetrieve_Category0Exercises_question20HipFlexedTorsoRotation.getVariableValue('proposedExercise'));}
 	$formCorrectiveExercisesTextRetrieve.setVariableValue('reportExercises', RulesOperators.concatenateStringsFunction(variablesList));
 	DroolsRulesLogger.info("DroolsRule", "Variable set (form, "+$formCorrectiveExercisesTextRetrieve.getVariableValue('reportExercises')+")");
+end
+
+rule "EnergyBalanceExplanations_row_0_bd29b7cae0e0464e9a4676238d50f010"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question34WriteANoteOfAppreciation : DroolsSubmittedQuestion(getText() == 'WriteANoteOfAppreciation', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'write-a-note-of-appreciation');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question34WriteANoteOfAppreciation.setVariableValue('proposedExercise', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (WriteANoteOfAppreciation, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_1_c80c8da187e447799f727b38301615e1"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question35Breath : DroolsSubmittedQuestion(getText() == 'Breath', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'breath');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question35Breath.setVariableValue('proposedExercise', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (Breath, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_2_00fdf75e309c4c1cb2dfa82a65c40da1"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question36CallALovedOne : DroolsSubmittedQuestion(getText() == 'CallALovedOne', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'call-a-loved-one');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question36CallALovedOne.setVariableValue('proposedExercise', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (CallALovedOne, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_3_8edeae89a9134edfb38e60cc7240afe8"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question37GrabAHealthySnack : DroolsSubmittedQuestion(getText() == 'GrabAHealthySnack', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'grab-a-healthy-snack');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question37GrabAHealthySnack.setVariableValue('proposedExercise', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (GrabAHealthySnack, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_4_13d0abaf23034f64b8be7a282344c719"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question38TakeAPowerNap : DroolsSubmittedQuestion(getText() == 'TakeAPowerNap', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'take-a-power-nap');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question38TakeAPowerNap.setVariableValue('proposedExercise', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (TakeAPowerNap, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_5_aa9cd5a935924fb7b16d9c8fd6af77ab"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question39WalkAroundTheBlock : DroolsSubmittedQuestion(getText() == 'WalkAroundTheBlock', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'walk-around-the-block');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question39WalkAroundTheBlock.setVariableValue('proposedExercise', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (WalkAroundTheBlock, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_6_89c78033cf154e06ac8f8f3abe0bfad2"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question40Stretch : DroolsSubmittedQuestion(getText() == 'Stretch', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'stretch');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question40Stretch.setVariableValue('proposedExercise', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (Stretch, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_7_0aaf6b3c6bff4cb4b81d3d47dfff35ab"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question41Take5MinutesToDrawFreely : DroolsSubmittedQuestion(getText() == 'Take5MinutesToDrawFreely', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'take-5-minutes-to-draw-freely');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question41Take5MinutesToDrawFreely.setVariableValue('proposedExercise', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (Take5MinutesToDrawFreely, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_8_51cb044b6b0946e8bafb2a9f91d481c1"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question42MakeAListOfEverythingGoingRight : DroolsSubmittedQuestion(getText() == 'MakeAListOfEverythingGoingRight', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'make-a-list-of-everything-going-right');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question42MakeAListOfEverythingGoingRight.setVariableValue('proposedExercise', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (MakeAListOfEverythingGoingRight, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_9_234ec193eb174f5da1ae32ec376ee8bd"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question43TurnOnYourFavoriteMusic : DroolsSubmittedQuestion(getText() == 'TurnOnYourFavoriteMusic', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'turn-on-your-favorite-music');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question43TurnOnYourFavoriteMusic.setVariableValue('proposedExercise', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (TurnOnYourFavoriteMusic, proposedExercise, callResult)");
+end
+
+rule "EnergyBalanceExplanations_row_10_19ea7dcd5b5c4f9cb6eb52f0f70ffb75"
+when
+	$droolsForm: DroolsForm()
+	$formCorrectiveExercisesTextRetrieve : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formCorrectiveExercisesTextRetrieve.getChildren(ISubmittedCategory.class) 
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question44ConsiderYourKeyValues : DroolsSubmittedQuestion(getText() == 'ConsiderYourKeyValues', getAnswer('MULTI_TEXT')  contains  'true') from $formCorrectiveExercisesTextRetrieve_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'consider-your-key-values');
+	$formCorrectiveExercisesTextRetrieve_Category0Exercises_question44ConsiderYourKeyValues.setVariableValue('proposedExercise', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (ConsiderYourKeyValues, proposedExercise, callResult)");
 end
 
