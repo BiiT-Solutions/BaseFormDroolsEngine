@@ -65,7 +65,7 @@ public class BaseFormDroolsRulesManager {
 				return null;
 			}
 		} else if (submittedForm != null) {
-			return new DroolsForm((SubmittedForm) submittedForm);
+			return new DroolsForm(submittedForm);
 		} else {
 			BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(),
 					"Drools information and submitted form not found. Drools engine execution aborted.");
@@ -108,7 +108,7 @@ public class BaseFormDroolsRulesManager {
 
 	/**
 	 * 
-	 * @param submittedBaseForm
+	 * @param submittedForm
 	 * @param droolsRulesFile
 	 * @param globalVariables
 	 * @return

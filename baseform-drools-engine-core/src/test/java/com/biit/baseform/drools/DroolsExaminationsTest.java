@@ -52,12 +52,12 @@ public class DroolsExaminationsTest {
 		Assert.assertFalse(result.contains("<Exercises>"));
 	}
 	
-	@Test()
+	@Test(enabled = false)
 	public void energyBalanceHasGeneralText() throws FileNotFoundException {
 		String baseFormJson = FileReader.getResource(ENERGY_BALANCE, StandardCharsets.UTF_8);
 		// Execution of the rules
 		String result = executeDroolsEngine(baseFormJson);
-		System.out.println(result);
+		//System.out.println(result);
 		Assert.assertTrue(result.contains("<GeneralText>"));
 	}
 
