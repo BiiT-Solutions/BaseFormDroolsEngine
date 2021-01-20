@@ -34,7 +34,7 @@ public class DroolsExaminationsTest {
 		return ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm()).generateXML();
 	}
 
-	@Test(enabled = false)
+	@Test
 	public void fmsHasCorrectiveExercisesTest() throws DroolsRuleExecutionException, FileNotFoundException,
 			UnsupportedEncodingException, DocumentException {
 		String baseFormJson = FileReader.getResource(FMS_SUBMITTED_FORM, StandardCharsets.UTF_8);
@@ -43,7 +43,7 @@ public class DroolsExaminationsTest {
 		Assert.assertTrue(result.contains("<Exercises>"));
 	}
 	
-	@Test(enabled = false)
+	@Test
 	public void fmsIncompleteHasNotCorrectiveExercisesTest() throws DroolsRuleExecutionException, FileNotFoundException,
 			UnsupportedEncodingException, DocumentException {
 		String baseFormJson = FileReader.getResource(FMS_INCOMPLETE_SUBMITTED_FORM, StandardCharsets.UTF_8);
