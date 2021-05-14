@@ -1,0 +1,46 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.plugins.PluginController 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+import com.biit.drools.logger.DroolsRulesLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "Exercises_default_value_22ba4f3738c94ef7b99f9c1355f5c2ce"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formAanmeldingsformulierlogopedie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formAanmeldingsformulierlogopedie.setVariableValue('Exercises', ' ');
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, Exercises, ' ')");
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "availableExercises_8285381b5702445bb589b0e093ea6f17"
+when
+	$droolsForm: DroolsForm()
+	$formAanmeldingsformulierlogopedie : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formAanmeldingsformulierlogopedie.setVariableValue('Exercises', 'VideoReview');
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Exercises, 'VideoReview')");
+end
+
