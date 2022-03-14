@@ -1,11 +1,5 @@
 package com.biit.baseform.drools;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-
-import org.junit.Assert;
-import org.testng.annotations.Test;
-
 import com.biit.baseform.drools.core.BaseFormDroolsRulesManager;
 import com.biit.baseform.drools.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.form.DroolsForm;
@@ -17,6 +11,11 @@ import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.ISubmittedFormElement;
 import com.biit.persistence.dao.exceptions.UnexpectedDatabaseException;
 import com.biit.utils.file.FileReader;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 public class BaseFormDroolsEngineTests {
 
