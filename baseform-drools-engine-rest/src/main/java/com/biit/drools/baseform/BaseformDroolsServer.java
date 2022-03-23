@@ -33,7 +33,7 @@ public class BaseformDroolsServer {
                 = new FilterRegistrationBean<>();
 
         registrationBean.setFilter(new BaseFormDroolsEngineRestAuthenticationFilter());
-        registrationBean.addUrlPatterns("/drools/v2/*", "/rest/*");
+        registrationBean.addUrlPatterns("/api/*", "/rest/*");
 
         return registrationBean;
     }

@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.ws.rs.core.MediaType;
 
 @RestController
-@RequestMapping("/drools/v2/")
+@RequestMapping("/api/v2/drools")
 @SecurityRequirement(name = "BiiT Basic Security")
 public class DroolsEngineRestService {
 
