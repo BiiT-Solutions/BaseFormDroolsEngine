@@ -7,6 +7,7 @@ import com.biit.drools.baseform.webservice.exceptions.NoResultGenerated;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.entity.BaseForm;
+import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -31,7 +32,7 @@ public class DroolsEngineRestService {
 
 
     @PostMapping(value = "/form/base", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
-    public String executeDroolsEngine(BaseForm baseForm) {
+    public String executeDroolsEngine(FormResult baseForm) {
         if (baseForm == null) {
             throw new BadRequestException("Invalid form.");
         }
