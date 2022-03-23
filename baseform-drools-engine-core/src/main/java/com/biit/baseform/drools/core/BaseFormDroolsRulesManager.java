@@ -212,7 +212,7 @@ public class BaseFormDroolsRulesManager {
 			} else {
 				BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(),
 						"No linked form defined for '"
-								+ (submittedFormMetadata != null ? submittedFormMetadata.getFormLabel() : null) + "'!");
+								+ submittedFormMetadata.getFormLabel() + "'!");
 				return null;
 			}
 		} catch (FileNotFoundException e) {
