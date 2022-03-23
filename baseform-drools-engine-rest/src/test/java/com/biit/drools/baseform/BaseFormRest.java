@@ -11,6 +11,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
 import org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers;
 import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
 import org.springframework.test.web.servlet.MockMvc;
@@ -35,6 +36,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ExtendWith(MockitoExtension.class)
 @Test(groups = "baseFormRest")
 public class BaseFormRest extends AbstractTestNGSpringContextTests {
+    private final static String HTTP_USER = "webservices@biit-solutions.com";
+    private final static String HTTP_PASSWORD = "asd123";
 
     @Autowired
     private WebApplicationContext context;
@@ -62,22 +65,22 @@ public class BaseFormRest extends AbstractTestNGSpringContextTests {
     @Test
     public void checkPublicRestService() throws Exception {
         //Info services are opened in rest-server library
-        mockMvc.perform(get("/health-check"))
+        mockMvc.perform(get("/health-check")
+                .with(SecurityMockMvcRequestPostProcessors.httpBasic(HTTP_USER, HTTP_PASSWORD)))
                 .andExpect(status().isOk())
                 .andExpect(content().string(""));
     }
 
     @Test
-    @WithMockUser(username = "webservices@biit-solutions.com", password = "asd123")
     public void sendBaseForm() throws Exception {
-        final String baseForm = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
+        final String baseFormAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                 .getResource("Baseform.txt").toURI())));
         MvcResult createResult = this.mockMvc
                 .perform(post("/api/v2/drools/form/base")
+                        .with(SecurityMockMvcRequestPostProcessors.httpBasic(HTTP_USER, HTTP_PASSWORD))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(baseForm))
+                        .content(baseFormAsJson))
                 .andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.header().exists(HttpHeaders.AUTHORIZATION))
                 .andReturn();
     }
 
