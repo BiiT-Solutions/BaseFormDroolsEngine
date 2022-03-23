@@ -9,6 +9,7 @@ import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.entity.BaseForm;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.implementation.SubmittedForm;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,6 +19,7 @@ import javax.ws.rs.core.MediaType;
 
 @RestController
 @RequestMapping("/drools/v2/")
+@SecurityRequirement(name = "BiiT Basic Security")
 public class DroolsEngineRestService {
 
     private final BaseFormDroolsRulesManager baseFormDroolsRulesManager;
