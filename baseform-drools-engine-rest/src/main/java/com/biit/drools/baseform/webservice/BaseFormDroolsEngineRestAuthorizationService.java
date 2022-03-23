@@ -11,7 +11,9 @@ import com.biit.usermanager.security.exceptions.AuthenticationRequired;
 import com.biit.usermanager.security.exceptions.UserManagementException;
 import com.biit.webservice.rest.RestAuthorizationService;
 import com.biit.webservice.rest.RestServiceActivity;
+import org.springframework.stereotype.Component;
 
+@Component
 public class BaseFormDroolsEngineRestAuthorizationService extends RestAuthorizationService {
 
 	@Override

@@ -9,7 +9,9 @@ import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
 
 import com.biit.webservice.rest.RestAuthenticationFilter;
+import org.springframework.stereotype.Component;
 
+@Component
 public class BaseFormDroolsEngineRestAuthenticationFilter extends RestAuthenticationFilter {
 
     /**
