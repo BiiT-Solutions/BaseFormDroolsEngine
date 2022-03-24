@@ -10,17 +10,20 @@ import com.biit.form.entity.BaseForm;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.implementation.SubmittedForm;
+import com.google.gson.JsonSyntaxException;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.Response;
 
 @RestController
 @RequestMapping("/api/v2/drools")
-@SecurityRequirement(name = "BiiT Basic Security")
+@SecurityRequirement(name = "BiiTBasicSecurity")
 public class DroolsEngineRestService {
 
     private final BaseFormDroolsRulesManager baseFormDroolsRulesManager;
@@ -31,10 +34,15 @@ public class DroolsEngineRestService {
     }
 
 
-    @PostMapping(value = "/form/base", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
-    public String executeDroolsEngine(FormResult baseForm) {
-        if (baseForm == null) {
-            throw new BadRequestException("Invalid form.");
+    @Operation(summary = "Execute drools rules on a Form Result.")
+    @PostMapping(value = "/form/base", produces = MediaType.APPLICATION_XML, consumes = MediaType.TEXT_PLAIN)
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public String executeDroolsEngine(@RequestBody final String baseFormJson) {
+        BaseForm baseForm;
+        try {
+            baseForm = FormResult.fromJson(baseFormJson);
+        } catch (JsonSyntaxException ex) {
+            throw new BadRequestException("Input cannot be converted to baseform");
         }
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
@@ -42,15 +50,17 @@ public class DroolsEngineRestService {
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
         if (submittedForm == null) {
-            throw new NoResultGenerated("No result genereated!");
+            throw new NoResultGenerated("No result generated!");
         }
 
         return ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
                 .generateXML();
     }
 
+    @Operation(summary = "Execute drools rules on a Submitted Form.")
     @PostMapping(value = "/form/submitted", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
-    public String executeDroolsEngineFromDroolsSubmittedForm(SubmittedForm baseForm) {
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public String executeDroolsEngineFromDroolsSubmittedForm(@RequestBody final SubmittedForm baseForm) {
         if (baseForm == null) {
             throw new BadRequestException("Invalid form.");
         }

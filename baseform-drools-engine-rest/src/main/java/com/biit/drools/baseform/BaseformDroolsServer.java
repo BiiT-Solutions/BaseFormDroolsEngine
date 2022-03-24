@@ -15,7 +15,7 @@ import org.springframework.stereotype.Service;
 
 @SpringBootApplication
 @Service
-@SecurityScheme(name = "BiiT Basic Security", scheme = "basic", type = SecuritySchemeType.HTTP, in = SecuritySchemeIn.HEADER)
+@SecurityScheme(name = "BiiTBasicSecurity", scheme = "basic", type = SecuritySchemeType.HTTP, in = SecuritySchemeIn.HEADER)
 public class BaseformDroolsServer {
 
     public static void main(String[] args) {

@@ -51,7 +51,7 @@ public class BaseFormRest extends AbstractTestNGSpringContextTests {
     @BeforeClass
     public void setUp() {
         mockMvc = MockMvcBuilders.webAppContextSetup(context)
-                .addFilters(springSecurityFilterChain)
+              //  .addFilters(springSecurityFilterChain)
                 .build();
     }
 
@@ -74,6 +74,20 @@ public class BaseFormRest extends AbstractTestNGSpringContextTests {
     }
 
     @Test
+    public void sendBaseFormWithCredentialsOldEndpoint() throws Exception {
+        final String baseFormAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
+                .getResource("Baseform.txt").toURI())));
+        mockMvc.perform(post("/rest/droolsEngineService")
+                .header(HttpHeaders.AUTHORIZATION,
+                        "Basic " + Base64Utils.encodeToString((HTTP_USER + ":" + HTTP_PASSWORD).getBytes()))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(baseFormAsJson))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andExpect(content().string(""))
+                .andReturn();
+    }
+
+    @Test
     public void sendBaseFormWithCredentials() throws Exception {
         final String baseFormAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                 .getResource("Baseform.txt").toURI())));
@@ -83,6 +97,7 @@ public class BaseFormRest extends AbstractTestNGSpringContextTests {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(baseFormAsJson))
                 .andExpect(MockMvcResultMatchers.status().isOk())
+                .andExpect(content().string(""))
                 .andReturn();
     }
 
