@@ -11,7 +11,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.util.Base64Utils;
@@ -19,7 +18,6 @@ import org.springframework.web.context.WebApplicationContext;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import javax.servlet.Filter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -76,7 +74,7 @@ public class BaseFormRest extends AbstractTestNGSpringContextTests {
     @Test
     public void sendBaseFormWithCredentialsOldEndpoint() throws Exception {
         final String baseFormAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
-                .getResource("Baseform.txt").toURI())));
+                .getResource("FormResult.json").toURI())));
         mockMvc.perform(post("/rest/droolsEngineService")
                 .header(HttpHeaders.AUTHORIZATION,
                         "Basic " + Base64Utils.encodeToString((HTTP_USER + ":" + HTTP_PASSWORD).getBytes()))
@@ -90,7 +88,7 @@ public class BaseFormRest extends AbstractTestNGSpringContextTests {
     @Test
     public void sendBaseFormWithCredentials() throws Exception {
         final String baseFormAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
-                .getResource("Baseform.txt").toURI())));
+                .getResource("FormResult.json").toURI())));
         mockMvc.perform(post("/api/v2/drools/form/base")
                 .header(HttpHeaders.AUTHORIZATION,
                         "Basic " + Base64Utils.encodeToString((HTTP_USER + ":" + HTTP_PASSWORD).getBytes()))
@@ -104,7 +102,7 @@ public class BaseFormRest extends AbstractTestNGSpringContextTests {
     @Test
     public void sendBaseFormWithoutCredentials() throws Exception {
         final String baseFormAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
-                .getResource("Baseform.txt").toURI())));
+                .getResource("FormResult.json").toURI())));
         mockMvc.perform(post("/api/v2/drools/form/base")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(baseFormAsJson))

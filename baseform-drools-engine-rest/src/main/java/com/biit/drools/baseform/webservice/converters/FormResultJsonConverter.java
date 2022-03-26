@@ -21,9 +21,7 @@ public class FormResultJsonConverter {
         public void serialize(FormResult formResult, JsonGenerator jsonGenerator,
                               SerializerProvider serializerProvider) throws IOException {
 
-            jsonGenerator.writeStartObject();
             jsonGenerator.writeRawValue(formResult.toJson());
-            jsonGenerator.writeEndObject();
         }
     }
 

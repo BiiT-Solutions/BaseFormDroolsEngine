@@ -9,6 +9,11 @@ import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
 @JsonTest
 public class FormRunnerSerialization extends AbstractTestNGSpringContextTests {
 
@@ -16,9 +21,10 @@ public class FormRunnerSerialization extends AbstractTestNGSpringContextTests {
     private ObjectMapper objectMapper;
 
     @Test
-    public void testSerialization() throws JsonProcessingException {
-        FormResult formResult = new FormResult();
-        Assert.assertEquals("{\"favoriteColor\":\"#f0f8ff\"}", objectMapper.writeValueAsString(formResult));
+    public void testDeserializationSerialization() throws IOException, URISyntaxException {
+        FormResult formResult = objectMapper.readValue(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("FormResult.json").toURI()))), FormResult.class);
+        Assert.assertEquals(objectMapper.writeValueAsString(formResult),
+                new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("FormResult.json").toURI()))));
     }
 
 }
