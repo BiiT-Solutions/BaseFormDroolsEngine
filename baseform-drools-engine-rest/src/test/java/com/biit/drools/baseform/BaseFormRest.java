@@ -75,7 +75,7 @@ public class BaseFormRest extends AbstractTestNGSpringContextTests {
     public void sendBaseFormWithCredentialsOldEndpoint() throws Exception {
         final String baseFormAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                 .getResource("FormResult.json").toURI())));
-        mockMvc.perform(post("/rest/droolsEngineService")
+        mockMvc.perform(post("/api/v2/drools/form/result")
                 .header(HttpHeaders.AUTHORIZATION,
                         "Basic " + Base64Utils.encodeToString((HTTP_USER + ":" + HTTP_PASSWORD).getBytes()))
                 .contentType(MediaType.APPLICATION_JSON)
@@ -89,7 +89,7 @@ public class BaseFormRest extends AbstractTestNGSpringContextTests {
     public void sendBaseFormWithCredentials() throws Exception {
         final String baseFormAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                 .getResource("FormResult.json").toURI())));
-        mockMvc.perform(post("/api/v2/drools/form/base")
+        mockMvc.perform(post("/api/v2/drools/form/submitted")
                 .header(HttpHeaders.AUTHORIZATION,
                         "Basic " + Base64Utils.encodeToString((HTTP_USER + ":" + HTTP_PASSWORD).getBytes()))
                 .contentType(MediaType.APPLICATION_JSON)
