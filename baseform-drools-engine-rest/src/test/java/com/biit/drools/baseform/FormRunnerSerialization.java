@@ -30,9 +30,9 @@ public class FormRunnerSerialization extends AbstractTestNGSpringContextTests {
 
     @Test
     public void testDeserializationSerializationSubmittedForm() throws IOException, URISyntaxException {
-        SubmittedForm formResult = objectMapper.readValue(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("FormResult.json").toURI()))), SubmittedForm.class);
+        SubmittedForm formResult = objectMapper.readValue(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("SubmittedForm.json").toURI()))), SubmittedForm.class);
         Assert.assertEquals(objectMapper.writeValueAsString(formResult),
-                new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("FormResult.json").toURI()))));
+                new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("SubmittedForm.json").toURI()))));
     }
 
 }

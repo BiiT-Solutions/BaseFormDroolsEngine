@@ -36,7 +36,7 @@ public class DroolsEngineRestService {
 
     @Operation(summary = "Execute drools rules on a Form Result.")
     @PostMapping(value = "/form/result/plain", produces = MediaType.APPLICATION_XML, consumes = MediaType.TEXT_PLAIN)
-    @ResponseStatus(HttpStatus.ACCEPTED)
+    @ResponseStatus(HttpStatus.OK)
     public String executeDroolsEngine(@RequestBody final String baseFormJson) {
         FormResult formResult;
         try {
@@ -58,8 +58,8 @@ public class DroolsEngineRestService {
     }
 
     @Operation(summary = "Execute drools rules on a Form Result.")
-    @PostMapping(value = "/form/result", produces = MediaType.APPLICATION_XML, consumes = MediaType.TEXT_PLAIN)
-    @ResponseStatus(HttpStatus.ACCEPTED)
+    @PostMapping(value = "/form/result", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
+    @ResponseStatus(HttpStatus.OK)
     public String executeDroolsEngine(@RequestBody final FormResult formResult) {
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
@@ -76,14 +76,14 @@ public class DroolsEngineRestService {
 
     @Operation(summary = "Execute drools rules on a Submitted Form.")
     @PostMapping(value = "/form/submitted", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
-    @ResponseStatus(HttpStatus.ACCEPTED)
-    public String executeDroolsEngineFromDroolsSubmittedForm(@RequestBody final SubmittedForm baseForm) {
-        if (baseForm == null) {
+    @ResponseStatus(HttpStatus.OK)
+    public String executeDroolsEngineFromDroolsSubmittedForm(@RequestBody final SubmittedForm inputForm) {
+        if (inputForm == null) {
             throw new BadRequestException("Invalid form.");
         }
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
-        ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+        ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(inputForm);
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
         return ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())

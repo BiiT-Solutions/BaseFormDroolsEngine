@@ -2,6 +2,7 @@ package com.biit.drools.baseform.webservice.old;
 
 import com.biit.drools.baseform.core.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
+import com.biit.drools.baseform.webservice.exceptions.NoResultGenerated;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.entity.BaseForm;
@@ -31,18 +32,18 @@ public class DroolsEngineRestServiceOld {
         return Response.ok().build();
     }
 
-    @PostMapping(value = "/droolsEngineService", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
+    @PostMapping(value = "/droolsEngineService", produces = MediaType.APPLICATION_XML, consumes = MediaType.TEXT_PLAIN)
     @Deprecated
-    public Response executeDroolsEngine(@RequestBody final String baseFormJson) {
+    public String executeDroolsEngine(@RequestBody final String baseFormJson) {
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(),
                 "Getting request from webservice 'droolsEngineService' with parameters '" + baseFormJson + "'.");
-        ISubmittedForm submittedForm = null;
-        BaseForm baseForm = null;
+        ISubmittedForm submittedForm;
+        BaseForm baseForm;
         try {
             baseForm = FormResult.fromJson(baseFormJson);
         } catch (JsonSyntaxException ex) {
             BaseFormDroolsEngineLogger.errorMessage(this.getClass().getName(), ex);
-            return Response.serverError().entity("{\"error\":\"Json syntax error\"}").build();
+            throw new BadRequestException();
         }
 
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
@@ -51,23 +52,22 @@ public class DroolsEngineRestServiceOld {
         if (baseForm != null) {
             submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         } else {
-            return Response.status(422).entity("{\"error\":\"Error loading the form result\"}").build();
+            throw new NoResultGenerated("No result generated!");
         }
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
         if (submittedForm != null) {
-            String resultXML = ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+            return ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
                     .generateXML();
-            return Response.ok(resultXML, MediaType.APPLICATION_XML).build();
         } else {
-            BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result genereated! " + submittedForm);
-            return Response.status(406).entity("{\"error\":\"No result genereated!\"}").build();
+            BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result generated!");
+            throw new NoResultGenerated("No result generated!");
         }
     }
 
     @PostMapping(value = "/droolsEngineServiceFromDroolsSubmittedForm", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
     @Deprecated
-    public Response executeDroolsEngineFromDroolsSubmittedForm(@RequestBody final String baseFormJson) {
+    public String executeDroolsEngineFromDroolsSubmittedForm(@RequestBody final String baseFormJson) {
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(),
                 "Getting request from webservice 'droolsEngineService' with parameters '" + baseFormJson + "'.");
         ISubmittedForm submittedForm = null;
@@ -76,7 +76,7 @@ public class DroolsEngineRestServiceOld {
             baseForm = DroolsSubmittedForm.getFromJson(baseFormJson);
         } catch (JsonSyntaxException ex) {
             BaseFormDroolsEngineLogger.errorMessage(this.getClass().getName(), ex);
-            return Response.serverError().entity("{\"error\":\"Json syntax error\"}").build();
+            throw new BadRequestException();
         }
 
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
@@ -85,17 +85,16 @@ public class DroolsEngineRestServiceOld {
         if (baseForm != null) {
             submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         } else {
-            return Response.status(422).entity("{\"error\":\"Error loading the form result\"}").build();
+            throw new NoResultGenerated("No result generated!");
         }
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
         if (submittedForm != null) {
-            String resultXML = ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+            return ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
                     .generateXML();
-            return Response.ok(resultXML, MediaType.APPLICATION_XML).build();
         } else {
-            BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result genereated! " + submittedForm);
-            return Response.status(406).entity("{\"error\":\"No result genereated!\"}").build();
+            BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result genereated!");
+            throw new NoResultGenerated("No result generated!");
         }
     }
 
