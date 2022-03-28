@@ -11,6 +11,8 @@ import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import com.google.gson.JsonSyntaxException;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -57,7 +59,8 @@ public class DroolsEngineRestService {
     @Operation(summary = "Execute drools rules on a Form Result.")
     @PostMapping(value = "/form/result", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
-    public String executeDroolsEngine(@RequestBody final FormResult formResult) {
+    public String executeDroolsEngine(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Form Result", required = true,
+            content = @Content(schema = @Schema(implementation = FormResult.class))) @RequestBody final FormResult formResult) {
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(formResult);
