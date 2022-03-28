@@ -6,20 +6,23 @@ import com.biit.drools.baseform.webservice.exceptions.BadRequestException;
 import com.biit.drools.baseform.webservice.exceptions.NoResultGenerated;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
-import com.biit.form.entity.BaseForm;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import com.google.gson.JsonSyntaxException;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MediaType;
-import javax.ws.rs.core.Response;
 
 @RestController
 @RequestMapping("/api/v2/drools")
@@ -60,7 +63,9 @@ public class DroolsEngineRestService {
     @Operation(summary = "Execute drools rules on a Form Result.")
     @PostMapping(value = "/form/result", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
-    public String executeDroolsEngine(@RequestBody final FormResult formResult) {
+    public String executeDroolsEngine(@RequestBody(description = "Form result as json file", required = true,
+            content = @Content(
+                    schema = @Schema(implementation = String.class))) final FormResult formResult) {
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(formResult);
