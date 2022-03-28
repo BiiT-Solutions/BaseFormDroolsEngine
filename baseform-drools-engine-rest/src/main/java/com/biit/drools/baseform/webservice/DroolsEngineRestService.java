@@ -63,9 +63,8 @@ public class DroolsEngineRestService {
     @Operation(summary = "Execute drools rules on a Form Result.")
     @PostMapping(value = "/form/result", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
-    public String executeDroolsEngine(@RequestBody(description = "Form result as json file", required = true,
-            content = @Content(
-                    schema = @Schema(implementation = String.class))) final FormResult formResult) {
+    public String executeDroolsEngine(@RequestBody(description = "Form result as a json file", required = true,
+            content = @Content(schema = @Schema(implementation = String.class))) final FormResult formResult) {
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(formResult);

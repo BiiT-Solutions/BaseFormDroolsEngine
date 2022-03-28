@@ -1,6 +1,5 @@
 package com.biit.drools.baseform.webservice.converters;
 
-import com.biit.form.entity.BaseForm;
 import com.biit.form.result.FormResult;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
@@ -20,7 +19,6 @@ public class FormResultJsonConverter {
         @Override
         public void serialize(FormResult formResult, JsonGenerator jsonGenerator,
                               SerializerProvider serializerProvider) throws IOException {
-
             jsonGenerator.writeRawValue(formResult.toJson());
         }
     }
