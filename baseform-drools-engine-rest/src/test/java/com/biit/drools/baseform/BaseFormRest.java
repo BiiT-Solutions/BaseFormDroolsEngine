@@ -49,7 +49,7 @@ public class BaseFormRest extends AbstractTestNGSpringContextTests {
     @BeforeClass
     public void setUp() {
         mockMvc = MockMvcBuilders.webAppContextSetup(context)
-              //  .addFilters(springSecurityFilterChain)
+                .addFilters(springSecurityFilterChain)
                 .build();
     }
 
