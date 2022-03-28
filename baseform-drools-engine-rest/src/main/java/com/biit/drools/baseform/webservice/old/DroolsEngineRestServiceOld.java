@@ -21,7 +21,7 @@ import javax.ws.rs.core.Response;
 
 @RestController
 @RequestMapping("/rest")
-@SecurityRequirement(name = "BiiTBasicSecurity")
+@SecurityRequirement(name = "basicUserAndPassword")
 public class DroolsEngineRestServiceOld {
 
     @Operation(summary = "Basic method to check if the server is online.")

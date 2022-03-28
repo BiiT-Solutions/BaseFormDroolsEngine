@@ -20,7 +20,7 @@ import javax.ws.rs.core.MediaType;
 
 @RestController
 @RequestMapping("/api/v2/drools")
-@SecurityRequirement(name = "BiiTBasicSecurity")
+@SecurityRequirement(name = "basicUserAndPassword")
 public class DroolsEngineRestService {
 
     private final BaseFormDroolsRulesManager baseFormDroolsRulesManager;
