@@ -1,22 +1,18 @@
 package com.biit.drools.baseform;
 
-import java.io.FileNotFoundException;
-import java.io.UnsupportedEncodingException;
-import java.nio.charset.StandardCharsets;
-
+import com.biit.drools.engine.exceptions.DroolsRuleExecutionException;
+import com.biit.plugins.PluginController;
+import com.biit.plugins.exceptions.DuplicatedPluginFoundException;
+import com.biit.plugins.interfaces.IPlugin;
+import com.biit.plugins.interfaces.exceptions.NoPluginFoundException;
+import com.biit.utils.file.FileReader;
 import org.dom4j.DocumentException;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import com.biit.drools.engine.exceptions.DroolsRuleExecutionException;
-import com.biit.plugins.PluginController;
-import com.biit.plugins.exceptions.DuplicatedPluginFoundException;
-import com.biit.plugins.exceptions.InvalidMethodParametersException;
-import com.biit.plugins.exceptions.MethodInvocationException;
-import com.biit.plugins.exceptions.NoMethodFoundException;
-import com.biit.plugins.exceptions.NoPluginFoundException;
-import com.biit.plugins.interfaces.IPlugin;
-import com.biit.utils.file.FileReader;
+import java.io.FileNotFoundException;
+import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 
 /**
  * For executing this test correctly the plugins must be placed in the specified
@@ -36,8 +32,7 @@ public class LiferayPluginsTest extends DroolsEngineFormGenerator {
 
 	@Test
 	public void liferayPluginDroolsCallWithParametersTest()
-			throws NoPluginFoundException, DuplicatedPluginFoundException, NoMethodFoundException,
-			InvalidMethodParametersException, MethodInvocationException {
+			throws NoPluginFoundException, DuplicatedPluginFoundException {
 		// Calling the hello world plugin with only one call
 		Assert.assertEquals(PluginController.getInstance().executePluginMethod(IPlugin.class, LIFERAY_PLUGIN_NAME,
 				LIFERAY_PLUGIN_METHOD, LIFERAY_ARTICLE_PROPERTY), LIFERAY_PLUGIN_RETURN);

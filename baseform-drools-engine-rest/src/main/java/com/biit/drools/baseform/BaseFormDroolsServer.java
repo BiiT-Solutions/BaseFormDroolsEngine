@@ -2,6 +2,7 @@ package com.biit.drools.baseform;
 
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.webservice.BaseFormDroolsEngineRestAuthenticationFilter;
+import org.pf4j.spring.SpringPluginManager;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -21,6 +22,11 @@ public class BaseFormDroolsServer {
     @Bean
     public ApplicationListener<ContextRefreshedEvent> startupLoggingListener() {
         return event -> BaseFormDroolsEngineLogger.info(BaseFormDroolsServer.class.getName(), "### Server started ###");
+    }
+
+    @Bean
+    public SpringPluginManager pluginManager() {
+        return new SpringPluginManager();
     }
 
     @Bean

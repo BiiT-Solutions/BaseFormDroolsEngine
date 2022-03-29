@@ -1,18 +1,14 @@
 package com.biit.drools.baseform;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-
+import com.biit.plugins.PluginController;
+import com.biit.plugins.exceptions.DuplicatedPluginFoundException;
+import com.biit.plugins.interfaces.IPlugin;
+import com.biit.plugins.interfaces.exceptions.NoPluginFoundException;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import com.biit.plugins.PluginController;
-import com.biit.plugins.exceptions.DuplicatedPluginFoundException;
-import com.biit.plugins.exceptions.InvalidMethodParametersException;
-import com.biit.plugins.exceptions.MethodInvocationException;
-import com.biit.plugins.exceptions.NoMethodFoundException;
-import com.biit.plugins.exceptions.NoPluginFoundException;
-import com.biit.plugins.interfaces.IPlugin;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
 /**
  * For executing this test correctly the plugins must be placed in the specified
@@ -38,7 +34,7 @@ public class PluginsTests {
 	}
 
 	@Test
-	public void helloWorldPluginOneCallTest() throws NoPluginFoundException, DuplicatedPluginFoundException, NoMethodFoundException, InvalidMethodParametersException, MethodInvocationException {
+	public void helloWorldPluginOneCallTest() throws NoPluginFoundException, DuplicatedPluginFoundException {
 		// Calling the hello world plugin with only one call
 		Assert.assertEquals(PluginController.getInstance().executePluginMethod(IPlugin.class,
 				HELLO_WORLD_PLUGIN_NAME, HELLO_WORLD_PLUGIN_METHOD), HELLO_WORLD_PLUGIN_RETURN);
