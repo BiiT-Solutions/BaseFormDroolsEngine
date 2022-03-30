@@ -2,16 +2,17 @@ package com.biit.drools.baseform;
 
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.webservice.BaseFormDroolsEngineRestAuthenticationFilter;
-import org.pf4j.spring.SpringPluginManager;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.stereotype.Service;
 
 @SpringBootApplication
+@ComponentScan({"com.biit.plugins", "com.biit.drools"})
 @Service
 public class BaseFormDroolsServer {
 
@@ -25,17 +26,12 @@ public class BaseFormDroolsServer {
     }
 
     @Bean
-    public SpringPluginManager pluginManager() {
-        return new SpringPluginManager();
-    }
-
-    @Bean
     public FilterRegistrationBean<BaseFormDroolsEngineRestAuthenticationFilter> authFilter() {
         FilterRegistrationBean<BaseFormDroolsEngineRestAuthenticationFilter> registrationBean
                 = new FilterRegistrationBean<>();
 
         registrationBean.setFilter(new BaseFormDroolsEngineRestAuthenticationFilter());
-        registrationBean.addUrlPatterns("/api/*", "/rest/*");
+        registrationBean.addUrlPatterns("/api/*", "/rest/*", "/plugins/*");
 
         return registrationBean;
     }

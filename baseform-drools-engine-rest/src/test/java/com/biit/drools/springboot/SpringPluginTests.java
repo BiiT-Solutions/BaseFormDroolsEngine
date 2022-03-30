@@ -1,5 +1,6 @@
 package com.biit.drools.springboot;
 
+import com.biit.drools.baseform.BaseFormDroolsServer;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +17,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest(webEnvironment = RANDOM_PORT, classes = SpringTestPluginApplication.class)
+@SpringBootTest(webEnvironment = RANDOM_PORT, classes = BaseFormDroolsServer.class)
 @ExtendWith(MockitoExtension.class)
 @Test(groups = "springboot")
 public class SpringPluginTests extends AbstractTestNGSpringContextTests {
@@ -39,5 +40,11 @@ public class SpringPluginTests extends AbstractTestNGSpringContextTests {
         mockMvc.perform(get("/plugin-mvc-controller/greetings"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(GREETINGS_MESSAGE));
+    }
+
+    @Test
+    public void sendBaseFormWithoutCredentials() throws Exception {
+        mockMvc.perform(get("/health-check"))
+                .andExpect(status().isOk());
     }
 }
