@@ -17,6 +17,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestController
 public class Info {
@@ -43,8 +44,17 @@ public class Info {
     @GetMapping(value = "/plugins/installed")
     @SecurityRequirement(name = "basicUserAndPassword")
     @ResponseStatus(HttpStatus.OK)
-    public Map<Class<?>, List<?>> plugins(HttpServletRequest httpRequest) {
-        return pluginController.getAllPlugins();
+    public String plugins(HttpServletRequest httpRequest) {
+        Map<Class<?>, List<?>> plugins = pluginController.getAllPlugins();
+        StringBuilder stringBuilder = new StringBuilder();
+        for (Class<?> pluginType : plugins.keySet()) {
+            stringBuilder.append(pluginType.getName()).append(" -> [").append(
+                    plugins.get(pluginType).stream()
+                            .map(a -> String.valueOf(a.toString()))
+                            .collect(Collectors.joining(","))
+            ).append("]\n");
+        }
+        return stringBuilder.toString();
     }
 
     @Hidden
