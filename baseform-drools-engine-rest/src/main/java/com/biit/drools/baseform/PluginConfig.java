@@ -18,16 +18,17 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
 //@Configuration
 public class PluginConfig extends PluginConfiguration {
 
-
+    private final ApplicationContext applicationContext;
     private final SpringPluginManager pluginManager;
     private final RequestMappingHandlerMapping requestMappingHandlerMapping;
     private BeanFactory beanFactory;
 
     @Autowired
     public PluginConfig(SpringPluginManager pluginManager, ApplicationContext applicationContext, ObjectMapper objectMapper,
-                        RequestMappingHandlerMapping requestMappingHandlerMapping) {
+                        ApplicationContext applicationContext1, RequestMappingHandlerMapping requestMappingHandlerMapping) {
         super(pluginManager, applicationContext, objectMapper);
         this.pluginManager = pluginManager;
+        this.applicationContext = applicationContext1;
         this.requestMappingHandlerMapping = requestMappingHandlerMapping;
     }
 
@@ -38,6 +39,10 @@ public class PluginConfig extends PluginConfiguration {
                 .flatMap(g -> g.restControllers().stream())
                 .forEach(r -> ((ConfigurableBeanFactory) beanFactory)
                         .registerSingleton(r.getClass().getName(), r));
+
+        applicationContext
+                .getBeansOfType(RequestMappingHandlerMapping.class)
+                .forEach((k, v) -> v.afterPropertiesSet());
 
 //        requestMappingHandlerMapping.afterPropertiesSet();
 //        customRequestMappingHandlerMapping.afterPropertiesSet();

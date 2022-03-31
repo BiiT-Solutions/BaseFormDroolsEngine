@@ -4,6 +4,8 @@ import com.biit.plugins.PluginController;
 import com.biit.plugins.exceptions.DuplicatedPluginFoundException;
 import com.biit.plugins.interfaces.IPlugin;
 import com.biit.plugins.interfaces.exceptions.NoPluginFoundException;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -15,8 +17,9 @@ import java.lang.reflect.Method;
  * path by the settings.conf file
  * 
  */
+@SpringBootTest
 @Test(groups = { "helloWorldpluginTest" })
-public class PluginsTests {
+public class PluginsTests extends AbstractTestNGSpringContextTests {
 	private final static String HELLO_WORLD_PLUGIN_NAME = "hello-world";
 	private final static String HELLO_WORLD_PLUGIN_RETURN = "Hello World";
 	private final static String HELLO_WORLD_PLUGIN_METHOD = "methodHelloWorld";
