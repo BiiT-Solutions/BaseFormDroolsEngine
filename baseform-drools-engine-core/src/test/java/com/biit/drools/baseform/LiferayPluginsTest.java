@@ -7,6 +7,7 @@ import com.biit.plugins.interfaces.IPlugin;
 import com.biit.plugins.interfaces.exceptions.NoPluginFoundException;
 import com.biit.utils.file.FileReader;
 import org.dom4j.DocumentException;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -19,6 +20,7 @@ import java.nio.charset.StandardCharsets;
  * path by the settings.conf file
  * 
  */
+@SpringBootTest
 @Test(groups = { "liferayPluginsTest" })
 public class LiferayPluginsTest extends DroolsEngineFormGenerator {
 	private final static String LIFERAY_PLUGIN_DROOLS_FILE = "rules/USMO Appendix_v1.drl";

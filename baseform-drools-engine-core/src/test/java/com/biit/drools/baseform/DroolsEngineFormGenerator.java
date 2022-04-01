@@ -1,11 +1,5 @@
 package com.biit.drools.baseform;
 
-import java.io.FileNotFoundException;
-import java.io.UnsupportedEncodingException;
-import java.nio.charset.StandardCharsets;
-
-import org.dom4j.DocumentException;
-
 import com.biit.drools.engine.DroolsRulesEngine;
 import com.biit.drools.engine.exceptions.DroolsRuleExecutionException;
 import com.biit.drools.engine.importer.OrbeonSubmittedAnswerImporter;
@@ -13,8 +7,14 @@ import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.utils.file.FileReader;
+import org.dom4j.DocumentException;
+import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
 
-public class DroolsEngineFormGenerator {
+import java.io.FileNotFoundException;
+import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
+
+public class DroolsEngineFormGenerator extends AbstractTestNGSpringContextTests {
 
 	private final static String APP = "Application1";
 	private final static String FORM_NAME = "Form1";
