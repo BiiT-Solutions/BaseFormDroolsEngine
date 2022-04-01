@@ -23,14 +23,12 @@ import java.nio.charset.StandardCharsets;
 @SpringBootTest
 @Test(groups = {"liferayPluginsTest"})
 public class LiferayPluginsTest extends DroolsEngineFormGenerator {
-    private final static String LIFERAY_PLUGIN_DROOLS_FILE = "rules/USMO Appendix_v1.drl";
-
     private final static String LIFERAY_PLUGIN_NAME = "liferay-article";
-    // private final static String LIFERAY_PLUGIN_NAME =
-    // "liferay-knowledge-base-plugin";
+    private final static String LIFERAY_PLUGIN_DROOLS_FILE = "rules/USMO Appendix_v1.drl";
     private final static String LIFERAY_PLUGIN_METHOD = "methodGetLatestArticleContentByProperty";
     private final static String LIFERAY_ARTICLE_PROPERTY = "Appendix-Antropometrie";
     private final static String LIFERAY_PLUGIN_RETURN = "A short description to explain the graphics below and what is this intended to achieve.";
+
 
     static {
         //Set the system environment.
