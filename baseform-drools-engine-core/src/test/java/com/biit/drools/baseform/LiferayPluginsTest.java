@@ -4,7 +4,7 @@ import com.biit.drools.engine.exceptions.DroolsRuleExecutionException;
 import com.biit.plugins.PluginController;
 import com.biit.plugins.configuration.PluginConfigurationReader;
 import com.biit.plugins.exceptions.DuplicatedPluginFoundException;
-import com.biit.plugins.interfaces.IPlugin;
+import com.biit.plugins.interfaces.IStandardPlugin;
 import com.biit.plugins.interfaces.exceptions.NoPluginFoundException;
 import com.biit.utils.file.FileReader;
 import org.dom4j.DocumentException;
@@ -39,7 +39,7 @@ public class LiferayPluginsTest extends DroolsEngineFormGenerator {
     public void liferayPluginDroolsCallWithParametersTest()
             throws NoPluginFoundException, DuplicatedPluginFoundException {
         // Calling the hello world plugin with only one call
-        Assert.assertEquals(PluginController.getInstance().executePluginMethod(IPlugin.class, LIFERAY_PLUGIN_NAME,
+        Assert.assertEquals(PluginController.getInstance().executePluginMethod(IStandardPlugin.class, LIFERAY_PLUGIN_NAME,
                 LIFERAY_PLUGIN_METHOD, LIFERAY_ARTICLE_PROPERTY), LIFERAY_PLUGIN_RETURN);
     }
 

@@ -45,7 +45,7 @@ public class Info {
     @SecurityRequirement(name = "basicUserAndPassword")
     @ResponseStatus(HttpStatus.OK)
     public String plugins(HttpServletRequest httpRequest) {
-        Map<Class<?>, List<?>> plugins = pluginController.getAllPlugins();
+        Map<Class<?>, List<?>> plugins = pluginController.getAllPluginsByClass();
         StringBuilder stringBuilder = new StringBuilder();
         for (Class<?> pluginType : plugins.keySet()) {
             stringBuilder.append(pluginType.getName()).append(" -> [").append(
