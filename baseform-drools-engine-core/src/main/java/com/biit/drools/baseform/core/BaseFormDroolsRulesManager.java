@@ -55,13 +55,24 @@ public class BaseFormDroolsRulesManager {
     public ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm) {
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading drools information");
         DroolsInformation droolsInformation = getDroolsInformation(submittedBaseForm);
-        ISubmittedForm submittedForm = createDroolsSubmittedForm(submittedBaseForm);
+        return executeDroolsEngine(submittedBaseForm, droolsInformation.getDroolsRules(),
+                droolsInformation.getGlobalVariables());
+    }
 
-        if ((droolsInformation != null) && (submittedForm != null)) {
+    /**
+     * @param submittedBaseForm
+     * @param droolsRules
+     * @param globalVariables
+     * @return
+     * @throws IOException
+     * @throws UnexpectedDatabaseException
+     */
+    private ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm, String droolsRules, List<DroolsGlobalVariable> globalVariables) {
+        ISubmittedForm submittedForm = createDroolsSubmittedForm(submittedBaseForm);
+        if ((droolsRules != null) && (submittedForm != null)) {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools information loaded");
             try {
-                return executeDroolsEngine(submittedForm, droolsInformation.getDroolsRules(),
-                        droolsInformation.getGlobalVariables());
+                return executeDroolsEngine(submittedForm, droolsRules, globalVariables);
             } catch (IOException | UnexpectedDatabaseException e) {
                 BaseFormDroolsEngineLogger.errorMessage(BaseFormDroolsRulesManager.class.getName(), e);
                 return null;
