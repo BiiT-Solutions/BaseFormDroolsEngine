@@ -6,12 +6,12 @@ import com.biit.drools.engine.DroolsRulesEngine;
 import com.biit.drools.engine.exceptions.DroolsRuleExecutionException;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.global.variables.DroolsGlobalVariable;
+import com.biit.drools.global.variables.interfaces.IGlobalVariable;
 import com.biit.drools.global.variables.json.DroolsGlobalVariablesFromJson;
 import com.biit.form.entity.BaseForm;
 import com.biit.form.entity.BaseFormMetadata;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.implementation.SubmittedForm;
-import com.biit.persistence.dao.exceptions.UnexpectedDatabaseException;
 import com.biit.utils.file.FileReader;
 import org.springframework.stereotype.Component;
 
@@ -50,7 +50,6 @@ public class BaseFormDroolsRulesManager {
      * @param submittedBaseForm
      * @return
      * @throws IOException
-     * @throws UnexpectedDatabaseException
      */
     public ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm) {
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading drools information");
@@ -64,19 +63,12 @@ public class BaseFormDroolsRulesManager {
      * @param droolsRules
      * @param globalVariables
      * @return
-     * @throws IOException
-     * @throws UnexpectedDatabaseException
      */
-    public ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm, String droolsRules, List<DroolsGlobalVariable> globalVariables) {
+    public ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm, String droolsRules, List<IGlobalVariable> globalVariables) {
         ISubmittedForm submittedForm = createDroolsSubmittedForm(submittedBaseForm);
         if ((droolsRules != null) && (submittedForm != null)) {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools information loaded");
-            try {
-                return executeDroolsEngine(submittedForm, droolsRules, globalVariables);
-            } catch (IOException | UnexpectedDatabaseException e) {
-                BaseFormDroolsEngineLogger.errorMessage(BaseFormDroolsRulesManager.class.getName(), e);
-                return null;
-            }
+            return executeDroolsEngine(submittedForm, droolsRules, globalVariables);
         } else if (submittedForm != null) {
             return new DroolsForm(submittedForm);
         } else {
@@ -93,13 +85,8 @@ public class BaseFormDroolsRulesManager {
 
         if (droolsInformation != null) {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools information loaded");
-            try {
-                return executeDroolsEngine(submittedForm, droolsInformation.getDroolsRules(),
-                        droolsInformation.getGlobalVariables());
-            } catch (IOException | UnexpectedDatabaseException e) {
-                BaseFormDroolsEngineLogger.errorMessage(BaseFormDroolsRulesManager.class.getName(), e);
-                return null;
-            }
+            return executeDroolsEngine(submittedForm, droolsInformation.getDroolsRules(),
+                    droolsInformation.getGlobalVariables());
         } else {
             return new DroolsForm(submittedForm);
         }
@@ -125,12 +112,9 @@ public class BaseFormDroolsRulesManager {
      * @param submittedForm
      * @param droolsRulesFile
      * @param globalVariables
-     * @return
-     * @throws IOException
-     * @throws UnexpectedDatabaseException
      */
     private ISubmittedForm executeDroolsEngine(ISubmittedForm submittedForm, String droolsRulesFile,
-                                               List<DroolsGlobalVariable> globalVariables) throws IOException, UnexpectedDatabaseException {
+                                               List<IGlobalVariable> globalVariables) {
         try {
             DroolsRulesEngine droolsEngine = new DroolsRulesEngine();
             return droolsEngine.applyDrools(submittedForm, droolsRulesFile, globalVariables);
@@ -235,7 +219,7 @@ public class BaseFormDroolsRulesManager {
     }
 
     private static <T extends Comparable<? super T>> List<T> asSortedList(Collection<T> c) {
-        List<T> list = new ArrayList<T>(c);
+        List<T> list = new ArrayList<>(c);
         Collections.sort(list);
         return list;
     }
@@ -245,7 +229,7 @@ public class BaseFormDroolsRulesManager {
      */
     private class DroolsInformation {
         private String droolsRules;
-        private List<DroolsGlobalVariable> globalVariables;
+        private List<IGlobalVariable> globalVariables;
 
         public String getDroolsRules() {
             return droolsRules;
@@ -255,12 +239,12 @@ public class BaseFormDroolsRulesManager {
             this.droolsRules = droolsRules;
         }
 
-        public List<DroolsGlobalVariable> getGlobalVariables() {
+        public List<IGlobalVariable> getGlobalVariables() {
             return globalVariables;
         }
 
         public void setGlobalVariables(List<DroolsGlobalVariable> globalVariables) {
-            this.globalVariables = globalVariables;
+            this.globalVariables = new ArrayList<>(globalVariables);
         }
     }
 }
