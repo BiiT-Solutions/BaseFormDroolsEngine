@@ -67,7 +67,7 @@ public class BaseFormDroolsRulesManager {
      * @throws IOException
      * @throws UnexpectedDatabaseException
      */
-    private ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm, String droolsRules, List<DroolsGlobalVariable> globalVariables) {
+    public ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm, String droolsRules, List<DroolsGlobalVariable> globalVariables) {
         ISubmittedForm submittedForm = createDroolsSubmittedForm(submittedBaseForm);
         if ((droolsRules != null) && (submittedForm != null)) {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools information loaded");
