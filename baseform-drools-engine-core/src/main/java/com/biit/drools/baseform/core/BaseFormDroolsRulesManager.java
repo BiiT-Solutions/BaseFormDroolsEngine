@@ -54,6 +54,9 @@ public class BaseFormDroolsRulesManager {
     public ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm) {
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading drools information");
         DroolsInformation droolsInformation = getDroolsInformation(submittedBaseForm);
+        if (droolsInformation == null) {
+            return null;
+        }
         return executeDroolsEngine(submittedBaseForm, droolsInformation.getDroolsRules(),
                 droolsInformation.getGlobalVariables());
     }
