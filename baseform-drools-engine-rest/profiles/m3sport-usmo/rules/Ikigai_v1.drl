@@ -1,0 +1,132 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+import com.biit.drools.logger.DroolsRulesLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "Value_default_value_3fe30fde35dd45648c04f3839dd09e7e"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formIkigai : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formIkigai_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formIkigai.getChildren(ISubmittedCategory.class) 
+	$formIkigai_Category4Formulas_question3GoodQuestion : DroolsSubmittedQuestion( getText() == 'GoodQuestion') from $formIkigai_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formIkigai_Category4Formulas_question3GoodQuestion.setVariableValue('Value', 'a');
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (GoodQuestion, Value, 'a')");
+end
+
+rule "Value_default_value_8b90ac5eed4a4c5fb7e278720c773a8a"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formIkigai : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formIkigai_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formIkigai.getChildren(ISubmittedCategory.class) 
+	$formIkigai_Category4Formulas_question0LoveQuestion : DroolsSubmittedQuestion( getText() == 'LoveQuestion') from $formIkigai_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formIkigai_Category4Formulas_question0LoveQuestion.setVariableValue('Value', 'a');
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (LoveQuestion, Value, 'a')");
+end
+
+rule "Value_default_value_22d7ac8efd174f16a3e2b3f6aad66256"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formIkigai : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formIkigai_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formIkigai.getChildren(ISubmittedCategory.class) 
+	$formIkigai_Category4Formulas_question1NeedsQuestion : DroolsSubmittedQuestion( getText() == 'NeedsQuestion') from $formIkigai_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formIkigai_Category4Formulas_question1NeedsQuestion.setVariableValue('Value', 'a');
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (NeedsQuestion, Value, 'a')");
+end
+
+rule "Value_default_value_7600f95e7fd647d99cc605c871fd29a6"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formIkigai : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formIkigai_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formIkigai.getChildren(ISubmittedCategory.class) 
+	$formIkigai_Category4Formulas_question2PaidQuestion : DroolsSubmittedQuestion( getText() == 'PaidQuestion') from $formIkigai_Category4Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formIkigai_Category4Formulas_question2PaidQuestion.setVariableValue('Value', 'a');
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (PaidQuestion, Value, 'a')");
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "CopyGood_ded696b63bcc430ba6cb339888de44f5"
+when
+	$droolsForm: DroolsForm()
+	$formIkigai : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formIkigai_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formIkigai.getChildren(ISubmittedCategory.class) 
+	$formIkigai_Category4Formulas_question3GoodQuestion : DroolsSubmittedQuestion( getText() == 'GoodQuestion') from $formIkigai_Category4Formulas.getChildren(ISubmittedQuestion.class)
+	$formIkigai_Category3goodat : DroolsSubmittedCategory( getText() == 'good_at') from $formIkigai.getChildren(ISubmittedCategory.class) 
+	$formIkigai_Category3goodat_question0goodat : DroolsSubmittedQuestion( getText() == 'good_at') from $formIkigai_Category3goodat.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	variablesList.add((String)(String)$formIkigai_Category3goodat_question0goodat.getAnswer('TEXT'));
+	$formIkigai_Category4Formulas_question3GoodQuestion.setVariableValue('Value', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (GoodQuestion, "+$formIkigai_Category4Formulas_question3GoodQuestion.getVariableValue('Value')+")");
+end
+
+rule "CopyLove_38dd3274850f4a1eb2be30106d509fd5"
+when
+	$droolsForm: DroolsForm()
+	$formIkigai : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formIkigai_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formIkigai.getChildren(ISubmittedCategory.class) 
+	$formIkigai_Category4Formulas_question0LoveQuestion : DroolsSubmittedQuestion( getText() == 'LoveQuestion') from $formIkigai_Category4Formulas.getChildren(ISubmittedQuestion.class)
+	$formIkigai_Category0love : DroolsSubmittedCategory( getText() == 'love') from $formIkigai.getChildren(ISubmittedCategory.class) 
+	$formIkigai_Category0love_question0love : DroolsSubmittedQuestion( getText() == 'love') from $formIkigai_Category0love.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	variablesList.add((String)(String)$formIkigai_Category0love_question0love.getAnswer('TEXT'));
+	$formIkigai_Category4Formulas_question0LoveQuestion.setVariableValue('Value', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (LoveQuestion, "+$formIkigai_Category4Formulas_question0LoveQuestion.getVariableValue('Value')+")");
+end
+
+rule "CopyNeeds_508f8d643b7048e88c6ace96318f4498"
+when
+	$droolsForm: DroolsForm()
+	$formIkigai : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formIkigai_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formIkigai.getChildren(ISubmittedCategory.class) 
+	$formIkigai_Category4Formulas_question1NeedsQuestion : DroolsSubmittedQuestion( getText() == 'NeedsQuestion') from $formIkigai_Category4Formulas.getChildren(ISubmittedQuestion.class)
+	$formIkigai_Category1worldneeds : DroolsSubmittedCategory( getText() == 'world_needs') from $formIkigai.getChildren(ISubmittedCategory.class) 
+	$formIkigai_Category1worldneeds_question0needs : DroolsSubmittedQuestion( getText() == 'needs') from $formIkigai_Category1worldneeds.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	variablesList.add((String)(String)$formIkigai_Category1worldneeds_question0needs.getAnswer('TEXT'));
+	$formIkigai_Category4Formulas_question1NeedsQuestion.setVariableValue('Value', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (NeedsQuestion, "+$formIkigai_Category4Formulas_question1NeedsQuestion.getVariableValue('Value')+")");
+end
+
+rule "CopyPaid_0aa2170d77f64b639d2a113250c403b9"
+when
+	$droolsForm: DroolsForm()
+	$formIkigai : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formIkigai_Category4Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formIkigai.getChildren(ISubmittedCategory.class) 
+	$formIkigai_Category4Formulas_question2PaidQuestion : DroolsSubmittedQuestion( getText() == 'PaidQuestion') from $formIkigai_Category4Formulas.getChildren(ISubmittedQuestion.class)
+	$formIkigai_Category2paid : DroolsSubmittedCategory( getText() == 'paid') from $formIkigai.getChildren(ISubmittedCategory.class) 
+	$formIkigai_Category2paid_question0paid : DroolsSubmittedQuestion( getText() == 'paid') from $formIkigai_Category2paid.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	variablesList.add((String)(String)$formIkigai_Category2paid_question0paid.getAnswer('TEXT'));
+	$formIkigai_Category4Formulas_question2PaidQuestion.setVariableValue('Value', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (PaidQuestion, "+$formIkigai_Category4Formulas_question2PaidQuestion.getVariableValue('Value')+")");
+end
+
