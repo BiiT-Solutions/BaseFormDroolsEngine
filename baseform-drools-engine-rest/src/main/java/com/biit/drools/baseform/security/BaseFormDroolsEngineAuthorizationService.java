@@ -1,10 +1,5 @@
 package com.biit.drools.baseform.security;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.liferay.security.AuthenticationService;
 import com.biit.liferay.security.BaseAuthenticationService;
@@ -12,8 +7,15 @@ import com.biit.usermanager.entity.IGroup;
 import com.biit.usermanager.entity.IRole;
 import com.biit.usermanager.entity.IUser;
 import com.biit.usermanager.security.IActivity;
+import com.biit.usermanager.security.exceptions.InvalidCredentialsException;
+import com.biit.usermanager.security.exceptions.UserDoesNotExistException;
 import com.biit.usermanager.security.exceptions.UserManagementException;
 import com.biit.webservice.rest.RestServiceActivity;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public class BaseFormDroolsEngineAuthorizationService extends BaseAuthenticationService {
 
@@ -55,7 +57,7 @@ public class BaseFormDroolsEngineAuthorizationService extends BaseAuthentication
 	public IGroup<Long> getDefaultGroup(IUser<Long> user) {
 		try {
 			return getAuthenticationService().getDefaultGroup(user);
-		} catch (UserManagementException e) {
+		} catch (UserManagementException | UserDoesNotExistException | InvalidCredentialsException e) {
 			BaseFormDroolsEngineLogger.errorMessage(this.getClass().getName(), e);
 		}
 		return null;
