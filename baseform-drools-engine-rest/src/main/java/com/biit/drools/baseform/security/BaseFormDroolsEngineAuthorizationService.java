@@ -12,22 +12,17 @@ import com.biit.usermanager.security.exceptions.UserDoesNotExistException;
 import com.biit.usermanager.security.exceptions.UserManagementException;
 import com.biit.webservice.rest.RestServiceActivity;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class BaseFormDroolsEngineAuthorizationService extends BaseAuthenticationService {
 
-	private static List<IActivity> webServiceUserPermissions = new ArrayList<IActivity>();
-	private static BaseFormDroolsEngineAuthorizationService instance = new BaseFormDroolsEngineAuthorizationService();
+	private static final List<IActivity> webServiceUserPermissions = new ArrayList<>();
+	private static final BaseFormDroolsEngineAuthorizationService instance = new BaseFormDroolsEngineAuthorizationService();
 
 	private static final RestServiceActivity[] WEB_SERVICES_PERMISSIONS = { RestServiceActivity.USE_WEB_SERVICE };
 
 	static {
-		for (RestServiceActivity activity : WEB_SERVICES_PERMISSIONS) {
-			webServiceUserPermissions.add(activity);
-		}
+		Collections.addAll(webServiceUserPermissions, WEB_SERVICES_PERMISSIONS);
 	}
 
 	protected BaseFormDroolsEngineAuthorizationService() {
