@@ -9,9 +9,9 @@ import org.springframework.stereotype.Service;
 @Service("securityService")
 public class DroolsEngineSecurityService extends SecurityService {
 
-    private static final String VIEWER = "DroolsEngine_VIEWER";
-    private static final String ADMIN = "DroolsEngine_ADMIN";
-    private static final String EDITOR = "DroolsEngine_EDITOR";
+    private static final String VIEWER = "BaseFormDroolsEngine_VIEWER";
+    private static final String ADMIN = "BaseFormDroolsEngine_ADMIN";
+    private static final String EDITOR = "BaseFormDroolsEngine_EDITOR";
 
     private String viewerPrivilege = null;
     private String adminPrivilege = null;

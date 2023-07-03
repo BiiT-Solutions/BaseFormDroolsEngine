@@ -202,8 +202,8 @@ public class BaseFormDroolsRulesManager {
                     BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
                             "Global variables: " + droolsInformation.getGlobalVariables());
                 } catch (NullPointerException | FileNotFoundException e) {
-                    BaseFormDroolsEngineLogger.severe(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
-                    return null;
+                    BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
+                    droolsInformation.setGlobalVariables(new ArrayList<>());
                 }
             } else {
                 BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(),

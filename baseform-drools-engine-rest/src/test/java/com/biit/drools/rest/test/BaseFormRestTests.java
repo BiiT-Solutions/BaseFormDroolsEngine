@@ -1,5 +1,6 @@
 package com.biit.drools.rest.test;
 
+import com.biit.plugins.configuration.PluginConfigurationReader;
 import com.biit.server.security.AuthenticatedUserProvider;
 import com.biit.server.security.model.AuthRequest;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -40,6 +41,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
     private final static String USER_NAME = "user";
     private final static String USER_PASSWORD = "password";
+
+    static {
+        //Set the system environment.
+        System.setProperty(PluginConfigurationReader.SYSTEM_VARIABLE_PLUGINS_CONFIG_FOLDER, "src/test/plugins");
+    }
 
     @Autowired
     private WebApplicationContext context;
@@ -120,7 +126,7 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
                         .header(HttpHeaders.AUTHORIZATION,
                                 "Bearer " + jwtToken)
                         .contentType(MediaType.TEXT_PLAIN)
-                        .content(baseFormAsJson))
+                        .content(baseFormAsJson).with(csrf()))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(content().string(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                         .getResource("FormResultAnswer.xml").toURI())))))
@@ -134,8 +140,10 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
         mockMvc.perform(post("/api/v2/drools/form/result/plain")
                         .header(HttpHeaders.AUTHORIZATION,
                                 "Bearer " + jwtToken)
+                        .accept(MediaType.APPLICATION_XML)
                         .contentType(MediaType.TEXT_PLAIN)
-                        .content(baseFormAsJson))
+                        .content(baseFormAsJson)
+                        .with(csrf()))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(content().string(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                         .getResource("FormResultAnswer.xml").toURI())))))
@@ -164,6 +172,7 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
         mockMvc.perform(post("/api/v2/drools/form/submitted")
                         .header(HttpHeaders.AUTHORIZATION,
                                 "Bearer " + jwtToken)
+                        .accept(MediaType.APPLICATION_XML)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(submittedForm))
                 .andExpect(MockMvcResultMatchers.status().isOk())
