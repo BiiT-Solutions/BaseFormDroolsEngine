@@ -13,7 +13,7 @@
         <!--See http://logback.qos.ch/manual/appenders.html#RollingFileAppender-->
         <!--and http://logback.qos.ch/manual/appenders.html#TimeBasedRollingPolicy-->
         <!--for further documentation-->
-        <File>/logs/baseform-drools/baseform-drools.log</File>
+        <File>/logs/drools-engine/rest.log</File>
         <append>true</append>
         <encoder>
             <pattern>%-5p %d{yyyy-MM-dd HH:mm:ss.SSS 'GMT'Z} %c{1} [%t] - %m%n</pattern>
@@ -21,7 +21,7 @@
         <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
             <maxHistory>10</maxHistory>
             <!-- daily rollover -->
-            <fileNamePattern>/logs/baseform-drools/baseform-drools.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <fileNamePattern>/logs/drools-engine/rest.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
             <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
                 <!-- or whenever the file size reaches 100MB -->
                 <maxFileSize>100MB</maxFileSize>
@@ -30,11 +30,15 @@
     </appender>
 
     <!-- Custom ones -->
-    <logger name="com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger" additivity="false" level="INFO">
+    <logger name="com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger" additivity="false" level="DEBUG">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="DAILY"/>
     </logger>
-    <logger name="com.biit.drools.logger.DroolsRulesLogger" additivity="false" level="ERROR">
+    <logger name="com.biit.drools.baseform.logger.LoggedException" additivity="false" level="ERROR">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="DAILY"/>
+    </logger>
+    <logger name="com.biit.drools.baseform.persistence.logger.CacheEventLogger" additivity="false" level="DEBUG">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="DAILY"/>
     </logger>
@@ -42,14 +46,24 @@
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="DAILY"/>
     </logger>
-    <logger name="com.biit.plugins.logger.PluginManagerLogger" additivity="false" level="DEBUG">
+    <logger name="com.biit.rest.logger.RestClientLogger" additivity="false" level="INFO">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="DAILY"/>
     </logger>
-    <logger name="org.pf4j.AbstractExtensionFinder" additivity="false" level="DEBUG">
+    <logger name="com.biit.server.logger.DtoControllerLogger" additivity="false" level="INFO">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="DAILY"/>
     </logger>
+    <logger name="com.biit.server.logger.JwtFilterLogger" additivity="false" level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="DAILY"/>
+    </logger>
+    <logger name="com.biit.usermanager.logger.UserManagerClientLogger" additivity="false" level="DEBUG">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="DAILY"/>
+    </logger>
+
+
 
     <!-- Default ones -->
     <logger name="org.springframework" additivity="false" level="INFO">
@@ -85,6 +99,12 @@
         <appender-ref ref="CONSOLE"/>
     </logger>
     <logger name="org.springframework.boot.web.embedded.tomcat.TomcatWebServer" additivity="false" level="ERROR">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="DAILY"/>
+    </logger>
+    <!-- For showing hibernate statistics -->
+    <logger name="org.hibernate.engine.internal.StatisticalLoggingSessionEventListener" additivity="false"
+            level="ERROR">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="DAILY"/>
     </logger>

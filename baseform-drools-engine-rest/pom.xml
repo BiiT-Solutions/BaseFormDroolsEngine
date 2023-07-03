@@ -1,28 +1,47 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
     <artifactId>baseform-drools-engine-rest</artifactId>
-    <name>BaseForm Drools Engine Rest Services</name>
+    <name>Base Form Drools Engine (Rest)</name>
 
     <parent>
-        <groupId>com.biit</groupId>
-        <artifactId>baseform-drools-engine</artifactId>
-        <version>1.0.44-SNAPSHOT</version>
+        <artifactId>base-form-drools-engine</artifactId>
+        <groupId>com.biit.drools.baseform</groupId>
+        <version>1.2-SNAPSHOT</version>
     </parent>
 
+    <properties>
+        <main.basedir>${basedir}/..</main.basedir>
+    </properties>
+
     <dependencies>
-        <!-- Core -->
         <dependency>
-            <groupId>com.biit</groupId>
+            <groupId>com.biit.drools.baseform</groupId>
             <artifactId>baseform-drools-engine-core</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!-- Rest Authentication -->
         <dependency>
             <groupId>com.biit</groupId>
-            <artifactId>rest-services-security</artifactId>
+            <artifactId>rest-server-defaults</artifactId>
         </dependency>
-        <!-- HTTP headers -->
+        <dependency>
+            <groupId>com.biit</groupId>
+            <artifactId>user-manager-system-rest-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.biit</groupId>
+            <artifactId>messagebird-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.biit</groupId>
+            <artifactId>rest-server-rest</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.biit</groupId>
+            <artifactId>user-manager-system-security</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -34,32 +53,33 @@
             </exclusions>
         </dependency>
         <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.springdoc</groupId>
-            <artifactId>springdoc-openapi-ui</artifactId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.pf4j</groupId>
-            <artifactId>pf4j-spring</artifactId>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.slf4j</groupId>
-                    <artifactId>slf4j-reload4j</artifactId>
-                </exclusion>
-            </exclusions>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-security</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
+            <groupId>org.modelmapper</groupId>
+            <artifactId>modelmapper</artifactId>
+        </dependency>
+
+        <!--Testing-->
+        <dependency>
+            <groupId>com.biit</groupId>
+            <artifactId>user-manager-system-test</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>ch.qos.logback</groupId>
-            <artifactId>logback-core</artifactId>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>ch.qos.logback</groupId>
-            <artifactId>logback-classic</artifactId>
-        </dependency>
-        <!-- Testing -->
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
@@ -68,71 +88,27 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
-            <!-- if this is not excluded and 'spring-boot-starter-log4j2' enabled,
-                testng causes a 'Cannot instantiate class' for all tests -->
-            <exclusions>
-                <exclusion>
-                    <groupId>org.springframework.boot</groupId>
-                    <artifactId>spring-boot-starter-logging</artifactId>
-                </exclusion>
-            </exclusions>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.biit</groupId>
+            <artifactId>user-manager-system-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.github.spotbugs</groupId>
+            <artifactId>spotbugs-annotations</artifactId>
+            <version>4.5.2</version>
+        </dependency>
     </dependencies>
-
-    <profiles>
-        <!-- Each profile change the resoure folder to read different drools rules -->
-        <profile>
-            <id>m3sport-usmo</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-            <properties>
-                <jar.suffix>-usmo</jar.suffix>
-                <jar.version>0.1.3</jar.version>
-                <resource.folder>profiles/m3sport-usmo</resource.folder>
-            </properties>
-        </profile>
-        <profile>
-            <id>orbis-sport</id>
-            <properties>
-                <jar.suffix>-usmo</jar.suffix>
-                <jar.version>0.1.3</jar.version>
-                <resource.folder>profiles/orbis-sport</resource.folder>
-            </properties>
-        </profile>
-        <profile>
-            <id>test</id>
-            <properties>
-                <jar.suffix>-test</jar.suffix>
-                <jar.version>0.0.1</jar.version>
-                <resource.folder>profiles/test</resource.folder>
-            </properties>
-        </profile>
-    </profiles>
-
     <build>
-        <finalName>${project.parent.artifactId}${jar.suffix}</finalName>
-        <resources>
-            <resource>
-                <directory>${resource.folder}</directory>
-                <filtering>false</filtering>
-            </resource>
-        </resources>
+        <finalName>drools-engine</finalName>
         <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>${maven-surefire.version}</version>
-                <configuration>
-                    <useFile>false</useFile>
-                    <trimStackTrace>false</trimStackTrace>
-                    <suiteXmlFiles>
-                        <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
-                    </suiteXmlFiles>
-                    <useSystemClassLoader>false</useSystemClassLoader>
-                </configuration>
-            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
@@ -141,13 +117,6 @@
                         <goals>
                             <goal>repackage</goal>
                         </goals>
-                        <configuration>
-                            <classifier>spring-boot</classifier>
-                            <mainClass>com.biit.drools.baseform.BaseFormDroolsServer</mainClass>
-                            <folders>
-                                <folder>./plugins</folder>
-                            </folders>
-                        </configuration>
                     </execution>
                 </executions>
             </plugin>
@@ -155,10 +124,26 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-deploy-plugin</artifactId>
-                <version>${maven-deploy-plugin.version}</version>
                 <configuration>
                     <skip>true</skip>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven-surefire-plugin.version}</version>
+                <configuration>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
+                    </suiteXmlFiles>
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.apache.maven.surefire</groupId>
+                        <artifactId>surefire-testng</artifactId>
+                        <version>${maven-surefire-plugin.version}</version>
+                    </dependency>
+                </dependencies>
             </plugin>
         </plugins>
     </build>

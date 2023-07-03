@@ -1,6 +1,10 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite thread-count="1" verbose="1" name="DroolsEngineCore">
-    <test name="DroolsEngine" enabled="true" preserve-order="true">
+<suite thread-count="1" verbose="1" name="Base Form Drools Engine">
+    <listeners>
+        <listener class-name="com.biit.drools.rest.TestListener"></listener>
+    </listeners>
+
+    <test name="Base Form Drools Engine" enabled="true" preserve-order="true">
         <groups>
             <run>
                 <include name="baseFormRest"/>
@@ -9,9 +13,9 @@
             </run>
         </groups>
         <classes>
-            <class name="com.biit.drools.baseform.BaseFormRest"/>
-            <class name="com.biit.drools.baseform.FormRunnerSerialization"/>
-            <class name="com.biit.drools.springboot.SpringPluginTests"/>
+            <class name="com.biit.drools.rest.test.BaseFormRestTests"/>
+            <class name="com.biit.drools.rest.test.FormRunnerSerializationTests"/>
+            <class name="com.biit.drools.rest.test.SpringPluginTests"/>
         </classes>
     </test>
 </suite>

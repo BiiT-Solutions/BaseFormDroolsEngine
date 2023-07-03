@@ -1,18 +1,22 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite thread-count="1" verbose="1" name="FormResultRunnerCore">
-	<test name="FormResultRunner" enabled="true" preserve-order="true">
-		<groups>
-			<run>
-				<include name="droolsResultGenerator" />
-				<include name="pluginsTest" />
-				<include name="helloWorldpluginTest" />
-				<include name="examinationsTests" />
-			</run>
-		</groups>
-		<classes>
-			<class name="com.biit.drools.baseform.BaseFormDroolsEngineTests" />
-			<class name="com.biit.drools.baseform.PluginsTests" />
-			<class name="com.biit.drools.baseform.DroolsExaminationsTest" />
-		</classes>
-	</test>
+<suite thread-count="1" verbose="1" name="Base Form Drools Engine">
+    <listeners>
+        <listener class-name="com.biit.drools.baseform.core.TestListener"></listener>
+    </listeners>
+
+    <test name="Base Form Drools Engine" enabled="true" preserve-order="true">
+        <groups>
+            <run>
+                <include name="droolsResultGenerator" />
+                <include name="pluginsTest" />
+                <include name="helloWorldpluginTest" />
+                <include name="examinationsTests" />
+            </run>
+        </groups>
+        <classes>
+            <class name="com.biit.drools.baseform.core.test.BaseFormDroolsEngineTests" />
+            <class name="com.biit.drools.baseform.core.test.PluginsTests" />
+            <class name="com.biit.drools.baseform.core.test.DroolsExaminationsTest" />
+        </classes>
+    </test>
 </suite>

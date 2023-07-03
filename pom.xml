@@ -1,55 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>base-form-drools-engine</artifactId>
+    <name>Base Form Drools Engine</name>
+    <groupId>com.biit.drools.baseform</groupId>
+    <version>1.2-SNAPSHOT</version>
+    <packaging>pom</packaging>
 
-	<modelVersion>4.0.0</modelVersion>
-	<groupId>com.biit</groupId>
-	<artifactId>baseform-drools-engine</artifactId>
-	<version>1.0.44-SNAPSHOT</version>
-	<packaging>pom</packaging>
-	<name>BaseForm Drools Engine</name>
-	<description>Drools engine executor for BaseForms</description>
+    <parent>
+        <groupId>com.biit</groupId>
+        <artifactId>versions</artifactId>
+        <version>[1.0,1.1)</version>
+    </parent>
 
-	<parent>
-		<groupId>com.biit</groupId>
-		<artifactId>versions</artifactId>
-		<version>[0.1,0.2)</version>
-		<relativePath /> <!-- lookup parent from repository -->
-	</parent>
+    <modules>
+        <module>baseform-drools-engine-logger</module>
+        <module>baseform-drools-engine-persistence</module>
+        <module>baseform-drools-engine-core</module>
+        <module>baseform-drools-engine-rest</module>
+    </modules>
 
-	<modules>
-		<module>baseform-drools-engine-core</module>
-		<module>baseform-drools-engine-rest</module>
-	</modules>
+    <scm>
+        <connection>scm:git:git.biit-solutions.com:BiiT/Base Form Drools Engine.git</connection>
+        <developerConnection>scm:git:git.biit-solutions.com:BiiT/Base Form Drools Engine.git</developerConnection>
+        <tag>Base Form Drools Engine</tag>
+    </scm>
 
-	<distributionManagement>
-		<repository>
-			<id>central</id>
-			<name>libs-releases</name>
-			<url>https://artifactory.biit-solutions.com/artifactory/libs-release</url>
-		</repository>
-		<snapshotRepository>
-			<id>snapshots</id>
-			<name>libs-snapshot</name>
-			<url>https://artifactory.biit-solutions.com/artifactory/libs-snapshot</url>
-		</snapshotRepository>
-	</distributionManagement>
+    <distributionManagement>
+        <repository>
+            <id>central</id>
+            <name>libs-releases</name>
+            <url>https://artifactory.biit-solutions.com/artifactory/libs-release</url>
+        </repository>
+        <snapshotRepository>
+            <id>snapshots</id>
+            <name>libs-snapshot</name>
+            <url>https://artifactory.biit-solutions.com/artifactory/libs-snapshot</url>
+        </snapshotRepository>
+    </distributionManagement>
 
-	<scm>
-		<connection>scm:git:git.biit-solutions.com:BiiT/BaseFormDroolsEngine.git</connection>
-		<developerConnection>scm:git:git.biit-solutions.com:BiiT/BaseFormDroolsEngine.git</developerConnection>
-		<tag>baseform-drools-engine</tag>
-	</scm>
+    <properties>
+        <main.basedir>${project.basedir}</main.basedir>
+    </properties>
 
-	<build>
-		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<version>${maven-compiler-plugin.version}</version>
-				<configuration>
-					<source>${java.version}</source>
-					<target>${java.version}</target>
-				</configuration>
-			</plugin>
-		</plugins>
-	</build>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>${java-latest.jdk.version}</source>
+                    <target>${java-latest.jdk.version}</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
 </project>
