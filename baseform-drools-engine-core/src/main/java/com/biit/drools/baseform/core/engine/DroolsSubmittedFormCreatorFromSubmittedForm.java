@@ -4,18 +4,18 @@ import com.biit.drools.form.DroolsSubmittedCategory;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.drools.form.DroolsSubmittedGroup;
 import com.biit.drools.form.DroolsSubmittedQuestion;
-import com.biit.form.submitted.ISubmittedCategory;
-import com.biit.form.submitted.ISubmittedForm;
-import com.biit.form.submitted.ISubmittedGroup;
-import com.biit.form.submitted.ISubmittedObject;
 import com.biit.form.submitted.ISubmittedQuestion;
+import com.biit.form.submitted.implementation.SubmittedCategory;
 import com.biit.form.submitted.implementation.SubmittedForm;
+import com.biit.form.submitted.implementation.SubmittedGroup;
+import com.biit.form.submitted.implementation.SubmittedObject;
+import com.biit.form.submitted.implementation.SubmittedQuestion;
 
 import java.util.Set;
 
 public class DroolsSubmittedFormCreatorFromSubmittedForm {
 
-    private ISubmittedForm submittedForm;
+    private SubmittedForm submittedForm;
 
     public DroolsSubmittedFormCreatorFromSubmittedForm(SubmittedForm submittedBaseForm) {
         createDroolsSubmittedForm(submittedBaseForm);
@@ -26,13 +26,13 @@ public class DroolsSubmittedFormCreatorFromSubmittedForm {
         createSubmittedFromStructure(form, getSubmittedForm());
     }
 
-    private void createSubmittedFromStructure(ISubmittedObject submittedObject, ISubmittedObject parent) {
-        for (ISubmittedObject child : submittedObject.getChildren()) {
+    private void createSubmittedFromStructure(SubmittedObject submittedObject, SubmittedObject parent) {
+        for (SubmittedObject child : submittedObject.getChildren()) {
             if (child instanceof DroolsSubmittedCategory) {
-                final ISubmittedObject droolsCategory = createCategory(parent, child.getTag());
+                final SubmittedObject droolsCategory = createCategory(parent, child.getTag());
                 createSubmittedFromStructure(child, droolsCategory);
             } else if (child instanceof DroolsSubmittedGroup) {
-                final ISubmittedObject droolsGroup = createGroup(parent, child.getTag());
+                final SubmittedObject droolsGroup = createGroup(parent, child.getTag());
                 createSubmittedFromStructure(child, droolsGroup);
             } else if (child instanceof DroolsSubmittedQuestion) {
                 final Set<String> answers = ((DroolsSubmittedQuestion) child).getAnswers();
@@ -44,29 +44,29 @@ public class DroolsSubmittedFormCreatorFromSubmittedForm {
         }
     }
 
-    private ISubmittedObject createCategory(ISubmittedObject parent, String tag) {
-        final ISubmittedCategory category = new DroolsSubmittedCategory(tag);
+    private SubmittedObject createCategory(SubmittedObject parent, String tag) {
+        final SubmittedCategory category = new DroolsSubmittedCategory(tag);
         parent.addChild(category);
         return category;
     }
 
-    private ISubmittedObject createGroup(ISubmittedObject parent, String tag) {
-        final ISubmittedGroup group = new DroolsSubmittedGroup(tag);
+    private SubmittedObject createGroup(SubmittedObject parent, String tag) {
+        final SubmittedGroup group = new DroolsSubmittedGroup(tag);
         parent.addChild(group);
         return group;
     }
 
-    private ISubmittedObject createQuestion(ISubmittedObject parent, String tag) {
-        final ISubmittedQuestion question = new DroolsSubmittedQuestion(tag);
+    private SubmittedObject createQuestion(SubmittedObject parent, String tag) {
+        final SubmittedQuestion question = new DroolsSubmittedQuestion(tag);
         parent.addChild(question);
         return question;
     }
 
-    public ISubmittedForm getSubmittedForm() {
+    public SubmittedForm getSubmittedForm() {
         return submittedForm;
     }
 
-    private void setSubmittedForm(ISubmittedForm submittedForm) {
+    private void setSubmittedForm(SubmittedForm submittedForm) {
         this.submittedForm = submittedForm;
     }
 }

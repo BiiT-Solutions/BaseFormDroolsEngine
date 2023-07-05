@@ -10,7 +10,9 @@ import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import com.google.gson.JsonSyntaxException;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -61,10 +63,12 @@ public class DroolsEngineRestService {
                 .generateXML();
     }
 
+    @Hidden
+    @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
     @Operation(summary = "Execute drools rules on a Form Result.")
     @PostMapping(value = "/form/result", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
-    public String executeDroolsEngine(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Form Result", required = true,
+    public String executeDroolsEngine(@Parameter(description = "Form Result", required = true,
             content = @Content(schema = @Schema(implementation = FormResult.class))) @RequestBody final FormResult formResult) {
         final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
@@ -79,6 +83,8 @@ public class DroolsEngineRestService {
                 .generateXML();
     }
 
+    //@Hidden
+    @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
     @Operation(summary = "Execute drools rules on a Submitted Form.")
     @PostMapping(value = "/form/submitted", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
