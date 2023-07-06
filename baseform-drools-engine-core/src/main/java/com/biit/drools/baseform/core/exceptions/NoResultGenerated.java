@@ -1,4 +1,4 @@
-package com.biit.drools.baseform.rest.api.exceptions;
+package com.biit.drools.baseform.core.exceptions;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;

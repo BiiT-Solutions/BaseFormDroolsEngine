@@ -3,7 +3,7 @@ package com.biit.drools.baseform.rest.api;
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.rest.api.exceptions.BadRequestException;
-import com.biit.drools.baseform.rest.api.exceptions.NoResultGenerated;
+import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.result.FormResult;
