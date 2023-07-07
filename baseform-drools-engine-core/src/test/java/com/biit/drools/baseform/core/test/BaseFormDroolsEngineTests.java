@@ -12,7 +12,6 @@ import com.biit.form.submitted.ISubmittedFormElement;
 import com.biit.utils.file.FileReader;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -30,8 +29,7 @@ public class BaseFormDroolsEngineTests {
     private final static Double DROOLS_ANSWER = 23.515579071134628;
     private final static Double MULTI_SELECT_ANSWER = 3.0;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+    private ObjectMapper objectMapper = new ObjectMapper();
 
     @Test
     public void checkDroolsResult() throws IOException {

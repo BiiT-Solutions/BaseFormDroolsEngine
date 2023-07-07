@@ -14,7 +14,7 @@ import org.springframework.messaging.handler.annotation.Payload;
 public class EventConsumerListener extends EventListener {
 
     @Override
-    @KafkaListener(topics = "${spring.kafka.topic}", groupId = "${spring.kafka.group.id}", clientIdPrefix = "firstListener",
+    @KafkaListener(topics = "${spring.kafka.topic:null}", groupId = "${spring.kafka.group.id:null}", clientIdPrefix = "firstListener",
             containerFactory = "templateEventListenerContainerFactory")
     public void eventsListener(@Payload(required = false) Event event,
                                final @Header(KafkaHeaders.OFFSET) Integer offset,
