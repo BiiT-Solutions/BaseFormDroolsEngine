@@ -1,0 +1,82 @@
+package com.biit.drools.baseform.persistence.repositories;
+
+import com.biit.drools.baseform.persistence.entities.ProcessedForm;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
+import org.testng.Assert;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Test;
+
+import java.time.LocalDateTime;
+
+@SpringBootTest
+@Test(groups = {"processedFormRepository"})
+//@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
+public class ProcessedFormRepositoryTests extends AbstractTestNGSpringContextTests {
+    private static final Long ORGANIZATION_ID = 1234L;
+
+    private static final String FORM_NAME_1 = "Form1";
+    private static final int FORM_VERSION_1 = 1;
+    private static final String FORM_CREATED_BY_1 = "Platon";
+
+    private static final String FORM_NAME_2 = "Form2";
+    private static final int FORM_VERSION_2 = 1;
+    private static final String FORM_CREATED_BY_2 = "Platon";
+
+    private static final String FORM_NAME_3 = "Form3";
+    private static final int FORM_VERSION_3 = 1;
+    private static final String FORM_CREATED_BY_3 = "Socrates";
+
+    private static final String FORM_NAME_4 = "Form4";
+    private static final int FORM_VERSION_4 = 2;
+    private static final String FORM_CREATED_BY_4 = "Socrates";
+
+    @Autowired
+    private ProcessedFormRepository processedFormRepository;
+
+    private ProcessedForm createForm(String formName, int formVersion, String createdBy) {
+        ProcessedForm processedForm = new ProcessedForm();
+        processedForm.setOrganizationId(ORGANIZATION_ID);
+        processedForm.setName(formName);
+        processedForm.setVersion(formVersion);
+        processedForm.setCreatedBy(createdBy);
+        return processedForm;
+    }
+
+    @BeforeClass
+    public void prepare() throws InterruptedException {
+        processedFormRepository.save(createForm(FORM_NAME_1, FORM_VERSION_1, FORM_CREATED_BY_1));
+        Thread.sleep(1000);
+        processedFormRepository.save(createForm(FORM_NAME_2, FORM_VERSION_2, FORM_CREATED_BY_2));
+        Thread.sleep(1000);
+        processedFormRepository.save(createForm(FORM_NAME_3, FORM_VERSION_3, FORM_CREATED_BY_3));
+        Thread.sleep(1000);
+        processedFormRepository.save(createForm(FORM_NAME_4, FORM_VERSION_4, FORM_CREATED_BY_4));
+    }
+
+    @Test
+    public void searchForm() {
+        Assert.assertEquals(processedFormRepository.findBy(null, FORM_VERSION_1, ORGANIZATION_ID, null, null, null).size(), 3);
+        Assert.assertEquals(processedFormRepository.findBy(null, null, null, FORM_CREATED_BY_1, null, null).size(), 2);
+        Assert.assertEquals(processedFormRepository.findBy(null, 2, null, null, null, null).size(), 1);
+        Assert.assertEquals(processedFormRepository.findBy(null, 1, null, null, null, null).size(), 3);
+        Assert.assertEquals(processedFormRepository.findBy(null, 1, null, FORM_CREATED_BY_3, null, null).size(), 1);
+        Assert.assertEquals(processedFormRepository.findBy(null, null, ORGANIZATION_ID, null, null, null).size(), 4);
+    }
+
+    @Test
+    public void searchFormByTime() {
+        Assert.assertEquals(processedFormRepository.findBy(null, null, null, null, LocalDateTime.now().minusSeconds(2), LocalDateTime.now()).size(), 2);
+        Assert.assertEquals(processedFormRepository.findBy(null, null, null, null, LocalDateTime.now().minusHours(10), LocalDateTime.now()).size(), 4);
+    }
+
+    @Test
+    public void searchLatest() {
+        Assert.assertEquals(processedFormRepository.findLatest(null, null, null, ORGANIZATION_ID, PageRequest.of(0, 1, Sort.Direction.DESC, "createdAt")).get(0).getName(), FORM_NAME_4);
+        Assert.assertEquals(processedFormRepository.findLatest(null, null, FORM_CREATED_BY_1, null, PageRequest.of(0, 1, Sort.Direction.DESC, "createdAt")).get(0).getName(), FORM_NAME_2);
+        Assert.assertEquals(processedFormRepository.findLatest(null, 1, null, null, PageRequest.of(0, 1, Sort.Direction.DESC, "createdAt")).get(0).getName(), FORM_NAME_3);
+    }
+}
