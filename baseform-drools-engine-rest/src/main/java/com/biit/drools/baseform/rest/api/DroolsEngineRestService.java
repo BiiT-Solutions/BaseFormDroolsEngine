@@ -28,7 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 
 @RestController
-@RequestMapping("/api/v2/drools")
+@RequestMapping("/drools")
 @SecurityRequirement(name = "basicUserAndPassword")
 public class DroolsEngineRestService {
 

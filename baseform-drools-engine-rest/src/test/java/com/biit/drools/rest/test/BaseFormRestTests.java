@@ -131,7 +131,7 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
     public void sendBaseFormPlainWithCredentials() throws Exception {
         final String baseFormAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                 .getResource("FormResult.json").toURI())));
-        mockMvc.perform(post("/api/v2/drools/form/result/plain")
+        mockMvc.perform(post("/drools/form/result/plain")
                         .header(HttpHeaders.AUTHORIZATION,
                                 "Bearer " + jwtToken)
                         .accept(MediaType.APPLICATION_XML)
@@ -148,7 +148,7 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
     public void sendBaseFormWithCredentials() throws Exception {
         final String baseFormAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                 .getResource("FormResult.json").toURI())));
-        mockMvc.perform(post("/api/v2/drools/form/result")
+        mockMvc.perform(post("/drools/form/result")
                         .header(HttpHeaders.AUTHORIZATION,
                                 "Bearer " + jwtToken)
                         .accept(MediaType.APPLICATION_XML)
@@ -165,7 +165,7 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
     public void sendSubmittedFormWithCredentials() throws Exception {
         final String submittedForm = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                 .getResource("SubmittedForm.json").toURI())));
-        mockMvc.perform(post("/api/v2/drools/form/submitted")
+        mockMvc.perform(post("/drools/form/submitted")
                         .header(HttpHeaders.AUTHORIZATION,
                                 "Bearer " + jwtToken)
                         .accept(MediaType.APPLICATION_XML)
@@ -182,7 +182,7 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
     public void sendBaseFormWithoutCredentials() throws Exception {
         final String baseFormAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                 .getResource("FormResult.json").toURI())));
-        mockMvc.perform(post("/api/v2/drools/form/result")
+        mockMvc.perform(post("/drools/form/result")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(baseFormAsJson))
                 .andExpect(status().isUnauthorized());
