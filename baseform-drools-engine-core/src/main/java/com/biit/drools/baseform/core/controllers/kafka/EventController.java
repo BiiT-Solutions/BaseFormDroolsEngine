@@ -1,11 +1,14 @@
 package com.biit.drools.baseform.core.controllers.kafka;
 
 import com.biit.drools.baseform.core.controllers.FormResultController;
+import com.biit.drools.baseform.core.controllers.SubmittedFormController;
+import com.biit.drools.baseform.core.converters.EventConverter;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
+import com.biit.drools.baseform.persistence.repositories.ReceivedFormRepository;
 import com.biit.form.result.FormResult;
+import com.biit.form.submitted.implementation.SubmittedForm;
 import com.biit.kafka.consumers.EventListener;
 import com.biit.kafka.events.Event;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Controller;
 
 import java.time.Instant;
@@ -18,32 +21,62 @@ public class EventController {
     private static final String ORGANIZATION = "organization";
     private static final String PROCESS = "process";
 
-    private final EventListener eventListener;
-    private final EventConsumerListener eventConsumerListener;
-    private final ObjectMapper objectMapper;
+    private final ReceivedFormRepository receivedFormRepository;
 
     private final FormResultController formResultController;
 
+    private final EventConverter eventConverter;
 
-    public EventController(EventListener eventListener, EventConsumerListener eventConsumerListener, ObjectMapper objectMapper,
-                           FormResultController formResultController) {
-        this.eventListener = eventListener;
-        this.eventConsumerListener = eventConsumerListener;
-        this.objectMapper = objectMapper;
+    private final SubmittedFormController submittedFormController;
+
+
+    public EventController(EventListener eventListener, ReceivedFormRepository receivedFormRepository,
+                           FormResultController formResultController, EventConverter eventConverter,
+                           SubmittedFormController submittedFormController) {
+        this.receivedFormRepository = receivedFormRepository;
         this.formResultController = formResultController;
+        this.eventConverter = eventConverter;
+        this.submittedFormController = submittedFormController;
 
         //Listen to topic
         eventListener.addListener((event, offset, key, partition, topic, timeStamp) -> {
-            BaseFormDroolsEngineLogger.debug(this.getClass(), "Received event '{}' on topic '{}', key '{}', partition '{}' at '{}'",
-                    event, topic, key, partition, LocalDateTime.ofInstant(Instant.ofEpochMilli(timeStamp),
-                            TimeZone.getDefault().toZoneId()));
-
-            formResultController.execute(convert(event, topic));
+            eventHandler(event, key, partition, topic, timeStamp);
         });
     }
 
+    private void eventHandler(Event event, String key, int partition, String topic, long timeStamp) {
+        BaseFormDroolsEngineLogger.debug(this.getClass(), "Received event '{}' on topic '{}', key '{}', partition '{}' at '{}'",
+                event, topic, key, partition, LocalDateTime.ofInstant(Instant.ofEpochMilli(timeStamp),
+                        TimeZone.getDefault().toZoneId()));
 
-    private FormResult convert(Event event, String topic) {
+        try {
+            //Event is a FormResult
+            final FormResult formResult = getFomResult(event);
+            BaseFormDroolsEngineLogger.debug(this.getClass(), "Received Form Result '{}'.", formResult.getName());
+            receivedFormRepository.save(eventConverter.getReceivedForm(event, formResult));
+            BaseFormDroolsEngineLogger.debug(this.getClass(), "Form '{}' saved.", formResult.getName());
+            formResultController.process(formResult, event.getCreatedBy());
+        } catch (IllegalArgumentException e) {
+            //Not a FormResult but a SubmittedForm.
+            try {
+                final SubmittedForm submittedForm = getSubmittedForm(event);
+                BaseFormDroolsEngineLogger.debug(this.getClass(), "Received Submitted Form '{}'.", submittedForm.getName());
+                receivedFormRepository.save(eventConverter.getReceivedForm(event, submittedForm));
+                BaseFormDroolsEngineLogger.debug(this.getClass(), "Form '{}' saved.", submittedForm.getName());
+                submittedFormController.process(submittedForm, event.getCreatedBy());
+            } catch (Exception ignored) {
+                BaseFormDroolsEngineLogger.severe(this.getClass(), "Invalid event received!!");
+            }
+        }
+    }
+
+
+    private FormResult getFomResult(Event event) {
         return event.getEntity(FormResult.class);
     }
+
+    private SubmittedForm getSubmittedForm(Event event) {
+        return event.getEntity(SubmittedForm.class);
+    }
+
 }

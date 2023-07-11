@@ -1,0 +1,60 @@
+package com.biit.drools.baseform.core.converters;
+
+import com.biit.drools.baseform.core.controllers.kafka.DroolsSubmittedFormPayload;
+import com.biit.drools.baseform.persistence.entities.ProcessedForm;
+import com.biit.drools.baseform.persistence.entities.ReceivedForm;
+import com.biit.drools.form.DroolsSubmittedForm;
+import com.biit.form.result.FormResult;
+import com.biit.form.submitted.implementation.SubmittedForm;
+import com.biit.kafka.events.Event;
+import com.biit.kafka.events.EventSubject;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Component
+public class EventConverter {
+
+    public ProcessedForm getProcessedForm(DroolsSubmittedForm droolsSubmittedForm, String executedBy) {
+        final ProcessedForm processedForm = new ProcessedForm();
+        processedForm.setForm(droolsSubmittedForm.generateXML());
+        processedForm.setCreatedBy(executedBy);
+        processedForm.setName(droolsSubmittedForm.getName());
+        processedForm.setVersion(droolsSubmittedForm.getVersion());
+        processedForm.setOrganizationId(droolsSubmittedForm.getOrganizationId());
+        return processedForm;
+    }
+
+    public ReceivedForm getReceivedForm(Event event, FormResult formResult) {
+        final ReceivedForm receivedForm = new ReceivedForm();
+        receivedForm.setForm(event.getPayload().toString());
+        receivedForm.setCreatedBy(event.getCreatedBy());
+        receivedForm.setName(formResult.getName());
+        receivedForm.setVersion(formResult.getVersion());
+        receivedForm.setOrganizationId(formResult.getOrganizationId());
+        return receivedForm;
+    }
+
+    public ReceivedForm getReceivedForm(Event event, SubmittedForm formResult) {
+        final ReceivedForm receivedForm = new ReceivedForm();
+        receivedForm.setForm(event.getPayload().toString());
+        receivedForm.setCreatedBy(event.getCreatedBy());
+        receivedForm.setName(formResult.getName());
+        receivedForm.setVersion(formResult.getVersion());
+        receivedForm.setOrganizationId(formResult.getOrganizationId());
+        return receivedForm;
+    }
+
+    public Event getEvent(DroolsSubmittedForm droolsSubmittedForm, String createdBy) {
+        final Event event = new Event(new DroolsSubmittedFormPayload(droolsSubmittedForm));
+        event.setCreatedBy(createdBy);
+        event.setMessageId(UUID.randomUUID());
+        event.setSubject(EventSubject.CREATED.toString());
+        event.setContentType(MediaType.APPLICATION_ATOM_XML_VALUE);
+        event.setCreatedAt(LocalDateTime.now());
+        event.setEntityType(DroolsSubmittedForm.class.getSimpleName());
+        return event;
+    }
+}
