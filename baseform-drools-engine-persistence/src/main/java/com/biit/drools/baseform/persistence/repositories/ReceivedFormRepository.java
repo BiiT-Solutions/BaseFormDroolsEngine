@@ -16,8 +16,8 @@ public interface ReceivedFormRepository extends JpaRepository<ReceivedForm, Long
     /**
      * Find all forms that matches the search parameters. If startTime and endTime is defined, will search any appointment inside this range.
      *
-     * @param name              the organization of the parameters (can be null for any organization).
-     * @param version           who must resolve the appointment (can be null for any organizer).
+     * @param formName              the organization of the parameters (can be null for any organization).
+     * @param formVersion           who must resolve the appointment (can be null for any organizer).
      * @param organizationId    the status of the appointment (can be null for any status).
      * @param createdBy         the type of the appointment (can be null for any type).
      * @param lowerTimeBoundary the lower limit on time for searching an appointment  (can be null for no limit).
@@ -26,33 +26,33 @@ public interface ReceivedFormRepository extends JpaRepository<ReceivedForm, Long
      */
     @Query("""
             SELECT a FROM ReceivedForm a WHERE
-            (:name IS NULL OR a.name = :name) AND
-            (:version IS NULL OR a.version = :version) AND
+            (:formName IS NULL OR a.formName = :formName) AND
+            (:formVersion IS NULL OR a.formVersion = :formVersion) AND
             (:organizationId IS NULL OR a.organizationId = :organizationId) AND
             (:createdBy IS NULL OR a.createdBy = :createdBy) AND
             ((:lowerTimeBoundary IS NULL OR a.createdAt >= :lowerTimeBoundary) AND
             (:upperTimeBoundary IS NULL OR a.createdAt <= :upperTimeBoundary))
             ORDER BY a.createdAt DESC
             """)
-    List<ReceivedForm> findBy(String name, Integer version, Long organizationId, String createdBy,
+    List<ReceivedForm> findBy(String formName, Integer formVersion, Long organizationId, String createdBy,
                               LocalDateTime lowerTimeBoundary, LocalDateTime upperTimeBoundary);
 
     /**
      * Find all forms that matches the search parameters. If startTime and endTime is defined, will search any appointment inside this range.
      *
-     * @param name           the organization of the parameters (can be null for any organization).
-     * @param version        who must resolve the appointment (can be null for any organizer).
+     * @param formName           the organization of the parameters (can be null for any organization).
+     * @param formVersion        who must resolve the appointment (can be null for any organizer).
      * @param organizationId the status of the appointment (can be null for any status).
      * @param createdBy      the type of the appointment (can be null for any type).
      * @return a list of appointments.
      */
     @Query("""
             SELECT a FROM ReceivedForm a WHERE
-            (:name IS NULL OR a.name = :name) AND
-            (:version IS NULL OR a.version = :version) AND
+            (:formName IS NULL OR a.formName = :formName) AND
+            (:formVersion IS NULL OR a.formVersion = :formVersion) AND
             (:organizationId IS NULL OR a.organizationId = :organizationId) AND
             (:createdBy IS NULL OR a.createdBy = :createdBy)
             ORDER BY a.createdAt DESC
             """)
-    List<ReceivedForm> findLatest(String name, Integer version, String createdBy, Long organizationId, Pageable pageable);
+    List<ReceivedForm> findLatest(String formName, Integer formVersion, String createdBy, Long organizationId, Pageable pageable);
 }

@@ -1,7 +1,9 @@
 package com.biit.drools.baseform.core.engine;
 
+import com.biit.drools.baseform.core.exceptions.RulesNotFoundException;
 import com.biit.drools.baseform.core.json.BaseFormMetadataFromJson;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
+import com.biit.drools.baseform.persistence.repositories.RulesRepository;
 import com.biit.drools.engine.DroolsRulesEngine;
 import com.biit.drools.engine.exceptions.DroolsRuleExecutionException;
 import com.biit.drools.form.DroolsForm;
@@ -35,6 +37,12 @@ public class BaseFormDroolsRulesManager {
     private static final String JSON_END_FILE = ".json";
     private static final String RULES_END_FILE = ".drl";
     private static final Charset UTF8_CHARSET = StandardCharsets.UTF_8;
+
+    private final RulesRepository rulesRepository;
+
+    public BaseFormDroolsRulesManager(RulesRepository rulesRepository) {
+        this.rulesRepository = rulesRepository;
+    }
 
     /**
      * Using the submitted base form information looks for the json metadata, the
@@ -85,10 +93,11 @@ public class BaseFormDroolsRulesManager {
         final ISubmittedForm submittedForm = createDroolsSubmittedForm(sourceSubmittedForm);
 
         if (droolsInformation != null) {
-            BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools information loaded");
+            BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools information loaded for '{}'!", sourceSubmittedForm);
             return executeDroolsEngine(submittedForm, droolsInformation.getDroolsRules(),
                     droolsInformation.getGlobalVariables());
         } else {
+            BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), "No rules loaded for '{}'!", sourceSubmittedForm);
             return new DroolsForm(submittedForm);
         }
     }
@@ -142,81 +151,107 @@ public class BaseFormDroolsRulesManager {
      * list.<br>
      * If some of the files needed are not found, returns null.
      *
-     * @param submittedBaseForm
+     * @param submittedForm
      * @return
      */
-    private DroolsInformation getDroolsInformation(SubmittedForm submittedBaseForm) {
-        return getDroolsInformation(submittedBaseForm.getName(), submittedBaseForm.getVersion());
+    private DroolsInformation getDroolsInformation(SubmittedForm submittedForm) {
+        return getDroolsInformation(submittedForm.getName(), submittedForm.getVersion());
     }
 
+
     private DroolsInformation getDroolsInformation(String submittedFormLabel, Integer submittedFormVersion) {
-        final DroolsInformation droolsInformation = new DroolsInformation();
-
-        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
-                "Submitted form label: " + submittedFormLabel);
-        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
-                "Submitted form version: " + submittedFormVersion);
-
-        // Look for the correct json metadata file
         try {
-            final String jsonFilePath = METADATA_FOLDER + File.separator + submittedFormLabel + METADATA_STATIC_NAME
-                    + submittedFormVersion + JSON_END_FILE;
+            return getDroolsInformationFromDatabase(submittedFormLabel, submittedFormVersion);
+        } catch (RulesNotFoundException e) {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
-                    "Json file path: " + jsonFilePath);
-            final String metadataJson = FileReader.getResource(jsonFilePath, UTF8_CHARSET);
-            BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading form metadata");
+                    "Rules not found on database for form '{}' with version '{}'.", submittedFormLabel, submittedFormVersion);
+        }
+        try {
+            return getDroolsInformationFromResources(submittedFormLabel, submittedFormVersion);
+        } catch (RulesNotFoundException e) {
+            BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
+                    "Rules not found on resources folder for form '{}' with version '{}'.", submittedFormLabel, submittedFormVersion);
+        }
+        return null;
+    }
 
-            final BaseFormMetadata submittedFormMetadata = BaseFormMetadataFromJson.fromJson(metadataJson);
-            BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Form metadata loaded");
-
-            // Parse the metadata to get the drools file information
-            final String linkedLabel = submittedFormMetadata.getLinkedLabel();
-            // If there is no linked label, the drools rules can not be loaded
-            // We don't continue
-            if (linkedLabel != null) {
-                BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
-                        "Linked form label: " + linkedLabel);
-
-                final List<Integer> sortedVersions = asSortedList(submittedFormMetadata.getLinkedVersions());
-                final Integer lastLinkedVersion = sortedVersions.get(sortedVersions.size() - 1);
-                BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
-                        "Last linked version: " + lastLinkedVersion);
-
-                // Load drools rules
-                final String droolsRulesFilePath = RULES_FOLDER + File.separator + linkedLabel + RULES_STATIC_NAME
-                        + lastLinkedVersion + RULES_END_FILE;
-                BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
-                        "Drools rules file path: " + droolsRulesFilePath);
-                droolsInformation.setDroolsRules(FileReader.getResource(droolsRulesFilePath, StandardCharsets.UTF_8));
-
-                try {
-                    // Load global Variables.
-                    final String globalVariablesFilePath = RULES_FOLDER + File.separator + linkedLabel
-                            + GLOBAL_VARIABLES_STATIC_NAME + lastLinkedVersion + JSON_END_FILE;
-                    BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
-                            "Global variables file path: " + globalVariablesFilePath);
-                    final String globalVariablesFile = FileReader.getResource(globalVariablesFilePath,
-                            StandardCharsets.UTF_8);
-                    droolsInformation
-                            .setGlobalVariables(DroolsGlobalVariablesFromJson.fromJson(globalVariablesFile));
-                    BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
-                            "Global variables: " + droolsInformation.getGlobalVariables());
-                } catch (NullPointerException | FileNotFoundException e) {
-                    BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
-                    droolsInformation.setGlobalVariables(new ArrayList<>());
-                }
-            } else {
-                BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(),
-                        "No linked form defined for '"
-                                + submittedFormMetadata.getFormLabel() + "'!");
-                return null;
-            }
+    private DroolsInformation getDroolsInformationFromDatabase(String submittedFormLabel, Integer submittedFormVersion) throws RulesNotFoundException {
+        try {
+            final BaseFormMetadata baseFormMetadata = getMetadataFromResources(submittedFormLabel, submittedFormVersion);
+            final Integer lastVersion = getLastVersion(baseFormMetadata);
+            final String rules = getDroolsRulesFromResources(submittedFormLabel, lastVersion);
+            final List<DroolsGlobalVariable> globalVariables = getDroolsGlobalVariablesFromResources(submittedFormLabel, lastVersion);
+            return new DroolsInformation(rules, globalVariables);
         } catch (FileNotFoundException e) {
             BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
-            return null;
+            throw new RulesNotFoundException(this.getClass(), "Cannot retrieve form rules from resources.");
         }
+    }
 
-        return droolsInformation;
+    private DroolsInformation getDroolsInformationFromResources(String submittedFormLabel, Integer submittedFormVersion) throws RulesNotFoundException {
+        try {
+            final BaseFormMetadata baseFormMetadata = getMetadataFromResources(submittedFormLabel, submittedFormVersion);
+            final Integer lastVersion = getLastVersion(baseFormMetadata);
+            final String rules = getDroolsRulesFromResources(submittedFormLabel, lastVersion);
+            final List<DroolsGlobalVariable> globalVariables = getDroolsGlobalVariablesFromResources(submittedFormLabel, lastVersion);
+            return new DroolsInformation(rules, globalVariables);
+        } catch (FileNotFoundException e) {
+            BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
+            throw new RulesNotFoundException(this.getClass(), "Cannot retrieve form rules from resources.");
+        }
+    }
+
+    private Integer getLastVersion(BaseFormMetadata baseFormMetadata) {
+        final List<Integer> sortedVersions = asSortedList(baseFormMetadata.getLinkedVersions());
+        final Integer lastLinkedVersion = sortedVersions.get(sortedVersions.size() - 1);
+        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
+                "Last linked version: " + lastLinkedVersion);
+        return lastLinkedVersion;
+    }
+
+    private BaseFormMetadata getMetadataFromResources(String submittedFormLabel, Integer submittedFormVersion) throws FileNotFoundException {
+        final String jsonFilePath = METADATA_FOLDER + File.separator + submittedFormLabel + METADATA_STATIC_NAME
+                + submittedFormVersion + JSON_END_FILE;
+        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
+                "Json file path: " + jsonFilePath);
+        final String metadataJson = FileReader.getResource(jsonFilePath, UTF8_CHARSET);
+        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading form metadata");
+
+        return readMetadata(metadataJson);
+    }
+
+    private String getDroolsRulesFromResources(String linkedLabel, Integer version) throws FileNotFoundException {
+        // Load drools rules
+        final String droolsRulesFilePath = RULES_FOLDER + File.separator + linkedLabel + RULES_STATIC_NAME
+                + version + RULES_END_FILE;
+        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
+                "Drools rules file path: " + droolsRulesFilePath);
+        return FileReader.getResource(droolsRulesFilePath, StandardCharsets.UTF_8);
+    }
+
+    private List<DroolsGlobalVariable> getDroolsGlobalVariablesFromResources(String linkedLabel, Integer version) {
+        try {
+            // Load global Variables.
+            final String globalVariablesFilePath = RULES_FOLDER + File.separator + linkedLabel + GLOBAL_VARIABLES_STATIC_NAME + version + JSON_END_FILE;
+            BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
+                    "Global variables file path: " + globalVariablesFilePath);
+            return readGlobalVariables(FileReader.getResource(globalVariablesFilePath, StandardCharsets.UTF_8));
+        } catch (NullPointerException | FileNotFoundException e) {
+            BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
+        }
+        return new ArrayList<>();
+    }
+
+    private BaseFormMetadata readMetadata(String metadataJson) {
+        final BaseFormMetadata submittedFormMetadata = BaseFormMetadataFromJson.fromJson(metadataJson);
+        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Form metadata loaded");
+        return submittedFormMetadata;
+    }
+
+    private List<DroolsGlobalVariable> readGlobalVariables(String content) {
+        final List<DroolsGlobalVariable> globalVariables = DroolsGlobalVariablesFromJson.fromJson(content);
+        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Global variables: " + globalVariables);
+        return globalVariables;
     }
 
     private static <T extends Comparable<? super T>> List<T> asSortedList(Collection<T> c) {
@@ -228,9 +263,18 @@ public class BaseFormDroolsRulesManager {
     /**
      * Stores the drools rules and global variables information
      */
-    private class DroolsInformation {
+    private static class DroolsInformation {
         private String droolsRules;
         private List<IGlobalVariable> globalVariables;
+
+        DroolsInformation() {
+
+        }
+
+        DroolsInformation(String droolsRules, List<DroolsGlobalVariable> globalVariables) {
+            setDroolsRules(droolsRules);
+            setGlobalVariables(globalVariables);
+        }
 
         public String getDroolsRules() {
             return droolsRules;

@@ -5,6 +5,7 @@ import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.persistence.repositories.ProcessedFormRepository;
+import com.biit.drools.baseform.persistence.repositories.RulesRepository;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.result.FormResult;
@@ -25,10 +26,14 @@ public class FormResultController {
 
     private final EventConverter eventConverter;
 
-    public FormResultController(ProcessedFormRepository processedFormRepository, KafkaEventTemplate kafkaTemplate, EventConverter eventConverter) {
+    private final RulesRepository rulesRepository;
+
+    public FormResultController(ProcessedFormRepository processedFormRepository, KafkaEventTemplate kafkaTemplate,
+                                EventConverter eventConverter, RulesRepository rulesRepository) {
         this.processedFormRepository = processedFormRepository;
         this.kafkaTemplate = kafkaTemplate;
         this.eventConverter = eventConverter;
+        this.rulesRepository = rulesRepository;
     }
 
     public void process(FormResult formResult, String executedBy) {
@@ -38,7 +43,7 @@ public class FormResultController {
     }
 
     public DroolsSubmittedForm execute(FormResult formResult, String executedBy) {
-        final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
+        final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         final ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(formResult);
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");

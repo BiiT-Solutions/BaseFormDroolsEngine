@@ -2,6 +2,7 @@ package com.biit.drools.baseform.core.test;
 
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
+import com.biit.drools.baseform.persistence.repositories.RulesRepository;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.entity.BaseForm;
@@ -12,6 +13,7 @@ import com.biit.form.submitted.ISubmittedFormElement;
 import com.biit.utils.file.FileReader;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -31,11 +33,14 @@ public class BaseFormDroolsEngineTests {
 
     private ObjectMapper objectMapper = new ObjectMapper();
 
+    @Autowired
+    private RulesRepository rulesRepository;
+
     @Test
     public void checkDroolsResult() throws IOException {
         BaseForm baseForm = FormResult.fromJson(FileReader.getResource(BASE_FORM_FILE_PATH, StandardCharsets.UTF_8));
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
-        BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
+        BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
@@ -52,7 +57,7 @@ public class BaseFormDroolsEngineTests {
         BaseForm baseForm = FormResult
                 .fromJson(FileReader.getResource(MULTI_ANSWER_FORM_FILE_PATH, StandardCharsets.UTF_8));
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
-        BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
+        BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
@@ -74,7 +79,7 @@ public class BaseFormDroolsEngineTests {
 		BaseForm baseForm = FormResult
 				.fromJson(FileReader.getResource(MULTI_ANSWER_FORM_FILE_PATH, StandardCharsets.UTF_8));
 		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
-		BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
+		BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository);
 		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
 		ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
 

@@ -21,8 +21,12 @@ public class EventConverter {
         final ProcessedForm processedForm = new ProcessedForm();
         processedForm.setForm(droolsSubmittedForm.generateXML());
         processedForm.setCreatedBy(executedBy);
-        processedForm.setName(droolsSubmittedForm.getName());
-        processedForm.setVersion(droolsSubmittedForm.getVersion());
+        processedForm.setFormName(droolsSubmittedForm.getName());
+        if (droolsSubmittedForm.getVersion() != null) {
+            processedForm.setFormVersion(droolsSubmittedForm.getVersion());
+        } else {
+            processedForm.setFormVersion(1);
+        }
         processedForm.setOrganizationId(droolsSubmittedForm.getOrganizationId());
         return processedForm;
     }
@@ -31,8 +35,8 @@ public class EventConverter {
         final ReceivedForm receivedForm = new ReceivedForm();
         receivedForm.setForm(event.getPayload().toString());
         receivedForm.setCreatedBy(event.getCreatedBy());
-        receivedForm.setName(formResult.getName());
-        receivedForm.setVersion(formResult.getVersion());
+        receivedForm.setFormName(formResult.getName());
+        receivedForm.setFormVersion(formResult.getVersion());
         receivedForm.setOrganizationId(formResult.getOrganizationId());
         return receivedForm;
     }
@@ -41,8 +45,12 @@ public class EventConverter {
         final ReceivedForm receivedForm = new ReceivedForm();
         receivedForm.setForm(event.getPayload().toString());
         receivedForm.setCreatedBy(event.getCreatedBy());
-        receivedForm.setName(formResult.getName());
-        receivedForm.setVersion(formResult.getVersion());
+        receivedForm.setFormName(formResult.getName());
+        if (formResult.getVersion() != null) {
+            receivedForm.setFormVersion(formResult.getVersion());
+        } else {
+            receivedForm.setFormVersion(1);
+        }
         receivedForm.setOrganizationId(formResult.getOrganizationId());
         return receivedForm;
     }

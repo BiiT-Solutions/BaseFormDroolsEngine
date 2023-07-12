@@ -3,6 +3,7 @@ package com.biit.drools.baseform.rest.api.old;
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
+import com.biit.drools.baseform.persistence.repositories.RulesRepository;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.entity.BaseForm;
@@ -29,6 +30,12 @@ import org.springframework.web.bind.annotation.RestController;
 @SecurityRequirement(name = "basicUserAndPassword")
 public class DroolsEngineRestServiceOld {
 
+    private final RulesRepository rulesRepository;
+
+    public DroolsEngineRestServiceOld(RulesRepository rulesRepository) {
+        this.rulesRepository = rulesRepository;
+    }
+
     @Operation(summary = "Basic method to check if the server is online.")
     @RequestMapping(value = "/healthCheck", method = RequestMethod.GET)
     @ResponseStatus(HttpStatus.OK)
@@ -52,7 +59,7 @@ public class DroolsEngineRestServiceOld {
         }
 
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
-        final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
+        final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         if (baseForm != null) {
             submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
@@ -85,7 +92,7 @@ public class DroolsEngineRestServiceOld {
         }
 
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
-        final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager();
+        final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         if (baseForm != null) {
             submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);

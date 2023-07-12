@@ -18,14 +18,14 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public class ReceivedForm extends Element {
 
-    @Column(name = "name")
-    private String name;
+    @Column(name = "form_name")
+    private String formName;
 
-    @Column(name = "version")
-    private int version;
+    @Column(name = "form_version")
+    private int formVersion;
 
-    @Column(name = "organization")
-    private long organizationId;
+    @Column(name = "organization_id")
+    private Long organizationId;
 
     @Column(name = "created_by")
     private String createdBy;
@@ -34,27 +34,27 @@ public class ReceivedForm extends Element {
     @Column(name = "form", columnDefinition = "CLOB")
     private String form;
 
-    public String getName() {
-        return name;
+    public String getFormName() {
+        return formName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setFormName(String formName) {
+        this.formName = formName;
     }
 
-    public int getVersion() {
-        return version;
+    public int getFormVersion() {
+        return formVersion;
     }
 
-    public void setVersion(int version) {
-        this.version = version;
+    public void setFormVersion(int formVersion) {
+        this.formVersion = formVersion;
     }
 
-    public long getOrganizationId() {
+    public Long getOrganizationId() {
         return organizationId;
     }
 
-    public void setOrganizationId(long organizationId) {
+    public void setOrganizationId(Long organizationId) {
         this.organizationId = organizationId;
     }
 
@@ -77,8 +77,8 @@ public class ReceivedForm extends Element {
     @Override
     public String toString() {
         return "ReceivedForm{"
-                + "formName='" + name + '\''
-                + ", formVersion=" + version
+                + "formName='" + formName + '\''
+                + ", formVersion=" + formVersion
                 + '}';
     }
 }

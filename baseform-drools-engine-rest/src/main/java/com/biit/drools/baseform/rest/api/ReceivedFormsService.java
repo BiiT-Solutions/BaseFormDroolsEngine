@@ -32,6 +32,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/received")
+@SecurityRequirement(name = "bearerAuth")
 public class ReceivedFormsService extends BasicServices<ReceivedForm, ReceivedFormDTO, ReceivedFormRepository,
         ReceivedFormProvider, ReceivedFormConverterRequest, ReceivedFormConverter, ReceivedFormController> {
 
