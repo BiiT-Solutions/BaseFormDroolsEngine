@@ -15,6 +15,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -24,7 +25,7 @@ import java.nio.charset.StandardCharsets;
 
 @SpringBootTest
 @Test(groups = {"droolsResultGenerator"})
-public class BaseFormDroolsEngineTests {
+public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests {
 
     private final static String BASE_FORM_FILE_PATH = "forms/baseFormTest1.json";
     private final static String MULTI_ANSWER_FORM_FILE_PATH = "forms/multiAnswerFormTest.json";

@@ -6,7 +6,7 @@ import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.rest.api.exceptions.BadRequestException;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.implementation.SubmittedForm;
-import com.google.gson.JsonSyntaxException;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -50,7 +50,7 @@ public class DroolsEngineRestService {
         final FormResult formResult;
         try {
             formResult = FormResult.fromJson(baseFormJson);
-        } catch (JsonSyntaxException ex) {
+        } catch (JsonProcessingException ex) {
             throw new BadRequestException("Input cannot be converted to form result");
         }
         return formResultController.execute(formResult, authentication.getName()).generateXML();
@@ -60,7 +60,7 @@ public class DroolsEngineRestService {
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
     @Operation(summary = "Execute drools rules on a Form Result.", security = @SecurityRequirement(name = "bearerAuth"))
     @PostMapping(value = "/form/result", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
-    @ResponseStatus(HttpStatus.OK)
+    @ResponseStatus(HttpStatus.ACCEPTED)
     public String executeDroolsEngine(@Parameter(description = "Form Result", required = true,
             content = @Content(schema = @Schema(implementation = FormResult.class))) @RequestBody final FormResult formResult,
                                       Authentication authentication) {
@@ -90,7 +90,7 @@ public class DroolsEngineRestService {
         final SubmittedForm submittedForm;
         try {
             submittedForm = SubmittedForm.getFromJson(submittedFormJson);
-        } catch (JsonSyntaxException ex) {
+        } catch (JsonProcessingException ex) {
             throw new BadRequestException("Input cannot be converted to form result");
         }
         return submittedFormController.execute(submittedForm, authentication.getName()).generateXML();

@@ -9,6 +9,7 @@ import com.biit.form.entity.BaseForm;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.utils.file.FileReader;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
@@ -28,7 +29,7 @@ public class DroolsExaminationsTest extends AbstractTestNGSpringContextTests {
     @Autowired
     private RulesRepository rulesRepository;
 
-    public String executeDroolsEngine(String baseFormJson) {
+    public String executeDroolsEngine(String baseFormJson) throws JsonProcessingException {
         final ISubmittedForm submittedForm;
         BaseForm baseForm = FormResult.fromJson(baseFormJson);
 
@@ -39,21 +40,21 @@ public class DroolsExaminationsTest extends AbstractTestNGSpringContextTests {
     }
 
     @Test
-    public void fmsHasCorrectiveExercisesTest() throws FileNotFoundException {
+    public void fmsHasCorrectiveExercisesTest() throws FileNotFoundException, JsonProcessingException {
         final String baseFormJson = FileReader.getResource(FMS_SUBMITTED_FORM, StandardCharsets.UTF_8);
         // Execution of the rules
         Assert.assertTrue(executeDroolsEngine(baseFormJson).contains("<Exercises>"));
     }
 
     @Test
-    public void fmsIncompleteHasNotCorrectiveExercisesTest() throws FileNotFoundException {
+    public void fmsIncompleteHasNotCorrectiveExercisesTest() throws FileNotFoundException, JsonProcessingException {
         String baseFormJson = FileReader.getResource(FMS_INCOMPLETE_SUBMITTED_FORM, StandardCharsets.UTF_8);
         // Execution of the rules
         Assert.assertFalse(executeDroolsEngine(baseFormJson).contains("<Exercises>"));
     }
 
     @Test(enabled = false)
-    public void energyBalanceHasGeneralText() throws FileNotFoundException {
+    public void energyBalanceHasGeneralText() throws FileNotFoundException, JsonProcessingException {
         String baseFormJson = FileReader.getResource(ENERGY_BALANCE, StandardCharsets.UTF_8);
         // Execution of the rules
         Assert.assertTrue(executeDroolsEngine(baseFormJson).contains("<GeneralText>"));

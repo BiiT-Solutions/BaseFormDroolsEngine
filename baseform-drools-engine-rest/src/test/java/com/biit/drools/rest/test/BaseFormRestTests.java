@@ -157,7 +157,7 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(baseFormAsJson)
                         .with(csrf()))
-                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andExpect(MockMvcResultMatchers.status().isAccepted())
                 .andExpect(content().string(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                         .getResource("FormResultAnswer.xml").toURI())))))
                 .andReturn();

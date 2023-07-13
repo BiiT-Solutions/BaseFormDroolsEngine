@@ -50,7 +50,6 @@ public class RulesService {
     @PostMapping(value = "/forms/metadata", consumes = MediaType.APPLICATION_JSON, produces = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.CREATED)
     public Rules addRulesMetadata(
-
             @RequestBody BaseFormMetadata metadata,
             Authentication authentication) {
         return rulesController.save(metadata, authentication.getName());

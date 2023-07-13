@@ -1,8 +1,8 @@
 package com.biit.drools.baseform.rest.api.old;
 
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
-import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
+import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.persistence.repositories.RulesRepository;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
@@ -10,7 +10,7 @@ import com.biit.form.entity.BaseForm;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.implementation.SubmittedForm;
-import com.google.gson.JsonSyntaxException;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.ws.rs.BadRequestException;
@@ -53,7 +53,7 @@ public class DroolsEngineRestServiceOld {
         final BaseForm baseForm;
         try {
             baseForm = FormResult.fromJson(baseFormJson);
-        } catch (JsonSyntaxException ex) {
+        } catch (JsonProcessingException ex) {
             BaseFormDroolsEngineLogger.errorMessage(this.getClass().getName(), ex);
             throw new BadRequestException();
         }
@@ -86,7 +86,7 @@ public class DroolsEngineRestServiceOld {
         SubmittedForm baseForm = null;
         try {
             baseForm = DroolsSubmittedForm.getFromJson(baseFormJson);
-        } catch (JsonSyntaxException ex) {
+        } catch (JsonProcessingException ex) {
             BaseFormDroolsEngineLogger.errorMessage(this.getClass().getName(), ex);
             throw new BadRequestException();
         }

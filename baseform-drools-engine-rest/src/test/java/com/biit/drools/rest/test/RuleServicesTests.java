@@ -1,5 +1,13 @@
 package com.biit.drools.rest.test;
 
+import com.biit.form.entity.BaseFormMetadata;
+import com.biit.form.exceptions.CharacterNotAllowedException;
+import com.biit.form.exceptions.ElementIsReadOnly;
+import com.biit.form.exceptions.NotValidChildException;
+import com.biit.form.result.CategoryResult;
+import com.biit.form.result.FormResult;
+import com.biit.form.result.QuestionWithValueResult;
+import com.biit.persistence.entity.exceptions.FieldTooLongException;
 import com.biit.server.security.AuthenticatedUserProvider;
 import com.biit.server.security.model.AuthRequest;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -26,6 +34,8 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -81,6 +91,25 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
         }
 
         fis.close();
+    }
+
+    //1+3
+    private FormResult createSumFormResult() throws NotValidChildException, ElementIsReadOnly, CharacterNotAllowedException, FieldTooLongException {
+        FormResult formResult = new FormResult();
+        formResult.setLabel("Sum");
+        formResult.setVersion(1);
+        CategoryResult categoryResult = new CategoryResult();
+        categoryResult.setName("sumatory");
+        formResult.addChild(categoryResult);
+        QuestionWithValueResult firstQuestion = new QuestionWithValueResult();
+        firstQuestion.setName("first");
+        firstQuestion.addQuestionValues("1");
+        categoryResult.addChild(firstQuestion);
+        QuestionWithValueResult secondQuestion = new QuestionWithValueResult();
+        secondQuestion.setName("second");
+        secondQuestion.addQuestionValues("3");
+        categoryResult.addChild(secondQuestion);
+        return formResult;
     }
 
     @BeforeClass
@@ -149,8 +178,48 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
     }
 
     @Test(dependsOnMethods = "deployZip")
-    public void executeSumatory(){
+    public void executeSummation() throws Exception {
+        MvcResult createResult = this.mockMvc
+                .perform(post("/drools/form/result")
+                        .accept(MediaType.APPLICATION_XML)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(toJson(createSumFormResult()))
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtToken)
+                        .with(csrf()))
+                .andExpect(MockMvcResultMatchers.status().isAccepted())
+                .andReturn();
 
+        String response = createResult.getResponse().getContentAsString();
+        Assert.assertTrue(response.contains("<Total><![CDATA[4.0]]></Total>"));
     }
 
+    @Test
+    public void deployRulesAndMetadata() throws Exception {
+        final String baseFormMetadataAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
+                .getResource("forms/Mult/Mult_metadata_v1.json").toURI())));
+
+        mockMvc.perform(post("/rules/forms/metadata")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtToken)
+                        .accept(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(baseFormMetadataAsJson)
+                        .with(csrf()))
+                .andExpect(MockMvcResultMatchers.status().isCreated())
+                .andReturn();
+
+        final BaseFormMetadata baseFormMetadata = fromJson(baseFormMetadataAsJson, BaseFormMetadata.class);
+
+        final String droolsRules = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
+                .getResource("forms/Mult/Mult_v1.drl").toURI())));
+
+        mockMvc.perform(post("/forms/" + baseFormMetadata.getFormLabel()
+                        + "/versions/" + baseFormMetadata.getFormVersion() + "/organization/" + baseFormMetadata.getFormOrganizationId() + "/drools")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtToken)
+                        .accept(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(toJson(droolsRules))
+                        .with(csrf()))
+                .andExpect(MockMvcResultMatchers.status().isCreated())
+                .andReturn();
+    }
 }

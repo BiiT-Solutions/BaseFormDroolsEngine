@@ -3,6 +3,7 @@ package com.biit.drools.baseform.core.engine;
 import com.biit.drools.baseform.core.exceptions.RulesNotFoundException;
 import com.biit.drools.baseform.core.json.BaseFormMetadataFromJson;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
+import com.biit.drools.baseform.persistence.entities.Rules;
 import com.biit.drools.baseform.persistence.repositories.RulesRepository;
 import com.biit.drools.engine.DroolsRulesEngine;
 import com.biit.drools.engine.exceptions.DroolsRuleExecutionException;
@@ -14,7 +15,9 @@ import com.biit.form.entity.BaseForm;
 import com.biit.form.entity.BaseFormMetadata;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.implementation.SubmittedForm;
+import com.biit.server.exceptions.BadRequestException;
 import com.biit.utils.file.FileReader;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
@@ -175,17 +178,13 @@ public class BaseFormDroolsRulesManager {
         return null;
     }
 
-    private DroolsInformation getDroolsInformationFromDatabase(String submittedFormLabel, Integer submittedFormVersion) throws RulesNotFoundException {
-        try {
-            final BaseFormMetadata baseFormMetadata = getMetadataFromResources(submittedFormLabel, submittedFormVersion);
-            final Integer lastVersion = getLastVersion(baseFormMetadata);
-            final String rules = getDroolsRulesFromResources(submittedFormLabel, lastVersion);
-            final List<DroolsGlobalVariable> globalVariables = getDroolsGlobalVariablesFromResources(submittedFormLabel, lastVersion);
-            return new DroolsInformation(rules, globalVariables);
-        } catch (FileNotFoundException e) {
-            BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
-            throw new RulesNotFoundException(this.getClass(), "Cannot retrieve form rules from resources.");
-        }
+    private DroolsInformation getDroolsInformationFromDatabase(String submittedFormLabel, final Integer submittedFormVersion) throws RulesNotFoundException {
+        final int version = submittedFormVersion != null ? submittedFormVersion : 1;
+        final Rules rules = rulesRepository.findByFormNameAndFormVersion(submittedFormLabel, version).orElseThrow(() ->
+                new RulesNotFoundException(this.getClass(),
+                        "No rules exists for form '" + submittedFormLabel + "' with version '" + submittedFormVersion + "'."));
+        final List<DroolsGlobalVariable> globalVariables = getDroolsGlobalVariablesFromResources(submittedFormLabel, rules.getMaxVersion());
+        return new DroolsInformation(rules.getDroolsRules(), globalVariables);
     }
 
     private DroolsInformation getDroolsInformationFromResources(String submittedFormLabel, Integer submittedFormVersion) throws RulesNotFoundException {
@@ -243,9 +242,13 @@ public class BaseFormDroolsRulesManager {
     }
 
     private BaseFormMetadata readMetadata(String metadataJson) {
-        final BaseFormMetadata submittedFormMetadata = BaseFormMetadataFromJson.fromJson(metadataJson);
-        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Form metadata loaded");
-        return submittedFormMetadata;
+        try {
+            final BaseFormMetadata submittedFormMetadata = BaseFormMetadataFromJson.fromJson(metadataJson);
+            BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Form metadata loaded");
+            return submittedFormMetadata;
+        } catch (JsonProcessingException ex) {
+            throw new BadRequestException(this.getClass(), "Input cannot be converted to form result");
+        }
     }
 
     private List<DroolsGlobalVariable> readGlobalVariables(String content) {
