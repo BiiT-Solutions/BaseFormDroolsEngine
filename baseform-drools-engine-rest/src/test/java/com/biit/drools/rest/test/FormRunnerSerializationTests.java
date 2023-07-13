@@ -14,6 +14,7 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+@Test(groups = "formRunnerSerialization")
 @SpringBootTest
 public class FormRunnerSerializationTests extends AbstractTestNGSpringContextTests {
 
@@ -23,14 +24,14 @@ public class FormRunnerSerializationTests extends AbstractTestNGSpringContextTes
     @Test
     public void testDeserializationSerializationFormResult() throws IOException, URISyntaxException {
         FormResult formResult = objectMapper.readValue(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("FormResult.json").toURI()))), FormResult.class);
-        Assert.assertEquals(objectMapper.writeValueAsString(formResult),
+        Assert.assertEquals(objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(formResult),
                 new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("FormResult.json").toURI()))));
     }
 
     @Test
     public void testDeserializationSerializationSubmittedForm() throws IOException, URISyntaxException {
         SubmittedForm formResult = objectMapper.readValue(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("SubmittedForm.json").toURI()))), SubmittedForm.class);
-        Assert.assertEquals(objectMapper.writeValueAsString(formResult),
+        Assert.assertEquals(objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(formResult),
                 new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("SubmittedForm.json").toURI()))));
     }
 

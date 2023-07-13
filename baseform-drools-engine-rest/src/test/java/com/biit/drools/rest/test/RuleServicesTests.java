@@ -42,6 +42,7 @@ import java.util.zip.ZipOutputStream;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
+@Test(groups = "ruleServices")
 @SpringBootTest
 public class RuleServicesTests extends AbstractTestNGSpringContextTests {
 
@@ -104,6 +105,25 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
         QuestionWithValueResult firstQuestion = new QuestionWithValueResult();
         firstQuestion.setName("first");
         firstQuestion.addQuestionValues("1");
+        categoryResult.addChild(firstQuestion);
+        QuestionWithValueResult secondQuestion = new QuestionWithValueResult();
+        secondQuestion.setName("second");
+        secondQuestion.addQuestionValues("3");
+        categoryResult.addChild(secondQuestion);
+        return formResult;
+    }
+
+    //2*3
+    private FormResult createMultFormResult() throws NotValidChildException, ElementIsReadOnly, CharacterNotAllowedException, FieldTooLongException {
+        FormResult formResult = new FormResult();
+        formResult.setLabel("Mult");
+        formResult.setVersion(1);
+        CategoryResult categoryResult = new CategoryResult();
+        categoryResult.setName("multiplication");
+        formResult.addChild(categoryResult);
+        QuestionWithValueResult firstQuestion = new QuestionWithValueResult();
+        firstQuestion.setName("first");
+        firstQuestion.addQuestionValues("2");
         categoryResult.addChild(firstQuestion);
         QuestionWithValueResult secondQuestion = new QuestionWithValueResult();
         secondQuestion.setName("second");
@@ -212,14 +232,30 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
         final String droolsRules = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                 .getResource("forms/Mult/Mult_v1.drl").toURI())));
 
-        mockMvc.perform(post("/forms/" + baseFormMetadata.getFormLabel()
-                        + "/versions/" + baseFormMetadata.getFormVersion() + "/organization/" + baseFormMetadata.getFormOrganizationId() + "/drools")
+        mockMvc.perform(post("/rules/forms/" + baseFormMetadata.getFormLabel()
+                        + "/versions/" + baseFormMetadata.getFormVersion() + "/organizations/" + baseFormMetadata.getFormOrganizationId() + "/drools")
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtToken)
                         .accept(MediaType.APPLICATION_JSON)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(toJson(droolsRules))
+                        .contentType(MediaType.TEXT_PLAIN)
+                        .content(droolsRules)
                         .with(csrf()))
                 .andExpect(MockMvcResultMatchers.status().isCreated())
                 .andReturn();
+    }
+
+    @Test(dependsOnMethods = "deployRulesAndMetadata")
+    public void executeMultiplication() throws Exception {
+        MvcResult createResult = this.mockMvc
+                .perform(post("/drools/form/result")
+                        .accept(MediaType.APPLICATION_XML)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(toJson(createMultFormResult()))
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtToken)
+                        .with(csrf()))
+                .andExpect(MockMvcResultMatchers.status().isAccepted())
+                .andReturn();
+
+        String response = createResult.getResponse().getContentAsString();
+        Assert.assertTrue(response.contains("<Total><![CDATA[6.0]]></Total>"));
     }
 }

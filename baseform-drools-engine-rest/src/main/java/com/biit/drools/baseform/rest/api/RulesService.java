@@ -58,7 +58,7 @@ public class RulesService {
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
     @Operation(summary = "Add new stored rules metadata. Will create the rules entity if does not exists.",
             security = @SecurityRequirement(name = "bearerAuth"))
-    @PostMapping(value = "/forms/{formName}/versions/{formVersion}/organization/{organization}/drools",
+    @PostMapping(value = "/forms/{formName}/versions/{formVersion}/organizations/{organization}/drools",
             consumes = MediaType.TEXT_PLAIN, produces = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.CREATED)
     public Rules addRulesContent(
