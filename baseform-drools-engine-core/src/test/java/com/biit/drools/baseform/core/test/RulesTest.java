@@ -72,8 +72,8 @@ public class RulesTest extends AbstractTestNGSpringContextTests {
             MultipartFile result = new MockMultipartFile("Sum.zip", targetStream);
             Rules rules = rulesController.extractRules(result, null);
             Assert.assertEquals(rules.getFormName(), "Sum");
-            Assert.assertEquals(rules.getFormVersions().size(), 1);
-            Assert.assertTrue(rules.getFormVersions().contains(1));
+            Assert.assertEquals(rules.getFormLinkedVersions().size(), 1);
+            Assert.assertTrue(rules.getFormLinkedVersions().contains(1));
             Assert.assertEquals(rules.getDroolsRules().trim(), FileReader.getResource(FORM_METADATA_RULES_PATH, StandardCharsets.UTF_8).trim());
         }
     }

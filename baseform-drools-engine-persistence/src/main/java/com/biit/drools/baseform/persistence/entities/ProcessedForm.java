@@ -28,7 +28,7 @@ public class ProcessedForm extends Element {
     private String createdBy;
 
     @Lob
-    @Column(name = "form", columnDefinition = "CLOB")
+    @Column(name = "form_content", columnDefinition = "CLOB")
     private String form;
 
     public String getFormName() {

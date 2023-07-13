@@ -2,6 +2,7 @@ package com.biit.drools.baseform.rest.api;
 
 import com.biit.drools.baseform.core.controllers.RulesController;
 import com.biit.drools.baseform.persistence.entities.Rules;
+import com.biit.form.entity.BaseFormMetadata;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -30,21 +31,47 @@ public class RulesService {
     }
 
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
-    @Operation(summary = "Add new stored rules. Will override any existing rule for the selected form",
+    @Operation(summary = "Add new stored rules in a zip. Will override any existing rule for the selected form",
             security = @SecurityRequirement(name = "bearerAuth"))
-    @PostMapping(value = "/forms/{formName}/versions/{formVersion}", produces = MediaType.APPLICATION_JSON, consumes = MediaType.MULTIPART_FORM_DATA)
+    @PostMapping(value = "/forms", consumes = MediaType.MULTIPART_FORM_DATA)
     @ResponseStatus(HttpStatus.CREATED)
-    public void addRules(
-            @Parameter(description = "Form name.", required = true)
-            @PathVariable("formName") String formName,
-            @Parameter(description = "Form version.", required = true)
-            @PathVariable("formVersion") int formVersion,
+    public Rules addRules(
             @Parameter(description = "Zip file containing the metadata and the ABCD rules file.", required = true)
             @RequestBody MultipartFile zipContent,
             Authentication authentication) {
 
-        rulesController.save(zipContent, authentication.getName());
+        return rulesController.save(zipContent, authentication.getName());
+    }
 
+    @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
+    @Operation(summary = "Add new stored rules metadata. Will create the rules entity if does not exists.",
+            security = @SecurityRequirement(name = "bearerAuth"))
+    @PostMapping(value = "/forms/metadata", consumes = MediaType.APPLICATION_JSON)
+    @ResponseStatus(HttpStatus.CREATED)
+    public Rules addRulesMetadata(
+
+            @RequestBody BaseFormMetadata metadata,
+            Authentication authentication) {
+        return rulesController.save(metadata, authentication.getName());
+    }
+
+    @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
+    @Operation(summary = "Add new stored rules metadata. Will create the rules entity if does not exists.",
+            security = @SecurityRequirement(name = "bearerAuth"))
+    @PostMapping(value = "/forms/{formName}/versions/{formVersion}/organization/{organization}/drools", consumes = MediaType.TEXT_PLAIN)
+    @ResponseStatus(HttpStatus.CREATED)
+    public Rules addRulesContent(
+            @Parameter(description = "Form name.", required = true)
+            @PathVariable("formName") String formName,
+            @Parameter(description = "Form version.", required = true)
+            @PathVariable("formVersion") int formVersion,
+            @Parameter(description = "Organization.", required = true)
+            @PathVariable("organization") Long organization,
+            @Parameter(description = "Metadata obtained from Webforms. Describes each form which rules can execute", required = true)
+            @RequestBody String droolsRules,
+            Authentication authentication) {
+
+        return rulesController.save(formName, formVersion, organization, droolsRules, authentication.getName());
     }
 
     @PreAuthorize("hasAnyAuthority(@securityService.viewerPrivilege, @securityService.editorPrivilege, @securityService.adminPrivilege)")

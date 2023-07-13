@@ -39,7 +39,7 @@ public class DatabaseConfiguration {
     public LocalContainerEntityManagerFactoryBean droolsEngineFactory(EntityManagerFactoryBuilder builder,
                                                                           @Qualifier("droolsEngineDataSource") DataSource dataSource) {
         final HashMap<String, Object> properties = new HashMap<>();
-        properties.put("hibernate.hbm2ddl.auto", environment.getProperty("spring.knowledgemanager.datasource.jpa.hibernate.ddl-auto"));
+        properties.put("hibernate.hbm2ddl.auto", environment.getProperty("spring.droolsengine.datasource.jpa.hibernate.ddl-auto"));
         return builder.dataSource(dataSource).properties(properties).packages(PACKAGE).build();
     }
 

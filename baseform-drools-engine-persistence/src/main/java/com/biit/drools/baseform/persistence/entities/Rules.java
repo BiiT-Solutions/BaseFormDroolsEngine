@@ -20,23 +20,38 @@ import java.util.Set;
 @Entity
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-@Table(name = "rules")
+@Table(name = "form_rules")
 public class Rules extends Element {
 
-    @Column(name = "name")
+    @Column(name = "form_name")
     private String formName;
+
+    @Column(name = "form_version")
+    private Integer formVersion;
+
+    @Column(name = "form_linked_name")
+    private String formLinkedName;
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "rules_linked_versions")
     @Fetch(value = FetchMode.SUBSELECT)
-    private Set<Integer> formVersions = null;
+    private Set<Integer> formLinkedVersions = null;
 
     @Column(name = "created_by")
     private String createdBy;
 
+    @Column(name = "updated_by")
+    private String updatedBy;
+
     @Lob
     @Column(name = "drools_rules", columnDefinition = "CLOB")
     private String droolsRules;
+
+    @Column(name = "organization_id")
+    private Long organizationId;
+
+    @Column(name = "linked_organization_id")
+    private Long linkedOrganizationId;
 
     public String getFormName() {
         return formName;
@@ -46,20 +61,28 @@ public class Rules extends Element {
         this.formName = formName;
     }
 
+    public Integer getFormVersion() {
+        return formVersion;
+    }
+
+    public void setFormVersion(Integer formVersion) {
+        this.formVersion = formVersion;
+    }
+
     public Integer getMaxVersion() {
         try {
-            return Collections.max(getFormVersions());
+            return Collections.max(getFormLinkedVersions());
         } catch (Exception e) {
             return null;
         }
     }
 
-    public Set<Integer> getFormVersions() {
-        return formVersions;
+    public Set<Integer> getFormLinkedVersions() {
+        return formLinkedVersions;
     }
 
-    public void setFormVersions(Set<Integer> formVersions) {
-        this.formVersions = formVersions;
+    public void setFormLinkedVersions(Set<Integer> formLinkedVersions) {
+        this.formLinkedVersions = formLinkedVersions;
     }
 
     public String getDroolsRules() {
@@ -78,11 +101,43 @@ public class Rules extends Element {
         this.createdBy = createdBy;
     }
 
+    public String getUpdatedBy() {
+        return updatedBy;
+    }
+
+    public void setUpdatedBy(String updatedBy) {
+        this.updatedBy = updatedBy;
+    }
+
+    public String getFormLinkedName() {
+        return formLinkedName;
+    }
+
+    public void setFormLinkedName(String formLinkedName) {
+        this.formLinkedName = formLinkedName;
+    }
+
+    public Long getOrganizationId() {
+        return organizationId;
+    }
+
+    public void setOrganizationId(Long organizationId) {
+        this.organizationId = organizationId;
+    }
+
+    public Long getLinkedOrganizationId() {
+        return linkedOrganizationId;
+    }
+
+    public void setLinkedOrganizationId(Long linkedOrganizationId) {
+        this.linkedOrganizationId = linkedOrganizationId;
+    }
+
     @Override
     public String toString() {
         return "Rules{"
                 + "name='" + formName + '\''
-                + ", version=" + formVersions
+                + ", version=" + formLinkedVersions
                 + '}';
     }
 }
