@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
@@ -33,11 +34,11 @@ public class RulesService {
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
     @Operation(summary = "Add new stored rules in a zip. Will override any existing rule for the selected form",
             security = @SecurityRequirement(name = "bearerAuth"))
-    @PostMapping(value = "/forms", consumes = MediaType.MULTIPART_FORM_DATA)
+    @PostMapping(value = "/forms/zip", consumes = MediaType.MULTIPART_FORM_DATA, produces = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.CREATED)
     public Rules addRules(
             @Parameter(description = "Zip file containing the metadata and the ABCD rules file.", required = true)
-            @RequestBody MultipartFile zipContent,
+            @RequestParam(value = "zip", required = false) MultipartFile zipContent,
             Authentication authentication) {
 
         return rulesController.save(zipContent, authentication.getName());
@@ -46,7 +47,7 @@ public class RulesService {
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
     @Operation(summary = "Add new stored rules metadata. Will create the rules entity if does not exists.",
             security = @SecurityRequirement(name = "bearerAuth"))
-    @PostMapping(value = "/forms/metadata", consumes = MediaType.APPLICATION_JSON)
+    @PostMapping(value = "/forms/metadata", consumes = MediaType.APPLICATION_JSON, produces = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.CREATED)
     public Rules addRulesMetadata(
 
@@ -58,7 +59,8 @@ public class RulesService {
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
     @Operation(summary = "Add new stored rules metadata. Will create the rules entity if does not exists.",
             security = @SecurityRequirement(name = "bearerAuth"))
-    @PostMapping(value = "/forms/{formName}/versions/{formVersion}/organization/{organization}/drools", consumes = MediaType.TEXT_PLAIN)
+    @PostMapping(value = "/forms/{formName}/versions/{formVersion}/organization/{organization}/drools",
+            consumes = MediaType.TEXT_PLAIN, produces = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.CREATED)
     public Rules addRulesContent(
             @Parameter(description = "Form name.", required = true)

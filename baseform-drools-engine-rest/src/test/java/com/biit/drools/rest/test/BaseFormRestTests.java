@@ -41,6 +41,8 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
     private final static String USER_NAME = "user";
     private final static String USER_PASSWORD = "password";
 
+    private final static String JWT_SALT = "4567";
+
     @Autowired
     private WebApplicationContext context;
 
@@ -56,8 +58,6 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
     private MockMvc mockMvc;
 
     private String jwtToken;
-
-    private String jwtSalt = "4567";
 
     private <T> String toJson(T object) throws JsonProcessingException {
         return objectMapper.writeValueAsString(object);
@@ -77,13 +77,13 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
     @BeforeClass(dependsOnMethods = "setUp")
     public void addUser() {
         //Create the admin user
-        authenticatedUserProvider.createUser(USER_NAME, USER_NAME, jwtSalt + USER_PASSWORD);
+        authenticatedUserProvider.createUser(USER_NAME, USER_NAME, JWT_SALT + USER_PASSWORD);
     }
 
     @Test
     public void checkAuthentication() {
         //Check the admin user
-        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(USER_NAME, jwtSalt + USER_PASSWORD));
+        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(USER_NAME, JWT_SALT + USER_PASSWORD));
     }
 
     @Test
