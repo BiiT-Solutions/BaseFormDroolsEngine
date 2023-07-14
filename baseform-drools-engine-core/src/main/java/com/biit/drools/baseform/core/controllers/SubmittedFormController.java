@@ -44,7 +44,7 @@ public class SubmittedFormController {
 
 
     public DroolsSubmittedForm execute(SubmittedForm inputForm, String executedBy) {
-        final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository);
+        final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         final ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(inputForm);
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");

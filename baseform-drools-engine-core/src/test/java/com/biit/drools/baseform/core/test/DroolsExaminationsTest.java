@@ -33,7 +33,7 @@ public class DroolsExaminationsTest extends AbstractTestNGSpringContextTests {
         final ISubmittedForm submittedForm;
         BaseForm baseForm = FormResult.fromJson(baseFormJson);
 
-        BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository);
+        BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
 
         return ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm()).generateXML();

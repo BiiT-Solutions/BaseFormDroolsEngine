@@ -9,6 +9,6 @@ import java.util.Optional;
 @Repository
 public interface RulesRepository extends JpaRepository<Rules, Long> {
 
-    Optional<Rules> findByFormNameAndFormVersion(String formName, int formVersion);
+    Optional<Rules> findByFormNameAndFormVersionAndOrganizationId(String formName, int formVersion, Long organizationId);
 
 }

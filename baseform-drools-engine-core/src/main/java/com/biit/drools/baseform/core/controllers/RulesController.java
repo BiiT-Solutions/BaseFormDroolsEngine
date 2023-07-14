@@ -2,9 +2,13 @@ package com.biit.drools.baseform.core.controllers;
 
 import com.biit.drools.baseform.core.exceptions.RulesNotFoundException;
 import com.biit.drools.baseform.core.json.BaseFormMetadataFromJson;
+import com.biit.drools.global.variables.serialization.DroolsGlobalVariablesFromJson;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
+import com.biit.drools.baseform.persistence.entities.GlobalVariables;
 import com.biit.drools.baseform.persistence.entities.Rules;
+import com.biit.drools.baseform.persistence.repositories.GlobalVariablesRepository;
 import com.biit.drools.baseform.persistence.repositories.RulesRepository;
+import com.biit.drools.global.variables.DroolsGlobalVariable;
 import com.biit.form.entity.BaseFormMetadata;
 import jakarta.ws.rs.BadRequestException;
 import org.springframework.stereotype.Controller;
@@ -15,6 +19,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
@@ -24,18 +29,46 @@ import java.util.zip.ZipInputStream;
 public class RulesController {
 
     private final RulesRepository rulesRepository;
+    private final GlobalVariablesRepository globalVariablesRepository;
 
-    public RulesController(RulesRepository rulesRepository) {
+    public RulesController(RulesRepository rulesRepository, GlobalVariablesRepository globalVariablesRepository) {
         this.rulesRepository = rulesRepository;
+        this.globalVariablesRepository = globalVariablesRepository;
     }
 
-    public Rules findByNameAndVersion(String name, int version) {
-        return rulesRepository.findByFormNameAndFormVersion(name, version).orElseThrow(() ->
+    public Rules findByNameAndVersion(String name, int version, Long organizationId) {
+        return rulesRepository.findByFormNameAndFormVersionAndOrganizationId(name, version, organizationId).orElseThrow(() ->
                 new RulesNotFoundException(this.getClass(), "Rules not found for form '" + name + "' with version '" + version + "'."));
     }
 
+    public GlobalVariables findGlobalVariablesByNameAndVersion(String name, int version) {
+        return globalVariablesRepository.findByFormNameAndFormVersion(name, version).orElseThrow(() ->
+                new RulesNotFoundException(this.getClass(), "Global Variables not found for form '" + name + "' with version '" + version + "'."));
+    }
+
+    public GlobalVariables save(String formName, int version, List<DroolsGlobalVariable> receivedGlobalVariables, String createdBy) {
+        final Optional<GlobalVariables> storedGlobalVariables = globalVariablesRepository
+                .findByFormNameAndFormVersion(formName, version);
+        final GlobalVariables globalVariables;
+        if (storedGlobalVariables.isPresent()) {
+            globalVariables = storedGlobalVariables.get();
+            globalVariables.setUpdatedBy(createdBy);
+            globalVariables.setGlobalVariables(DroolsGlobalVariablesFromJson.toJson(receivedGlobalVariables));
+        } else {
+            globalVariables = new GlobalVariables();
+            globalVariables.setFormName(formName);
+            globalVariables.setFormVersion(version);
+            globalVariables.setCreatedBy(createdBy);
+            globalVariables.setGlobalVariables(DroolsGlobalVariablesFromJson.toJson(receivedGlobalVariables));
+        }
+        final GlobalVariables savedGlobalVariables = globalVariablesRepository.save(globalVariables);
+        BaseFormDroolsEngineLogger.debug(this.getClass(), "Global Variables for '{}' stored on database.", savedGlobalVariables);
+        return savedGlobalVariables;
+    }
+
     public Rules save(BaseFormMetadata metadata, String createdBy) {
-        final Optional<Rules> existingRule = rulesRepository.findByFormNameAndFormVersion(metadata.getFormLabel(), metadata.getFormVersion());
+        final Optional<Rules> existingRule = rulesRepository.findByFormNameAndFormVersionAndOrganizationId(
+                metadata.getFormLabel(), metadata.getFormVersion(), metadata.getFormOrganizationId());
         final Rules rules;
         if (existingRule.isPresent()) {
             rules = existingRule.get();
@@ -59,7 +92,7 @@ public class RulesController {
     }
 
     public Rules save(String formName, int version, Long organizationId, String droolsRules, String createdBy) {
-        final Optional<Rules> existingRule = rulesRepository.findByFormNameAndFormVersion(formName, version);
+        final Optional<Rules> existingRule = rulesRepository.findByFormNameAndFormVersionAndOrganizationId(formName, version, organizationId);
         final Rules rules;
         if (existingRule.isPresent()) {
             rules = existingRule.get();

@@ -41,7 +41,7 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
     public void checkDroolsResult() throws IOException {
         BaseForm baseForm = FormResult.fromJson(FileReader.getResource(BASE_FORM_FILE_PATH, StandardCharsets.UTF_8));
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
-        BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository);
+        BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
@@ -58,7 +58,7 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
         BaseForm baseForm = FormResult
                 .fromJson(FileReader.getResource(MULTI_ANSWER_FORM_FILE_PATH, StandardCharsets.UTF_8));
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
-        BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository);
+        BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
@@ -80,7 +80,7 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
 		BaseForm baseForm = FormResult
 				.fromJson(FileReader.getResource(MULTI_ANSWER_FORM_FILE_PATH, StandardCharsets.UTF_8));
 		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
-		BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository);
+		BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
 		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
 		ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
 

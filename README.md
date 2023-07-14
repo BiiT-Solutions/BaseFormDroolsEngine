@@ -12,21 +12,26 @@ option for maven:
 export MAVEN_OPTS="-Xmx1024m"
 ```
 
+
 # Deploying Rules
 
-You can deploy the rules in different ways:
+Rules are defined in three different files `metadata`, `global_variables` and `rules`.
+
+You can deploy each one in different ways:
 
 ## Deploying as a resource
 
-You can include any rule in the resources folder of the project `baseform-drools-engine-rest` inside the `rules`
-and `metadata`. If you choose this way, the rules will be deployed for any customer, and you need to release a new
-version of this application.
+You can include any file in the resources folder of the project `baseform-drools-engine-rest` inside
+the `rules`, `metadata` and `global_variables` folder. If you choose this way, the rules will be deployed for any
+customer, and you need to release a new version of this application.
 
 ## Deploying in a external folder
 
-You can also define the system environment variable `DROOLS_RULES_FOLDER` to define where the rules will be stored. Allowing to store rules
-outside the Java `jar` file. This configuration is recommended when using docker containers where you have different
-rules for different customers.
+You can also define the system environment variable `DROOLS_RULES_FOLDER` to define where the rules will be stored.
+Allowing to store rules outside the Java `jar` file. Define a folder in `DROOLS_RULES_FOLDER`, and inside create the
+folders `rules`, `metadata` and `global_variables` to store the required files here.
+
+This configuration is recommended when using docker containers where you have different rules for different customers.
 
 ## Deploying as an endpoint
 
@@ -35,15 +40,17 @@ variables are not allowed to be updated on this way.
 
 ### Using a ZIP file
 
-You can use the endpoint `/rules/forms/zip` from `RulesService.java`. You need to deploy a ZIP file containing both
-metadata and drools file. Ensure that are on the root of the zip file.
+You can use the endpoint `/rules/forms/zip` from `RulesService.java`. You need to deploy a ZIP file containing metadata,
+rules drools file and global variables file.
+Ensure that all of them are on the root of the zip file as no subdirectories are required here.
 
-### Deploying on two steps
+### Deploying on three steps
 
-If you wish, you can also deploy in two steps. Then:
+If you wish, you can also deploy in three steps. Then:
 
+Use `/forms/{formName}/versions/{formVersion}/drools/global-variables` to store the global variables as a json file.
 Use `/rules/forms/metadata` to store the metadata as a json file. And
-Use `/forms/{formName}/versions/{formVersion}/organizations/{organization}/drools` to store the drools rules file.
+Use `/rules/forms/{formName}/versions/{formVersion}/organizations/{organization}/drools` to store the drools rules file.
 
 The order of execution of these endpoints is not important, as the first execution will generate the Rules entity on
 database and the second execution will update it with the extra information.
@@ -57,15 +64,9 @@ fine it in a different deploying area. The priority is the next:
 1. Endpoints rules. If you deploy a rule using an endpoint has maximum priority and overrides any other rule that is on
    the system. If no rules are on database, the system checks on the next priority.
 2. System environment variable. Next priority is an external folder defined by variable ``.
-3. If none of the previous locations has a matching rule for a form, the last place to look into is the `jar` resouces
+3. If none of the previous locations has a matching rule for a form, the last place to look into is the `jar` resources
    folder.
 
-# Deploying Global Variables
-
-Global variables are information that is shared among multiples forms (i.e. VAT percentage for a country). It can also
-be used on the rules generation and therefore must be defined on a specific file. Currently, we can deploy them in the resources
-and/or in the folder defined by the system environment variable. The second option takes preference and overrides any
-existing variable defined on the resources' folder.
 
 # Executing rules using endpoints
 
