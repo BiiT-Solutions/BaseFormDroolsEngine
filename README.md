@@ -19,10 +19,19 @@ You can deploy the rules in different ways:
 ## Deploying as a resource
 
 You can include any rule in the resources folder of the project `baseform-drools-engine-rest` inside the `rules`
-and `metadata`. If you choose this way, the rules will be deployed for any customer and you need to release a new
+and `metadata`. If you choose this way, the rules will be deployed for any customer, and you need to release a new
 version of this application.
 
+## Deploying in a external folder
+
+You can also define the system environment variable `DROOLS_RULES_FOLDER` to define where the rules will be stored. Allowing to store rules
+outside the Java `jar` file. This configuration is recommended when using docker containers where you have different
+rules for different customers.
+
 ## Deploying as an endpoint
+
+You can deploy rules and metadata at runtime using the API defined for this purpose. Note that currently global
+variables are not allowed to be updated on this way.
 
 ### Using a ZIP file
 
@@ -39,6 +48,25 @@ Use `/forms/{formName}/versions/{formVersion}/organizations/{organization}/drool
 The order of execution of these endpoints is not important, as the first execution will generate the Rules entity on
 database and the second execution will update it with the extra information.
 
+## Rules execution priority
+
+If you deploy rules in all three options presented previously, take in mind that some rules have preference over the
+others. That means that the system first search an existing rule in one place, and only if it is not found, tries to
+fine it in a different deploying area. The priority is the next:
+
+1. Endpoints rules. If you deploy a rule using an endpoint has maximum priority and overrides any other rule that is on
+   the system. If no rules are on database, the system checks on the next priority.
+2. System environment variable. Next priority is an external folder defined by variable ``.
+3. If none of the previous locations has a matching rule for a form, the last place to look into is the `jar` resouces
+   folder.
+
+# Deploying Global Variables
+
+Global variables are information that is shared among multiples forms (i.e. VAT percentage for a country). It can also
+be used on the rules generation and therefore must be defined on a specific file. Currently, we can deploy them in the resources
+and/or in the folder defined by the system environment variable. The second option takes preference and overrides any
+existing variable defined on the resources' folder.
+
 # Executing rules using endpoints
 
 You can execute a form using the endpoint `/drools/form/result` sending a `FormResult` as a payload.
@@ -50,7 +78,7 @@ You can execute also the endpoint `/drools/form/submitted` sending a `SubmittedF
 For compatibility issues, also exists a version with the suffix `/plain` in both endpoints for sending the data not as a
 Json entity but as Json as plain text.
 
-In any case, you will receive a XML file with the Drools Engine results.
+In any case, you will receive an XML file with the Drools Engine results.
 
 ## Getting the stored form
 
