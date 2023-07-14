@@ -40,6 +40,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.sql.Timestamp;
 import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -301,7 +302,16 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
         Assert.assertEquals(globalVariablesFromJson.size(), 4);
         Assert.assertEquals(globalVariablesFromJson.get(0).getName(), "IVA");
         Assert.assertEquals(globalVariablesFromJson.get(0).getDroolsVariableFormat(), DroolsGlobalVariableFormat.NUMBER);
+        Assert.assertEquals(globalVariablesFromJson.get(0).getGenericVariableData().get(0).getValue(), 19.0);
+        Assert.assertEquals(globalVariablesFromJson.get(0).getGenericVariableData().get(1).getValue(), 21.0);
         Assert.assertEquals(globalVariablesFromJson.get(1).getName(), "TestText");
         Assert.assertEquals(globalVariablesFromJson.get(1).getDroolsVariableFormat(), DroolsGlobalVariableFormat.TEXT);
+        Assert.assertEquals(globalVariablesFromJson.get(1).getGenericVariableData().get(0).getValue(), "Hello");
+
+        Assert.assertEquals(globalVariablesFromJson.get(3).getName(), "TestDate");
+        Assert.assertEquals(globalVariablesFromJson.get(3).getDroolsVariableFormat(), DroolsGlobalVariableFormat.DATE);
+        // "02-01-1970 11:17:36" -> 123456000
+        Assert.assertEquals(((Timestamp) globalVariablesFromJson.get(3).getGenericVariableData().get(0).getValue()).getTime(),
+                123456000);
     }
 }
