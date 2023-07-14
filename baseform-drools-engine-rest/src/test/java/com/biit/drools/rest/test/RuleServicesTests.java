@@ -1,5 +1,9 @@
 package com.biit.drools.rest.test;
 
+import com.biit.drools.baseform.persistence.entities.GlobalVariables;
+import com.biit.drools.global.variables.DroolsGlobalVariable;
+import com.biit.drools.global.variables.serialization.DroolsGlobalVariablesFromJson;
+import com.biit.drools.global.variables.type.DroolsGlobalVariableFormat;
 import com.biit.form.entity.BaseFormMetadata;
 import com.biit.form.exceptions.CharacterNotAllowedException;
 import com.biit.form.exceptions.ElementIsReadOnly;
@@ -36,10 +40,12 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
 @Test(groups = "ruleServices")
@@ -99,6 +105,7 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
         FormResult formResult = new FormResult();
         formResult.setLabel("Sum");
         formResult.setVersion(1);
+        formResult.setOrganizationId(18903L);
         CategoryResult categoryResult = new CategoryResult();
         categoryResult.setName("sumatory");
         formResult.addChild(categoryResult);
@@ -118,6 +125,7 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
         FormResult formResult = new FormResult();
         formResult.setLabel("Mult");
         formResult.setVersion(1);
+        formResult.setOrganizationId(18903L);
         CategoryResult categoryResult = new CategoryResult();
         categoryResult.setName("multiplication");
         formResult.addChild(categoryResult);
@@ -241,6 +249,19 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
                         .with(csrf()))
                 .andExpect(MockMvcResultMatchers.status().isCreated())
                 .andReturn();
+
+        final String globalVariables = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
+                .getResource("forms/Mult/Mult_globalVariables_v1.json").toURI())));
+
+        mockMvc.perform(post("/rules/forms/" + baseFormMetadata.getFormLabel()
+                        + "/versions/" + baseFormMetadata.getFormVersion() + "/global-variables")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtToken)
+                        .accept(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(globalVariables)
+                        .with(csrf()))
+                .andExpect(MockMvcResultMatchers.status().isCreated())
+                .andReturn();
     }
 
     @Test(dependsOnMethods = "deployRulesAndMetadata")
@@ -257,5 +278,30 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
 
         String response = createResult.getResponse().getContentAsString();
         Assert.assertTrue(response.contains("<Total><![CDATA[6.0]]></Total>"));
+    }
+
+    @Test(dependsOnMethods = "deployRulesAndMetadata")
+    public void getStoredGlobalVariables() throws Exception {
+        final String baseFormMetadataAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
+                .getResource("forms/Mult/Mult_metadata_v1.json").toURI())));
+        final BaseFormMetadata baseFormMetadata = fromJson(baseFormMetadataAsJson, BaseFormMetadata.class);
+
+        MvcResult createResult = this.mockMvc
+                .perform(get("/rules/forms/" + baseFormMetadata.getFormLabel()
+                        + "/versions/" + baseFormMetadata.getFormVersion() + "/global-variables")
+                        .accept(MediaType.APPLICATION_JSON)
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtToken)
+                        .with(csrf()))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andReturn();
+
+        String response = createResult.getResponse().getContentAsString();
+        final GlobalVariables globalVariables = objectMapper.readValue(response, GlobalVariables.class);
+        final List<DroolsGlobalVariable> globalVariablesFromJson = DroolsGlobalVariablesFromJson.fromJson(globalVariables.getGlobalVariables());
+        Assert.assertEquals(globalVariablesFromJson.size(), 4);
+        Assert.assertEquals(globalVariablesFromJson.get(0).getName(), "IVA");
+        Assert.assertEquals(globalVariablesFromJson.get(0).getDroolsVariableFormat(), DroolsGlobalVariableFormat.NUMBER);
+        Assert.assertEquals(globalVariablesFromJson.get(1).getName(), "TestText");
+        Assert.assertEquals(globalVariablesFromJson.get(1).getDroolsVariableFormat(), DroolsGlobalVariableFormat.TEXT);
     }
 }

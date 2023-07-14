@@ -86,7 +86,7 @@ public class RulesService {
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
     @Operation(summary = "Add new stored global variables. Will create the rules entity if does not exists.",
             security = @SecurityRequirement(name = "bearerAuth"))
-    @PostMapping(value = "/forms/{formName}/versions/{formVersion}/drools/global-variables",
+    @PostMapping(value = "/forms/{formName}/versions/{formVersion}/global-variables",
             consumes = MediaType.APPLICATION_JSON, produces = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.CREATED)
     public GlobalVariables addRulesGlobalVariables(
@@ -135,7 +135,7 @@ public class RulesService {
 
     @PreAuthorize("hasAnyAuthority(@securityService.viewerPrivilege, @securityService.editorPrivilege, @securityService.adminPrivilege)")
     @Operation(summary = "Get the stored global variables.", security = @SecurityRequirement(name = "bearerAuth"))
-    @GetMapping(value = "/forms/{formName}/versions/{formVersion}", produces = MediaType.APPLICATION_JSON)
+    @GetMapping(value = "/forms/{formName}/versions/{formVersion}/global-variables", produces = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
     public GlobalVariables getGlobalVariables(
             @Parameter(description = "Form name.", required = true)

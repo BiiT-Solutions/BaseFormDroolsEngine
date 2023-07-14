@@ -76,7 +76,8 @@ public class BaseFormDroolsRulesManager {
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading drools information");
         final DroolsInformation droolsInformation = getDroolsInformation(submittedBaseForm);
         if (droolsInformation == null) {
-            return null;
+            throw new RulesNotFoundException(this.getClass(), "No rules found for '" + submittedBaseForm.getName() + "' with version '"
+                    + submittedBaseForm.getName() + "' in organization '" + submittedBaseForm.getOrganizationId() + "'.");
         }
         return executeDroolsEngine(submittedBaseForm, droolsInformation.getDroolsRules(),
                 droolsInformation.getGlobalVariables());
@@ -93,7 +94,8 @@ public class BaseFormDroolsRulesManager {
         } else {
             BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(),
                     "Drools information and submitted form not found. Drools engine execution aborted.");
-            return null;
+            throw new RulesNotFoundException(this.getClass(), "No rules found for '" + submittedBaseForm.getName() + "' with version '"
+                    + submittedBaseForm.getName() + "' in organization '" + submittedBaseForm.getOrganizationId() + "'.");
         }
     }
 

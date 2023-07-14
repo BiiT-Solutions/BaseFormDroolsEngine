@@ -3,6 +3,7 @@ package com.biit.drools.baseform.rest.api.old;
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
+import com.biit.drools.baseform.persistence.repositories.GlobalVariablesRepository;
 import com.biit.drools.baseform.persistence.repositories.RulesRepository;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
@@ -31,9 +32,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class DroolsEngineRestServiceOld {
 
     private final RulesRepository rulesRepository;
+    private final GlobalVariablesRepository globalVariablesRepository;
 
-    public DroolsEngineRestServiceOld(RulesRepository rulesRepository) {
+    public DroolsEngineRestServiceOld(RulesRepository rulesRepository, GlobalVariablesRepository globalVariablesRepository) {
         this.rulesRepository = rulesRepository;
+        this.globalVariablesRepository = globalVariablesRepository;
     }
 
     @Operation(summary = "Basic method to check if the server is online.")
