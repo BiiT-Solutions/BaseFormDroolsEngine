@@ -43,6 +43,7 @@ public class ReceivedFormRepositoryTests extends AbstractTestNGSpringContextTest
         receivedForm.setFormName(formName);
         receivedForm.setFormVersion(formVersion);
         receivedForm.setCreatedBy(createdBy);
+        receivedForm.setForm("");
         return receivedForm;
     }
 

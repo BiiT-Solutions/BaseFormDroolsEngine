@@ -4,6 +4,7 @@ import com.biit.drools.baseform.core.converters.EventConverter;
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
+import com.biit.drools.baseform.persistence.repositories.GlobalVariablesRepository;
 import com.biit.drools.baseform.persistence.repositories.ProcessedFormRepository;
 import com.biit.drools.baseform.persistence.repositories.RulesRepository;
 import com.biit.drools.form.DroolsForm;
@@ -28,12 +29,15 @@ public class SubmittedFormController {
 
     private final RulesRepository rulesRepository;
 
+    private final GlobalVariablesRepository globalVariablesRepository;
+
     public SubmittedFormController(ProcessedFormRepository processedFormRepository, KafkaEventTemplate kafkaTemplate,
-                                   EventConverter eventConverter, RulesRepository rulesRepository) {
+                                   EventConverter eventConverter, RulesRepository rulesRepository, GlobalVariablesRepository globalVariablesRepository) {
         this.processedFormRepository = processedFormRepository;
         this.kafkaTemplate = kafkaTemplate;
         this.eventConverter = eventConverter;
         this.rulesRepository = rulesRepository;
+        this.globalVariablesRepository = globalVariablesRepository;
     }
 
     public void process(SubmittedForm submittedForm, String executedBy) {

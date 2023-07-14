@@ -43,6 +43,7 @@ public class ProcessedFormRepositoryTests extends AbstractTestNGSpringContextTes
         processedForm.setFormName(formName);
         processedForm.setFormVersion(formVersion);
         processedForm.setCreatedBy(createdBy);
+        processedForm.setForm("");
         return processedForm;
     }
 

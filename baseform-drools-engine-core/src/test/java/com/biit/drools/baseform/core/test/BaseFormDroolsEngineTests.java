@@ -2,6 +2,7 @@ package com.biit.drools.baseform.core.test;
 
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
+import com.biit.drools.baseform.persistence.repositories.GlobalVariablesRepository;
 import com.biit.drools.baseform.persistence.repositories.RulesRepository;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
@@ -36,6 +37,9 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
 
     @Autowired
     private RulesRepository rulesRepository;
+
+    @Autowired
+    private GlobalVariablesRepository globalVariablesRepository;
 
     @Test
     public void checkDroolsResult() throws IOException {
