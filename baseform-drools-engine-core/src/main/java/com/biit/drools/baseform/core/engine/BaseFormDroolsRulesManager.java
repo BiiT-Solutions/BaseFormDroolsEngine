@@ -56,7 +56,6 @@ public class BaseFormDroolsRulesManager {
     public BaseFormDroolsRulesManager(RulesRepository rulesRepository, GlobalVariablesRepository globalVariablesRepository) {
         this.rulesRepository = rulesRepository;
         this.globalVariablesRepository = globalVariablesRepository;
-        BaseFormDroolsEngineLogger.info(this.getClass(), "Searching rules on folder '{}' defined by system variable '{}'.");
     }
 
     /**
