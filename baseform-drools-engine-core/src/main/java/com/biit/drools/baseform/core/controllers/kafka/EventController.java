@@ -56,8 +56,8 @@ public class EventController {
             receivedFormRepository.save(eventConverter.getReceivedForm(event, formResult));
             BaseFormDroolsEngineLogger.debug(this.getClass(), "Form '{}' saved.", formResult.getName());
             formResultController.process(formResult, event.getCreatedBy());
-        } catch (IllegalArgumentException e) {
-            //Not a FormResult but a SubmittedForm.
+        } catch (Exception e) {
+            //Not a FormResult but maybe a SubmittedForm.
             try {
                 final SubmittedForm submittedForm = getSubmittedForm(event);
                 BaseFormDroolsEngineLogger.debug(this.getClass(), "Received Submitted Form '{}'.", submittedForm.getName());
@@ -65,7 +65,7 @@ public class EventController {
                 BaseFormDroolsEngineLogger.debug(this.getClass(), "Form '{}' saved.", submittedForm.getName());
                 submittedFormController.process(submittedForm, event.getCreatedBy());
             } catch (Exception ignored) {
-                BaseFormDroolsEngineLogger.severe(this.getClass(), "Invalid event received!!");
+                BaseFormDroolsEngineLogger.severe(this.getClass(), "Invalid event received!!\n" + event);
             }
         }
     }
