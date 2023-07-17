@@ -12,17 +12,14 @@ public class KafkaConfiguration {
     private static final int PARTITIONS = 10;
     private static final int REPLICAS = 1;
 
-    @Value("${spring.kafka.send.topic:}")
-    private String sendTopic;
-
 
     /**
      * With AdminClient from Kafka, the topics are generated programmatically as a bean.
      *
-     * @return
+     * @return The Topic.
      */
     @Bean
-    public NewTopic createTopic() {
+    public NewTopic createSendTopic(@Value("${spring.kafka.send.topic:}") String sendTopic) {
         return TopicBuilder.name(sendTopic)
                 .partitions(PARTITIONS)
                 .replicas(REPLICAS)
