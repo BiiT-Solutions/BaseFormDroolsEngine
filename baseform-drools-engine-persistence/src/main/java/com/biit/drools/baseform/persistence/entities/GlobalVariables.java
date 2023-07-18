@@ -28,7 +28,7 @@ public class GlobalVariables extends Element {
     private String updatedBy;
 
     @Lob
-    @Column(name = "global_variables", columnDefinition = "CLOB", nullable = false)
+    @Column(name = "global_variables", columnDefinition = "TEXT", nullable = false)
     private String globalVariables;
 
 

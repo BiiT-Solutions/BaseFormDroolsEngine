@@ -44,7 +44,7 @@ public class Rules extends Element {
     private String updatedBy;
 
     @Lob
-    @Column(name = "drools_rules", columnDefinition = "CLOB")
+    @Column(name = "drools_rules", columnDefinition = "TEXT")
     private String droolsRules;
 
     @Column(name = "organization_id")

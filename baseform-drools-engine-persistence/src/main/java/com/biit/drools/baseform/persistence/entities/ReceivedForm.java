@@ -31,7 +31,7 @@ public class ReceivedForm extends Element {
     private String createdBy;
 
     @Lob
-    @Column(name = "form_content", columnDefinition = "CLOB", nullable = false)
+    @Column(name = "form_content", columnDefinition = "TEXT", nullable = false)
     private String form;
 
     public String getFormName() {
