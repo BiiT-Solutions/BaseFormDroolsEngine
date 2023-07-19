@@ -4,6 +4,7 @@ import com.biit.server.persistence.entities.Element;
 import jakarta.persistence.Cacheable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Index;
 import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.Cache;
@@ -12,7 +13,11 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Entity
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-@Table(name = "global_variables")
+@Table(name = "global_variables",
+        indexes = {
+                @Index(name = "ind_name", columnList = "form_name"),
+                @Index(name = "ind_version", columnList = "form_version")
+        })
 public class GlobalVariables extends Element {
 
     @Column(name = "form_name")

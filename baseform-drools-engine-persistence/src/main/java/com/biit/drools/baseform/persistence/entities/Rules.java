@@ -7,6 +7,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.Index;
 import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.Cache;
@@ -20,7 +21,14 @@ import java.util.Set;
 @Entity
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-@Table(name = "form_rules")
+@Table(name = "form_rules",
+        indexes = {
+                @Index(name = "ind_name", columnList = "form_name"),
+                @Index(name = "ind_version", columnList = "form_version"),
+                @Index(name = "ind_organization", columnList = "organization_id"),
+                @Index(name = "ind_linked_name", columnList = "form_linked_name"),
+                @Index(name = "ind_linked_organization", columnList = "linked_organization_id"),
+        })
 public class Rules extends Element {
 
     @Column(name = "form_name")

@@ -4,6 +4,7 @@ import com.biit.server.persistence.entities.Element;
 import jakarta.persistence.Cacheable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Index;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Lob;
@@ -14,7 +15,12 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Entity
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-@Table(name = "received_forms")
+@Table(name = "received_forms",
+        indexes = {
+                @Index(name = "ind_name", columnList = "form_name"),
+                @Index(name = "ind_version", columnList = "form_version"),
+                @Index(name = "ind_organization", columnList = "organization_id")
+        })
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public class ReceivedForm extends Element {
 
