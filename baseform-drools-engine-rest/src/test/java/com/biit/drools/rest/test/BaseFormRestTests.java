@@ -77,7 +77,7 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
     @BeforeClass(dependsOnMethods = "setUp")
     public void addUser() {
         //Create the admin user
-        authenticatedUserProvider.createUser(USER_NAME, USER_NAME, JWT_SALT + USER_PASSWORD);
+        authenticatedUserProvider.createUser(USER_NAME, USER_NAME, USER_PASSWORD);
     }
 
     @Test
