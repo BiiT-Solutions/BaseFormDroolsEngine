@@ -49,14 +49,17 @@ public class FormResultController {
     }
 
     private void sendResultEvents(DroolsSubmittedForm response, String executedBy) {
-        //Send the complete form as an event.
-        kafkaTemplate.send(sendTopic, eventConverter.getEvent(response, executedBy));
-        BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Event with results from '{}' send!", response.getName());
-        //Send formVariables as event.
-        for (Map.Entry<String, Object> variable : response.getVariablesValue().entrySet()) {
-            kafkaTemplate.send(sendTopic, eventConverter.getVariableEvent(variable.getKey(), variable.getValue(), executedBy));
-            BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Event with variable '{}' and value '{}' send!",
-                    variable.getKey(), variable.getValue());
+        if (sendTopic != null) {
+            //Send the complete form as an event.
+            kafkaTemplate.send(sendTopic, eventConverter.getEvent(response, executedBy));
+            BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Event with results from '{}' send!", response.getName());
+
+            //Send formVariables as event.
+            for (Map.Entry<String, Object> variable : response.getVariablesValue().entrySet()) {
+                kafkaTemplate.send(sendTopic, eventConverter.getVariableEvent(variable.getKey(), variable.getValue(), executedBy));
+                BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Event with variable '{}' and value '{}' send!",
+                        variable.getKey(), variable.getValue());
+            }
         }
     }
 
