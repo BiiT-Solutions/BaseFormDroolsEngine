@@ -1,6 +1,7 @@
 package com.biit.drools.baseform.core.converters;
 
-import com.biit.drools.baseform.core.controllers.kafka.DroolsSubmittedFormPayload;
+import com.biit.drools.baseform.core.controllers.kafka.payloads.DroolsSubmittedFormPayload;
+import com.biit.drools.baseform.core.controllers.kafka.payloads.DroolsVariablePayload;
 import com.biit.drools.baseform.persistence.entities.ProcessedForm;
 import com.biit.drools.baseform.persistence.entities.ReceivedForm;
 import com.biit.drools.form.DroolsSubmittedForm;
@@ -62,7 +63,16 @@ public class EventConverter {
         event.setSubject(EventSubject.CREATED.toString());
         event.setContentType(MediaType.APPLICATION_ATOM_XML_VALUE);
         event.setCreatedAt(LocalDateTime.now());
-        event.setEntityType(DroolsSubmittedForm.class.getSimpleName());
+        return event;
+    }
+
+    public Event getVariableEvent(String variableName, Object value, String createdBy) {
+        final Event event = new Event(new DroolsVariablePayload(variableName, value.toString()));
+        event.setCreatedBy(createdBy);
+        event.setMessageId(UUID.randomUUID());
+        event.setSubject(EventSubject.CREATED.toString());
+        event.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        event.setCreatedAt(LocalDateTime.now());
         return event;
     }
 }

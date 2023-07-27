@@ -49,13 +49,17 @@ public class EventController {
                 event, topic, key, partition, LocalDateTime.ofInstant(Instant.ofEpochMilli(timeStamp),
                         TimeZone.getDefault().toZoneId()));
 
+        final String createdBy = event.getCustomProperties().get(EventCustomProperties.ISSUER.name().toLowerCase()) != null
+                ? event.getCustomProperties().get(EventCustomProperties.ISSUER.name().toLowerCase())
+                : event.getCreatedBy();
+
         try {
             //Event is a FormResult
             final FormResult formResult = getFomResult(event);
             BaseFormDroolsEngineLogger.debug(this.getClass(), "Received Form Result '{}'.", formResult.getName());
             receivedFormRepository.save(eventConverter.getReceivedForm(event, formResult));
             BaseFormDroolsEngineLogger.debug(this.getClass(), "Form '{}' saved.", formResult.getName());
-            formResultController.process(formResult, event.getCreatedBy());
+            formResultController.process(formResult, createdBy);
         } catch (Exception e) {
             //Not a FormResult but maybe a SubmittedForm.
             try {
@@ -63,7 +67,7 @@ public class EventController {
                 BaseFormDroolsEngineLogger.debug(this.getClass(), "Received Submitted Form '{}'.", submittedForm.getName());
                 receivedFormRepository.save(eventConverter.getReceivedForm(event, submittedForm));
                 BaseFormDroolsEngineLogger.debug(this.getClass(), "Form '{}' saved.", submittedForm.getName());
-                submittedFormController.process(submittedForm, event.getCreatedBy());
+                submittedFormController.process(submittedForm, createdBy);
             } catch (Exception ignored) {
                 BaseFormDroolsEngineLogger.severe(this.getClass(), "Invalid event received!!\n" + event);
             }
