@@ -8,7 +8,9 @@ import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import com.biit.kafka.events.Event;
+import com.biit.kafka.events.EventCustomProperties;
 import com.biit.kafka.events.EventSubject;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 
@@ -17,6 +19,12 @@ import java.util.UUID;
 
 @Component
 public class EventConverter {
+
+    private static final String DROOLS_VARIABLE_EVENT_TYPE = "DroolsVariable";
+    private static final String DROOLS_RESULT_EVENT_TYPE = "DroolsResultForm";
+
+    @Value("${spring.application.name}")
+    private String applicationName;
 
     public ProcessedForm getProcessedForm(DroolsSubmittedForm droolsSubmittedForm, String executedBy) {
         final ProcessedForm processedForm = new ProcessedForm();
@@ -63,6 +71,8 @@ public class EventConverter {
         event.setSubject(EventSubject.CREATED.toString());
         event.setContentType(MediaType.APPLICATION_ATOM_XML_VALUE);
         event.setCreatedAt(LocalDateTime.now());
+        event.setReplyTo(applicationName);
+        event.setCustomProperty(EventCustomProperties.FACT_TYPE, DROOLS_RESULT_EVENT_TYPE);
         return event;
     }
 
@@ -73,6 +83,8 @@ public class EventConverter {
         event.setSubject(EventSubject.CREATED.toString());
         event.setContentType(MediaType.APPLICATION_JSON_VALUE);
         event.setCreatedAt(LocalDateTime.now());
+        event.setReplyTo(applicationName);
+        event.setCustomProperty(EventCustomProperties.FACT_TYPE, DROOLS_VARIABLE_EVENT_TYPE);
         return event;
     }
 }

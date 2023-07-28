@@ -9,6 +9,7 @@ import com.biit.form.result.FormResult;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import com.biit.kafka.consumers.EventListener;
 import com.biit.kafka.events.Event;
+import com.biit.kafka.events.EventCustomProperties;
 import org.springframework.stereotype.Controller;
 
 import java.time.Instant;
@@ -49,8 +50,8 @@ public class EventController {
                 event, topic, key, partition, LocalDateTime.ofInstant(Instant.ofEpochMilli(timeStamp),
                         TimeZone.getDefault().toZoneId()));
 
-        final String createdBy = event.getCustomProperties().get(EventCustomProperties.ISSUER.name().toLowerCase()) != null
-                ? event.getCustomProperties().get(EventCustomProperties.ISSUER.name().toLowerCase())
+        final String createdBy = event.getCustomProperties().get(EventCustomProperties.ISSUER.getTag()) != null
+                ? event.getCustomProperties().get(EventCustomProperties.ISSUER.getTag())
                 : event.getCreatedBy();
 
         try {
