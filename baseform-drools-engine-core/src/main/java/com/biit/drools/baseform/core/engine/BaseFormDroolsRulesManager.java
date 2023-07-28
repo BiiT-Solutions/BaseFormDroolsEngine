@@ -253,6 +253,9 @@ public class BaseFormDroolsRulesManager {
     }
 
     private Integer getLastVersion(BaseFormMetadata baseFormMetadata) {
+        if (baseFormMetadata.getLinkedVersions().isEmpty()) {
+            return 1;
+        }
         final List<Integer> sortedVersions = asSortedList(baseFormMetadata.getLinkedVersions());
         final Integer lastLinkedVersion = sortedVersions.get(sortedVersions.size() - 1);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
