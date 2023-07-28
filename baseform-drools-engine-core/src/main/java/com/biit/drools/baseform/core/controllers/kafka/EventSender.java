@@ -32,11 +32,13 @@ public class EventSender {
             BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Event with results from '{}' send!", response.getName());
 
             //Send formVariables as event.
-            BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Variables obtained by drools are:\n{}\n", response.getVariablesValue().entrySet());
-            for (Map.Entry<String, Object> variable : response.getVariablesValue().entrySet()) {
-                kafkaTemplate.send(sendTopic, eventConverter.getVariableEvent(variable.getKey(), variable.getValue(), executedBy));
-                BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Event with variable '{}' and value '{}' send!",
-                        variable.getKey(), variable.getValue());
+            if (response.getVariablesValue() != null) {
+                BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Variables obtained by drools are:\n{}\n", response.getVariablesValue().entrySet());
+                for (Map.Entry<String, Object> variable : response.getVariablesValue().entrySet()) {
+                    kafkaTemplate.send(sendTopic, eventConverter.getVariableEvent(variable.getKey(), variable.getValue(), executedBy));
+                    BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Event with variable '{}' and value '{}' send!",
+                            variable.getKey(), variable.getValue());
+                }
             }
         } else {
             BaseFormDroolsEngineLogger.warning(this.getClass().getName(), "Send topic not defined!");
