@@ -1,5 +1,6 @@
 package com.biit.drools.baseform.core.controllers;
 
+import com.biit.drools.baseform.core.controllers.kafka.EventSender;
 import com.biit.drools.baseform.core.converters.EventConverter;
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
@@ -12,39 +13,35 @@ import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.implementation.SubmittedForm;
-import com.biit.kafka.events.KafkaEventTemplate;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 
 @Controller
 public class SubmittedFormController {
-
-    @Value("${spring.kafka.send.topic:}")
-    private String sendTopic;
-
     private final ProcessedFormRepository processedFormRepository;
 
-    private final KafkaEventTemplate kafkaTemplate;
-
     private final EventConverter eventConverter;
+
+    private final EventSender eventSender;
 
     private final RulesRepository rulesRepository;
 
     private final GlobalVariablesRepository globalVariablesRepository;
 
-    public SubmittedFormController(ProcessedFormRepository processedFormRepository, KafkaEventTemplate kafkaTemplate,
-                                   EventConverter eventConverter, RulesRepository rulesRepository, GlobalVariablesRepository globalVariablesRepository) {
+    public SubmittedFormController(ProcessedFormRepository processedFormRepository,
+                                   EventConverter eventConverter, EventSender eventSender, RulesRepository rulesRepository,
+                                   GlobalVariablesRepository globalVariablesRepository) {
         this.processedFormRepository = processedFormRepository;
-        this.kafkaTemplate = kafkaTemplate;
         this.eventConverter = eventConverter;
+        this.eventSender = eventSender;
         this.rulesRepository = rulesRepository;
         this.globalVariablesRepository = globalVariablesRepository;
     }
 
-    public void process(SubmittedForm submittedForm, String executedBy) {
+    public DroolsSubmittedForm process(SubmittedForm submittedForm, String executedBy) {
         final DroolsSubmittedForm response = execute(submittedForm, executedBy);
-        kafkaTemplate.send(sendTopic, eventConverter.getEvent(response, executedBy));
-        BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Event with results from '{}' send!", submittedForm.getName());
+        BaseFormDroolsEngineLogger.info(this.getClass().getName(), "Drools for '{}' finished!", response.getName());
+        eventSender.sendResultEvents(response, executedBy);
+        return response;
     }
 
 

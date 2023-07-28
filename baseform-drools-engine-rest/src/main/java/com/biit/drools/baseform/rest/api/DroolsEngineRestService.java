@@ -53,7 +53,7 @@ public class DroolsEngineRestService {
         } catch (JsonProcessingException ex) {
             throw new BadRequestException("Input cannot be converted to form result");
         }
-        return formResultController.execute(formResult, authentication.getName()).generateXML();
+        return formResultController.process(formResult, authentication.getName()).generateXML();
     }
 
     //@Hidden
@@ -67,7 +67,7 @@ public class DroolsEngineRestService {
         if (formResult == null) {
             throw new BadRequestException("Invalid form.");
         }
-        return formResultController.execute(formResult, authentication.getName()).generateXML();
+        return formResultController.process(formResult, authentication.getName()).generateXML();
     }
 
     //@Hidden
@@ -79,7 +79,7 @@ public class DroolsEngineRestService {
         if (inputForm == null) {
             throw new BadRequestException("Invalid form.");
         }
-        return submittedFormController.execute(inputForm, authentication.getName()).generateXML();
+        return submittedFormController.process(inputForm, authentication.getName()).generateXML();
     }
 
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
