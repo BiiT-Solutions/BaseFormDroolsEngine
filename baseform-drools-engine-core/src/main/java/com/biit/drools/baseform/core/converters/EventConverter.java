@@ -23,7 +23,7 @@ public class EventConverter {
     private static final String DROOLS_VARIABLE_EVENT_TYPE = "DroolsVariable";
     private static final String DROOLS_RESULT_EVENT_TYPE = "DroolsResultForm";
 
-    @Value("${spring.application.name}")
+    @Value("${spring.application.name:#{null}}")
     private String applicationName;
 
     public ProcessedForm getProcessedForm(DroolsSubmittedForm droolsSubmittedForm, String executedBy) {
