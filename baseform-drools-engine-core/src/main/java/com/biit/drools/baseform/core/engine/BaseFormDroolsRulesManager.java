@@ -77,8 +77,8 @@ public class BaseFormDroolsRulesManager {
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading drools information");
         final DroolsInformation droolsInformation = getDroolsInformation(submittedBaseForm);
         if (droolsInformation == null) {
-            throw new RulesNotFoundException(this.getClass(), "No rules found for '" + submittedBaseForm.getName() + "' with version '"
-                    + submittedBaseForm.getName() + "' in organization '" + submittedBaseForm.getOrganizationId() + "'.");
+            throw new RulesNotFoundException(this.getClass(), "No rules found for '" + submittedBaseForm.getLabel() + "' with version '"
+                    + submittedBaseForm.getVersion() + "' in organization '" + submittedBaseForm.getOrganizationId() + "'.");
         }
         return executeDroolsEngine(submittedBaseForm, droolsInformation.getDroolsRules(),
                 droolsInformation.getGlobalVariables());
@@ -95,8 +95,8 @@ public class BaseFormDroolsRulesManager {
         } else {
             BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(),
                     "Drools information and submitted form not found. Drools engine execution aborted.");
-            throw new RulesNotFoundException(this.getClass(), "No rules found for '" + submittedBaseForm.getName() + "' with version '"
-                    + submittedBaseForm.getName() + "' in organization '" + submittedBaseForm.getOrganizationId() + "'.");
+            throw new RulesNotFoundException(this.getClass(), "No rules found for '" + submittedBaseForm.getLabel() + "' with version '"
+                    + submittedBaseForm.getVersion() + "' in organization '" + submittedBaseForm.getOrganizationId() + "'.");
         }
     }
 
@@ -260,7 +260,7 @@ public class BaseFormDroolsRulesManager {
         return lastLinkedVersion;
     }
 
-    private BaseFormMetadata getMetadataFromEnvironmentalVariable(String submittedFormLabel, Integer submittedFormVersion) throws FileNotFoundException {
+    private BaseFormMetadata getMetadataFromEnvironmentalVariable(String submittedFormLabel, Integer submittedFormVersion) throws IOException {
         if (readEnvironmentVariable() == null) {
             BaseFormDroolsEngineLogger.info(BaseFormDroolsRulesManager.class.getName(),
                     "No env variable '{}' defined.", SYSTEM_VARIABLE_CONFIG);
@@ -271,7 +271,7 @@ public class BaseFormDroolsRulesManager {
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
                 "Json file path: " + jsonFilePath);
         try {
-            final String metadataJson = FileReader.getResource(jsonFilePath, StandardCharsets.UTF_8);
+            final String metadataJson = Files.readString(Paths.get(jsonFilePath), StandardCharsets.UTF_8);
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading form metadata");
             return readMetadata(metadataJson);
         } catch (NullPointerException | IOException e) {
