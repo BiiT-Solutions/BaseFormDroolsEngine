@@ -1,5 +1,7 @@
 package com.biit.drools.baseform.core.engine;
 
+import com.biit.drools.baseform.core.exceptions.GlobalVariablesNotFoundException;
+import com.biit.drools.baseform.core.exceptions.MetadataNotFoundException;
 import com.biit.drools.baseform.core.exceptions.RulesNotFoundException;
 import com.biit.drools.baseform.core.json.BaseFormMetadataFromJson;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
@@ -201,9 +203,10 @@ public class BaseFormDroolsRulesManager {
         }
         try {
             return getDroolsInformationFromEnvironmentVariable(submittedFormLabel, submittedFormVersion, globalVariables);
-        } catch (RulesNotFoundException e) {
+        } catch (RulesNotFoundException | MetadataNotFoundException | GlobalVariablesNotFoundException e) {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
-                    "Rules not found on global variable folder for form '{}' with version '{}'.", submittedFormLabel, submittedFormVersion);
+                    "Rules not found on global variable folder set by environmental variable for form '{}' with version '{}'.",
+                    submittedFormLabel, submittedFormVersion);
         }
         try {
             return getDroolsInformationFromResources(submittedFormLabel, submittedFormVersion, globalVariables);
@@ -219,7 +222,7 @@ public class BaseFormDroolsRulesManager {
         final int version = submittedFormVersion != null ? submittedFormVersion : 1;
         final Rules rules = rulesRepository.findByFormNameAndFormVersionAndOrganizationId(submittedFormLabel, version, organizationId).orElseThrow(() ->
                 new RulesNotFoundException(this.getClass(),
-                        "No rules exists for form '" + submittedFormLabel + "' with version '" + submittedFormVersion + "'."));
+                        "No rules exists for form '" + submittedFormLabel + "' with version '" + submittedFormVersion + "' on database."));
         return new DroolsInformation(rules.getDroolsRules(), globalVariables);
     }
 
@@ -232,7 +235,7 @@ public class BaseFormDroolsRulesManager {
             return new DroolsInformation(rules, globalVariables);
         } catch (IOException e) {
             BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
-            throw new RulesNotFoundException(this.getClass(), "Cannot retrieve form rules from resources.");
+            throw new RulesNotFoundException(this.getClass(), "Cannot retrieve form rules from environmental variable.");
         }
     }
 
@@ -258,7 +261,12 @@ public class BaseFormDroolsRulesManager {
     }
 
     private BaseFormMetadata getMetadataFromEnvironmentalVariable(String submittedFormLabel, Integer submittedFormVersion) throws FileNotFoundException {
-        final String jsonFilePath = METADATA_FOLDER + File.separator + submittedFormLabel + METADATA_STATIC_NAME
+        if (readEnvironmentVariable() == null) {
+            BaseFormDroolsEngineLogger.info(BaseFormDroolsRulesManager.class.getName(),
+                    "No env variable '{}' defined.", SYSTEM_VARIABLE_CONFIG);
+            throw new MetadataNotFoundException(this.getClass(), "No env variable '" + SYSTEM_VARIABLE_CONFIG + "' defined.");
+        }
+        final String jsonFilePath = readEnvironmentVariable() + File.separator + METADATA_FOLDER + File.separator + submittedFormLabel + METADATA_STATIC_NAME
                 + submittedFormVersion + JSON_END_FILE;
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
                 "Json file path: " + jsonFilePath);
@@ -290,6 +298,11 @@ public class BaseFormDroolsRulesManager {
 
 
     private String getDroolsRulesFromEnvironmentalVariable(String linkedLabel, Integer version) throws IOException {
+        if (readEnvironmentVariable() == null) {
+            BaseFormDroolsEngineLogger.info(BaseFormDroolsRulesManager.class.getName(),
+                    "No env variable '{}' defined.", SYSTEM_VARIABLE_CONFIG);
+            throw new RulesNotFoundException(this.getClass(), "No env variable '{}' defined.");
+        }
         // Load drools rules
         final String droolsRulesFilePath = readEnvironmentVariable() + File.separator + RULES_FOLDER + File.separator
                 + linkedLabel + RULES_STATIC_NAME + version + RULES_END_FILE;
@@ -311,19 +324,24 @@ public class BaseFormDroolsRulesManager {
         final int version = linkedVersion != null ? linkedVersion : 1;
         final GlobalVariables globalVariables = globalVariablesRepository.findByFormNameAndFormVersion(linkedLabel, version)
                 .orElseThrow(() ->
-                        new RulesNotFoundException(this.getClass(),
+                        new GlobalVariablesNotFoundException(this.getClass(),
                                 "No global variables exists for form '" + linkedLabel + "' with version '" + linkedVersion + "'."));
         try {
             return DroolsGlobalVariablesFromJson.fromJson(globalVariables.getGlobalVariables());
         } catch (NullPointerException e) {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "No global variables found on database.");
-            throw new RulesNotFoundException(this.getClass(),
+            throw new GlobalVariablesNotFoundException(this.getClass(),
                     "Error retrieving variables for form '" + linkedLabel + "' with version '" + linkedVersion + "'.");
         }
     }
 
     private List<DroolsGlobalVariable> getDroolsGlobalVariablesFromEnvironmentalVariable(String linkedLabel, Integer version) throws IOException {
         // Load global Variables.
+        if (readEnvironmentVariable() == null) {
+            BaseFormDroolsEngineLogger.info(BaseFormDroolsRulesManager.class.getName(),
+                    "No env variable '{}' defined.", SYSTEM_VARIABLE_CONFIG);
+            throw new GlobalVariablesNotFoundException(this.getClass(), "No env variable '{}' defined.");
+        }
         final String globalVariablesFilePath = readEnvironmentVariable() + File.separator + GLOBAL_VARIABLES_FOLDER + File.separator
                 + linkedLabel + GLOBAL_VARIABLES_STATIC_NAME + version + JSON_END_FILE;
         try {

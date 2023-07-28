@@ -21,7 +21,7 @@ public class RulesNotFoundException extends NotFoundException {
     }
 
     public RulesNotFoundException(Class<?> clazz) {
-        this(clazz, "MyEntity not found");
+        this(clazz, "Rules not found");
     }
 
     public RulesNotFoundException(Class<?> clazz, Throwable e) {
