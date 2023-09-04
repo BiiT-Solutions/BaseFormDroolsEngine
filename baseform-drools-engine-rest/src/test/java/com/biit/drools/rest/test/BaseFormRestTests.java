@@ -187,7 +187,7 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
         mockMvc.perform(post("/drools/form/result")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(baseFormAsJson))
-                .andExpect(status().isUnauthorized());
+                .andExpect(status().isForbidden());
     }
 
 
