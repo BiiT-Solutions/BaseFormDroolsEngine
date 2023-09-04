@@ -60,7 +60,7 @@ public class ReceivedFormsService extends BasicServices<ReceivedForm, ReceivedFo
 
     @Operation(hidden = true)
     @Override
-    public void delete(@RequestBody ReceivedFormDTO dto, HttpServletRequest request) {
+    public void delete(@RequestBody ReceivedFormDTO dto, Authentication authentication, HttpServletRequest request) {
         throw new UnsupportedOperationException("Method not valid!");
     }
 

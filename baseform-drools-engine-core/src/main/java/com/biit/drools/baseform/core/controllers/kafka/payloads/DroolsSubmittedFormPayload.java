@@ -1,21 +1,29 @@
 package com.biit.drools.baseform.core.controllers.kafka.payloads;
 
+import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.form.DroolsSubmittedForm;
+import com.biit.form.jackson.serialization.ObjectMapperFactory;
 import com.biit.kafka.events.EventPayload;
+import com.fasterxml.jackson.core.JsonProcessingException;
 
 public class DroolsSubmittedFormPayload implements EventPayload {
 
-    private String xmlDrools;
+    private String json;
 
     public DroolsSubmittedFormPayload(DroolsSubmittedForm droolsSubmittedForm) {
-        setXmlDrools(droolsSubmittedForm.generateXML());
+        try {
+            setJson(ObjectMapperFactory.getObjectMapper().writeValueAsString(droolsSubmittedForm));
+        } catch (JsonProcessingException e) {
+            BaseFormDroolsEngineLogger.errorMessage(this.getClass(), e);
+            throw new RuntimeException(e);
+        }
     }
 
-    public String getXmlDrools() {
-        return xmlDrools;
+    public String getJson() {
+        return json;
     }
 
-    public void setXmlDrools(String xmlDrools) {
-        this.xmlDrools = xmlDrools;
+    public void setJson(String json) {
+        this.json = json;
     }
 }

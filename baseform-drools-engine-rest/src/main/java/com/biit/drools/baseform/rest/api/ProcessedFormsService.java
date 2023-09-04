@@ -59,7 +59,7 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
 
     @Operation(hidden = true)
     @Override
-    public void delete(@RequestBody ProcessedFormDTO dto, HttpServletRequest request) {
+    public void delete(@RequestBody ProcessedFormDTO dto, Authentication authentication, HttpServletRequest request) {
         throw new UnsupportedOperationException("Method not valid!");
     }
 
