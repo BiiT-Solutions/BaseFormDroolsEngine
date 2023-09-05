@@ -2,14 +2,17 @@ package com.biit.drools.baseform.core.converters;
 
 import com.biit.drools.baseform.core.controllers.kafka.payloads.DroolsSubmittedFormPayload;
 import com.biit.drools.baseform.core.controllers.kafka.payloads.DroolsVariablePayload;
+import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.persistence.entities.ProcessedForm;
 import com.biit.drools.baseform.persistence.entities.ReceivedForm;
 import com.biit.drools.form.DroolsSubmittedForm;
+import com.biit.form.jackson.serialization.ObjectMapperFactory;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import com.biit.kafka.events.Event;
 import com.biit.kafka.events.EventCustomProperties;
 import com.biit.kafka.events.EventSubject;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -28,7 +31,12 @@ public class EventConverter {
 
     public ProcessedForm getProcessedForm(DroolsSubmittedForm droolsSubmittedForm, String executedBy) {
         final ProcessedForm processedForm = new ProcessedForm();
-        processedForm.setForm(droolsSubmittedForm.generateXML());
+        try {
+            processedForm.setForm(ObjectMapperFactory.getObjectMapper().writeValueAsString(droolsSubmittedForm));
+        } catch (JsonProcessingException e) {
+            BaseFormDroolsEngineLogger.errorMessage(this.getClass(), e);
+            return null;
+        }
         processedForm.setCreatedBy(executedBy);
         processedForm.setFormName(droolsSubmittedForm.getName());
         if (droolsSubmittedForm.getVersion() != null) {
