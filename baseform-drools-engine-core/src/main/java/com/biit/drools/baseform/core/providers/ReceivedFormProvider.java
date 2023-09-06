@@ -2,7 +2,7 @@ package com.biit.drools.baseform.core.providers;
 
 import com.biit.drools.baseform.persistence.entities.ReceivedForm;
 import com.biit.drools.baseform.persistence.repositories.ReceivedFormRepository;
-import com.biit.server.providers.CrudProvider;
+import com.biit.server.providers.ElementProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ReceivedFormProvider extends CrudProvider<ReceivedForm, Long, ReceivedFormRepository> {
+public class ReceivedFormProvider extends ElementProvider<ReceivedForm, Long, ReceivedFormRepository> {
 
     @Autowired
     public ReceivedFormProvider(ReceivedFormRepository repository) {

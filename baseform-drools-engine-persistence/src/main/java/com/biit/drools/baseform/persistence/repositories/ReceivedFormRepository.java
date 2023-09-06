@@ -1,8 +1,8 @@
 package com.biit.drools.baseform.persistence.repositories;
 
 import com.biit.drools.baseform.persistence.entities.ReceivedForm;
+import com.biit.server.persistence.repositories.ElementRepository;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
-public interface ReceivedFormRepository extends JpaRepository<ReceivedForm, Long> {
+public interface ReceivedFormRepository extends ElementRepository<ReceivedForm, Long> {
 
 
     /**
