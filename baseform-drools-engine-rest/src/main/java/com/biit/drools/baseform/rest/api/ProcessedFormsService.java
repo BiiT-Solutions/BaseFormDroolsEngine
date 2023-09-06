@@ -104,7 +104,7 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             @RequestParam(value = "to", required = false) OffsetDateTime to,
             Authentication authentication, HttpServletRequest request) {
 
-        canSearchForDifferentUsers(createdBy, authentication);
+        canBeDoneForDifferentUsers(createdBy, authentication);
 
         return getController().findBy(form, version, organization, createdBy,
                 from != null ? LocalDateTime.ofInstant(from.toInstant(), ZoneId.systemDefault()) : null,
@@ -132,7 +132,7 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
             Authentication authentication, HttpServletRequest request) {
 
-        canSearchForDifferentUsers(createdBy, authentication);
+        canBeDoneForDifferentUsers(createdBy, authentication);
 
         return getController().findLatest(form, version, organization, createdBy);
     }
@@ -162,7 +162,7 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             @RequestParam(value = "to", required = false) OffsetDateTime to,
             Authentication authentication, HttpServletRequest request) {
 
-        canSearchForDifferentUsers(createdBy, authentication);
+        canBeDoneForDifferentUsers(createdBy, authentication);
 
         final List<ProcessedFormDTO> processedFormDTOS = getController().findBy(form, version, organization, createdBy,
                 from != null ? LocalDateTime.ofInstant(from.toInstant(), ZoneId.systemDefault()) : null,
@@ -201,7 +201,7 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
             Authentication authentication, HttpServletRequest request) throws JsonProcessingException {
 
-        canSearchForDifferentUsers(createdBy, authentication);
+        canBeDoneForDifferentUsers(createdBy, authentication);
 
         final ProcessedFormDTO processedFormDTO = getController().findLatest(form, version, organization, createdBy);
         if (processedFormDTO == null) {
@@ -235,7 +235,7 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             @RequestParam(value = "to", required = false) OffsetDateTime to,
             Authentication authentication, HttpServletRequest request) {
 
-        canSearchForDifferentUsers(createdBy, authentication);
+        canBeDoneForDifferentUsers(createdBy, authentication);
 
         final List<ProcessedFormDTO> processedFormDTOS = getController().findBy(form, version, organization, createdBy,
                 from != null ? LocalDateTime.ofInstant(from.toInstant(), ZoneId.systemDefault()) : null,
@@ -274,7 +274,7 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
             Authentication authentication, HttpServletRequest request) throws JsonProcessingException {
 
-        canSearchForDifferentUsers(createdBy, authentication);
+        canBeDoneForDifferentUsers(createdBy, authentication);
 
         final ProcessedFormDTO processedFormDTO = getController().findLatest(form, version, organization, createdBy);
         if (processedFormDTO == null) {
