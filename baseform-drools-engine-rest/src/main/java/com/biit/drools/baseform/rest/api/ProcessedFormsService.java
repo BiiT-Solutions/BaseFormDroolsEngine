@@ -11,6 +11,7 @@ import com.biit.drools.baseform.persistence.repositories.ProcessedFormRepository
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.jackson.serialization.ObjectMapperFactory;
 import com.biit.server.rest.BasicServices;
+import com.biit.server.rest.SecurityService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -19,6 +20,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -40,8 +42,11 @@ import java.util.List;
 public class ProcessedFormsService extends BasicServices<ProcessedForm, ProcessedFormDTO, ProcessedFormRepository,
         ProcessedFormProvider, ProcessedFormConverterRequest, ProcessedFormConverter, ProcessedFormController> {
 
-    protected ProcessedFormsService(ProcessedFormController controller) {
+    private final SecurityService securityService;
+
+    protected ProcessedFormsService(ProcessedFormController controller, SecurityService securityService) {
         super(controller);
+        this.securityService = securityService;
     }
 
     @Operation(hidden = true)
@@ -78,12 +83,13 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             Parameters:
             - form: the form name.
             - version: the form version.
-            - createdBy: who has filled up the form.
+            - createdBy: who has filled up the form. (Only available for some roles).
             - organization: which organization the form belongs to.
             - startDate: filtering forms from this day.
             - endDate: filtering facts to this day.
             """,
             security = @SecurityRequirement(name = "bearerAuth"))
+    @PreAuthorize("hasAnyAuthority(@securityService.viewerPrivilege, @securityService.editorPrivilege, @securityService.adminPrivilege)")
     @ResponseStatus(value = HttpStatus.OK)
     @GetMapping(value = "/find", produces = MediaType.APPLICATION_JSON_VALUE)
     public Collection<ProcessedFormDTO> getForms(
@@ -98,6 +104,8 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             @RequestParam(value = "to", required = false) OffsetDateTime to,
             Authentication authentication, HttpServletRequest request) {
 
+        canSearchForDifferentUsers(createdBy, authentication);
+
         return getController().findBy(form, version, organization, createdBy,
                 from != null ? LocalDateTime.ofInstant(from.toInstant(), ZoneId.systemDefault()) : null,
                 to != null ? LocalDateTime.ofInstant(to.toInstant(), ZoneId.systemDefault()) : null);
@@ -107,12 +115,13 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             Parameters:
             - form: the form name.
             - version: the form version.
-            - createdBy: who has filled up the form.
+            - createdBy: who has filled up the form. (Only available for some roles).
             - organization: which organization the form belongs to.
             - startDate: filtering forms from this day.
             - endDate: filtering facts to this day.
             """,
             security = @SecurityRequirement(name = "bearerAuth"))
+    @PreAuthorize("hasAnyAuthority(@securityService.viewerPrivilege, @securityService.editorPrivilege, @securityService.adminPrivilege)")
     @ResponseStatus(value = HttpStatus.OK)
     @GetMapping(value = "/find/latest", produces = MediaType.APPLICATION_JSON_VALUE)
     public ProcessedFormDTO getLatest(
@@ -123,6 +132,8 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
             Authentication authentication, HttpServletRequest request) {
 
+        canSearchForDifferentUsers(createdBy, authentication);
+
         return getController().findLatest(form, version, organization, createdBy);
     }
 
@@ -130,12 +141,13 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             Parameters:
             - form: the form name.
             - version: the form version.
-            - createdBy: who has filled up the form.
+            - createdBy: who has filled up the form. (Only available for some roles).
             - organization: which organization the form belongs to.
             - startDate: filtering forms from this day.
             - endDate: filtering facts to this day.
             """,
             security = @SecurityRequirement(name = "bearerAuth"))
+    @PreAuthorize("hasAnyAuthority(@securityService.viewerPrivilege, @securityService.editorPrivilege, @securityService.adminPrivilege)")
     @ResponseStatus(value = HttpStatus.OK)
     @GetMapping(value = "/find/submitted", produces = MediaType.APPLICATION_JSON_VALUE)
     public Collection<DroolsSubmittedForm> getSubmittedForms(
@@ -149,6 +161,8 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) @Parameter(description = "Forms until the selected date", example = "2023-01-31T23:59:59.99Z")
             @RequestParam(value = "to", required = false) OffsetDateTime to,
             Authentication authentication, HttpServletRequest request) {
+
+        canSearchForDifferentUsers(createdBy, authentication);
 
         final List<ProcessedFormDTO> processedFormDTOS = getController().findBy(form, version, organization, createdBy,
                 from != null ? LocalDateTime.ofInstant(from.toInstant(), ZoneId.systemDefault()) : null,
@@ -170,14 +184,15 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             Parameters:
             - form: the form name.
             - version: the form version.
-            - createdBy: who has filled up the form.
+            - createdBy: who has filled up the form. (Only available for some roles).
             - organization: which organization the form belongs to.
             - startDate: filtering forms from this day.
             - endDate: filtering facts to this day.
             """,
             security = @SecurityRequirement(name = "bearerAuth"))
+    @PreAuthorize("hasAnyAuthority(@securityService.viewerPrivilege, @securityService.editorPrivilege, @securityService.adminPrivilege)")
     @ResponseStatus(value = HttpStatus.OK)
-    @GetMapping(value = "/find/latest/submitted", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/find/submitted/latest", produces = MediaType.APPLICATION_JSON_VALUE)
     public DroolsSubmittedForm getLatestSubmitted(
             HttpServletRequest httpRequest,
             @Parameter(name = "form", required = false) @RequestParam(value = "form", required = false) String form,
@@ -185,6 +200,8 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             @Parameter(name = "createdBy", required = false) @RequestParam(value = "createdBy", required = false) String createdBy,
             @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
             Authentication authentication, HttpServletRequest request) throws JsonProcessingException {
+
+        canSearchForDifferentUsers(createdBy, authentication);
 
         final ProcessedFormDTO processedFormDTO = getController().findLatest(form, version, organization, createdBy);
         if (processedFormDTO == null) {
@@ -197,12 +214,13 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             Parameters:
             - form: the form name.
             - version: the form version.
-            - createdBy: who has filled up the form.
+            - createdBy: who has filled up the form. (Only available for some roles).
             - organization: which organization the form belongs to.
             - startDate: filtering forms from this day.
             - endDate: filtering facts to this day.
             """,
             security = @SecurityRequirement(name = "bearerAuth"))
+    @PreAuthorize("hasAnyAuthority(@securityService.viewerPrivilege, @securityService.editorPrivilege, @securityService.adminPrivilege)")
     @ResponseStatus(value = HttpStatus.OK)
     @GetMapping(value = "/find/xml", produces = MediaType.TEXT_PLAIN_VALUE)
     public Collection<String> getXmls(
@@ -216,6 +234,8 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) @Parameter(description = "Forms until the selected date", example = "2023-01-31T23:59:59.99Z")
             @RequestParam(value = "to", required = false) OffsetDateTime to,
             Authentication authentication, HttpServletRequest request) {
+
+        canSearchForDifferentUsers(createdBy, authentication);
 
         final List<ProcessedFormDTO> processedFormDTOS = getController().findBy(form, version, organization, createdBy,
                 from != null ? LocalDateTime.ofInstant(from.toInstant(), ZoneId.systemDefault()) : null,
@@ -237,14 +257,15 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             Parameters:
             - form: the form name.
             - version: the form version.
-            - createdBy: who has filled up the form.
+            - createdBy: who has filled up the form. (Only available for some roles).
             - organization: which organization the form belongs to.
             - startDate: filtering forms from this day.
             - endDate: filtering facts to this day.
             """,
             security = @SecurityRequirement(name = "bearerAuth"))
+    @PreAuthorize("hasAnyAuthority(@securityService.viewerPrivilege, @securityService.editorPrivilege, @securityService.adminPrivilege)")
     @ResponseStatus(value = HttpStatus.OK)
-    @GetMapping(value = "/find/latest/xml", produces = MediaType.TEXT_PLAIN_VALUE)
+    @GetMapping(value = "/find/xml/latest", produces = MediaType.TEXT_PLAIN_VALUE)
     public String getLatestXml(
             HttpServletRequest httpRequest,
             @Parameter(name = "form", required = false) @RequestParam(value = "form", required = false) String form,
@@ -252,6 +273,8 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
             @Parameter(name = "createdBy", required = false) @RequestParam(value = "createdBy", required = false) String createdBy,
             @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
             Authentication authentication, HttpServletRequest request) throws JsonProcessingException {
+
+        canSearchForDifferentUsers(createdBy, authentication);
 
         final ProcessedFormDTO processedFormDTO = getController().findLatest(form, version, organization, createdBy);
         if (processedFormDTO == null) {
