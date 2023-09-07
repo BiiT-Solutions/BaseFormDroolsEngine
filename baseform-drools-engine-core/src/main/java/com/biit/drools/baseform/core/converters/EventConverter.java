@@ -80,6 +80,7 @@ public class EventConverter {
         event.setContentType(MediaType.APPLICATION_ATOM_XML_VALUE);
         event.setCreatedAt(LocalDateTime.now());
         event.setReplyTo(applicationName);
+        event.setTag(droolsSubmittedForm.getName());
         event.setCustomProperty(EventCustomProperties.FACT_TYPE, DROOLS_RESULT_EVENT_TYPE);
         return event;
     }
@@ -92,6 +93,7 @@ public class EventConverter {
         event.setContentType(MediaType.APPLICATION_JSON_VALUE);
         event.setCreatedAt(LocalDateTime.now());
         event.setReplyTo(applicationName);
+        event.setTag(variableName);
         event.setCustomProperty(EventCustomProperties.FACT_TYPE, DROOLS_VARIABLE_EVENT_TYPE);
         return event;
     }
