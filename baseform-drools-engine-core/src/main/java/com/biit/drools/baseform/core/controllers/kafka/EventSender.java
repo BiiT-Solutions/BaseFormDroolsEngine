@@ -35,7 +35,7 @@ public class EventSender {
             if (response.getVariablesValue() != null) {
                 EventsLogger.debug(this.getClass().getName(), "Variables obtained by drools are:\n{}\n", response.getVariablesValue().entrySet());
                 for (Map.Entry<String, Object> variable : response.getVariablesValue().entrySet()) {
-                    kafkaTemplate.send(sendTopic, eventConverter.getVariableEvent(variable.getKey(), variable.getValue(), executedBy));
+                    kafkaTemplate.send(sendTopic, eventConverter.getVariableEvent(response, variable.getKey(), variable.getValue(), executedBy));
                     EventsLogger.debug(this.getClass().getName(), "Event with variable '{}' and value '{}' send!",
                             variable.getKey(), variable.getValue());
                 }

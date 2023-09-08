@@ -85,7 +85,7 @@ public class EventConverter {
         return event;
     }
 
-    public Event getVariableEvent(String variableName, Object value, String createdBy) {
+    public Event getVariableEvent(DroolsSubmittedForm droolsSubmittedForm, String variableName, Object value, String createdBy) {
         final Event event = new Event(new DroolsVariablePayload(variableName, value.toString()));
         event.setCreatedBy(createdBy);
         event.setMessageId(UUID.randomUUID());
@@ -93,7 +93,7 @@ public class EventConverter {
         event.setContentType(MediaType.APPLICATION_JSON_VALUE);
         event.setCreatedAt(LocalDateTime.now());
         event.setReplyTo(applicationName);
-        event.setTag(variableName);
+        event.setTag(droolsSubmittedForm.getName());
         event.setCustomProperty(EventCustomProperties.FACT_TYPE, DROOLS_VARIABLE_EVENT_TYPE);
         return event;
     }
