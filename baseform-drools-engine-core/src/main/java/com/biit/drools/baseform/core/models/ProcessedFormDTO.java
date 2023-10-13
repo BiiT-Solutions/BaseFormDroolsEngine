@@ -18,6 +18,13 @@ public class ProcessedFormDTO extends ElementDTO {
         super();
     }
 
+    public ProcessedFormDTO(String formName, int formVersion, Long organizationId, String createdBy, String form) {
+        this.formName = formName;
+        this.formVersion = formVersion;
+        this.organizationId = organizationId;
+        this.createdBy = createdBy;
+        this.form = form;
+    }
 
     public String getFormName() {
         return formName;

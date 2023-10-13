@@ -2,7 +2,6 @@ package com.biit.drools.baseform.rest.api;
 
 import com.biit.drools.baseform.core.controllers.FormResultController;
 import com.biit.drools.baseform.core.controllers.SubmittedFormController;
-import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.rest.api.exceptions.BadRequestException;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.implementation.SubmittedForm;
@@ -28,22 +27,19 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/drools")
 @SecurityRequirement(name = "bearerAuth")
 public class DroolsEngineRestService {
-
-    private final BaseFormDroolsRulesManager baseFormDroolsRulesManager;
-
     private final FormResultController formResultController;
     private final SubmittedFormController submittedFormController;
 
     @Autowired
-    public DroolsEngineRestService(BaseFormDroolsRulesManager baseFormDroolsRulesManager,
-                                   FormResultController formResultController, SubmittedFormController submittedFormController) {
-        this.baseFormDroolsRulesManager = baseFormDroolsRulesManager;
+    public DroolsEngineRestService(FormResultController formResultController, SubmittedFormController submittedFormController) {
+
         this.formResultController = formResultController;
         this.submittedFormController = submittedFormController;
     }
 
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
-    @Operation(summary = "Execute drools rules on a Form Result.", security = @SecurityRequirement(name = "bearerAuth"))
+    @Operation(summary = "Execute drools rules on a Form Result.", description = "Accept a baseFormDrools as string. Return drools answers as a XML",
+            security = @SecurityRequirement(name = "bearerAuth"))
     @PostMapping(value = "/form/result/plain", produces = MediaType.APPLICATION_XML, consumes = MediaType.TEXT_PLAIN)
     @ResponseStatus(HttpStatus.OK)
     public String executeDroolsEngine(@RequestBody final String baseFormJson, Authentication authentication) {
@@ -53,12 +49,13 @@ public class DroolsEngineRestService {
         } catch (JsonProcessingException ex) {
             throw new BadRequestException("Input cannot be converted to form result");
         }
-        return formResultController.process(formResult, authentication.getName()).generateXML();
+        return formResultController.execute(formResult, authentication.getName()).generateXML();
     }
 
     //@Hidden
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
-    @Operation(summary = "Execute drools rules on a Form Result.", security = @SecurityRequirement(name = "bearerAuth"))
+    @Operation(summary = "Execute drools rules on a Form Result.", description = "Accept a baseFormDrools. Return drools answers as a XML",
+            security = @SecurityRequirement(name = "bearerAuth"))
     @PostMapping(value = "/form/result", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.ACCEPTED)
     public String executeDroolsEngine(@Parameter(description = "Form Result", required = true,
@@ -67,23 +64,25 @@ public class DroolsEngineRestService {
         if (formResult == null) {
             throw new BadRequestException("Invalid form.");
         }
-        return formResultController.process(formResult, authentication.getName()).generateXML();
+        return formResultController.execute(formResult, authentication.getName()).generateXML();
     }
 
     //@Hidden
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
-    @Operation(summary = "Execute drools rules on a Submitted Form.", security = @SecurityRequirement(name = "bearerAuth"))
+    @Operation(summary = "Execute drools rules on a Submitted Form.", description = "Accept a SubmittedForm. Return drools answers as a XML",
+            security = @SecurityRequirement(name = "bearerAuth"))
     @PostMapping(value = "/form/submitted", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
     public String executeDroolsEngineFromDroolsSubmittedForm(@RequestBody final SubmittedForm inputForm, Authentication authentication) {
         if (inputForm == null) {
             throw new BadRequestException("Invalid form.");
         }
-        return submittedFormController.process(inputForm, authentication.getName()).generateXML();
+        return submittedFormController.execute(inputForm, authentication.getName()).generateXML();
     }
 
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
-    @Operation(summary = "Execute drools rules on a Submitted Form.", security = @SecurityRequirement(name = "bearerAuth"))
+    @Operation(summary = "Execute drools rules on a Submitted Form.", description = "Accept a SubmittedForm as string. Return drools answers as a XML",
+            security = @SecurityRequirement(name = "bearerAuth"))
     @PostMapping(value = "/form/submitted/plain", produces = MediaType.APPLICATION_XML, consumes = MediaType.TEXT_PLAIN)
     @ResponseStatus(HttpStatus.OK)
     public String executeDroolsEngineFromDroolsSubmittedFormPlain(@RequestBody final String submittedFormJson, Authentication authentication) {

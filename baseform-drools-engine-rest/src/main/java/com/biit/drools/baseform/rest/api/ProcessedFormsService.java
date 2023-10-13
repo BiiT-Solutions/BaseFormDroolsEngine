@@ -1,5 +1,6 @@
 package com.biit.drools.baseform.rest.api;
 
+import com.biit.drools.baseform.core.controllers.FormResultController;
 import com.biit.drools.baseform.core.controllers.ProcessedFormController;
 import com.biit.drools.baseform.core.converters.ProcessedFormConverter;
 import com.biit.drools.baseform.core.converters.models.ProcessedFormConverterRequest;
@@ -8,8 +9,10 @@ import com.biit.drools.baseform.core.providers.ProcessedFormProvider;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.persistence.entities.ProcessedForm;
 import com.biit.drools.baseform.persistence.repositories.ProcessedFormRepository;
+import com.biit.drools.baseform.rest.api.exceptions.BadRequestException;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.jackson.serialization.ObjectMapperFactory;
+import com.biit.form.result.FormResult;
 import com.biit.server.rest.BasicServices;
 import com.biit.server.rest.SecurityService;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -23,6 +26,7 @@ import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -43,10 +47,12 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
         ProcessedFormProvider, ProcessedFormConverterRequest, ProcessedFormConverter, ProcessedFormController> {
 
     private final SecurityService securityService;
+    private final FormResultController formResultController;
 
-    protected ProcessedFormsService(ProcessedFormController controller, SecurityService securityService) {
+    protected ProcessedFormsService(ProcessedFormController controller, SecurityService securityService, FormResultController formResultController) {
         super(controller);
         this.securityService = securityService;
+        this.formResultController = formResultController;
     }
 
     @Operation(hidden = true)
@@ -77,6 +83,23 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
     @Override
     public void delete(Long id, HttpServletRequest request) {
         throw new UnsupportedOperationException("Method not valid!");
+    }
+
+    @Operation(summary = "Process a form.", description = "Process a form result and return the result as a Json.",
+            security = @SecurityRequirement(name = "bearerAuth"))
+    @PreAuthorize("hasAnyAuthority(@securityService.viewerPrivilege, @securityService.editorPrivilege, @securityService.adminPrivilege)")
+    @ResponseStatus(value = HttpStatus.OK)
+    @PostMapping(value = "/generate", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ProcessedFormDTO generateForm(@RequestBody final String baseFormJson, Authentication authentication, HttpServletRequest request) {
+        final FormResult formResult;
+        try {
+            formResult = FormResult.fromJson(baseFormJson);
+        } catch (JsonProcessingException ex) {
+            throw new BadRequestException("Input cannot be converted to form result");
+        }
+        final DroolsSubmittedForm droolsSubmittedForm = formResultController.execute(formResult, authentication.getName());
+        return new ProcessedFormDTO(formResult.getName(), formResult.getVersion(), formResult.getOrganizationId(),
+                authentication.getName(), droolsSubmittedForm.toJson());
     }
 
     @Operation(summary = "Search forms processed by drools.", description = """
