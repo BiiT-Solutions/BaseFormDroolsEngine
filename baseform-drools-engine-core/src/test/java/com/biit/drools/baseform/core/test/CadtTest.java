@@ -46,7 +46,10 @@ public class CadtTest extends AbstractTestNGSpringContextTests {
     public void cadtTest() throws FileNotFoundException, JsonProcessingException {
         final String baseFormJson = FileReader.getResource(CADT_SUBMITTED_FORM, StandardCharsets.UTF_8);
         // Execution of the rules
-        Assert.assertTrue(executeDroolsEngine(baseFormJson).contains("<AdaptabilityCell3>"));
+        final String xml = executeDroolsEngine(baseFormJson);
+        Assert.assertTrue(xml.contains("<AdaptabilityCell3>"));
+        //UniversalCell1 -> Focused on caring for others. Is quick to sense when something is wrong with others and solve it asap. Is patient and helpful, a real co-suffer who can deny himself, forget and sacrifice.
+        Assert.assertTrue(xml.contains("Focused on caring"));
     }
 
 }
