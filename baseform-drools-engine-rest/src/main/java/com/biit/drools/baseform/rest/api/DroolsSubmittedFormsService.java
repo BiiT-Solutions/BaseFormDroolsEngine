@@ -2,6 +2,7 @@ package com.biit.drools.baseform.rest.api;
 
 import com.biit.drools.baseform.core.controllers.FormResultController;
 import com.biit.drools.baseform.core.controllers.SubmittedFormController;
+import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
 import com.biit.drools.baseform.rest.api.exceptions.BadRequestException;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.result.FormResult;
@@ -39,6 +40,7 @@ public class DroolsSubmittedFormsService {
         this.submittedFormController = submittedFormController;
     }
 
+
     //@Hidden
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
     @Operation(summary = "Execute drools rules on a Form Result.", description = "Accept a baseFormDrools. Return drools answers as a JSON",
@@ -54,9 +56,29 @@ public class DroolsSubmittedFormsService {
         return formResultController.execute(formResult, authentication.getName());
     }
 
+
+    @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
+    @Operation(summary = "Execute drools rules on a Form Result.", description = "Accept a baseFormDrools. Return only one drools answers as a JSON",
+            security = @SecurityRequirement(name = "bearerAuth"))
+    @PostMapping(value = "/forms/results/first", produces = MediaType.APPLICATION_JSON, consumes = MediaType.APPLICATION_JSON)
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public DroolsSubmittedForm executeFirstDroolsEngine(@Parameter(description = "Form Result", required = true,
+            content = @Content(schema = @Schema(implementation = FormResult.class))) @RequestBody final FormResult formResult,
+                                                        Authentication authentication) {
+        if (formResult == null) {
+            throw new BadRequestException("Invalid form.");
+        }
+        final List<DroolsSubmittedForm> forms = formResultController.execute(formResult, authentication.getName());
+        if (forms.isEmpty()) {
+            throw new NoResultGenerated("No result generated!");
+        }
+        return forms.get(0);
+    }
+
+
     //@Hidden
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
-    @Operation(summary = "Execute drools rules on a Submitted Form.", description = "Accept a SubmittedForm. Return drools answers as a JSON",
+    @Operation(summary = "Execute drools rules on a Submitted Form.", description = "Accept a SubmittedForm. Return a list of drools answers as a JSON",
             security = @SecurityRequirement(name = "bearerAuth"))
     @PostMapping(value = "/forms/submitted", produces = MediaType.APPLICATION_JSON, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
@@ -65,5 +87,22 @@ public class DroolsSubmittedFormsService {
             throw new BadRequestException("Invalid form.");
         }
         return submittedFormController.execute(inputForm, authentication.getName());
+    }
+
+
+    @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
+    @Operation(summary = "Execute drools rules on a Submitted Form.", description = "Accept a SubmittedForm. Return first obtained drools answers as a JSON",
+            security = @SecurityRequirement(name = "bearerAuth"))
+    @PostMapping(value = "/forms/submitted/first", produces = MediaType.APPLICATION_JSON, consumes = MediaType.APPLICATION_JSON)
+    @ResponseStatus(HttpStatus.OK)
+    public DroolsSubmittedForm executeFirstDroolsEngineFromDroolsSubmittedForm(@RequestBody final SubmittedForm inputForm, Authentication authentication) {
+        if (inputForm == null) {
+            throw new BadRequestException("Invalid form.");
+        }
+        final List<DroolsSubmittedForm> forms = submittedFormController.execute(inputForm, authentication.getName());
+        if (forms.isEmpty()) {
+            throw new NoResultGenerated("No result generated!");
+        }
+        return forms.get(0);
     }
 }
