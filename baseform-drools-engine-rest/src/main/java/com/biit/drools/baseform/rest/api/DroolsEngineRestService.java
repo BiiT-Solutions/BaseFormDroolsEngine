@@ -4,6 +4,7 @@ import com.biit.drools.baseform.core.controllers.FormResultController;
 import com.biit.drools.baseform.core.controllers.SubmittedFormController;
 import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
 import com.biit.drools.baseform.rest.api.exceptions.BadRequestException;
+import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -55,8 +56,8 @@ public class DroolsEngineRestService {
             throw new BadRequestException("Input cannot be converted to form result");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        formResultController.execute(formResult, authentication.getName()).forEach(droolsSubmittedForm ->
-                generatedXMls.add(droolsSubmittedForm.generateXML()));
+        formResultController.execute(formResult, authentication.getName()).forEach(droolsForm ->
+                generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         return generatedXMls;
     }
 
@@ -74,8 +75,8 @@ public class DroolsEngineRestService {
             throw new BadRequestException("Input cannot be converted to form result");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        formResultController.execute(formResult, authentication.getName()).forEach(droolsSubmittedForm ->
-                generatedXMls.add(droolsSubmittedForm.generateXML()));
+        formResultController.execute(formResult, authentication.getName()).forEach(droolsForm ->
+                generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         if (generatedXMls.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
         }
@@ -96,8 +97,8 @@ public class DroolsEngineRestService {
             throw new BadRequestException("Invalid form.");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        formResultController.execute(formResult, authentication.getName()).forEach(droolsSubmittedForm ->
-                generatedXMls.add(droolsSubmittedForm.generateXML()));
+        formResultController.execute(formResult, authentication.getName()).forEach(droolsForm ->
+                generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         return generatedXMls;
     }
 
@@ -114,8 +115,8 @@ public class DroolsEngineRestService {
             throw new BadRequestException("Invalid form.");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        formResultController.execute(formResult, authentication.getName()).forEach(droolsSubmittedForm ->
-                generatedXMls.add(droolsSubmittedForm.generateXML()));
+        formResultController.execute(formResult, authentication.getName()).forEach(droolsForm ->
+                generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         if (generatedXMls.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
         }
@@ -133,8 +134,8 @@ public class DroolsEngineRestService {
             throw new BadRequestException("Invalid form.");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        submittedFormController.execute(inputForm, authentication.getName()).forEach(droolsSubmittedForm ->
-                generatedXMls.add(droolsSubmittedForm.generateXML()));
+        submittedFormController.execute(inputForm, authentication.getName()).forEach(droolsForm ->
+                generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         return generatedXMls;
     }
 
@@ -149,8 +150,8 @@ public class DroolsEngineRestService {
             throw new BadRequestException("Invalid form.");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        submittedFormController.execute(inputForm, authentication.getName()).forEach(droolsSubmittedForm ->
-                generatedXMls.add(droolsSubmittedForm.generateXML()));
+        submittedFormController.execute(inputForm, authentication.getName()).forEach(droolsForm ->
+                generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         if (generatedXMls.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
         }
@@ -172,8 +173,8 @@ public class DroolsEngineRestService {
             throw new BadRequestException("Input cannot be converted to form result");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        submittedFormController.execute(submittedForm, authentication.getName()).forEach(droolsSubmittedForm ->
-                generatedXMls.add(droolsSubmittedForm.generateXML()));
+        submittedFormController.execute(submittedForm, authentication.getName()).forEach(droolsForm ->
+                generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         return generatedXMls;
     }
 
@@ -191,8 +192,8 @@ public class DroolsEngineRestService {
             throw new BadRequestException("Input cannot be converted to form result");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        submittedFormController.execute(submittedForm, authentication.getName()).forEach(droolsSubmittedForm ->
-                generatedXMls.add(droolsSubmittedForm.generateXML()));
+        submittedFormController.execute(submittedForm, authentication.getName()).forEach(droolsForm ->
+                generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         if (generatedXMls.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
         }

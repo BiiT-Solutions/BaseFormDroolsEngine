@@ -53,7 +53,8 @@ public class DroolsSubmittedFormsService {
         if (formResult == null) {
             throw new BadRequestException("Invalid form.");
         }
-        return formResultController.execute(formResult, authentication.getName());
+        return formResultController.execute(formResult, authentication.getName()).stream().map(droolsForm ->
+                (DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).toList();
     }
 
 
@@ -68,7 +69,8 @@ public class DroolsSubmittedFormsService {
         if (formResult == null) {
             throw new BadRequestException("Invalid form.");
         }
-        final List<DroolsSubmittedForm> forms = formResultController.execute(formResult, authentication.getName());
+        final List<DroolsSubmittedForm> forms = formResultController.execute(formResult, authentication.getName()).stream().map(droolsForm ->
+                (DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).toList();
         if (forms.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
         }
@@ -86,7 +88,8 @@ public class DroolsSubmittedFormsService {
         if (inputForm == null) {
             throw new BadRequestException("Invalid form.");
         }
-        return submittedFormController.execute(inputForm, authentication.getName());
+        return submittedFormController.execute(inputForm, authentication.getName()).stream().map(droolsForm ->
+                (DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).toList();
     }
 
 
@@ -99,7 +102,8 @@ public class DroolsSubmittedFormsService {
         if (inputForm == null) {
             throw new BadRequestException("Invalid form.");
         }
-        final List<DroolsSubmittedForm> forms = submittedFormController.execute(inputForm, authentication.getName());
+        final List<DroolsSubmittedForm> forms = submittedFormController.execute(inputForm, authentication.getName()).stream().map(droolsForm ->
+                (DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).toList();
         if (forms.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
         }

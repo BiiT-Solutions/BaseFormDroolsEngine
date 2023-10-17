@@ -10,6 +10,7 @@ import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.persistence.entities.ProcessedForm;
 import com.biit.drools.baseform.persistence.repositories.ProcessedFormRepository;
 import com.biit.drools.baseform.rest.api.exceptions.BadRequestException;
+import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.jackson.serialization.ObjectMapperFactory;
 import com.biit.form.result.FormResult;
@@ -97,11 +98,11 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
         } catch (JsonProcessingException ex) {
             throw new BadRequestException("Input cannot be converted to form result");
         }
-        final List<DroolsSubmittedForm> droolsSubmittedForms = formResultController.execute(formResult, authentication.getName());
+        final List<DroolsForm> droolsForms = formResultController.execute(formResult, authentication.getName());
         final List<ProcessedFormDTO> processedFormDTOS = new ArrayList<>();
-        droolsSubmittedForms.forEach(droolsSubmittedForm ->
+        droolsForms.forEach(droolsForm ->
                 processedFormDTOS.add(new ProcessedFormDTO(formResult.getName(), formResult.getVersion(), formResult.getOrganizationId(),
-                        authentication.getName(), droolsSubmittedForm.toJson())));
+                        authentication.getName(), droolsForm.getDroolsSubmittedForm().toJson())));
         return processedFormDTOS;
     }
 

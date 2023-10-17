@@ -2,6 +2,7 @@ package com.biit.drools.baseform.core.controllers.kafka;
 
 import com.biit.drools.baseform.core.converters.EventConverter;
 import com.biit.drools.baseform.logger.EventsLogger;
+import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.kafka.events.KafkaEventTemplate;
 import org.springframework.beans.factory.annotation.Value;
@@ -24,7 +25,7 @@ public class EventSender {
         this.eventConverter = eventConverter;
     }
 
-    public void sendResultEvents(DroolsSubmittedForm response, String executedBy) {
+    public void sendResultEvents(DroolsForm response, String executedBy) {
         EventsLogger.debug(this.getClass().getName(), "Preparing for sending events...");
         if (sendTopic != null && !sendTopic.isEmpty()) {
             //Send the complete form as an event.
@@ -32,9 +33,10 @@ public class EventSender {
             EventsLogger.debug(this.getClass().getName(), "Event with results from '{}' send!", response.getName());
 
             //Send formVariables as event.
-            if (response.getVariablesValue() != null) {
-                EventsLogger.debug(this.getClass().getName(), "Variables obtained by drools are:\n{}\n", response.getVariablesValue().entrySet());
-                for (Map.Entry<String, Object> variable : response.getVariablesValue().entrySet()) {
+            final DroolsSubmittedForm droolsSubmittedForm = ((DroolsSubmittedForm) response.getDroolsSubmittedForm());
+            if (droolsSubmittedForm.getVariablesValue() != null) {
+                EventsLogger.debug(this.getClass().getName(), "Variables obtained by drools are:\n{}\n", droolsSubmittedForm.getVariablesValue().entrySet());
+                for (Map.Entry<String, Object> variable : droolsSubmittedForm.getVariablesValue().entrySet()) {
                     kafkaTemplate.send(sendTopic, eventConverter.getVariableEvent(response, variable.getKey(), variable.getValue(), executedBy));
                     EventsLogger.debug(this.getClass().getName(), "Event with variable '{}' and value '{}' send!",
                             variable.getKey(), variable.getValue());

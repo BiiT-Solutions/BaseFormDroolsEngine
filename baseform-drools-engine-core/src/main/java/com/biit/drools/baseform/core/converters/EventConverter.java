@@ -5,6 +5,7 @@ import com.biit.drools.baseform.core.controllers.kafka.payloads.DroolsVariablePa
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.persistence.entities.ProcessedForm;
 import com.biit.drools.baseform.persistence.entities.ReceivedForm;
+import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.jackson.serialization.ObjectMapperFactory;
 import com.biit.form.result.FormResult;
@@ -72,20 +73,25 @@ public class EventConverter {
         return receivedForm;
     }
 
-    public Event getEvent(DroolsSubmittedForm droolsSubmittedForm, String createdBy) {
-        final Event event = new Event(new DroolsSubmittedFormPayload(droolsSubmittedForm));
+    public Event getEvent(DroolsForm droolsForm, String createdBy) {
+        final Event event = new Event(new DroolsSubmittedFormPayload((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()));
         event.setCreatedBy(createdBy);
         event.setMessageId(UUID.randomUUID());
         event.setSubject(EventSubject.CREATED.toString());
         event.setContentType(MediaType.APPLICATION_ATOM_XML_VALUE);
         event.setCreatedAt(LocalDateTime.now());
         event.setReplyTo(applicationName);
-        event.setTag(droolsSubmittedForm.getName());
+        if (droolsForm.getLinkedLabel() != null && !droolsForm.getLinkedLabel().isBlank()) {
+            event.setTag(droolsForm.getLinkedLabel());
+        } else {
+            event.setTag(droolsForm.getName());
+        }
         event.setCustomProperty(EventCustomProperties.FACT_TYPE, DROOLS_RESULT_EVENT_TYPE);
+        event.setCustomProperty(EventCustomProperties.SOURCE_TAG, droolsForm.getName());
         return event;
     }
 
-    public Event getVariableEvent(DroolsSubmittedForm droolsSubmittedForm, String variableName, Object value, String createdBy) {
+    public Event getVariableEvent(DroolsForm droolsForm, String variableName, Object value, String createdBy) {
         final Event event = new Event(new DroolsVariablePayload(variableName, value.toString()));
         event.setCreatedBy(createdBy);
         event.setMessageId(UUID.randomUUID());
@@ -93,8 +99,13 @@ public class EventConverter {
         event.setContentType(MediaType.APPLICATION_JSON_VALUE);
         event.setCreatedAt(LocalDateTime.now());
         event.setReplyTo(applicationName);
-        event.setTag(droolsSubmittedForm.getName());
+        if (droolsForm.getLinkedLabel() != null && !droolsForm.getLinkedLabel().isBlank()) {
+            event.setTag(droolsForm.getLinkedLabel());
+        } else {
+            event.setTag(droolsForm.getName());
+        }
         event.setCustomProperty(EventCustomProperties.FACT_TYPE, DROOLS_VARIABLE_EVENT_TYPE);
+        event.setCustomProperty(EventCustomProperties.SOURCE_TAG, droolsForm.getName());
         return event;
     }
 }
