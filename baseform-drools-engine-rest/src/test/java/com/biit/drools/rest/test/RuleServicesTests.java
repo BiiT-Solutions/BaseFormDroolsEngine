@@ -41,6 +41,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.sql.Timestamp;
+import java.util.Arrays;
 import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -210,7 +211,7 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
     public void executeSummation() throws Exception {
         MvcResult createResult = this.mockMvc
                 .perform(post("/drools/form/result")
-                        .accept(MediaType.APPLICATION_XML)
+                        .accept(MediaType.APPLICATION_JSON)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(toJson(createSumFormResult()))
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtToken)
@@ -219,7 +220,8 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
                 .andReturn();
 
         String response = createResult.getResponse().getContentAsString();
-        Assert.assertTrue(response.contains("<Total><![CDATA[4.0]]></Total>"));
+        final List<String> results = Arrays.asList(objectMapper.readValue(response, String[].class));
+        Assert.assertTrue(results.get(0).contains("<Total><![CDATA[4.0]]></Total>"));
     }
 
     @Test
@@ -269,7 +271,7 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
     public void executeMultiplication() throws Exception {
         MvcResult createResult = this.mockMvc
                 .perform(post("/drools/form/result")
-                        .accept(MediaType.APPLICATION_XML)
+                        .accept(MediaType.APPLICATION_JSON)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(toJson(createMultFormResult()))
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtToken)

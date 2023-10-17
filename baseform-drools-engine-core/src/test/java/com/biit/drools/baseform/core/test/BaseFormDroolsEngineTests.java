@@ -23,6 +23,7 @@ import org.testng.annotations.Test;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 @SpringBootTest
 @Test(groups = {"droolsResultGenerator"})
@@ -47,13 +48,14 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
-        ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+        List<ISubmittedForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
                 "Drools engine rules execution finished");
 
-        Assert.assertNotNull(submittedForm);
+        Assert.assertNotNull(submittedForms);
+        Assert.assertFalse(submittedForms.isEmpty());
 
-        Assert.assertEquals(DROOLS_ANSWER, ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+        Assert.assertEquals(DROOLS_ANSWER, ((DroolsSubmittedForm) ((DroolsForm) submittedForms.get(0)).getDroolsSubmittedForm())
                 .getVariableValue("FormBmi"));
     }
 
@@ -64,13 +66,13 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
-        ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+        List<ISubmittedForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
                 "Drools engine rules execution finished");
 
-        if (submittedForm != null) {
+        if (submittedForms != null && !submittedForms.isEmpty()) {
             Assert.assertEquals(MULTI_SELECT_ANSWER,
-                    ((ISubmittedFormElement) ((DroolsForm) submittedForm)
+                    ((ISubmittedFormElement) ((DroolsForm) submittedForms.get(0))
                             .getDroolsSubmittedForm().getChild(ISubmittedCategory.class, "Category1"))
                             .getVariableValue("score"));
 
@@ -81,15 +83,14 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
 
     @Test
     public void checkSerialization() throws JsonProcessingException, FileNotFoundException {
-		BaseForm baseForm = FormResult
-				.fromJson(FileReader.getResource(MULTI_ANSWER_FORM_FILE_PATH, StandardCharsets.UTF_8));
-		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
-		BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
-		BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
-		ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+        BaseForm baseForm = FormResult
+                .fromJson(FileReader.getResource(MULTI_ANSWER_FORM_FILE_PATH, StandardCharsets.UTF_8));
+        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
+        BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
+        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
+        List<ISubmittedForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
 
-		final String jsonValue = objectMapper.writeValueAsString(submittedForm);
-
+        final String jsonValue = objectMapper.writeValueAsString(submittedForms.get(0));
     }
 
 }

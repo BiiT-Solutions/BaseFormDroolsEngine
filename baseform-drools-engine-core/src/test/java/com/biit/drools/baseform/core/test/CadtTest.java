@@ -20,6 +20,7 @@ import org.testng.annotations.Test;
 
 import java.io.FileNotFoundException;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 @SpringBootTest
 @Test(groups = {"examinationsTests"})
@@ -33,13 +34,12 @@ public class CadtTest extends AbstractTestNGSpringContextTests {
     private GlobalVariablesRepository globalVariablesRepository;
 
     public String executeDroolsEngine(String baseFormJson) throws JsonProcessingException {
-        final ISubmittedForm submittedForm;
         BaseForm baseForm = FormResult.fromJson(baseFormJson);
 
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
-        submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+        final List<ISubmittedForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
 
-        return ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm()).generateXML();
+        return ((DroolsSubmittedForm) ((DroolsForm) submittedForms.get(0)).getDroolsSubmittedForm()).generateXML();
     }
 
     @Test
@@ -50,6 +50,7 @@ public class CadtTest extends AbstractTestNGSpringContextTests {
         Assert.assertTrue(xml.contains("<AdaptabilityCell3>"));
         //UniversalCell1 -> Focused on caring for others. Is quick to sense when something is wrong with others and solve it asap. Is patient and helpful, a real co-suffer who can deny himself, forget and sacrifice.
         Assert.assertTrue(xml.contains("Focused on caring"));
+        //Assert.assertTrue(xml.contains("Listens without judging."));
     }
 
 }

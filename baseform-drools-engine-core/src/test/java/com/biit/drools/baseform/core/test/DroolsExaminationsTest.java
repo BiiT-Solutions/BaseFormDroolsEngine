@@ -19,6 +19,7 @@ import org.testng.annotations.Test;
 
 import java.io.FileNotFoundException;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 @SpringBootTest
 @Test(groups = {"examinationsTests"})
@@ -34,13 +35,12 @@ public class DroolsExaminationsTest extends AbstractTestNGSpringContextTests {
     private GlobalVariablesRepository globalVariablesRepository;
 
     public String executeDroolsEngine(String baseFormJson) throws JsonProcessingException {
-        final ISubmittedForm submittedForm;
         BaseForm baseForm = FormResult.fromJson(baseFormJson);
 
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
-        submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+        List<ISubmittedForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
 
-        return ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm()).generateXML();
+        return ((DroolsSubmittedForm) ((DroolsForm) submittedForms.get(0)).getDroolsSubmittedForm()).generateXML();
     }
 
     @Test
