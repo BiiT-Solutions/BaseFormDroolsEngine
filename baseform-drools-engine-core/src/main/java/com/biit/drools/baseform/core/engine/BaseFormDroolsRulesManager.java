@@ -83,17 +83,16 @@ public class BaseFormDroolsRulesManager {
                     + submittedBaseForm.getVersion() + "' in organization '" + submittedBaseForm.getOrganizationId() + "'.");
         }
         final List<ISubmittedForm> results = new ArrayList<>();
-        droolsInformation.forEach(information -> results.add(executeDroolsEngine(submittedBaseForm, information.getDroolsRules(),
-                information.getGlobalVariables())));
+        droolsInformation.forEach(information -> results.add(executeDroolsEngine(submittedBaseForm, information)));
         return results;
     }
 
 
-    public ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm, String droolsRules, List<IGlobalVariable> globalVariables) {
+    private ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm, DroolsInformation droolsInformation) {
         final ISubmittedForm submittedForm = createDroolsSubmittedForm(submittedBaseForm);
-        if ((droolsRules != null) && (submittedForm != null)) {
+        if ((droolsInformation != null && droolsInformation.getDroolsRules() != null) && (submittedForm != null)) {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools information loaded");
-            return executeDroolsEngine(submittedForm, droolsRules, globalVariables);
+            return executeDroolsEngine(submittedForm, droolsInformation);
         } else if (submittedForm != null) {
             return new DroolsForm(submittedForm);
         } else {
@@ -112,8 +111,7 @@ public class BaseFormDroolsRulesManager {
         if (droolsInformation != null && !droolsInformation.isEmpty()) {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools information loaded for '{}'!", sourceSubmittedForm);
             final List<ISubmittedForm> results = new ArrayList<>();
-            droolsInformation.forEach(information -> results.add(executeDroolsEngine(submittedForm, information.getDroolsRules(),
-                    information.getGlobalVariables())));
+            droolsInformation.forEach(information -> results.add(executeDroolsEngine(submittedForm, information)));
             return results;
         } else {
             BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), "No rules loaded for '{}'!", sourceSubmittedForm);
@@ -138,11 +136,13 @@ public class BaseFormDroolsRulesManager {
     }
 
 
-    private ISubmittedForm executeDroolsEngine(ISubmittedForm submittedForm, String droolsRulesFile,
-                                               List<IGlobalVariable> globalVariables) {
+    private ISubmittedForm executeDroolsEngine(ISubmittedForm submittedForm, DroolsInformation droolsInformation) {
         try {
             final DroolsRulesEngine droolsEngine = new DroolsRulesEngine();
-            return droolsEngine.applyDrools(submittedForm, droolsRulesFile, globalVariables);
+            final DroolsForm droolsForm = droolsEngine.applyDrools(submittedForm, droolsInformation.getDroolsRules(), droolsInformation.getGlobalVariables());
+            droolsForm.setLinkedLabel(droolsInformation.getLinkedLabel());
+            droolsForm.setLinkedVersion(droolsInformation.getLinkedVersion());
+            return droolsForm;
         } catch (DroolsRuleExecutionException e) {
             BaseFormDroolsEngineLogger.errorMessage(BaseFormDroolsRulesManager.class.getName(), e);
         }
@@ -229,7 +229,11 @@ public class BaseFormDroolsRulesManager {
         final Rules rules = rulesRepository.findByFormNameAndFormVersionAndOrganizationId(submittedFormLabel, version, organizationId).orElseThrow(() ->
                 new RulesNotFoundException(this.getClass(),
                         "No rules exists for form '" + submittedFormLabel + "' with version '" + submittedFormVersion + "' on database."));
-        return Collections.singletonList(new DroolsInformation(rules.getDroolsRules(), globalVariables));
+
+        final DroolsInformation droolsInformation = new DroolsInformation(rules.getDroolsRules(), globalVariables);
+        droolsInformation.setLinkedLabel(rules.getFormLinkedName());
+        droolsInformation.setLinkedVersion(getLastVersion(rules.getFormLinkedVersions()));
+        return Collections.singletonList(droolsInformation);
     }
 
     private List<DroolsInformation> getDroolsInformationFromEnvironmentVariable(
@@ -237,20 +241,23 @@ public class BaseFormDroolsRulesManager {
             Collection<DroolsGlobalVariable> globalVariables) throws RulesNotFoundException {
         try {
             final List<BaseFormMetadata> baseFormMetadata = getMetadataFromEnvironmentalVariable(submittedFormLabel, submittedFormVersion);
-            final List<DroolsInformation> droolsInformation = new ArrayList<>();
+            final List<DroolsInformation> droolsInformationList = new ArrayList<>();
             baseFormMetadata.forEach(metadata -> {
                 try {
                     final Integer lastVersion = getLastVersion(metadata);
-                    final String rules = getDroolsRulesFromEnvironmentalVariable(submittedFormLabel, lastVersion);
-                    droolsInformation.add(new DroolsInformation(rules, globalVariables));
+                    final String rules = getDroolsRulesFromEnvironmentalVariable(metadata.getLinkedLabel(), lastVersion);
+                    final DroolsInformation droolsInformation = new DroolsInformation(rules, globalVariables);
+                    droolsInformation.setLinkedLabel(metadata.getLinkedLabel());
+                    droolsInformation.setLinkedVersion(lastVersion);
+                    droolsInformationList.add(droolsInformation);
                 } catch (IOException e) {
                     BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
                 }
             });
-            if (droolsInformation.isEmpty()) {
+            if (droolsInformationList.isEmpty()) {
                 throw new RulesNotFoundException(this.getClass(), "Cannot retrieve form rules from environmental variable.");
             }
-            return droolsInformation;
+            return droolsInformationList;
         } catch (IOException e) {
             BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
             throw new RulesNotFoundException(this.getClass(), "Cannot retrieve form rules from environmental variable.");
@@ -261,20 +268,23 @@ public class BaseFormDroolsRulesManager {
                                                                       Collection<DroolsGlobalVariable> globalVariables) throws RulesNotFoundException {
         try {
             final List<BaseFormMetadata> baseFormMetadata = getMetadataFromResources(submittedFormLabel, submittedFormVersion);
-            final List<DroolsInformation> droolsInformation = new ArrayList<>();
+            final List<DroolsInformation> droolsInformationList = new ArrayList<>();
             baseFormMetadata.forEach(metadata -> {
                 try {
                     final Integer lastVersion = getLastVersion(metadata);
-                    final String rules = getDroolsRulesFromResources(submittedFormLabel, lastVersion);
-                    droolsInformation.add(new DroolsInformation(rules, globalVariables));
+                    final String rules = getDroolsRulesFromResources(metadata.getLinkedLabel(), lastVersion);
+                    final DroolsInformation droolsInformation = new DroolsInformation(rules, globalVariables);
+                    droolsInformation.setLinkedLabel(metadata.getLinkedLabel());
+                    droolsInformation.setLinkedVersion(lastVersion);
+                    droolsInformationList.add(droolsInformation);
                 } catch (IOException e) {
                     BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
                 }
             });
-            if (droolsInformation.isEmpty()) {
+            if (droolsInformationList.isEmpty()) {
                 throw new RulesNotFoundException(this.getClass(), "Cannot retrieve form rules from environmental variable.");
             }
-            return droolsInformation;
+            return droolsInformationList;
         } catch (FileNotFoundException e) {
             BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(), e.getMessage());
             throw new RulesNotFoundException(this.getClass(), "Cannot retrieve form rules from resources.");
@@ -285,7 +295,11 @@ public class BaseFormDroolsRulesManager {
         if (baseFormMetadata.getLinkedVersions().isEmpty()) {
             return 1;
         }
-        final List<Integer> sortedVersions = asSortedList(baseFormMetadata.getLinkedVersions());
+        return getLastVersion(baseFormMetadata.getLinkedVersions());
+    }
+
+    private Integer getLastVersion(Collection<Integer> version) {
+        final List<Integer> sortedVersions = asSortedList(version);
         final Integer lastLinkedVersion = sortedVersions.get(sortedVersions.size() - 1);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
                 "Last linked version: " + lastLinkedVersion);
@@ -404,7 +418,7 @@ public class BaseFormDroolsRulesManager {
             final BaseFormMetadata submittedFormMetadata = BaseFormMetadataFromJson.fromJson(metadataJson);
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Form metadata loaded");
             return Collections.singletonList(submittedFormMetadata);
-        } catch (JsonProcessingException ex) {
+        } catch (JsonProcessingException | NullPointerException ex) {
             //Maybe is an array of metadata.
             BaseFormDroolsEngineLogger.debug(this.getClass(), "Metadata cannot be read. Maybe is an array of metadata.");
             try {
@@ -434,6 +448,8 @@ public class BaseFormDroolsRulesManager {
     private static class DroolsInformation {
         private String droolsRules;
         private List<IGlobalVariable> globalVariables;
+        private String linkedLabel;
+        private Integer linkedVersion;
 
         DroolsInformation() {
 
@@ -442,6 +458,22 @@ public class BaseFormDroolsRulesManager {
         DroolsInformation(String droolsRules, Collection<DroolsGlobalVariable> globalVariables) {
             setDroolsRules(droolsRules);
             setGlobalVariables(globalVariables);
+        }
+
+        public String getLinkedLabel() {
+            return linkedLabel;
+        }
+
+        public void setLinkedLabel(String linkedLabel) {
+            this.linkedLabel = linkedLabel;
+        }
+
+        public Integer getLinkedVersion() {
+            return linkedVersion;
+        }
+
+        public void setLinkedVersion(Integer linkedVersion) {
+            this.linkedVersion = linkedVersion;
         }
 
         public String getDroolsRules() {

@@ -9,7 +9,6 @@ import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.entity.BaseForm;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedForm;
-import com.biit.form.submitted.implementation.SubmittedForm;
 import com.biit.utils.file.FileReader;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,24 +32,30 @@ public class CadtTest extends AbstractTestNGSpringContextTests {
     @Autowired
     private GlobalVariablesRepository globalVariablesRepository;
 
-    public String executeDroolsEngine(String baseFormJson) throws JsonProcessingException {
+    public List<ISubmittedForm> executeDroolsEngine(String baseFormJson) throws JsonProcessingException {
         BaseForm baseForm = FormResult.fromJson(baseFormJson);
 
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
-        final List<ISubmittedForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
-
-        return ((DroolsSubmittedForm) ((DroolsForm) submittedForms.get(0)).getDroolsSubmittedForm()).generateXML();
+        return baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
     }
 
     @Test
     public void cadtTest() throws FileNotFoundException, JsonProcessingException {
         final String baseFormJson = FileReader.getResource(CADT_SUBMITTED_FORM, StandardCharsets.UTF_8);
         // Execution of the rules
-        final String xml = executeDroolsEngine(baseFormJson);
-        Assert.assertTrue(xml.contains("<AdaptabilityCell3>"));
+        final List<ISubmittedForm> submittedForms = executeDroolsEngine(baseFormJson);
+        //Template Rules and Scores
+        Assert.assertEquals(submittedForms.size(), 2);
+
+        //Order comes from metadata.
+        final String textXml = ((DroolsSubmittedForm) ((DroolsForm) submittedForms.get(0)).getDroolsSubmittedForm()).generateXML();
+        Assert.assertTrue(textXml.contains("<AdaptabilityCell3>"));
         //UniversalCell1 -> Focused on caring for others. Is quick to sense when something is wrong with others and solve it asap. Is patient and helpful, a real co-suffer who can deny himself, forget and sacrifice.
-        Assert.assertTrue(xml.contains("Focused on caring"));
+        Assert.assertTrue(textXml.contains("Focused on caring"));
         //Assert.assertTrue(xml.contains("Listens without judging."));
+
+        final String scoreXml = ((DroolsSubmittedForm) ((DroolsForm) submittedForms.get(1)).getDroolsSubmittedForm()).generateXML();
+        Assert.assertTrue(scoreXml.contains("<ReceptiveScore>"));
     }
 
 }
