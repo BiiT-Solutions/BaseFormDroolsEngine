@@ -118,14 +118,14 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
     public void sendBaseFormWithCredentialsOldEndpoint() throws Exception {
         final String baseFormAsJson = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
                 .getResource("FormResult.json").toURI())));
-        mockMvc.perform(post("/rest/droolsEngineService")
+        mockMvc.perform(post("/rest/droolsEngineService/all")
                         .header(HttpHeaders.AUTHORIZATION,
                                 "Bearer " + jwtToken)
                         .contentType(MediaType.TEXT_PLAIN)
                         .content(baseFormAsJson).with(csrf()))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(content().string(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
-                        .getResource("FormResultAnswer.xml").toURI())))))
+                        .getResource("FormResultAnswer.txt").toURI())))))
                 .andReturn();
     }
 
@@ -136,13 +136,13 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
         mockMvc.perform(post("/drools/form/result/plain")
                         .header(HttpHeaders.AUTHORIZATION,
                                 "Bearer " + jwtToken)
-                        .accept(MediaType.APPLICATION_XML)
+                        .accept(MediaType.APPLICATION_JSON)
                         .contentType(MediaType.TEXT_PLAIN)
                         .content(baseFormAsJson)
                         .with(csrf()))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(content().string(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
-                        .getResource("FormResultAnswer.xml").toURI())))))
+                        .getResource("FormResultAnswer.txt").toURI()))).trim()))
                 .andReturn();
     }
 
@@ -153,13 +153,13 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
         mockMvc.perform(post("/drools/form/result")
                         .header(HttpHeaders.AUTHORIZATION,
                                 "Bearer " + jwtToken)
-                        .accept(MediaType.APPLICATION_XML)
+                        .accept(MediaType.APPLICATION_JSON)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(baseFormAsJson)
                         .with(csrf()))
                 .andExpect(MockMvcResultMatchers.status().isAccepted())
                 .andExpect(content().string(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
-                        .getResource("FormResultAnswer.xml").toURI())))))
+                        .getResource("FormResultAnswer.txt").toURI())))))
                 .andReturn();
     }
 
@@ -170,13 +170,13 @@ public class BaseFormRestTests extends AbstractTestNGSpringContextTests {
         mockMvc.perform(post("/drools/form/submitted")
                         .header(HttpHeaders.AUTHORIZATION,
                                 "Bearer " + jwtToken)
-                        .accept(MediaType.APPLICATION_XML)
+                        .accept(MediaType.APPLICATION_JSON)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(submittedForm)
                         .with(csrf()))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(content().string(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
-                        .getResource("SubmittedFormAnswer.xml").toURI())))))
+                        .getResource("SubmittedFormAnswer.txt").toURI())))))
                 .andReturn();
     }
 

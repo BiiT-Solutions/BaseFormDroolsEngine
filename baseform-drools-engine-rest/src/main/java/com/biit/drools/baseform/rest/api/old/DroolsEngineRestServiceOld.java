@@ -25,6 +25,9 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
+import java.util.List;
+
 
 @RestController
 @RequestMapping("/rest")
@@ -52,7 +55,7 @@ public class DroolsEngineRestServiceOld {
     public String executeDroolsEngine(@RequestBody final String baseFormJson) {
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(),
                 "Getting request from webservice 'droolsEngineService' with parameters '" + baseFormJson + "'.");
-        final ISubmittedForm submittedForm;
+        final List<ISubmittedForm> submittedForms;
         final BaseForm baseForm;
         try {
             baseForm = FormResult.fromJson(baseFormJson);
@@ -65,15 +68,59 @@ public class DroolsEngineRestServiceOld {
         final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         if (baseForm != null) {
-            submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+            submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         } else {
             throw new NoResultGenerated("No result generated!");
         }
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
-        if (submittedForm != null) {
-            return ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
-                    .generateXML();
+        if (submittedForms != null && !submittedForms.isEmpty()) {
+            final List<String> results = new ArrayList<>();
+            submittedForms.forEach(submittedForm ->
+                    results.add(((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+                            .generateXML())
+            );
+            if (results.isEmpty()) {
+                throw new NoResultGenerated("No result generated!");
+            }
+            return results.get(0);
+        } else {
+            BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result generated!");
+            throw new NoResultGenerated("No result generated!");
+        }
+    }
+
+    @PostMapping(value = "/droolsEngineService/all", produces = MediaType.APPLICATION_JSON, consumes = MediaType.TEXT_PLAIN)
+    @Deprecated
+    public List<String> executeAllDroolsEngine(@RequestBody final String baseFormJson) {
+        BaseFormDroolsEngineLogger.debug(this.getClass().getName(),
+                "Getting request from webservice 'droolsEngineService' with parameters '" + baseFormJson + "'.");
+        final List<ISubmittedForm> submittedForms;
+        final BaseForm baseForm;
+        try {
+            baseForm = FormResult.fromJson(baseFormJson);
+        } catch (JsonProcessingException ex) {
+            BaseFormDroolsEngineLogger.errorMessage(this.getClass().getName(), ex);
+            throw new BadRequestException();
+        }
+
+        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
+        final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
+        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
+        if (baseForm != null) {
+            submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+        } else {
+            throw new NoResultGenerated("No result generated!");
+        }
+        BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
+
+        if (submittedForms != null && !submittedForms.isEmpty()) {
+            final List<String> results = new ArrayList<>();
+            submittedForms.forEach(submittedForm ->
+                    results.add(((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+                            .generateXML())
+            );
+            return results;
         } else {
             BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result generated!");
             throw new NoResultGenerated("No result generated!");
@@ -85,8 +132,8 @@ public class DroolsEngineRestServiceOld {
     public String executeDroolsEngineFromDroolsSubmittedForm(@RequestBody final String baseFormJson) {
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(),
                 "Getting request from webservice 'droolsEngineService' with parameters '" + baseFormJson + "'.");
-        ISubmittedForm submittedForm = null;
-        SubmittedForm baseForm = null;
+        final List<ISubmittedForm> submittedForms;
+        final SubmittedForm baseForm;
         try {
             baseForm = DroolsSubmittedForm.getFromJson(baseFormJson);
         } catch (JsonProcessingException ex) {
@@ -98,15 +145,59 @@ public class DroolsEngineRestServiceOld {
         final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         if (baseForm != null) {
-            submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+            submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         } else {
             throw new NoResultGenerated("No result generated!");
         }
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
-        if (submittedForm != null) {
-            return ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
-                    .generateXML();
+        if (submittedForms != null && !submittedForms.isEmpty()) {
+            final List<String> results = new ArrayList<>();
+            submittedForms.forEach(submittedForm ->
+                    results.add(((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+                            .generateXML())
+            );
+            if (results.isEmpty()) {
+                throw new NoResultGenerated("No result generated!");
+            }
+            return results.get(0);
+        } else {
+            BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result genereated!");
+            throw new NoResultGenerated("No result generated!");
+        }
+    }
+
+    @PostMapping(value = "/droolsEngineServiceFromDroolsSubmittedForm/all", produces = MediaType.APPLICATION_JSON, consumes = MediaType.APPLICATION_JSON)
+    @Deprecated
+    public List<String> executeAllDroolsEngineFromDroolsSubmittedForm(@RequestBody final String baseFormJson) {
+        BaseFormDroolsEngineLogger.debug(this.getClass().getName(),
+                "Getting request from webservice 'droolsEngineService' with parameters '" + baseFormJson + "'.");
+        final List<ISubmittedForm> submittedForms;
+        final SubmittedForm baseForm;
+        try {
+            baseForm = DroolsSubmittedForm.getFromJson(baseFormJson);
+        } catch (JsonProcessingException ex) {
+            BaseFormDroolsEngineLogger.errorMessage(this.getClass().getName(), ex);
+            throw new BadRequestException();
+        }
+
+        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
+        final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
+        BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
+        if (baseForm != null) {
+            submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+        } else {
+            throw new NoResultGenerated("No result generated!");
+        }
+        BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
+
+        if (submittedForms != null && !submittedForms.isEmpty()) {
+            final List<String> results = new ArrayList<>();
+            submittedForms.forEach(submittedForm ->
+                    results.add(((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+                            .generateXML())
+            );
+            return results;
         } else {
             BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result genereated!");
             throw new NoResultGenerated("No result generated!");

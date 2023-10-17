@@ -15,6 +15,10 @@ import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import org.springframework.stereotype.Controller;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 @Controller
 public class SubmittedFormController {
     private final ProcessedFormRepository processedFormRepository;
@@ -37,32 +41,38 @@ public class SubmittedFormController {
         this.globalVariablesRepository = globalVariablesRepository;
     }
 
-    public DroolsSubmittedForm process(SubmittedForm submittedForm, String executedBy) {
-        final DroolsSubmittedForm response = execute(submittedForm, executedBy);
-        BaseFormDroolsEngineLogger.info(this.getClass().getName(), "Drools for '{}' finished!", response.getName());
-        eventSender.sendResultEvents(response, executedBy);
+    public List<DroolsSubmittedForm> process(SubmittedForm submittedForm, String executedBy) {
+        final List<DroolsSubmittedForm> response = execute(submittedForm, executedBy);
+        response.forEach(droolsSubmittedForm -> {
+            BaseFormDroolsEngineLogger.info(this.getClass().getName(), "Drools for '{}' finished!", droolsSubmittedForm.getName());
+            eventSender.sendResultEvents(droolsSubmittedForm, executedBy);
+        });
         return response;
     }
 
 
-    public DroolsSubmittedForm execute(SubmittedForm inputForm, String executedBy) {
+    public List<DroolsSubmittedForm> execute(SubmittedForm inputForm, String executedBy) {
         final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         try {
-            final ISubmittedForm submittedForm = baseFormDroolsRulesManager.executeDroolsEngine(inputForm);
+            final List<ISubmittedForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(inputForm);
             BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
-            if (submittedForm == null) {
+            if (submittedForms == null || submittedForms.isEmpty()) {
                 throw new NoResultGenerated("No result generated!");
             }
 
-            final DroolsSubmittedForm droolsSubmittedForm = ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm());
-            processedFormRepository.save(eventConverter.getProcessedForm(droolsSubmittedForm, executedBy));
-            BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools result saved!");
-            return droolsSubmittedForm;
+            final List<DroolsSubmittedForm> droolsSubmittedForms = new ArrayList<>();
+            submittedForms.forEach(submittedForm -> {
+                final DroolsSubmittedForm droolsSubmittedForm = ((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm());
+                processedFormRepository.save(eventConverter.getProcessedForm(droolsSubmittedForm, executedBy));
+                BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools result saved!");
+                droolsSubmittedForms.add(droolsSubmittedForm);
+            });
+            return droolsSubmittedForms;
         } catch (RulesNotFoundException | NoResultGenerated e) {
             BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "No drools to execute!");
-            return (DroolsSubmittedForm) inputForm;
+            return Collections.singletonList((DroolsSubmittedForm) inputForm);
         }
     }
 

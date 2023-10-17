@@ -90,16 +90,19 @@ public class ProcessedFormsService extends BasicServices<ProcessedForm, Processe
     @PreAuthorize("hasAnyAuthority(@securityService.viewerPrivilege, @securityService.editorPrivilege, @securityService.adminPrivilege)")
     @ResponseStatus(value = HttpStatus.OK)
     @PostMapping(value = "/generate", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ProcessedFormDTO generateForm(@RequestBody final String baseFormJson, Authentication authentication, HttpServletRequest request) {
+    public List<ProcessedFormDTO> generateForm(@RequestBody final String baseFormJson, Authentication authentication, HttpServletRequest request) {
         final FormResult formResult;
         try {
             formResult = FormResult.fromJson(baseFormJson);
         } catch (JsonProcessingException ex) {
             throw new BadRequestException("Input cannot be converted to form result");
         }
-        final DroolsSubmittedForm droolsSubmittedForm = formResultController.execute(formResult, authentication.getName());
-        return new ProcessedFormDTO(formResult.getName(), formResult.getVersion(), formResult.getOrganizationId(),
-                authentication.getName(), droolsSubmittedForm.toJson());
+        final List<DroolsSubmittedForm> droolsSubmittedForms = formResultController.execute(formResult, authentication.getName());
+        final List<ProcessedFormDTO> processedFormDTOS = new ArrayList<>();
+        droolsSubmittedForms.forEach(droolsSubmittedForm ->
+                processedFormDTOS.add(new ProcessedFormDTO(formResult.getName(), formResult.getVersion(), formResult.getOrganizationId(),
+                        authentication.getName(), droolsSubmittedForm.toJson())));
+        return processedFormDTOS;
     }
 
     @Operation(summary = "Search forms processed by drools.", description = """
