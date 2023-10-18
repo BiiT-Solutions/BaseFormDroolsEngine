@@ -35,7 +35,7 @@ when
 	$droolsForm: DroolsForm()
 	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formform_Category0Category1 : DroolsSubmittedCategory( getText() == 'Category1') from $formform.getChildren(ISubmittedCategory.class) 
-	$formform_Category0Category1_question0question1 : DroolsSubmittedQuestion(getText() == 'question1', getAnswer('TEXT')=='answer1') from $formform_Category0Category1.getChildren(ISubmittedQuestion.class)
+	$formform_Category0Category1_question0question1 : DroolsSubmittedQuestion(getText() == 'question1', getAnswer('TEXT').toString() contains 'answer1') from $formform_Category0Category1.getChildren(ISubmittedQuestion.class)
 	DroolsSubmittedCategory( getText() == 'Category1', isVariableDefined('score')) from $formform.getChildren(ISubmittedCategory.class) 
 then
 	$formform_Category0Category1.setVariableValue('score', ((Double)$formform_Category0Category1.getVariableValue('score') + 1.0));
@@ -47,7 +47,7 @@ when
 	$droolsForm: DroolsForm()
 	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formform_Category0Category1 : DroolsSubmittedCategory( getText() == 'Category1') from $formform.getChildren(ISubmittedCategory.class) 
-	$formform_Category0Category1_question0question1 : DroolsSubmittedQuestion(getText() == 'question1', getAnswer('TEXT')=='answer2') from $formform_Category0Category1.getChildren(ISubmittedQuestion.class)
+	$formform_Category0Category1_question0question1 : DroolsSubmittedQuestion(getText() == 'question1', getAnswer('TEXT').toString() contains 'answer2') from $formform_Category0Category1.getChildren(ISubmittedQuestion.class)
 	DroolsSubmittedCategory( getText() == 'Category1', isVariableDefined('score')) from $formform.getChildren(ISubmittedCategory.class) 
 then
 	$formform_Category0Category1.setVariableValue('score', ((Double)$formform_Category0Category1.getVariableValue('score') + 1.0));
@@ -59,7 +59,7 @@ when
 	$droolsForm: DroolsForm()
 	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
 	$formform_Category0Category1 : DroolsSubmittedCategory( getText() == 'Category1') from $formform.getChildren(ISubmittedCategory.class) 
-	$formform_Category0Category1_question0question1 : DroolsSubmittedQuestion(getText() == 'question1', getAnswer('TEXT')=='answer3') from $formform_Category0Category1.getChildren(ISubmittedQuestion.class)
+	$formform_Category0Category1_question0question1 : DroolsSubmittedQuestion(getText() == 'question1', getAnswer('TEXT').toString() contains 'answer3') from $formform_Category0Category1.getChildren(ISubmittedQuestion.class)
 	DroolsSubmittedCategory( getText() == 'Category1', isVariableDefined('score')) from $formform.getChildren(ISubmittedCategory.class) 
 then
 	$formform_Category0Category1.setVariableValue('score', ((Double)$formform_Category0Category1.getVariableValue('score') + 1.0));

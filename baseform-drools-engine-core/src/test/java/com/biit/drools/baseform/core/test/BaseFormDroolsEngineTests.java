@@ -71,10 +71,10 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
                 "Drools engine rules execution finished");
 
         if (submittedForms != null && !submittedForms.isEmpty()) {
-            Assert.assertEquals(MULTI_SELECT_ANSWER,
+            Assert.assertEquals(
                     ((ISubmittedFormElement) ((DroolsForm) submittedForms.get(0))
                             .getDroolsSubmittedForm().getChild(ISubmittedCategory.class, "Category1"))
-                            .getVariableValue("score"));
+                            .getVariableValue("score"), MULTI_SELECT_ANSWER);
 
         } else {
             Assert.fail();
