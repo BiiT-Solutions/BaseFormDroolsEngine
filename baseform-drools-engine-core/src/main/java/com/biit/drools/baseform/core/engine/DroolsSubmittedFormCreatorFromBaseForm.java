@@ -43,10 +43,8 @@ public class DroolsSubmittedFormCreatorFromBaseForm {
             } else if (child instanceof BaseQuestionWithValue) {
                 final List<String> answers = ((BaseQuestionWithValue) child).getQuestionValues();
                 if (answers != null && !answers.isEmpty()) {
-                    answers.forEach(answer -> {
-                        final ISubmittedQuestion question = (ISubmittedQuestion) createQuestion(parent, child.getName());
-                        question.addAnswer(answer);
-                    });
+                    final ISubmittedQuestion question = (ISubmittedQuestion) createQuestion(parent, child.getName());
+                    answers.forEach(question::addAnswer);
                 }
             }
         }
