@@ -57,10 +57,10 @@ public class EventController {
         try {
             //Event is a FormResult
             final FormResult formResult = getFomResult(event);
-            EventsLogger.info(this.getClass(), "Received Form Result '{}'.", formResult.getName());
+            EventsLogger.info(this.getClass(), "Received Form Result '{}'.", formResult.getLabel());
             EventsLogger.debug(this.getClass(), "With content:\n '{}'.", formResult.toJson());
             receivedFormRepository.save(eventConverter.getReceivedForm(event, formResult));
-            EventsLogger.debug(this.getClass(), "Form '{}' saved.", formResult.getName());
+            EventsLogger.debug(this.getClass(), "Form '{}' saved.", formResult.getLabel());
             formResultController.process(formResult, createdBy);
         } catch (Exception e) {
             //Not a FormResult but maybe a SubmittedForm.
