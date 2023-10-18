@@ -55,8 +55,8 @@ public class CadtTest extends AbstractTestNGSpringContextTests {
         //UniversalCell2 -> Listens without judging. Helpful, empathetic happy to offer solutions. May become abstracted in others problem.
         Assert.assertTrue(textXml.contains("Listens without judging."));
 
-//        final String scoreXml = ((DroolsSubmittedForm) ((DroolsForm) submittedForms.get(1)).getDroolsSubmittedForm()).generateXML();
-//        Assert.assertTrue(scoreXml.contains("<ReceptiveScore>"));
+        final String scoreXml = ((DroolsSubmittedForm) ((DroolsForm) submittedForms.get(1)).getDroolsSubmittedForm()).generateXML();
+        Assert.assertTrue(scoreXml.contains("<ReceptiveScore>"));
     }
 
 }
