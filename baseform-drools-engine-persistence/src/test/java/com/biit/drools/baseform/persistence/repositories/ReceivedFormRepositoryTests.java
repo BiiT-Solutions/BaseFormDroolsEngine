@@ -76,8 +76,8 @@ public class ReceivedFormRepositoryTests extends AbstractTestNGSpringContextTest
 
     @Test
     public void searchLatest() {
-        Assert.assertEquals(receivedFormRepository.findLatest(null, null, null, ORGANIZATION_ID, PageRequest.of(0, 1, Sort.Direction.DESC, "createdAt")).get(0).getFormName(), FORM_NAME_4);
-        Assert.assertEquals(receivedFormRepository.findLatest(null, null, FORM_CREATED_BY_1, null, PageRequest.of(0, 1, Sort.Direction.DESC, "createdAt")).get(0).getFormName(), FORM_NAME_2);
-        Assert.assertEquals(receivedFormRepository.findLatest(null, 1, null, null, PageRequest.of(0, 1, Sort.Direction.DESC, "createdAt")).get(0).getFormName(), FORM_NAME_3);
+        Assert.assertEquals(receivedFormRepository.findLatest(null, null, null, ORGANIZATION_ID).get(0).getFormName(), FORM_NAME_4);
+        Assert.assertEquals(receivedFormRepository.findLatest(null, null, FORM_CREATED_BY_1, null).get(0).getFormName(), FORM_NAME_2);
+        Assert.assertEquals(receivedFormRepository.findLatest(null, 1, null, null).get(0).getFormName(), FORM_NAME_3);
     }
 }

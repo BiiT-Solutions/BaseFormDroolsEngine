@@ -4,8 +4,6 @@ import com.biit.drools.baseform.persistence.entities.ReceivedForm;
 import com.biit.drools.baseform.persistence.repositories.ReceivedFormRepository;
 import com.biit.server.providers.ElementProvider;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -27,8 +25,7 @@ public class ReceivedFormProvider extends ElementProvider<ReceivedForm, Long, Re
     }
 
     public Optional<ReceivedForm> findLatest(String name, Integer version, String createdBy, Long organizationId) {
-        final List<ReceivedForm> results = getRepository().findLatest(name, version, createdBy, organizationId,
-                PageRequest.of(0, 1, Sort.Direction.DESC, "createdAt"));
+        final List<ReceivedForm> results = getRepository().findLatest(name, version, createdBy, organizationId);
         if (results.isEmpty()) {
             return Optional.empty();
         }

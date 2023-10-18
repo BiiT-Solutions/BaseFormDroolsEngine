@@ -2,7 +2,6 @@ package com.biit.drools.baseform.persistence.repositories;
 
 import com.biit.drools.baseform.persistence.entities.ReceivedForm;
 import com.biit.server.persistence.repositories.ElementRepository;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -16,8 +15,8 @@ public interface ReceivedFormRepository extends ElementRepository<ReceivedForm, 
     /**
      * Find all forms that matches the search parameters. If startTime and endTime is defined, will search any appointment inside this range.
      *
-     * @param formName              the organization of the parameters (can be null for any organization).
-     * @param formVersion           who must resolve the appointment (can be null for any organizer).
+     * @param formName          the organization of the parameters (can be null for any organization).
+     * @param formVersion       who must resolve the appointment (can be null for any organizer).
      * @param organizationId    the status of the appointment (can be null for any status).
      * @param createdBy         the type of the appointment (can be null for any type).
      * @param lowerTimeBoundary the lower limit on time for searching an appointment  (can be null for no limit).
@@ -40,8 +39,8 @@ public interface ReceivedFormRepository extends ElementRepository<ReceivedForm, 
     /**
      * Find all forms that matches the search parameters. If startTime and endTime is defined, will search any appointment inside this range.
      *
-     * @param formName           the organization of the parameters (can be null for any organization).
-     * @param formVersion        who must resolve the appointment (can be null for any organizer).
+     * @param formName       the organization of the parameters (can be null for any organization).
+     * @param formVersion    who must resolve the appointment (can be null for any organizer).
      * @param organizationId the status of the appointment (can be null for any status).
      * @param createdBy      the type of the appointment (can be null for any type).
      * @return a list of appointments.
@@ -54,5 +53,5 @@ public interface ReceivedFormRepository extends ElementRepository<ReceivedForm, 
             (:createdBy IS NULL OR a.createdBy = :createdBy)
             ORDER BY a.createdAt DESC
             """)
-    List<ReceivedForm> findLatest(String formName, Integer formVersion, String createdBy, Long organizationId, Pageable pageable);
+    List<ReceivedForm> findLatest(String formName, Integer formVersion, String createdBy, Long organizationId);
 }
