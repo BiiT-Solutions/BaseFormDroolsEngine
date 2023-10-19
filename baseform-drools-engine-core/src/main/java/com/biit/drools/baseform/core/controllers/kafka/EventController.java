@@ -40,9 +40,8 @@ public class EventController {
         this.submittedFormController = submittedFormController;
 
         //Listen to topic
-        eventListener.addListener((event, offset, key, partition, topic, timeStamp) -> {
-            eventHandler(event, key, partition, topic, timeStamp);
-        });
+        eventListener.addListener((event, offset, key, partition, topic, timeStamp) ->
+                eventHandler(event, key, partition, topic, timeStamp));
     }
 
     public void eventHandler(Event event, String key, int partition, String topic, long timeStamp) {

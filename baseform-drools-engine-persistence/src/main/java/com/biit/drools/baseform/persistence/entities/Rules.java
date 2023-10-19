@@ -8,7 +8,6 @@ import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Index;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
@@ -51,7 +50,6 @@ public class Rules extends Element {
     @Column(name = "updated_by")
     private String updatedBy;
 
-    @Lob
     @Column(name = "drools_rules", columnDefinition = "TEXT")
     private String droolsRules;
 

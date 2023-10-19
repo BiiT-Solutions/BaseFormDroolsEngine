@@ -5,7 +5,6 @@ import jakarta.persistence.Cacheable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Index;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
@@ -32,7 +31,6 @@ public class GlobalVariables extends Element {
     @Column(name = "updated_by")
     private String updatedBy;
 
-    @Lob
     @Column(name = "global_variables", columnDefinition = "TEXT", nullable = false)
     private String globalVariables;
 

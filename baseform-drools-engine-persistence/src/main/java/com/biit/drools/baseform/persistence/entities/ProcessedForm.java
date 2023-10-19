@@ -5,7 +5,6 @@ import jakarta.persistence.Cacheable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Index;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
@@ -33,7 +32,6 @@ public class ProcessedForm extends Element {
     @Column(name = "created_by")
     private String createdBy;
 
-    @Lob
     @Column(name = "form_content", columnDefinition = "TEXT", nullable = false)
     private String form;
 
