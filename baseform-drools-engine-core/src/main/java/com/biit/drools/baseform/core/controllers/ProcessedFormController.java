@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
-public class ProcessedFormController extends BasicElementController<ProcessedForm, ProcessedFormDTO, ProcessedFormRepository,
+public class ProcessedFormController extends BasicElementController<ProcessedForm, Long, ProcessedFormDTO, ProcessedFormRepository,
         ProcessedFormProvider, ProcessedFormConverterRequest, ProcessedFormConverter> {
 
     @Autowired

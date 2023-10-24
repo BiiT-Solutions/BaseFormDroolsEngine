@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
-public class ReceivedFormController extends BasicElementController<ReceivedForm, ReceivedFormDTO, ReceivedFormRepository,
+public class ReceivedFormController extends BasicElementController<ReceivedForm, Long, ReceivedFormDTO, ReceivedFormRepository,
         ReceivedFormProvider, ReceivedFormConverterRequest, ReceivedFormConverter> {
 
     @Autowired

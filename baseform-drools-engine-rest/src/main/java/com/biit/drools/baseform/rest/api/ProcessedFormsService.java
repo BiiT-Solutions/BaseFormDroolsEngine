@@ -44,7 +44,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/processed")
 @SecurityRequirement(name = "bearerAuth")
-public class ProcessedFormsService extends BasicServices<ProcessedForm, ProcessedFormDTO, ProcessedFormRepository,
+public class ProcessedFormsService extends BasicServices<ProcessedForm, Long, ProcessedFormDTO, ProcessedFormRepository,
         ProcessedFormProvider, ProcessedFormConverterRequest, ProcessedFormConverter, ProcessedFormController> {
 
     private final SecurityService securityService;

@@ -21,7 +21,7 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
                 @Index(name = "ind_organization", columnList = "organization_id")
         })
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-public class ReceivedForm extends Element {
+public class ReceivedForm extends Element<Long> {
 
     @Column(name = "form_name")
     private String formName;

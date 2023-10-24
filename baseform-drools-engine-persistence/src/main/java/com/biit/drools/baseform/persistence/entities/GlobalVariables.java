@@ -17,7 +17,7 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
                 @Index(name = "ind_name", columnList = "form_name"),
                 @Index(name = "ind_version", columnList = "form_version")
         })
-public class GlobalVariables extends Element {
+public class GlobalVariables extends Element<Long> {
 
     @Column(name = "form_name")
     private String formName;

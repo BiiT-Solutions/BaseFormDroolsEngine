@@ -28,7 +28,7 @@ import java.util.Set;
                 @Index(name = "ind_linked_name", columnList = "form_linked_name"),
                 @Index(name = "ind_linked_organization", columnList = "linked_organization_id"),
         })
-public class Rules extends Element {
+public class Rules extends Element<Long> {
 
     @Column(name = "form_name")
     private String formName;

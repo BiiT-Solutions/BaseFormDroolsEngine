@@ -18,7 +18,7 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
                 @Index(name = "ind_version", columnList = "form_version"),
                 @Index(name = "ind_organization", columnList = "organization_id")
         })
-public class ProcessedForm extends Element {
+public class ProcessedForm extends Element<Long> {
 
     @Column(name = "form_name")
     private String formName;
