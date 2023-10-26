@@ -4,6 +4,9 @@ import com.biit.server.persistence.entities.Element;
 import jakarta.persistence.Cacheable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.Cache;
@@ -19,6 +22,10 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
         })
 public class GlobalVariables extends Element<Long> {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @Column(name = "form_name")
     private String formName;
 
@@ -33,6 +40,16 @@ public class GlobalVariables extends Element<Long> {
 
     @Column(name = "global_variables", columnDefinition = "TEXT", nullable = false)
     private String globalVariables;
+
+    @Override
+    public Long getId() {
+        return id;
+    }
+
+    @Override
+    public void setId(Long id) {
+        this.id = id;
+    }
 
 
     public String getFormName() {

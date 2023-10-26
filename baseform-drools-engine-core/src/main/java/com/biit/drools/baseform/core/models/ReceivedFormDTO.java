@@ -4,6 +4,8 @@ import com.biit.server.controllers.models.ElementDTO;
 
 public class ReceivedFormDTO extends ElementDTO<Long> {
 
+    private Long id;
+
     private String formName;
 
     private int formVersion;
@@ -16,6 +18,16 @@ public class ReceivedFormDTO extends ElementDTO<Long> {
 
     public ReceivedFormDTO() {
         super();
+    }
+
+    @Override
+    public Long getId() {
+        return id;
+    }
+
+    @Override
+    public void setId(Long id) {
+        this.id = id;
     }
 
 

@@ -8,7 +8,7 @@ import com.biit.drools.baseform.core.models.ProcessedFormDTO;
 import com.biit.drools.baseform.core.providers.ProcessedFormProvider;
 import com.biit.drools.baseform.persistence.entities.ProcessedForm;
 import com.biit.drools.baseform.persistence.repositories.ProcessedFormRepository;
-import com.biit.server.controller.BasicElementController;
+import com.biit.server.controller.ElementController;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
-public class ProcessedFormController extends BasicElementController<ProcessedForm, Long, ProcessedFormDTO, ProcessedFormRepository,
+public class ProcessedFormController extends ElementController<ProcessedForm, Long, ProcessedFormDTO, ProcessedFormRepository,
         ProcessedFormProvider, ProcessedFormConverterRequest, ProcessedFormConverter> {
 
     @Autowired

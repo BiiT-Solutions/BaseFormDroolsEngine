@@ -8,7 +8,7 @@ import com.biit.drools.baseform.core.models.ReceivedFormDTO;
 import com.biit.drools.baseform.core.providers.ReceivedFormProvider;
 import com.biit.drools.baseform.persistence.entities.ReceivedForm;
 import com.biit.drools.baseform.persistence.repositories.ReceivedFormRepository;
-import com.biit.server.rest.BasicServices;
+import com.biit.server.rest.ElementServices;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -33,7 +33,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/received")
 @SecurityRequirement(name = "bearerAuth")
-public class ReceivedFormsService extends BasicServices<ReceivedForm, Long, ReceivedFormDTO, ReceivedFormRepository,
+public class ReceivedFormsService extends ElementServices<ReceivedForm, Long, ReceivedFormDTO, ReceivedFormRepository,
         ReceivedFormProvider, ReceivedFormConverterRequest, ReceivedFormConverter, ReceivedFormController> {
 
     protected ReceivedFormsService(ReceivedFormController controller) {

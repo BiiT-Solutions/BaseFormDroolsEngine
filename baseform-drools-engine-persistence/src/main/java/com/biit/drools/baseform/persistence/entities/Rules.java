@@ -7,6 +7,9 @@ import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.Cache;
@@ -29,6 +32,10 @@ import java.util.Set;
                 @Index(name = "ind_linked_organization", columnList = "linked_organization_id"),
         })
 public class Rules extends Element<Long> {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(name = "form_name")
     private String formName;
@@ -58,6 +65,16 @@ public class Rules extends Element<Long> {
 
     @Column(name = "linked_organization_id")
     private Long linkedOrganizationId;
+
+    @Override
+    public Long getId() {
+        return id;
+    }
+
+    @Override
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getFormName() {
         return formName;

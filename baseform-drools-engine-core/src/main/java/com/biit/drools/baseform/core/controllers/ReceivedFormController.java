@@ -8,7 +8,7 @@ import com.biit.drools.baseform.core.models.ReceivedFormDTO;
 import com.biit.drools.baseform.core.providers.ReceivedFormProvider;
 import com.biit.drools.baseform.persistence.entities.ReceivedForm;
 import com.biit.drools.baseform.persistence.repositories.ReceivedFormRepository;
-import com.biit.server.controller.BasicElementController;
+import com.biit.server.controller.ElementController;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
-public class ReceivedFormController extends BasicElementController<ReceivedForm, Long, ReceivedFormDTO, ReceivedFormRepository,
+public class ReceivedFormController extends ElementController<ReceivedForm, Long, ReceivedFormDTO, ReceivedFormRepository,
         ReceivedFormProvider, ReceivedFormConverterRequest, ReceivedFormConverter> {
 
     @Autowired

@@ -4,6 +4,8 @@ import com.biit.server.controllers.models.ElementDTO;
 
 public class ProcessedFormDTO extends ElementDTO<Long> {
 
+    private Long id;
+
     private String formName;
 
     private int formVersion;
@@ -24,6 +26,16 @@ public class ProcessedFormDTO extends ElementDTO<Long> {
         this.organizationId = organizationId;
         this.createdBy = createdBy;
         this.form = form;
+    }
+
+    @Override
+    public Long getId() {
+        return id;
+    }
+
+    @Override
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getFormName() {

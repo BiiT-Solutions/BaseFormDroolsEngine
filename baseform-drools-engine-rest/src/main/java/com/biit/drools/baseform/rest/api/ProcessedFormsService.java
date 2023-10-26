@@ -14,7 +14,7 @@ import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.jackson.serialization.ObjectMapperFactory;
 import com.biit.form.result.FormResult;
-import com.biit.server.rest.BasicServices;
+import com.biit.server.rest.ElementServices;
 import com.biit.server.rest.SecurityService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
@@ -44,7 +44,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/processed")
 @SecurityRequirement(name = "bearerAuth")
-public class ProcessedFormsService extends BasicServices<ProcessedForm, Long, ProcessedFormDTO, ProcessedFormRepository,
+public class ProcessedFormsService extends ElementServices<ProcessedForm, Long, ProcessedFormDTO, ProcessedFormRepository,
         ProcessedFormProvider, ProcessedFormConverterRequest, ProcessedFormConverter, ProcessedFormController> {
 
     private final SecurityService securityService;
