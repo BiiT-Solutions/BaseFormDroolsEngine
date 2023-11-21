@@ -4,6 +4,7 @@ import com.biit.drools.baseform.core.converters.EventConverter;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.kafka.events.KafkaEventTemplate;
+import com.biit.kafka.logger.EventsLogger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 

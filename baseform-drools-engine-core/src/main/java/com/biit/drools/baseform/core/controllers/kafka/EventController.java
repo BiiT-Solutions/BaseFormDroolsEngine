@@ -19,8 +19,6 @@ import java.util.TimeZone;
 
 @Controller
 public class EventController {
-    private static final String ORGANIZATION = "organization";
-    private static final String PROCESS = "process";
 
     private final ReceivedFormRepository receivedFormRepository;
 
