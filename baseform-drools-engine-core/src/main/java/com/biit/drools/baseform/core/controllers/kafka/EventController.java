@@ -3,13 +3,13 @@ package com.biit.drools.baseform.core.controllers.kafka;
 import com.biit.drools.baseform.core.controllers.FormResultController;
 import com.biit.drools.baseform.core.controllers.SubmittedFormController;
 import com.biit.drools.baseform.core.converters.EventConverter;
-import com.biit.drools.baseform.logger.EventsLogger;
 import com.biit.drools.baseform.persistence.repositories.ReceivedFormRepository;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import com.biit.kafka.consumers.EventListener;
 import com.biit.kafka.events.Event;
 import com.biit.kafka.events.EventCustomProperties;
+import com.biit.kafka.logger.EventsLogger;
 import org.springframework.stereotype.Controller;
 
 import java.time.Instant;

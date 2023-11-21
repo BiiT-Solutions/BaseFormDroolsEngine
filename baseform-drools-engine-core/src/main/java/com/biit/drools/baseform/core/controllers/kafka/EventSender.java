@@ -1,7 +1,6 @@
 package com.biit.drools.baseform.core.controllers.kafka;
 
 import com.biit.drools.baseform.core.converters.EventConverter;
-import com.biit.drools.baseform.logger.EventsLogger;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.kafka.events.KafkaEventTemplate;
