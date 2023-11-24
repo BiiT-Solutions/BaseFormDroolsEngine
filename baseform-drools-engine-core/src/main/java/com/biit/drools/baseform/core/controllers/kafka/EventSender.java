@@ -5,6 +5,7 @@ import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.kafka.events.KafkaEventTemplate;
 import com.biit.kafka.logger.EventsLogger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -20,14 +21,14 @@ public class EventSender {
 
     private final EventConverter eventConverter;
 
-    public EventSender(KafkaEventTemplate kafkaTemplate, EventConverter eventConverter) {
+    public EventSender(@Autowired(required = false) KafkaEventTemplate kafkaTemplate, EventConverter eventConverter) {
         this.kafkaTemplate = kafkaTemplate;
         this.eventConverter = eventConverter;
     }
 
     public void sendResultEvents(DroolsForm response, String executedBy) {
         EventsLogger.debug(this.getClass().getName(), "Preparing for sending events...");
-        if (sendTopic != null && !sendTopic.isEmpty()) {
+        if (kafkaTemplate != null && sendTopic != null && !sendTopic.isEmpty()) {
             //Send the complete form as an event.
             kafkaTemplate.send(sendTopic, eventConverter.getEvent(response, executedBy));
             EventsLogger.debug(this.getClass().getName(), "Event with results from '{}' send!", response.getName());

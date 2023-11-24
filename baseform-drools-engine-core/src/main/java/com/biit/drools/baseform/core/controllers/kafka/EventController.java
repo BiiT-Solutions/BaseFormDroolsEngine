@@ -10,6 +10,7 @@ import com.biit.kafka.consumers.EventListener;
 import com.biit.kafka.events.Event;
 import com.biit.kafka.events.EventCustomProperties;
 import com.biit.kafka.logger.EventsLogger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
 import java.time.Instant;
@@ -29,7 +30,7 @@ public class EventController {
     private final SubmittedFormController submittedFormController;
 
 
-    public EventController(EventListener eventListener, ReceivedFormRepository receivedFormRepository,
+    public EventController(@Autowired(required = false) EventListener eventListener, ReceivedFormRepository receivedFormRepository,
                            FormResultController formResultController, EventConverter eventConverter,
                            SubmittedFormController submittedFormController) {
         this.receivedFormRepository = receivedFormRepository;
@@ -38,8 +39,10 @@ public class EventController {
         this.submittedFormController = submittedFormController;
 
         //Listen to topic
-        eventListener.addListener((event, offset, key, partition, topic, timeStamp) ->
-                eventHandler(event, key, partition, topic, timeStamp));
+        if (eventListener != null) {
+            eventListener.addListener((event, offset, key, partition, topic, timeStamp) ->
+                    eventHandler(event, key, partition, topic, timeStamp));
+        }
     }
 
     public void eventHandler(Event event, String key, int partition, String topic, long timeStamp) {
