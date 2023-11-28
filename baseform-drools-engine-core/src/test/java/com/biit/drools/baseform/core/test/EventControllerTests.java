@@ -27,6 +27,7 @@ import java.util.Optional;
 @Test(groups = "eventController")
 public class EventControllerTests extends AbstractTestNGSpringContextTests {
     private static String EVENT_CREATOR = "Thor";
+    private static String EVENT_GROUP = "Marvel";
     private final static String CADT_SUBMITTED_FORM = "forms/CADT.json";
 
     @Autowired
@@ -52,7 +53,7 @@ public class EventControllerTests extends AbstractTestNGSpringContextTests {
         event.setCreatedBy(EVENT_CREATOR);
 
 
-        eventController.eventHandler(event, "", 0, "", System.currentTimeMillis());
+        eventController.eventHandler(event, EVENT_GROUP, "", 0, "", System.currentTimeMillis());
         Optional<ReceivedForm> receivedFormOptional = receivedFormProvider.findLatest(null, null, EVENT_CREATOR, null);
         Assert.assertTrue(receivedFormOptional.isPresent());
         final FormResult formResult = ObjectMapperFactory.getObjectMapper().readValue(
