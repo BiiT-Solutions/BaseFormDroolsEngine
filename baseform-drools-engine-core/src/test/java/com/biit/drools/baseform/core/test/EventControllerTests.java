@@ -12,15 +12,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
 import org.testng.Assert;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 
-import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.Optional;
 
 @SpringBootTest
@@ -36,26 +32,26 @@ public class EventControllerTests extends AbstractTestNGSpringContextTests {
     @Autowired
     private ReceivedFormProvider receivedFormProvider;
 
-    private String readEventPayload(String resourceFile) {
-        try {
-            return new String(Files.readAllBytes(Paths.get(getClass().getClassLoader()
-                    .getResource("forms" + File.separator + resourceFile).toURI()))).trim();
-        } catch (IOException | URISyntaxException e) {
-            Assert.fail();
-        }
-        return null;
+    @AfterClass
+    public void checkContent() throws FileNotFoundException, JsonProcessingException {
+        Assert.assertNotNull(ObjectMapperFactory.getObjectMapper().readValue(
+                FileReader.getResource(CADT_SUBMITTED_FORM, StandardCharsets.UTF_8), FormResult.class));
     }
 
     @Test
     public void checkEventParsing() throws JsonProcessingException, FileNotFoundException {
         Event event = new Event();
-        event.setPayload(FormResult.fromJson(FileReader.getResource(CADT_SUBMITTED_FORM, StandardCharsets.UTF_8)));
+        event.setEntity(ObjectMapperFactory.getObjectMapper().readValue(
+                FileReader.getResource(CADT_SUBMITTED_FORM, StandardCharsets.UTF_8), FormResult.class));
+//        event.setPayload(ObjectMapperFactory.getObjectMapper().writeValueAsString(FileReader.getResource(CADT_SUBMITTED_FORM, StandardCharsets.UTF_8)));
+//        event.setPayload(FileReader.getResource(CADT_SUBMITTED_FORM, StandardCharsets.UTF_8));
         event.setCreatedBy(EVENT_CREATOR);
 
-
+        //Assert.assertEquals(event.getPayload(), FileReader.getResource(CADT_SUBMITTED_FORM, StandardCharsets.UTF_8));
         eventController.eventHandler(event, EVENT_GROUP, "", 0, "", System.currentTimeMillis());
         Optional<ReceivedForm> receivedFormOptional = receivedFormProvider.findLatest(null, null, EVENT_CREATOR, null);
         Assert.assertTrue(receivedFormOptional.isPresent());
+        //Assert.assertEquals(receivedFormOptional.get().getForm(), FileReader.getResource(CADT_SUBMITTED_FORM, StandardCharsets.UTF_8));
         final FormResult formResult = ObjectMapperFactory.getObjectMapper().readValue(
                 receivedFormOptional.get().getForm(), FormResult.class);
         Assert.assertEquals(formResult.getLabel(), "CADT");

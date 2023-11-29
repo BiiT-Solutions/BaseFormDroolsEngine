@@ -49,9 +49,10 @@ public class EventConverter {
         return processedForm;
     }
 
-    public ReceivedForm getReceivedForm(Event event, FormResult formResult) throws JsonProcessingException {
+    public ReceivedForm getReceivedForm(Event event, FormResult formResult) {
         final ReceivedForm receivedForm = new ReceivedForm();
-        receivedForm.setForm(ObjectMapperFactory.getObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(event.getPayload()));
+        //receivedForm.setForm(ObjectMapperFactory.getObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(event.getPayload()));
+        receivedForm.setForm(event.getPayload());
         receivedForm.setCreatedBy(event.getCreatedBy());
         receivedForm.setFormName(formResult.getName());
         receivedForm.setFormVersion(formResult.getVersion());
@@ -61,7 +62,7 @@ public class EventConverter {
 
     public ReceivedForm getReceivedForm(Event event, SubmittedForm formResult) {
         final ReceivedForm receivedForm = new ReceivedForm();
-        receivedForm.setForm(event.getPayload().toString());
+        receivedForm.setForm(event.getPayload());
         receivedForm.setCreatedBy(event.getCreatedBy());
         receivedForm.setFormName(formResult.getName());
         if (formResult.getVersion() != null) {

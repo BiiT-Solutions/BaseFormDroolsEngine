@@ -1,8 +1,10 @@
 package com.biit.drools.baseform.persistence.entities;
 
+import com.biit.database.encryption.StringCryptoConverter;
 import com.biit.server.persistence.entities.Element;
 import jakarta.persistence.Cacheable;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -43,6 +45,7 @@ public class ReceivedForm extends Element<Long> {
     private String createdBy;
 
     @Column(name = "form_content", columnDefinition = "TEXT", nullable = false)
+    @Convert(converter = StringCryptoConverter.class)
     private String form;
 
     @Override

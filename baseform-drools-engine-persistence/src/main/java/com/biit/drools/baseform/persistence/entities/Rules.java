@@ -1,9 +1,11 @@
 package com.biit.drools.baseform.persistence.entities;
 
+import com.biit.database.encryption.StringCryptoConverter;
 import com.biit.server.persistence.entities.Element;
 import jakarta.persistence.Cacheable;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -38,6 +40,7 @@ public class Rules extends Element<Long> {
     private Long id;
 
     @Column(name = "form_name")
+    @Convert(converter = StringCryptoConverter.class)
     private String formName;
 
     @Column(name = "form_version")
@@ -58,6 +61,7 @@ public class Rules extends Element<Long> {
     private String updatedBy;
 
     @Column(name = "drools_rules", columnDefinition = "TEXT")
+    @Convert(converter = StringCryptoConverter.class)
     private String droolsRules;
 
     @Column(name = "organization_id")
