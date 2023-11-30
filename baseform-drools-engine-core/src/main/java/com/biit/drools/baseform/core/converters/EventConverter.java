@@ -74,7 +74,7 @@ public class EventConverter {
     }
 
     public Event getEvent(DroolsForm droolsForm, String createdBy) {
-        final Event event = new Event(droolsForm);
+        final Event event = new Event(droolsForm.getDroolsSubmittedForm());
         event.setCreatedBy(createdBy);
         event.setMessageId(UUID.randomUUID());
         event.setSubject(EventSubject.CREATED.toString());
