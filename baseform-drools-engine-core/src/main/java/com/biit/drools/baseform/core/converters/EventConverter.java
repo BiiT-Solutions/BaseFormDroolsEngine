@@ -1,6 +1,5 @@
 package com.biit.drools.baseform.core.converters;
 
-import com.biit.drools.baseform.core.controllers.kafka.payloads.DroolsSubmittedFormPayload;
 import com.biit.drools.baseform.core.controllers.kafka.payloads.DroolsVariablePayload;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.persistence.entities.ProcessedForm;
@@ -75,7 +74,7 @@ public class EventConverter {
     }
 
     public Event getEvent(DroolsForm droolsForm, String createdBy) {
-        final Event event = new Event(new DroolsSubmittedFormPayload((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()));
+        final Event event = new Event(droolsForm);
         event.setCreatedBy(createdBy);
         event.setMessageId(UUID.randomUUID());
         event.setSubject(EventSubject.CREATED.toString());
