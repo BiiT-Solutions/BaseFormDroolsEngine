@@ -55,7 +55,7 @@ public class DroolsEngineRestServiceOld {
     public String executeDroolsEngine(@RequestBody final String baseFormJson) {
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(),
                 "Getting request from webservice 'droolsEngineService' with parameters '" + baseFormJson + "'.");
-        final List<ISubmittedForm> submittedForms;
+        final List<DroolsForm> submittedForms;
         final BaseForm baseForm;
         try {
             baseForm = FormResult.fromJson(baseFormJson);
@@ -95,7 +95,7 @@ public class DroolsEngineRestServiceOld {
     public List<String> executeAllDroolsEngine(@RequestBody final String baseFormJson) {
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(),
                 "Getting request from webservice 'droolsEngineService' with parameters '" + baseFormJson + "'.");
-        final List<ISubmittedForm> submittedForms;
+        final List<DroolsForm> submittedForms;
         final BaseForm baseForm;
         try {
             baseForm = FormResult.fromJson(baseFormJson);

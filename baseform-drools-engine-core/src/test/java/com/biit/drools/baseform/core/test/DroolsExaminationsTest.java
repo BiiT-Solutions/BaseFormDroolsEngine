@@ -8,7 +8,6 @@ import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.entity.BaseForm;
 import com.biit.form.result.FormResult;
-import com.biit.form.submitted.ISubmittedForm;
 import com.biit.utils.file.FileReader;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,9 +37,9 @@ public class DroolsExaminationsTest extends AbstractTestNGSpringContextTests {
         BaseForm baseForm = FormResult.fromJson(baseFormJson);
 
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
-        List<ISubmittedForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+        List<DroolsForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
 
-        return ((DroolsSubmittedForm) ((DroolsForm) submittedForms.get(0)).getDroolsSubmittedForm()).generateXML();
+        return ((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).generateXML();
     }
 
     @Test

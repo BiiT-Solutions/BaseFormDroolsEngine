@@ -48,14 +48,14 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
-        List<ISubmittedForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+        List<DroolsForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
                 "Drools engine rules execution finished");
 
         Assert.assertNotNull(submittedForms);
         Assert.assertFalse(submittedForms.isEmpty());
 
-        Assert.assertEquals(DROOLS_ANSWER, ((DroolsSubmittedForm) ((DroolsForm) submittedForms.get(0)).getDroolsSubmittedForm())
+        Assert.assertEquals(DROOLS_ANSWER, ((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm())
                 .getVariableValue("FormBmi"));
     }
 
@@ -66,13 +66,13 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
-        List<ISubmittedForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+        List<DroolsForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
                 "Drools engine rules execution finished");
 
         if (submittedForms != null && !submittedForms.isEmpty()) {
             Assert.assertEquals(
-                    ((ISubmittedFormElement) ((DroolsForm) submittedForms.get(0))
+                    ((ISubmittedFormElement) (submittedForms.get(0))
                             .getDroolsSubmittedForm().getChild(ISubmittedCategory.class, "Category1"))
                             .getVariableValue("score"), MULTI_SELECT_ANSWER);
 
@@ -88,7 +88,7 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Base form generated");
         BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
-        List<ISubmittedForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
+        List<DroolsForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
 
         final String jsonValue = objectMapper.writeValueAsString(submittedForms.get(0));
     }

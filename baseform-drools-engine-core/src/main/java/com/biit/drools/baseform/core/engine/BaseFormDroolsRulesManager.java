@@ -75,24 +75,31 @@ public class BaseFormDroolsRulesManager {
      * @param submittedBaseForm
      * @return
      */
-    public List<ISubmittedForm> executeDroolsEngine(BaseForm submittedBaseForm) {
+    public List<DroolsForm> executeDroolsEngine(BaseForm submittedBaseForm) {
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Loading drools information");
         final List<DroolsInformation> droolsInformation = getDroolsInformation(submittedBaseForm);
         if (droolsInformation == null || droolsInformation.isEmpty()) {
             throw new RulesNotFoundException(this.getClass(), "No rules found for '" + submittedBaseForm.getLabel() + "' with version '"
                     + submittedBaseForm.getVersion() + "' in organization '" + submittedBaseForm.getOrganizationId() + "'.");
         }
-        final List<ISubmittedForm> results = new ArrayList<>();
+        final List<DroolsForm> results = new ArrayList<>();
         droolsInformation.forEach(information -> results.add(executeDroolsEngine(submittedBaseForm, information)));
         return results;
     }
 
 
-    private ISubmittedForm executeDroolsEngine(BaseForm submittedBaseForm, DroolsInformation droolsInformation) {
+    private DroolsForm executeDroolsEngine(BaseForm submittedBaseForm, DroolsInformation droolsInformation) {
         final ISubmittedForm submittedForm = createDroolsSubmittedForm(submittedBaseForm);
         if ((droolsInformation != null && droolsInformation.getDroolsRules() != null) && (submittedForm != null)) {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools information loaded");
-            return executeDroolsEngine(submittedForm, droolsInformation);
+            final DroolsForm droolsResult = executeDroolsEngine(submittedForm, droolsInformation);
+            //As a webform can be linked to multiple ABCD forms, we set the ABCD form label on the Submitted Form
+            //to distinguish them for the Infographic Engine.
+            if (droolsResult != null) {
+                ((SubmittedForm) droolsResult.getDroolsSubmittedForm()).setName(droolsInformation.getLinkedLabel());
+                ((SubmittedForm) droolsResult.getDroolsSubmittedForm()).setVersion(droolsInformation.getLinkedVersion());
+            }
+            return droolsResult;
         } else if (submittedForm != null) {
             return new DroolsForm(submittedForm);
         } else {
@@ -136,7 +143,7 @@ public class BaseFormDroolsRulesManager {
     }
 
 
-    private ISubmittedForm executeDroolsEngine(ISubmittedForm submittedForm, DroolsInformation droolsInformation) {
+    private DroolsForm executeDroolsEngine(ISubmittedForm submittedForm, DroolsInformation droolsInformation) {
         try {
             final DroolsRulesEngine droolsEngine = new DroolsRulesEngine();
             final DroolsForm droolsForm = droolsEngine.applyDrools(submittedForm, droolsInformation.getDroolsRules(), droolsInformation.getGlobalVariables());

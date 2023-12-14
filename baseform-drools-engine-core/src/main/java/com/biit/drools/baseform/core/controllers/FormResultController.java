@@ -13,7 +13,6 @@ import com.biit.drools.baseform.persistence.repositories.RulesRepository;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.result.FormResult;
-import com.biit.form.submitted.ISubmittedForm;
 import org.springframework.stereotype.Controller;
 
 import java.util.ArrayList;
@@ -55,9 +54,8 @@ public class FormResultController {
         final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         try {
-            final List<ISubmittedForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(formResult);
+            final List<DroolsForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(formResult);
             BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
-
 
             if (submittedForms == null || submittedForms.isEmpty()) {
                 throw new NoResultGenerated("No result generated!");
