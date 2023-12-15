@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -65,9 +66,11 @@ public class DroolsEngineRestService {
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
     @Operation(summary = "Execute drools rules on a Form Result.", description = "Accept a baseFormDrools as string. Return only one drools answers as a XML",
             security = @SecurityRequirement(name = "bearerAuth"))
-    @PostMapping(value = "/form/result/plain/first", produces = MediaType.APPLICATION_XML, consumes = MediaType.TEXT_PLAIN)
+    @PostMapping(value = "/form/result/plain/page/{index}", produces = MediaType.APPLICATION_XML, consumes = MediaType.TEXT_PLAIN)
     @ResponseStatus(HttpStatus.OK)
-    public String executeFirstDroolsEngine(@RequestBody final String baseFormJson, Authentication authentication) {
+    public String executeFirstDroolsEngine(
+            @PathVariable("index") Integer index,
+            @RequestBody final String baseFormJson, Authentication authentication) {
         final FormResult formResult;
         try {
             formResult = FormResult.fromJson(baseFormJson);
@@ -80,7 +83,15 @@ public class DroolsEngineRestService {
         if (generatedXMls.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
         }
-        return generatedXMls.get(0);
+        if (index == null || generatedXMls.size() == 1) {
+            return generatedXMls.get(0);
+        }
+        try {
+            return generatedXMls.get(index);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw new com.biit.server.exceptions.BadRequestException(this.getClass(), "No index '" + index
+                    + "' available. Total XML generated are '" + generatedXMls.size() + "'.");
+        }
     }
 
 
@@ -104,13 +115,15 @@ public class DroolsEngineRestService {
 
 
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
-    @Operation(summary = "Execute drools rules on a Form Result.", description = "Accept a baseFormDrools. Return only one drools answers as a XML",
+    @Operation(summary = "Execute drools rules on a Form Result.", description = "Accept a baseFormDrools. Return selected drools answers as a XML",
             security = @SecurityRequirement(name = "bearerAuth"))
-    @PostMapping(value = "/form/result/first", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
+    @PostMapping(value = "/form/result/page/{index}", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public String executeFirstDroolsEngine(@Parameter(description = "Form Result", required = true,
-            content = @Content(schema = @Schema(implementation = FormResult.class))) @RequestBody final FormResult formResult,
-                                           Authentication authentication) {
+    public String executeFirstDroolsEngine(
+            @PathVariable("index") Integer index,
+            @Parameter(description = "Form Result", required = true,
+                    content = @Content(schema = @Schema(implementation = FormResult.class))) @RequestBody final FormResult formResult,
+            Authentication authentication) {
         if (formResult == null) {
             throw new BadRequestException("Invalid form.");
         }
@@ -120,7 +133,15 @@ public class DroolsEngineRestService {
         if (generatedXMls.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
         }
-        return generatedXMls.get(0);
+        if (index == null || generatedXMls.size() == 1) {
+            return generatedXMls.get(0);
+        }
+        try {
+            return generatedXMls.get(index);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw new com.biit.server.exceptions.BadRequestException(this.getClass(), "No index '" + index
+                    + "' available. Total XMLs generated are '" + generatedXMls.size() + "'.");
+        }
     }
 
     //@Hidden
@@ -141,11 +162,13 @@ public class DroolsEngineRestService {
 
 
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
-    @Operation(summary = "Execute drools rules on a Submitted Form.", description = "Accept a SubmittedForm. Return only one drools answers as a XML",
+    @Operation(summary = "Execute drools rules on a Submitted Form.", description = "Accept a SubmittedForm. Return selected drools answers as a XML",
             security = @SecurityRequirement(name = "bearerAuth"))
-    @PostMapping(value = "/form/submitted/first", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
+    @PostMapping(value = "/form/submitted/page/{index}", produces = MediaType.APPLICATION_XML, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
-    public String executeFirstDroolsEngineFromDroolsSubmittedForm(@RequestBody final SubmittedForm inputForm, Authentication authentication) {
+    public String executeFirstDroolsEngineFromDroolsSubmittedForm(
+            @PathVariable("index") Integer index,
+            @RequestBody final SubmittedForm inputForm, Authentication authentication) {
         if (inputForm == null) {
             throw new BadRequestException("Invalid form.");
         }
@@ -155,7 +178,15 @@ public class DroolsEngineRestService {
         if (generatedXMls.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
         }
-        return generatedXMls.get(0);
+        if (index == null || generatedXMls.size() == 1) {
+            return generatedXMls.get(0);
+        }
+        try {
+            return generatedXMls.get(index);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw new com.biit.server.exceptions.BadRequestException(this.getClass(), "No index '" + index
+                    + "' available. Total XMLs generated are '" + generatedXMls.size() + "'.");
+        }
     }
 
 
@@ -182,9 +213,11 @@ public class DroolsEngineRestService {
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
     @Operation(summary = "Execute drools rules on a Submitted Form.", description = "Accept a SubmittedForm as string. Return only one drools answers as a XML",
             security = @SecurityRequirement(name = "bearerAuth"))
-    @PostMapping(value = "/form/submitted/plain/first", produces = MediaType.APPLICATION_XML, consumes = MediaType.TEXT_PLAIN)
+    @PostMapping(value = "/form/submitted/plain/page/{index}", produces = MediaType.APPLICATION_XML, consumes = MediaType.TEXT_PLAIN)
     @ResponseStatus(HttpStatus.OK)
-    public String executeFirstDroolsEngineFromDroolsSubmittedFormPlain(@RequestBody final String submittedFormJson, Authentication authentication) {
+    public String executeFirstDroolsEngineFromDroolsSubmittedFormPlain(
+            @PathVariable("index") Integer index,
+            @RequestBody final String submittedFormJson, Authentication authentication) {
         final SubmittedForm submittedForm;
         try {
             submittedForm = SubmittedForm.getFromJson(submittedFormJson);
@@ -197,6 +230,14 @@ public class DroolsEngineRestService {
         if (generatedXMls.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
         }
-        return generatedXMls.get(0);
+        if (index == null || generatedXMls.size() == 1) {
+            return generatedXMls.get(0);
+        }
+        try {
+            return generatedXMls.get(index);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw new com.biit.server.exceptions.BadRequestException(this.getClass(), "No index '" + index
+                    + "' available. Total XMLs generated are '" + generatedXMls.size() + "'.");
+        }
     }
 }

@@ -63,10 +63,9 @@ public class FormResultController {
 
             final List<DroolsForm> droolsSubmittedForms = new ArrayList<>();
             submittedForms.forEach(submittedForm -> {
-                final DroolsForm droolsForm = ((DroolsForm) submittedForm);
-                processedFormRepository.save(eventConverter.getProcessedForm((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm(), executedBy));
+                processedFormRepository.save(eventConverter.getProcessedForm((DroolsSubmittedForm) submittedForm.getDroolsSubmittedForm(), executedBy));
                 BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools result saved!");
-                droolsSubmittedForms.add(droolsForm);
+                droolsSubmittedForms.add(submittedForm);
             });
             return droolsSubmittedForms;
         } catch (RulesNotFoundException | NoResultGenerated e) {

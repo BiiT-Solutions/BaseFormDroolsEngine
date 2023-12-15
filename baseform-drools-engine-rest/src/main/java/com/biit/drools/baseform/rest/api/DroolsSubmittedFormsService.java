@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -59,13 +60,15 @@ public class DroolsSubmittedFormsService {
 
 
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
-    @Operation(summary = "Execute drools rules on a Form Result.", description = "Accept a baseFormDrools. Return only one drools answers as a JSON",
+    @Operation(summary = "Execute drools rules on a Form Result.", description = "Accept a baseFormDrools. Return selected drools answers as a JSON",
             security = @SecurityRequirement(name = "bearerAuth"))
-    @PostMapping(value = "/forms/results/first", produces = MediaType.APPLICATION_JSON, consumes = MediaType.APPLICATION_JSON)
+    @PostMapping(value = "/forms/results/page/{index}", produces = MediaType.APPLICATION_JSON, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public DroolsSubmittedForm executeFirstDroolsEngine(@Parameter(description = "Form Result", required = true,
-            content = @Content(schema = @Schema(implementation = FormResult.class))) @RequestBody final FormResult formResult,
-                                                        Authentication authentication) {
+    public DroolsSubmittedForm executeFirstDroolsEngine(
+            @PathVariable("index") Integer index,
+            @Parameter(description = "Form Result", required = true,
+                    content = @Content(schema = @Schema(implementation = FormResult.class))) @RequestBody final FormResult formResult,
+            Authentication authentication) {
         if (formResult == null) {
             throw new BadRequestException("Invalid form.");
         }
@@ -74,7 +77,15 @@ public class DroolsSubmittedFormsService {
         if (forms.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
         }
-        return forms.get(0);
+        if (index == null || forms.size() == 1) {
+            return forms.get(0);
+        }
+        try {
+            return forms.get(index);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw new com.biit.server.exceptions.BadRequestException(this.getClass(), "No index '" + index
+                    + "' available. Total Forms generated are '" + forms.size() + "'.");
+        }
     }
 
 
@@ -94,11 +105,13 @@ public class DroolsSubmittedFormsService {
 
 
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
-    @Operation(summary = "Execute drools rules on a Submitted Form.", description = "Accept a SubmittedForm. Return first obtained drools answers as a JSON",
+    @Operation(summary = "Execute drools rules on a Submitted Form.", description = "Accept a SubmittedForm. Return selected element from drools answers as a JSON",
             security = @SecurityRequirement(name = "bearerAuth"))
-    @PostMapping(value = "/forms/submitted/first", produces = MediaType.APPLICATION_JSON, consumes = MediaType.APPLICATION_JSON)
+    @PostMapping(value = "/forms/submitted/page/{index}", produces = MediaType.APPLICATION_JSON, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
-    public DroolsSubmittedForm executeFirstDroolsEngineFromDroolsSubmittedForm(@RequestBody final SubmittedForm inputForm, Authentication authentication) {
+    public DroolsSubmittedForm executeFirstDroolsEngineFromDroolsSubmittedForm(
+            @PathVariable("index") Integer index,
+            @RequestBody final SubmittedForm inputForm, Authentication authentication) {
         if (inputForm == null) {
             throw new BadRequestException("Invalid form.");
         }
@@ -107,6 +120,14 @@ public class DroolsSubmittedFormsService {
         if (forms.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
         }
-        return forms.get(0);
+        if (index == null || forms.size() == 1) {
+            return forms.get(0);
+        }
+        try {
+            return forms.get(index);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw new com.biit.server.exceptions.BadRequestException(this.getClass(), "No index '" + index
+                    + "' available. Total Forms generated are '" + forms.size() + "'.");
+        }
     }
 }

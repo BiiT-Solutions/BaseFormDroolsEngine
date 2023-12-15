@@ -12,6 +12,7 @@ import com.biit.drools.baseform.persistence.repositories.RulesRepository;
 import com.biit.drools.engine.DroolsRulesEngine;
 import com.biit.drools.engine.exceptions.DroolsRuleExecutionException;
 import com.biit.drools.form.DroolsForm;
+import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.drools.global.variables.DroolsGlobalVariable;
 import com.biit.drools.global.variables.interfaces.IGlobalVariable;
 import com.biit.drools.global.variables.serialization.DroolsGlobalVariablesFromJson;
@@ -35,6 +36,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -83,8 +85,29 @@ public class BaseFormDroolsRulesManager {
                     + submittedBaseForm.getVersion() + "' in organization '" + submittedBaseForm.getOrganizationId() + "'.");
         }
         final List<DroolsForm> results = new ArrayList<>();
-        droolsInformation.forEach(information -> results.add(executeDroolsEngine(submittedBaseForm, information)));
+        droolsInformation.forEach(information ->
+                results.add(fixeFormNames(executeDroolsEngine(submittedBaseForm, information), information)));
         return results;
+    }
+
+    private DroolsForm fixeFormNames(DroolsForm droolsResult, DroolsInformation droolsInformation) {
+        //As a webform can be linked to multiple ABCD forms, we set the ABCD form label on the Submitted Form
+        //to distinguish them on the Infographic Engine.
+        if (droolsResult != null) {
+            final String oldName = droolsResult.getDroolsSubmittedForm().getName();
+            ((DroolsSubmittedForm) droolsResult.getDroolsSubmittedForm()).setName(droolsInformation.getLinkedLabel());
+            ((DroolsSubmittedForm) droolsResult.getDroolsSubmittedForm()).setVersion(droolsInformation.getLinkedVersion());
+            //Correct Form Variables name
+            final Map<String, Map<String, Object>> correctedVariables = new HashMap<>();
+            for (Map.Entry<String, Map<String, Object>> variablesEntry : ((DroolsSubmittedForm) droolsResult.getDroolsSubmittedForm())
+                    .getFormVariables().entrySet()) {
+                correctedVariables.put(variablesEntry.getKey().
+                                replace("@label='" + oldName + "'", "@label='" + droolsInformation.getLinkedLabel() + "'"),
+                        variablesEntry.getValue());
+            }
+            ((DroolsSubmittedForm) droolsResult.getDroolsSubmittedForm()).setFormVariables(correctedVariables);
+        }
+        return droolsResult;
     }
 
 
@@ -92,14 +115,7 @@ public class BaseFormDroolsRulesManager {
         final ISubmittedForm submittedForm = createDroolsSubmittedForm(submittedBaseForm);
         if ((droolsInformation != null && droolsInformation.getDroolsRules() != null) && (submittedForm != null)) {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Drools information loaded");
-            final DroolsForm droolsResult = executeDroolsEngine(submittedForm, droolsInformation);
-            //As a webform can be linked to multiple ABCD forms, we set the ABCD form label on the Submitted Form
-            //to distinguish them for the Infographic Engine.
-            if (droolsResult != null) {
-                ((SubmittedForm) droolsResult.getDroolsSubmittedForm()).setName(droolsInformation.getLinkedLabel());
-                ((SubmittedForm) droolsResult.getDroolsSubmittedForm()).setVersion(droolsInformation.getLinkedVersion());
-            }
-            return droolsResult;
+            return executeDroolsEngine(submittedForm, droolsInformation);
         } else if (submittedForm != null) {
             return new DroolsForm(submittedForm);
         } else {
