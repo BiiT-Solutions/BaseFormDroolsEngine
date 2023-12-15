@@ -105,7 +105,8 @@ public class DroolsSubmittedFormsService {
 
 
     @PreAuthorize("hasAnyAuthority(@securityService.editorPrivilege, @securityService.adminPrivilege)")
-    @Operation(summary = "Execute drools rules on a Submitted Form.", description = "Accept a SubmittedForm. Return selected element from drools answers as a JSON",
+    @Operation(summary = "Execute drools rules on a Submitted Form.",
+            description = "Accept a SubmittedForm. Return selected element from drools answers as a JSON",
             security = @SecurityRequirement(name = "bearerAuth"))
     @PostMapping(value = "/forms/submitted/page/{index}", produces = MediaType.APPLICATION_JSON, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
