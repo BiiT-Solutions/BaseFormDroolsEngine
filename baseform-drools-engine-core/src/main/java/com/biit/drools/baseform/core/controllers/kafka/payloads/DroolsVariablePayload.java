@@ -28,7 +28,7 @@ public class DroolsVariablePayload implements EventPayload {
     }
 
     public String getVariableValue() {
-        return variableValue;
+        return variableValue != null ? variableValue : "";
     }
 
     public void setVariableValue(String variableValue) {
