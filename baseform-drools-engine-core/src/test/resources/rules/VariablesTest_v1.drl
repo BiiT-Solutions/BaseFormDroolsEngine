@@ -1,0 +1,106 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+import com.biit.drools.logger.DroolsRulesLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "Var1_default_value_08c85d2a7f62410ea3b9400bcc60f03b"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formVariablesTest.setVariableValue('Var1', ' ');
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, Var1, ' ')");
+	VariableValue $var_formVariablesTest_Var1 = new VariableValue("formVariablesTest", "Var1", " " );
+	insert($var_formVariablesTest_Var1);
+	insert(new FiredRule("Var1_default_value_08c85d2a7f62410ea3b9400bcc60f03b"));
+end
+
+rule "Var2_default_value_5441db6d50fd49369a15c41966ccf46a"
+salience 1000
+when
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formVariablesTest.setVariableValue('Var2', 0.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, Var2, 0.0d)");
+	VariableValue $var_formVariablesTest_Var2 = new VariableValue("formVariablesTest", "Var2", 0.0d );
+	insert($var_formVariablesTest_Var2);
+	insert(new FiredRule("Var2_default_value_5441db6d50fd49369a15c41966ccf46a"));
+end
+
+rule "Var3_default_value_05d15b22a06249a6b902ddd76173f88f"
+salience 1000
+when
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formVariablesTest.setVariableValue('Var3', 12345);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, Var3, null)");
+	VariableValue $var_formVariablesTest_Var3 = new VariableValue("formVariablesTest", "Var3", 12345 );
+	insert($var_formVariablesTest_Var3);
+	insert(new FiredRule("Var3_default_value_05d15b22a06249a6b902ddd76173f88f"));
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "R1_d717c1975bcc402898dcdf041d78103c"
+salience -2
+when
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formVariablesTest_Category0Category1 : DroolsSubmittedCategory( getText() == 'Category1') from $formVariablesTest.getChildren(ISubmittedCategory.class)
+	$formVariablesTest_Category0Category1_question0question1 : DroolsSubmittedQuestion(getText() == 'question1', getAnswer('MULTI_TEXT').toString()  contains  'answer1') from $formVariablesTest_Category0Category1.getChildren(ISubmittedQuestion.class)
+	$var_formVariablesTest_Var1 : VariableValue( reference == "formVariablesTest", variable == "Var1" )
+then
+	$formVariablesTest.setVariableValue('Var1', '1');
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Var1, '1')");
+	$var_formVariablesTest_Var1.setValue('1');
+	update($var_formVariablesTest_Var1);
+end
+
+rule "V2_1f7f299a6c4240748aed7c4f9a72e85a"
+salience -4
+when
+	$var_formVariablesTest_Var2 : VariableValue( reference == "formVariablesTest", variable == "Var2" )
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$var_formVariablesTest_Var1 : VariableValue( reference == "formVariablesTest", variable == "Var1", value == '1' )
+then
+	$formVariablesTest.setVariableValue('Var2', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Var2, 2.0)");
+	$var_formVariablesTest_Var2.setValue(2.0);
+	update($var_formVariablesTest_Var2);
+end
+
+rule "V3_5a3f5ad19f4f431299c20e3253fbba31"
+salience -6
+when
+	$var_formVariablesTest_Var3 : VariableValue( reference == "formVariablesTest", variable == "Var3" )
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$var_formVariablesTest_Var2 : VariableValue( reference == "formVariablesTest", variable == "Var2", value == 2.0 )
+then
+	$formVariablesTest.setVariableValue('Var3', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Var3, 3.0)");
+	$var_formVariablesTest_Var3.setValue(3.0);
+	update($var_formVariablesTest_Var3);
+end
+
