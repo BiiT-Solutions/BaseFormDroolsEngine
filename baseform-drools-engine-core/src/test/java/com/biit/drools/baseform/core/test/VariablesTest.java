@@ -48,6 +48,9 @@ public class VariablesTest extends AbstractTestNGSpringContextTests {
         //Order comes from metadata.
         final String textXml = ((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).generateXML();
         Assert.assertFalse(textXml.contains(DEFAULT_VAR3_VALUE));
+        Assert.assertEquals(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).getFormVariables().values().iterator().next().get("Var1"), '1');
+        Assert.assertEquals(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).getFormVariables().values().iterator().next().get("Var2"), 2.0);
+        Assert.assertEquals(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).getFormVariables().values().iterator().next().get("Var3"), 3.0);
     }
 
 }
