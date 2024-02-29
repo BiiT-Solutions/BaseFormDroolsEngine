@@ -19,7 +19,7 @@ end
 //******************************************************************************
 //*                           DEFAULT VALUE VARIABLES                          *
 //******************************************************************************
-rule "Var1_default_value_1cfc6b35ed2848c48b68f20fd5b3ee69"
+rule "Var1_default_value_32fe26ef65434b3d8a0cb030e3159c5c"
 salience 1000
 when
 	$droolsForm: DroolsForm()
@@ -29,23 +29,23 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, Var1, ' ')");
 	VariableValue $var_formVariablesTest_Var1 = new VariableValue("formVariablesTest", "Var1", " ");
 	insert($var_formVariablesTest_Var1);
-	insert(new FiredRule("Var1_default_value_1cfc6b35ed2848c48b68f20fd5b3ee69"));
+	insert(new FiredRule("Var1_default_value_32fe26ef65434b3d8a0cb030e3159c5c"));
 end
 
-rule "Var2_default_value_8214957626a14313951f8089fb217c64"
+rule "Var2_default_value_472146bed0ff486484edc0825d6e6637"
 salience 1000
 when
 	$droolsForm: DroolsForm()
 	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
 then
-	$formVariablesTest.setVariableValue('Var2', 0.0d);
-	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, Var2, 0.0d)");
-	VariableValue $var_formVariablesTest_Var2 = new VariableValue("formVariablesTest", "Var2", 0.0d);
+	$formVariablesTest.setVariableValue('Var2', 0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, Var2, 0d)");
+	VariableValue $var_formVariablesTest_Var2 = new VariableValue("formVariablesTest", "Var2", 0d);
 	insert($var_formVariablesTest_Var2);
-	insert(new FiredRule("Var2_default_value_8214957626a14313951f8089fb217c64"));
+	insert(new FiredRule("Var2_default_value_472146bed0ff486484edc0825d6e6637"));
 end
 
-rule "Var3_default_value_b72f5020fe964c6189f9c05ec4900ac8"
+rule "Var3_default_value_b4613205bd134d5a9a34566d1e526ee5"
 salience 1000
 when
 	$droolsForm: DroolsForm()
@@ -55,15 +55,14 @@ then
 	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, Var3, null)");
 	VariableValue $var_formVariablesTest_Var3 = new VariableValue("formVariablesTest", "Var3", null);
 	insert($var_formVariablesTest_Var3);
-	insert(new FiredRule("Var3_default_value_b72f5020fe964c6189f9c05ec4900ac8"));
+	insert(new FiredRule("Var3_default_value_b4613205bd134d5a9a34566d1e526ee5"));
 end
 
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "R1_b9047df02f7a441385e22e3acf71b0ac"
+rule "R1_08bb349077c64f64b9fa6c7d2c0b8828"
 salience -2
-no-loop
 when
 	$var_formVariablesTest_Var1 : VariableValue( reference == "formVariablesTest", variable == "Var1" )
 	$droolsForm: DroolsForm()
@@ -74,27 +73,11 @@ then
 	$formVariablesTest.setVariableValue('Var1', '1');
 	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Var1, '1')");
 	$var_formVariablesTest_Var1.setValue('1');
-	update($var_formVariablesTest_Var1);
+	modify($var_formVariablesTest_Var1){setValue('1')};
 end
 
-rule "V2_a8fd5024ab5b4e42b973c355d885cb1f"
+rule "V3_b2124adca26f4a5c8a31c648a408b590"
 salience -4
-no-loop
-when
-	$var_formVariablesTest_Var2 : VariableValue( reference == "formVariablesTest", variable == "Var2" )
-	$droolsForm: DroolsForm()
-	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
-	$var_formVariablesTest_Var1 : VariableValue( reference == "formVariablesTest", variable == "Var1", value == '1' )
-then
-	$formVariablesTest.setVariableValue('Var2', 2.0);
-	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Var2, 2.0)");
-	$var_formVariablesTest_Var2.setValue(2.0);
-	update($var_formVariablesTest_Var2);
-end
-
-rule "V3_bc31bf782a59473796c80241f4a02089"
-salience -6
-no-loop
 when
 	$var_formVariablesTest_Var3 : VariableValue( reference == "formVariablesTest", variable == "Var3" )
 	$droolsForm: DroolsForm()
@@ -104,20 +87,20 @@ then
 	$formVariablesTest.setVariableValue('Var3', 3.0);
 	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Var3, 3.0)");
 	$var_formVariablesTest_Var3.setValue(3.0);
-	update($var_formVariablesTest_Var3);
+	modify($var_formVariablesTest_Var3){setValue(3.0)};
 end
 
-//rule "V1_aa31bf782753173796c80241f4a02089"
-//salience -8
-//no-loop
-//when
-//	$var_formVariablesTest_Var1 : VariableValue( reference == "formVariablesTest", variable == "Var1", value != '5' )
-//	$droolsForm: DroolsForm()
-//	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
-//	$var_formVariablesTest_Var2 : VariableValue( reference == "formVariablesTest", variable == "Var3", value == 3.0 )
-//then
-//	$formVariablesTest.setVariableValue('Var1', '5');
-//	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Var1, '5')");
-//	$var_formVariablesTest_Var1.setValue('5');
-//	update($var_formVariablesTest_Var1);
-//end
+rule "V2_89fa6b9ce26f43d8b90e14e017d803bb"
+salience -6
+when
+	$var_formVariablesTest_Var2 : VariableValue( reference == "formVariablesTest", variable == "Var2" )
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$var_formVariablesTest_Var1 : VariableValue( reference == "formVariablesTest", variable == "Var1", value == '1' )
+then
+	$formVariablesTest.setVariableValue('Var2', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Var2, 2.0)");
+	$var_formVariablesTest_Var2.setValue(2.0);
+	modify($var_formVariablesTest_Var2){setValue(2.0)};
+end
+
