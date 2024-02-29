@@ -1,0 +1,76 @@
+package com.biit.drools
+
+import java.lang.Math
+import java.util.Date
+import java.util.List
+import java.util.ArrayList
+import com.biit.form.submitted.*
+import com.biit.drools.form.*
+import com.biit.orbeon.form.*
+import com.biit.drools.utils.*
+import com.biit.drools.logger.DroolsEngineLogger
+
+import com.biit.drools.logger.DroolsRulesLogger
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "betweenCustomVariable_default_value_1b5c2cc3ed1c457bb761d89984583e0f"
+salience 1000
+when
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formVariablesTest.setVariableValue('betweenCustomVariable', null);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, betweenCustomVariable, null)");
+	VariableValue $var_formVariablesTest_betweenCustomVariable = new VariableValue("formVariablesTest", "betweenCustomVariable", null);
+	insert($var_formVariablesTest_betweenCustomVariable);
+	insert(new FiredRule("betweenCustomVariable_default_value_1b5c2cc3ed1c457bb761d89984583e0f"));
+end
+
+rule "stringCustomVariable_default_value_52d7f7b23d0f41539b4d22f9d51c42f0"
+salience 1000
+when
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formVariablesTest.setVariableValue('stringCustomVariable', " ");
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, stringCustomVariable, ' ')");
+	VariableValue $var_formVariablesTest_stringCustomVariable = new VariableValue("formVariablesTest", "stringCustomVariable", " ");
+	insert($var_formVariablesTest_stringCustomVariable);
+	insert(new FiredRule("stringCustomVariable_default_value_52d7f7b23d0f41539b4d22f9d51c42f0"));
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "AssignString_d6203c6f07344cfc82035fd79c5ef216"
+salience -2
+when
+	$var_formVariablesTest_betweenCustomVariable : VariableValue( reference == "formVariablesTest", variable == "betweenCustomVariable" )
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formVariablesTest.setVariableValue('betweenCustomVariable', 10.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, betweenCustomVariable, 10.0)");
+	$var_formVariablesTest_betweenCustomVariable.setValue(10.0);
+	modify($var_formVariablesTest_betweenCustomVariable){setValue(10.0)}
+end
+
+rule "null_a0681b61138248e79450b8693d18d1c9"
+salience -4
+when
+	$var_formVariablesTest_stringCustomVariable : VariableValue( reference == "formVariablesTest", variable == "stringCustomVariable" )
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm(isVariableDefined('betweenCustomVariable'), getVariableValue('betweenCustomVariable') >= 2.0 && <= 11.0) from $droolsForm.getDroolsSubmittedForm()
+then
+	$formVariablesTest.setVariableValue('stringCustomVariable', 'This is a string');
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, stringCustomVariable, 'This is a string')");
+	$var_formVariablesTest_stringCustomVariable.setValue('This is a string');
+	modify($var_formVariablesTest_stringCustomVariable){setValue('This is a string')}
+end
+
