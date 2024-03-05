@@ -25,6 +25,7 @@ import java.util.List;
 public class VariablesTest extends AbstractTestNGSpringContextTests {
     private final static String SUBMITTED_FORM = "forms/VariablesTest.json";
     private final static String BETWEEN_SUBMITTED_FORM = "forms/BetweenTest.json";
+    private final static String EXPRESSIONS_SUBMITTED_FORM = "forms/ExpressionsTest.json";
 
     private static final String DEFAULT_VAR3_VALUE = "12345";
 
@@ -63,6 +64,16 @@ public class VariablesTest extends AbstractTestNGSpringContextTests {
         final String textXml = ((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).generateXML();
         Assert.assertFalse(textXml.contains(DEFAULT_VAR3_VALUE));
         Assert.assertEquals(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).getFormVariables().values().iterator().next().get("stringCustomVariable"), "This is a string");
+    }
+
+    @Test
+    public void expressionsTest() throws FileNotFoundException, JsonProcessingException {
+        final String baseFormJson = FileReader.getResource(EXPRESSIONS_SUBMITTED_FORM, StandardCharsets.UTF_8);
+        // Execution of the rules
+        final List<DroolsForm> submittedForms = executeDroolsEngine(baseFormJson);
+        //Order comes from metadata.
+        Assert.assertEquals(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).getFormVariables().get("/DroolsSubmittedForm[@label='ExpressionsTest']/DroolsSubmittedCategory[@name='Category1']").get("categoryText"), "This is a string");
+        Assert.assertEquals(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).getFormVariables().get("/DroolsSubmittedForm[@label='ExpressionsTest']").get("formText"), "This is a string");
     }
 
 }

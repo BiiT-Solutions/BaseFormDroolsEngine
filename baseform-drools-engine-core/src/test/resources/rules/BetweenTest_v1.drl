@@ -19,36 +19,36 @@ end
 //******************************************************************************
 //*                           DEFAULT VALUE VARIABLES                          *
 //******************************************************************************
-rule "betweenCustomVariable_default_value_1b5c2cc3ed1c457bb761d89984583e0f"
+rule "stringCustomVariable_default_value_109031afa1d2417eb5336ae8cb8606b9"
 salience 1000
 when
 	$droolsForm: DroolsForm()
 	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
 then
-	$formVariablesTest.setVariableValue('betweenCustomVariable', null);
-	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, betweenCustomVariable, null)");
-	VariableValue $var_formVariablesTest_betweenCustomVariable = new VariableValue("formVariablesTest", "betweenCustomVariable", null);
-	insert($var_formVariablesTest_betweenCustomVariable);
-	insert(new FiredRule("betweenCustomVariable_default_value_1b5c2cc3ed1c457bb761d89984583e0f"));
+	$formVariablesTest.setVariableValue("stringCustomVariable", "asd");
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, stringCustomVariable, 'asd')");
+	VariableValue $var_formVariablesTest_stringCustomVariable = new VariableValue("formVariablesTest", "stringCustomVariable", "asd");
+	insert($var_formVariablesTest_stringCustomVariable);
+	insert(new FiredRule("stringCustomVariable_default_value_109031afa1d2417eb5336ae8cb8606b9"));
 end
 
-rule "stringCustomVariable_default_value_52d7f7b23d0f41539b4d22f9d51c42f0"
+rule "betweenCustomVariable_default_value_5bd7723ae4564bff8e2883f50f2f775b"
 salience 1000
 when
 	$droolsForm: DroolsForm()
 	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
 then
-	$formVariablesTest.setVariableValue('stringCustomVariable', " ");
-	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, stringCustomVariable, ' ')");
-	VariableValue $var_formVariablesTest_stringCustomVariable = new VariableValue("formVariablesTest", "stringCustomVariable", " ");
-	insert($var_formVariablesTest_stringCustomVariable);
-	insert(new FiredRule("stringCustomVariable_default_value_52d7f7b23d0f41539b4d22f9d51c42f0"));
+	$formVariablesTest.setVariableValue("betweenCustomVariable", 123d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, betweenCustomVariable, 123d)");
+	VariableValue $var_formVariablesTest_betweenCustomVariable = new VariableValue("formVariablesTest", "betweenCustomVariable", 123d);
+	insert($var_formVariablesTest_betweenCustomVariable);
+	insert(new FiredRule("betweenCustomVariable_default_value_5bd7723ae4564bff8e2883f50f2f775b"));
 end
 
 //******************************************************************************
 //*                                FORM RULES                                  *
 //******************************************************************************
-rule "AssignString_d6203c6f07344cfc82035fd79c5ef216"
+rule "AssignString_1981053836d44dc6b28eb8eb0585c77a"
 salience -2
 when
 	$var_formVariablesTest_betweenCustomVariable : VariableValue( reference == "formVariablesTest", variable == "betweenCustomVariable" )
@@ -58,10 +58,10 @@ then
 	$formVariablesTest.setVariableValue('betweenCustomVariable', 10.0);
 	DroolsRulesLogger.info("DroolsRule", "Variable set (form, betweenCustomVariable, 10.0)");
 	$var_formVariablesTest_betweenCustomVariable.setValue(10.0);
-	modify($var_formVariablesTest_betweenCustomVariable){setValue(10.0)}
+	modify($var_formVariablesTest_betweenCustomVariable){setValue(10.0)};
 end
 
-rule "null_a0681b61138248e79450b8693d18d1c9"
+rule "null_c52a9f0db2374b189397c8c3c588e834"
 salience -4
 when
 	$var_formVariablesTest_stringCustomVariable : VariableValue( reference == "formVariablesTest", variable == "stringCustomVariable" )
@@ -71,6 +71,6 @@ then
 	$formVariablesTest.setVariableValue('stringCustomVariable', 'This is a string');
 	DroolsRulesLogger.info("DroolsRule", "Variable set (form, stringCustomVariable, 'This is a string')");
 	$var_formVariablesTest_stringCustomVariable.setValue('This is a string');
-	modify($var_formVariablesTest_stringCustomVariable){setValue('This is a string')}
+	modify($var_formVariablesTest_stringCustomVariable){setValue('This is a string')};
 end
 
