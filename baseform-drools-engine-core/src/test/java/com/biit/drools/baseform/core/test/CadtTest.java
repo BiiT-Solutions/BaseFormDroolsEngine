@@ -8,7 +8,6 @@ import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.entity.BaseForm;
 import com.biit.form.result.FormResult;
-import com.biit.form.submitted.ISubmittedForm;
 import com.biit.utils.file.FileReader;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,7 +54,7 @@ public class CadtTest extends AbstractTestNGSpringContextTests {
         //UniversalCell2 -> Listens without judging. Helpful, empathetic happy to offer solutions. May become abstracted in others problem.
         Assert.assertTrue(textXml.contains("Listens without judging."));
 
-        final String scoreXml = ((DroolsSubmittedForm) ((DroolsForm) submittedForms.get(1)).getDroolsSubmittedForm()).generateXML();
+        final String scoreXml = ((DroolsSubmittedForm) submittedForms.get(1).getDroolsSubmittedForm()).generateXML();
         Assert.assertTrue(scoreXml.contains("<ReceptiveScore>"));
     }
 
