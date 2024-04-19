@@ -9,6 +9,7 @@ import com.biit.form.entity.BaseForm;
 import com.biit.form.entity.BaseGroup;
 import com.biit.form.entity.BaseQuestionWithValue;
 import com.biit.form.entity.TreeObject;
+import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedQuestion;
 import com.biit.form.submitted.implementation.SubmittedCategory;
 import com.biit.form.submitted.implementation.SubmittedForm;
@@ -30,6 +31,9 @@ public class DroolsSubmittedFormCreatorFromBaseForm {
     public void createDroolsSubmittedForm(BaseForm form) {
         setSubmittedForm(new DroolsSubmittedForm("", form.getLabel()));
         createSubmittedFromStructure(form, getSubmittedForm());
+        if (form instanceof FormResult formResult) {
+            getSubmittedForm().setSubmittedBy(formResult.getSubmittedBy());
+        }
     }
 
     private void createSubmittedFromStructure(TreeObject treeObject, SubmittedObject parent) {

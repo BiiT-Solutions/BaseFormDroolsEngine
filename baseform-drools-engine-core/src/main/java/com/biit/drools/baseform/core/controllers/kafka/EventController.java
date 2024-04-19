@@ -56,7 +56,7 @@ public class EventController {
 
         try {
             //Event is a FormResult
-            final FormResult formResult = getFomResult(event);
+            final FormResult formResult = getFomResult(event, createdBy);
             EventsLogger.info(this.getClass(), "Received Form Result '{}'.", formResult.getLabel());
             EventsLogger.debug(this.getClass(), "With content:\n '{}'.", formResult.toJson());
             receivedFormRepository.save(eventConverter.getReceivedForm(event, formResult));
@@ -65,7 +65,7 @@ public class EventController {
         } catch (Exception e) {
             //Not a FormResult but maybe a SubmittedForm.
             try {
-                final SubmittedForm submittedForm = getSubmittedForm(event);
+                final SubmittedForm submittedForm = getSubmittedForm(event, createdBy);
                 EventsLogger.info(this.getClass(), "Received Submitted Form '{}'.", submittedForm.getName());
                 EventsLogger.debug(this.getClass(), "With content:\n '{}'.", submittedForm.toJson());
                 receivedFormRepository.save(eventConverter.getReceivedForm(event, submittedForm));
@@ -78,12 +78,16 @@ public class EventController {
     }
 
 
-    private FormResult getFomResult(Event event) {
-        return event.getEntity(FormResult.class);
+    private FormResult getFomResult(Event event, String createdBy) {
+        final FormResult formResult = event.getEntity(FormResult.class);
+        formResult.setSubmittedBy(createdBy);
+        return formResult;
     }
 
-    private SubmittedForm getSubmittedForm(Event event) {
-        return event.getEntity(SubmittedForm.class);
+    private SubmittedForm getSubmittedForm(Event event, String createdBy) {
+        final SubmittedForm submittedForm = event.getEntity(SubmittedForm.class);
+        submittedForm.setSubmittedBy(createdBy);
+        return submittedForm;
     }
 
 }

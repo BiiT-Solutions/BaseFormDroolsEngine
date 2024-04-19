@@ -67,6 +67,7 @@ public class SubmittedFormController {
                 final DroolsForm droolsForm = ((DroolsForm) submittedForm);
                 processedFormRepository.save(eventConverter.getProcessedForm((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm(), executedBy));
                 BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools result saved!");
+                droolsForm.setSubmittedBy(inputForm.getSubmittedBy() != null ? inputForm.getSubmittedBy() : executedBy);
                 droolsSubmittedForms.add(droolsForm);
             });
             return droolsSubmittedForms;

@@ -167,6 +167,7 @@ public class BaseFormDroolsRulesManager {
             final DroolsForm droolsForm = droolsEngine.applyDrools(submittedForm, droolsInformation.getDroolsRules(), droolsInformation.getGlobalVariables());
             droolsForm.setLinkedLabel(droolsInformation.getLinkedLabel());
             droolsForm.setLinkedVersion(droolsInformation.getLinkedVersion());
+            droolsForm.setSubmittedBy(submittedForm.getSubmittedBy());
             return droolsForm;
         } catch (DroolsRuleExecutionException e) {
             BaseFormDroolsEngineLogger.errorMessage(BaseFormDroolsRulesManager.class.getName(), e);

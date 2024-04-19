@@ -65,6 +65,7 @@ public class FormResultController {
             submittedForms.forEach(submittedForm -> {
                 processedFormRepository.save(eventConverter.getProcessedForm((DroolsSubmittedForm) submittedForm.getDroolsSubmittedForm(), executedBy));
                 BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools result saved!");
+                submittedForm.setSubmittedBy(formResult.getSubmittedBy() != null ? formResult.getSubmittedBy() : executedBy);
                 droolsSubmittedForms.add(submittedForm);
             });
             return droolsSubmittedForms;

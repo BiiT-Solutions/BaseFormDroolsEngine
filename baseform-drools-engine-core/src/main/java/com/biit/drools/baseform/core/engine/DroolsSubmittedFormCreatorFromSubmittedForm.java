@@ -24,6 +24,7 @@ public class DroolsSubmittedFormCreatorFromSubmittedForm {
     public void createDroolsSubmittedForm(SubmittedForm form) {
         setSubmittedForm(new DroolsSubmittedForm("", form.getTag()));
         createSubmittedFromStructure(form, getSubmittedForm());
+        getSubmittedForm().setSubmittedBy(form.getSubmittedBy());
     }
 
     private void createSubmittedFromStructure(SubmittedObject submittedObject, SubmittedObject parent) {
