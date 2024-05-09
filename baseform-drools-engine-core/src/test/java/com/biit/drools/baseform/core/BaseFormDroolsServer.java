@@ -9,9 +9,8 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication
 @ConfigurationPropertiesScan({"com.biit.drools.baseform"})
-@EnableJpaRepositories({"com.biit.drools.baseform.persistence.repositories"})
 @EntityScan({"com.biit.drools.baseform.persistence.entities"})
-@ComponentScan({"com.biit.drools", "com.biit.plugins", "com.biit.usermanager.client", "com.biit.server.client", "com.biit.kafka"})
+@ComponentScan({"com.biit.drools", "com.biit.plugins", "com.biit.usermanager", "com.biit.server", "com.biit.kafka", "com.biit.messagebird"})
 public class BaseFormDroolsServer {
 
     public static void main(String[] args) {
