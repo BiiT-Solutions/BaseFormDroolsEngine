@@ -7,6 +7,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
 import org.testng.Assert;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
@@ -79,5 +80,10 @@ public class ReceivedFormRepositoryTests extends AbstractTestNGSpringContextTest
         Assert.assertEquals(receivedFormRepository.findLatest(null, null, null, ORGANIZATION_ID).get(0).getFormName(), FORM_NAME_4);
         Assert.assertEquals(receivedFormRepository.findLatest(null, null, FORM_CREATED_BY_1, null).get(0).getFormName(), FORM_NAME_2);
         Assert.assertEquals(receivedFormRepository.findLatest(null, 1, null, null).get(0).getFormName(), FORM_NAME_3);
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void cleanUp() {
+        receivedFormRepository.deleteAll();
     }
 }
