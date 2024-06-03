@@ -26,9 +26,9 @@ import java.util.zip.ZipOutputStream;
 @Test(groups = {"rulesTest"})
 public class RulesTest extends AbstractTestNGSpringContextTests {
 
-    private static final String FORM_GLOBAL_VARIABLES_PATH = "Sum/Sum_globalVariables_v1.json";
-    private static final String FORM_METADATA_PATH = "Sum/Sum_metadata_v1.json";
-    private static final String FORM_METADATA_RULES_PATH = "Sum/Sum_v1.drl";
+    private static final String FORM_GLOBAL_VARIABLES_PATH = "sum/Sum_globalVariables_v1.json";
+    private static final String FORM_METADATA_PATH = "sum/Sum_metadata_v1.json";
+    private static final String FORM_METADATA_RULES_PATH = "sum/Sum_v1.drl";
 
     @Autowired
     private RulesController rulesController;
@@ -52,7 +52,7 @@ public class RulesTest extends AbstractTestNGSpringContextTests {
 
     @BeforeClass
     public void createZip() throws IOException {
-        zipFile = File.createTempFile("Sum", ".zip", new File(System.getProperty("java.io.tmpdir")));
+        zipFile = File.createTempFile("sum", ".zip", new File(System.getProperty("java.io.tmpdir")));
         zipFile.deleteOnExit();
 
         FileOutputStream fos = new FileOutputStream(zipFile);
@@ -69,7 +69,7 @@ public class RulesTest extends AbstractTestNGSpringContextTests {
     @Test
     public void installZipRules() throws IOException {
         try (InputStream targetStream = new FileInputStream(zipFile)) {
-            MultipartFile result = new MockMultipartFile("Sum.zip", targetStream);
+            MultipartFile result = new MockMultipartFile("sum.zip", targetStream);
             Rules rules = rulesController.extractRules(result, null);
             Assert.assertEquals(rules.getFormName(), "Sum");
             Assert.assertEquals(rules.getFormLinkedVersions().size(), 1);

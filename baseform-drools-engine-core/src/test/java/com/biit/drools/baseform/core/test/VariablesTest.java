@@ -72,7 +72,7 @@ public class VariablesTest extends AbstractTestNGSpringContextTests {
         // Execution of the rules
         final List<DroolsForm> submittedForms = executeDroolsEngine(baseFormJson);
         //Order comes from metadata.
-        Assert.assertEquals(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).getFormVariables().get("/DroolsSubmittedForm[@label='ExpressionsTest']/DroolsSubmittedCategory[@name='Category1']").get("categoryText"), "This is a string");
+        Assert.assertEquals(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).getFormVariables().get("/DroolsSubmittedForm[@label='ExpressionsTest']/children/DroolsSubmittedCategory[@name='Category1']").get("categoryText"), "This is a string");
         Assert.assertEquals(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).getFormVariables().get("/DroolsSubmittedForm[@label='ExpressionsTest']").get("formText"), "This is a string");
     }
 
