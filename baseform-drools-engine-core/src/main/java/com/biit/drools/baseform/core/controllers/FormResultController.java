@@ -3,7 +3,6 @@ package com.biit.drools.baseform.core.controllers;
 import com.biit.drools.baseform.core.controllers.kafka.EventSender;
 import com.biit.drools.baseform.core.converters.EventConverter;
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
-import com.biit.drools.baseform.core.engine.DroolsSubmittedFormCreatorFromBaseForm;
 import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
 import com.biit.drools.baseform.core.exceptions.RulesNotFoundException;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
@@ -12,6 +11,7 @@ import com.biit.drools.baseform.persistence.repositories.ProcessedFormRepository
 import com.biit.drools.baseform.persistence.repositories.RulesRepository;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
+import com.biit.drools.form.provider.DroolsFormProvider;
 import com.biit.form.result.FormResult;
 import org.springframework.stereotype.Controller;
 
@@ -71,8 +71,7 @@ public class FormResultController {
             return droolsSubmittedForms;
         } catch (RulesNotFoundException | NoResultGenerated e) {
             BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "No drools to execute!");
-            final DroolsSubmittedFormCreatorFromBaseForm formSubmittedCreator = new DroolsSubmittedFormCreatorFromBaseForm(formResult);
-            return Collections.singletonList(new DroolsForm(formSubmittedCreator.getSubmittedForm()));
+            return Collections.singletonList(new DroolsForm(DroolsFormProvider.createStructure(formResult)));
         }
     }
 

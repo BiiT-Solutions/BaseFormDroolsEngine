@@ -13,6 +13,7 @@ import com.biit.drools.engine.DroolsRulesEngine;
 import com.biit.drools.engine.exceptions.DroolsRuleExecutionException;
 import com.biit.drools.form.DroolsForm;
 import com.biit.drools.form.DroolsSubmittedForm;
+import com.biit.drools.form.provider.DroolsFormProvider;
 import com.biit.drools.global.variables.DroolsGlobalVariable;
 import com.biit.drools.global.variables.interfaces.IGlobalVariable;
 import com.biit.drools.global.variables.serialization.DroolsGlobalVariablesFromJson;
@@ -151,13 +152,11 @@ public class BaseFormDroolsRulesManager {
      * @return
      */
     private ISubmittedForm createDroolsSubmittedForm(BaseForm submittedBaseForm) {
-        final DroolsSubmittedFormCreatorFromBaseForm formSubmittedCreator = new DroolsSubmittedFormCreatorFromBaseForm(submittedBaseForm);
-        return formSubmittedCreator.getSubmittedForm();
+        return DroolsFormProvider.createStructure(submittedBaseForm);
     }
 
     private ISubmittedForm createDroolsSubmittedForm(SubmittedForm submittedForm) {
-        final DroolsSubmittedFormCreatorFromSubmittedForm formSubmittedCreator = new DroolsSubmittedFormCreatorFromSubmittedForm(submittedForm);
-        return formSubmittedCreator.getSubmittedForm();
+        return DroolsFormProvider.createStructure(submittedForm);
     }
 
 
