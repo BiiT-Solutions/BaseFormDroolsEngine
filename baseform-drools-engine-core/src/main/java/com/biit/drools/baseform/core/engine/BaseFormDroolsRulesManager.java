@@ -152,11 +152,11 @@ public class BaseFormDroolsRulesManager {
      * @return
      */
     private ISubmittedForm createDroolsSubmittedForm(BaseForm submittedBaseForm) {
-        return DroolsFormProvider.createStructure(submittedBaseForm);
+        return DroolsFormProvider.createStructure(submittedBaseForm).getDroolsSubmittedForm();
     }
 
     private ISubmittedForm createDroolsSubmittedForm(SubmittedForm submittedForm) {
-        return DroolsFormProvider.createStructure(submittedForm);
+        return DroolsFormProvider.createStructure(submittedForm).getDroolsSubmittedForm();
     }
 
 
