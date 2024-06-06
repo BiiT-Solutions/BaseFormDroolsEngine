@@ -21,7 +21,7 @@ You can deploy each one in different ways:
 
 ## Deploying as a resource
 
-You can include any file in the resources folder of the project `baseform-drools-engine-rest` inside
+You can include any file in the resources folder of the project `base-form-drools-engine-rest` inside
 the `rules`, `metadata` and `global_variables` folder. If you choose this way, the rules will be deployed for any
 customer, and you need to release a new version of this application.
 
