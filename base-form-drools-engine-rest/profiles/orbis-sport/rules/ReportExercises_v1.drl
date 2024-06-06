@@ -1,0 +1,334 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.plugins.PluginController
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "proposedExercisesExplanation_row_0_bb7bc78963bc4d2782f002c8e5192a58"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question0Rolling : DroolsSubmittedQuestion(getText() == 'Rolling', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'rolling');
+	$formReportExercises_Category0Exercises_question0Rolling.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Rolling, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_1_ebfa4e42dbe443a4854fc91b810bdcff"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question11SingleLegLowering2 : DroolsSubmittedQuestion(getText() == 'SingleLegLowering2', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'single-leg-lowering-2');
+	$formReportExercises_Category0Exercises_question11SingleLegLowering2.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (SingleLegLowering2, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_2_5e600e639ef840e290161dddbad3b9ab"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question12InclinePushUpProgression : DroolsSubmittedQuestion(getText() == 'InclinePushUpProgression', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'incline-push-up-progression');
+	$formReportExercises_Category0Exercises_question12InclinePushUpProgression.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (InclinePushUpProgression, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_3_7ada39f855cd478f83d92686ec266389"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question10SingleLegLowering1 : DroolsSubmittedQuestion(getText() == 'SingleLegLowering1', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'single-leg-lowering-1');
+	$formReportExercises_Category0Exercises_question10SingleLegLowering1.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (SingleLegLowering1, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_4_7b145826b51e4664b1e1cadec776115c"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question13PushUpWalkout : DroolsSubmittedQuestion(getText() == 'PushUpWalkout', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'push-up-walkout');
+	$formReportExercises_Category0Exercises_question13PushUpWalkout.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PushUpWalkout, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_5_85d7ba9b263f4a78a53f740e45e0063e"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question9PartnerStretchLatissmusDorsiExternalRotationStretch : DroolsSubmittedQuestion(getText() == 'PartnerStretchLatissmusDorsiExternalRotationStretch', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-latissmus-dorsi-external-rotation-stretch');
+	$formReportExercises_Category0Exercises_question9PartnerStretchLatissmusDorsiExternalRotationStretch.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchLatissmusDorsiExternalRotationStretch, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_6_20881f5bbe1a4825a5d981108ef50cc4"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question14BilateralHipFlexedRotation : DroolsSubmittedQuestion(getText() == 'BilateralHipFlexedRotation', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'bilateral-hip-flexed-rotation');
+	$formReportExercises_Category0Exercises_question14BilateralHipFlexedRotation.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BilateralHipFlexedRotation, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_7_a4a9361a7dc54069856e440b3b3ce3d3"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question8GastrocSoleusStretch : DroolsSubmittedQuestion(getText() == 'GastrocSoleusStretch', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'gastroc-soleus-stretch');
+	$formReportExercises_Category0Exercises_question8GastrocSoleusStretch.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (GastrocSoleusStretch, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_8_3f8758f3dfb045c89859e93930d82c96"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question15WallSitWithShoulderPress : DroolsSubmittedQuestion(getText() == 'WallSitWithShoulderPress', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'wall-sit-with-shoulder-press');
+	$formReportExercises_Category0Exercises_question15WallSitWithShoulderPress.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (WallSitWithShoulderPress, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_9_284dbdf5289242c1aaff3988edbd7397"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question7StandingRectusStretch : DroolsSubmittedQuestion(getText() == 'StandingRectusStretch', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'standing-rectus-stretch');
+	$formReportExercises_Category0Exercises_question7StandingRectusStretch.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (StandingRectusStretch, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_10_0f7fc0ba7594430a9a5e99cc78f7bf0f"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question16PartnerStretchStraightLegRaise : DroolsSubmittedQuestion(getText() == 'PartnerStretchStraightLegRaise', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-straight-leg-raise');
+	$formReportExercises_Category0Exercises_question16PartnerStretchStraightLegRaise.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchStraightLegRaise, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_11_e4d8404be696417a9215400f12b6e400"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question6SelfStretchesStrideWithHipExternalRotation : DroolsSubmittedQuestion(getText() == 'SelfStretchesStrideWithHipExternalRotation', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'self-stretches-stride-with-hip-external-rotation');
+	$formReportExercises_Category0Exercises_question6SelfStretchesStrideWithHipExternalRotation.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (SelfStretchesStrideWithHipExternalRotation, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_12_381840fabf9742819af4bc8c2724b296"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question17PartnerStretchModifiedThomasTestStretch : DroolsSubmittedQuestion(getText() == 'PartnerStretchModifiedThomasTestStretch', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-modified-thomas-test-stretch');
+	$formReportExercises_Category0Exercises_question17PartnerStretchModifiedThomasTestStretch.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchModifiedThomasTestStretch, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_13_541924f2d2ab43c0a97d075f20cc3bf8"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question5StrideWithSpinalRotation : DroolsSubmittedQuestion(getText() == 'StrideWithSpinalRotation', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'stride-with-spinal-rotation');
+	$formReportExercises_Category0Exercises_question5StrideWithSpinalRotation.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (StrideWithSpinalRotation, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_14_1f83f523b7944abb8c338ed154c9b7ac"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question18LegLockBridge : DroolsSubmittedQuestion(getText() == 'LegLockBridge', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'leg-lock-bridge');
+	$formReportExercises_Category0Exercises_question18LegLockBridge.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (LegLockBridge, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_15_276b4f23dd49484eb9b810500c921d4d"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question4PartnerStretchProneHipFlexorStretch : DroolsSubmittedQuestion(getText() == 'PartnerStretchProneHipFlexorStretch', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-prone-hip-flexor-stretch');
+	$formReportExercises_Category0Exercises_question4PartnerStretchProneHipFlexorStretch.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchProneHipFlexorStretch, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_16_442ae935cf564b8abff924efaab617eb"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question19PartnerStretchTrunkRotationWithShoulderInternalExternal : DroolsSubmittedQuestion(getText() == 'PartnerStretchTrunkRotationWithShoulderInternalExternal', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-trunk-rotation-with-shoulder-internal-external');
+	$formReportExercises_Category0Exercises_question19PartnerStretchTrunkRotationWithShoulderInternalExternal.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchTrunkRotationWithShoulderInternalExternal, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_17_3f1af77a9fa64806aa3db8b0952b3392"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question3KneelingDorsiflexion : DroolsSubmittedQuestion(getText() == 'KneelingDorsiflexion', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'kneeling-dorsiflexion');
+	$formReportExercises_Category0Exercises_question3KneelingDorsiflexion.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (KneelingDorsiflexion, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_18_d0368e7b1ada40beae4d4319a9eda65d"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question20HipFlexedTorsoRotation : DroolsSubmittedQuestion(getText() == 'HipFlexedTorsoRotation', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'hip-flexed-torso-rotation');
+	$formReportExercises_Category0Exercises_question20HipFlexedTorsoRotation.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (HipFlexedTorsoRotation, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_19_71074263a4314f3990879477875a48b8"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question2SelfStretchesWallSitWithDorsiflexion : DroolsSubmittedQuestion(getText() == 'SelfStretchesWallSitWithDorsiflexion', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'self-stretches-wall-sit-with-dorsiflexion');
+	$formReportExercises_Category0Exercises_question2SelfStretchesWallSitWithDorsiflexion.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (SelfStretchesWallSitWithDorsiflexion, proposedExercise, callResult)");
+end
+
+rule "proposedExercisesExplanation_row_20_835c9c875a114f5e9bbb941319a70306"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question1PartnerStretchProneQuadricepsStretch : DroolsSubmittedQuestion(getText() == 'PartnerStretchProneQuadricepsStretch', getAnswer('MULTI_TEXT').toString()  contains  'true') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod('com.biit.plugins.interfaces.IPlugin', 'LiferayKnowledgeBasePlugin', 'methodGetLatestArticleContentByProperty', 'partner-stretch-prone-quadriceps-stretch');
+	$formReportExercises_Category0Exercises_question1PartnerStretchProneQuadricepsStretch.setVariableValue('proposedExercise', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (PartnerStretchProneQuadricepsStretch, proposedExercise, callResult)");
+end
+
+rule "reportExercises_d6177cb617454db98653243c12eed329"
+when
+	$droolsForm: DroolsForm()
+	$formReportExercises : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formReportExercises_Category0Exercises : DroolsSubmittedCategory( getText() == 'Exercises') from $formReportExercises.getChildren(ISubmittedCategory.class) 
+	$formReportExercises_Category0Exercises_question0Rolling : DroolsSubmittedQuestion( getText() == 'Rolling') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question1PartnerStretchProneQuadricepsStretch : DroolsSubmittedQuestion( getText() == 'PartnerStretchProneQuadricepsStretch') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question2SelfStretchesWallSitWithDorsiflexion : DroolsSubmittedQuestion( getText() == 'SelfStretchesWallSitWithDorsiflexion') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question3KneelingDorsiflexion : DroolsSubmittedQuestion( getText() == 'KneelingDorsiflexion') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question6SelfStretchesStrideWithHipExternalRotation : DroolsSubmittedQuestion( getText() == 'SelfStretchesStrideWithHipExternalRotation') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question4PartnerStretchProneHipFlexorStretch : DroolsSubmittedQuestion( getText() == 'PartnerStretchProneHipFlexorStretch') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question5StrideWithSpinalRotation : DroolsSubmittedQuestion( getText() == 'StrideWithSpinalRotation') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question17PartnerStretchModifiedThomasTestStretch : DroolsSubmittedQuestion( getText() == 'PartnerStretchModifiedThomasTestStretch') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question7StandingRectusStretch : DroolsSubmittedQuestion( getText() == 'StandingRectusStretch') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question8GastrocSoleusStretch : DroolsSubmittedQuestion( getText() == 'GastrocSoleusStretch') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question9PartnerStretchLatissmusDorsiExternalRotationStretch : DroolsSubmittedQuestion( getText() == 'PartnerStretchLatissmusDorsiExternalRotationStretch') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question10SingleLegLowering1 : DroolsSubmittedQuestion( getText() == 'SingleLegLowering1') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question11SingleLegLowering2 : DroolsSubmittedQuestion( getText() == 'SingleLegLowering2') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question12InclinePushUpProgression : DroolsSubmittedQuestion( getText() == 'InclinePushUpProgression') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question13PushUpWalkout : DroolsSubmittedQuestion( getText() == 'PushUpWalkout') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question14BilateralHipFlexedRotation : DroolsSubmittedQuestion( getText() == 'BilateralHipFlexedRotation') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question15WallSitWithShoulderPress : DroolsSubmittedQuestion( getText() == 'WallSitWithShoulderPress') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question16PartnerStretchStraightLegRaise : DroolsSubmittedQuestion( getText() == 'PartnerStretchStraightLegRaise') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question18LegLockBridge : DroolsSubmittedQuestion( getText() == 'LegLockBridge') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question19PartnerStretchTrunkRotationWithShoulderInternalExternal : DroolsSubmittedQuestion( getText() == 'PartnerStretchTrunkRotationWithShoulderInternalExternal') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+	$formReportExercises_Category0Exercises_question20HipFlexedTorsoRotation : DroolsSubmittedQuestion( getText() == 'HipFlexedTorsoRotation') from $formReportExercises_Category0Exercises.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formReportExercises_Category0Exercises_question0Rolling.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question0Rolling.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question1PartnerStretchProneQuadricepsStretch.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question1PartnerStretchProneQuadricepsStretch.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question2SelfStretchesWallSitWithDorsiflexion.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question2SelfStretchesWallSitWithDorsiflexion.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question3KneelingDorsiflexion.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question3KneelingDorsiflexion.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question6SelfStretchesStrideWithHipExternalRotation.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question6SelfStretchesStrideWithHipExternalRotation.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question4PartnerStretchProneHipFlexorStretch.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question4PartnerStretchProneHipFlexorStretch.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question5StrideWithSpinalRotation.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question5StrideWithSpinalRotation.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question17PartnerStretchModifiedThomasTestStretch.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question17PartnerStretchModifiedThomasTestStretch.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question7StandingRectusStretch.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question7StandingRectusStretch.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question8GastrocSoleusStretch.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question8GastrocSoleusStretch.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question9PartnerStretchLatissmusDorsiExternalRotationStretch.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question9PartnerStretchLatissmusDorsiExternalRotationStretch.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question10SingleLegLowering1.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question10SingleLegLowering1.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question11SingleLegLowering2.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question11SingleLegLowering2.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question12InclinePushUpProgression.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question12InclinePushUpProgression.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question13PushUpWalkout.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question13PushUpWalkout.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question14BilateralHipFlexedRotation.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question14BilateralHipFlexedRotation.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question15WallSitWithShoulderPress.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question15WallSitWithShoulderPress.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question16PartnerStretchStraightLegRaise.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question16PartnerStretchStraightLegRaise.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question18LegLockBridge.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question18LegLockBridge.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question19PartnerStretchTrunkRotationWithShoulderInternalExternal.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question19PartnerStretchTrunkRotationWithShoulderInternalExternal.getVariableValue('proposedExercise'));}
+	if($formReportExercises_Category0Exercises_question20HipFlexedTorsoRotation.isVariableDefined('proposedExercise')){variablesList.add((String)$formReportExercises_Category0Exercises_question20HipFlexedTorsoRotation.getVariableValue('proposedExercise'));}
+	$formReportExercises.setVariableValue('reportExercises', RulesOperators.concatenateStringsFunction(variablesList));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, "+$formReportExercises.getVariableValue('reportExercises')+")");
+end
+

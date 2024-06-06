@@ -1,0 +1,735 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.plugins.PluginController 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "BiometryUnit_825ac688078e415fac190c375204c308"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question1FatPercentage : DroolsSubmittedQuestion( getText() == 'FatPercentage') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question1FatPercentage.setVariableValue('Unit', '%');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FatPercentage, Unit, '%')");
+end
+
+rule "BiometryTranslation_1379d70dc71b4ea48754691115982345"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question1FatPercentage : DroolsSubmittedQuestion( getText() == 'FatPercentage') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question1FatPercentage.setVariableValue('Translation', 'Fat percentage');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FatPercentage, Translation, 'Fat percentage')");
+end
+
+rule "Bmi Score Text_10453cefed3c4b74aa4c392c98b8c228"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bmi-score-text');
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, ScoreText, callResult)");
+end
+
+rule "BiometryDescription_1fc7ed3679fa4e1bba359dc7a996ef18"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question1FatPercentage : DroolsSubmittedQuestion( getText() == 'FatPercentage') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'fat-description');
+	$formLECBMI_Category1Formulas_question1FatPercentage.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FatPercentage, ScoreText, callResult)");
+end
+
+rule "Bmi Goal Text_ea6b8454aec3472fb341f5ccad0a391e"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bmi-goal-text');
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, GoalText, callResult)");
+end
+
+rule "BiometryImage_40622b533aa4455fa7f93882f2d0c13a"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question1FatPercentage : DroolsSubmittedQuestion( getText() == 'FatPercentage') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question1FatPercentage.setVariableValue('Image', 'folds_2.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FatPercentage, Image, 'folds_2.svg')");
+end
+
+rule "BiometryGoalDescription_88e8c3c612cf413b8bb178ce3bd7bb85"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question1FatPercentage : DroolsSubmittedQuestion( getText() == 'FatPercentage') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'fat-goal-description');
+	$formLECBMI_Category1Formulas_question1FatPercentage.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FatPercentage, GoalText, callResult)");
+end
+
+rule "BmiTranslation_07286f5d3ca04aef83d3698d3ae9b4d5"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('Translation', 'Body Mass Index');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Translation, 'Body Mass Index')");
+end
+
+rule "GeneralDescription_71dfc9d1398845dfae916c00880c8422"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bmi-description-text');
+	$formLECBMI_Category0Biometrie.setVariableValue('DescriptionText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Biometrie, DescriptionText, callResult)");
+end
+
+rule "HeightTitle_e15c9de1b67d46e7a99eb0bc74fbcfe1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question0Height : DroolsSubmittedQuestion( getText() == 'Height') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bmi-height-title');
+	$formLECBMI_Category0Biometrie_question0Height.setVariableValue('Title', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, Title, callResult)");
+end
+
+rule "HeightDescription_42ba107e5a4241b5af2d0b7160669320"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question0Height : DroolsSubmittedQuestion( getText() == 'Height') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bmi-height-description');
+	$formLECBMI_Category0Biometrie_question0Height.setVariableValue('Description', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, Description, callResult)");
+end
+
+rule "WeightTitle_468cd09bfcc846eba7e6891a04e13143"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question1Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bmi-weight-title');
+	$formLECBMI_Category0Biometrie_question1Weight.setVariableValue('Title', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, Title, callResult)");
+end
+
+rule "WeightDescription_a7e5ecbf5fe6462c95423c62856bddbc"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question1Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bmi-weight-description');
+	$formLECBMI_Category0Biometrie_question1Weight.setVariableValue('Description', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, Description, callResult)");
+end
+
+rule "BmiBounds_row_0_0bca3beb66f14dbfbe5aa3b53949649a"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question1Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category0Biometrie_question1Weight.setVariableValue('UpperBoundName1', 'Obese');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundName1, 'Obese')");
+end
+
+rule "BmiBounds_row_1_2b26ca1c07c24e03b6d307a2828d96f2"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question1Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category0Biometrie_question1Weight.setVariableValue('UpperBoundValue1', 110.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundValue1, 110.0)");
+end
+
+rule "BmiBounds_row_2_5661c91b727241faa8e612c8b2dac485"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question1Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category0Biometrie_question1Weight.setVariableValue('LowerBoundValue1', 65.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, LowerBoundValue1, 65.0)");
+end
+
+rule "BmiBounds_row_3_af9409c2753d45cfb86a9451d6f2b5ce"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question1Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category0Biometrie_question1Weight.setVariableValue('LowerBoundName1', 'Underweight');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, LowerBoundName1, 'Underweight')");
+end
+
+rule "BmiBounds_row_4_f8a2a9886f94484fa0dde29627f062ce"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question0Height : DroolsSubmittedQuestion( getText() == 'Height') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category0Biometrie_question0Height.setVariableValue('LowerBoundValue1', 165.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, LowerBoundValue1, 165.0)");
+end
+
+rule "BmiBounds_row_5_bb02b6a832bf4c00b51867afef264dfb"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question0Height : DroolsSubmittedQuestion( getText() == 'Height') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category0Biometrie_question0Height.setVariableValue('LowerBoundName1', 'Short');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, LowerBoundName1, 'Short')");
+end
+
+rule "BmiBounds_row_6_2158ab47b1534293be5f115fbb3a5394"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question1Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category0Biometrie_question1Weight.setVariableValue('UpperBoundValue2', 95.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundValue2, 95.0)");
+end
+
+rule "BmiBounds_row_7_4a4ed111919d40b9b0c20f2259e44815"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question0Height : DroolsSubmittedQuestion( getText() == 'Height') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category0Biometrie_question0Height.setVariableValue('UpperBoundName1', 'Tail');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, UpperBoundName1, 'Tail')");
+end
+
+rule "BmiBounds_row_8_71cb7e51b9484cee8dc90dbdcb557c86"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question1Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category0Biometrie_question1Weight.setVariableValue('UpperBoundName2', 'Overweight');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, UpperBoundName2, 'Overweight')");
+end
+
+rule "BmiBounds_row_9_0a24001b3dec40d3ba0cf70a01ccd257"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question0Height : DroolsSubmittedQuestion( getText() == 'Height') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category0Biometrie_question0Height.setVariableValue('UpperBoundValue1', 190.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, UpperBoundValue1, 190.0)");
+end
+
+rule "BmiBounds_row_10_77d2a0c2f5084e3bba28b824b6b2186a"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('LowerBoundValue1', 16.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundValue1, 16.0)");
+end
+
+rule "BmiBounds_row_11_83039d11933d4341913b17dba73413bb"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('LowerBoundName1', 'Severe thinness');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundName1, 'Severe thinness')");
+end
+
+rule "BmiBounds_row_12_59e3dd14171440e2a6304a76758932ba"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('LowerBoundValue2', 16.99);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundValue2, 16.99)");
+end
+
+rule "BmiBounds_row_13_60664b8de0f446fba3ce43ba8c4e5cf4"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('LowerBoundName2', 'Moderate thinness');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundName2, 'Moderate thinness')");
+end
+
+rule "BmiBounds_row_14_ab5eb4f758c54566b7af9e75b2eaf423"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('LowerBoundValue3', 18.49);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundValue3, 18.49)");
+end
+
+rule "BmiBounds_row_15_bb5c2131a38f44c7b080404dc8d74466"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('LowerBoundName3', 'Mild thinness');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, LowerBoundName3, 'Mild thinness')");
+end
+
+rule "BmiBounds_row_16_bb99c0ed13b54bfc9879a6895dfd087b"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('UpperBoundValue1', 25.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue1, 25.0)");
+end
+
+rule "BmiBounds_row_17_f9259dcaaf7347d8b31e28b07675fdb8"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('UpperBoundName1', 'Pre-obese');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName1, 'Pre-obese')");
+end
+
+rule "BmiBounds_row_18_d70e6ed1d682440fa4033a190de9d52c"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('UpperBoundValue2', 30.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue2, 30.0)");
+end
+
+rule "BmiBounds_row_19_b8b0f779fc0e423c8ffae7df14fa287f"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('UpperBoundName2', 'Obese class I');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName2, 'Obese class I')");
+end
+
+rule "BmiBounds_row_20_ffbee7c09b9741ada1e971654a361397"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('UpperBoundValue3', 35.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue3, 35.0)");
+end
+
+rule "BmiBounds_row_21_2bc31f67b89b40eeb28a736d63f6cc23"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('UpperBoundName3', 'Obese class II');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName3, 'Obese class II')");
+end
+
+rule "BmiBounds_row_22_735e38d4243d4184a1e3632ab8d92c4f"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('UpperBoundValue4', 40.0);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundValue4, 40.0)");
+end
+
+rule "BmiBounds_row_23_7b2dd12896e04e89b31af20cc455a27f"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('UpperBoundName4', 'Obese class III');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, UpperBoundName4, 'Obese class III')");
+end
+
+rule "CalculateBMI_5a0ae0d3ed8c4997a5389b4355f68068"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question1Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+	$formLECBMI_Category0Biometrie_question0Height : DroolsSubmittedQuestion( getText() == 'Height') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('Value', ((Double)$formLECBMI_Category0Biometrie_question1Weight.getAnswer('NUMBER') / (((Double)$formLECBMI_Category0Biometrie_question0Height.getAnswer('NUMBER') / 100.0) * ((Double)$formLECBMI_Category0Biometrie_question0Height.getAnswer('NUMBER') / 100.0))));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Value, ((Double)$formLECBMI_Category0Biometrie_question1Weight.getAnswer('NUMBER') / (((Double)$formLECBMI_Category0Biometrie_question0Height.getAnswer('NUMBER') / 100.0) * ((Double)$formLECBMI_Category0Biometrie_question0Height.getAnswer('NUMBER') / 100.0))))");
+end
+
+rule "BmiImages_row_0_6362f2b22afb4e86b86a37b8f39f7b3a_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('LowerBoundValue3')) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') <= (Double)$formLECBMI_Category1Formulas_question0BMI.getVariableValue('LowerBoundValue3') ) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_0_6362f2b22afb4e86b86a37b8f39f7b3a_0 fired");
+	insert ( new FiredRule("BmiImages_row_0_6362f2b22afb4e86b86a37b8f39f7b3a_0"));
+end
+
+rule "BmiImages_row_0_6362f2b22afb4e86b86a37b8f39f7b3a_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('LowerBoundValue2')) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') > (Double)$formLECBMI_Category1Formulas_question0BMI.getVariableValue('LowerBoundValue2') ) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_0_6362f2b22afb4e86b86a37b8f39f7b3a_1 fired");
+	insert ( new FiredRule("BmiImages_row_0_6362f2b22afb4e86b86a37b8f39f7b3a_1"));
+end
+
+rule "BmiImages_row_0_6362f2b22afb4e86b86a37b8f39f7b3a_2"
+when
+	not( FiredRule( getRuleName() == 'BmiImages_row_0_6362f2b22afb4e86b86a37b8f39f7b3a_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BmiImages_row_0_6362f2b22afb4e86b86a37b8f39f7b3a_0')
+ and FiredRule( getRuleName() == 'BmiImages_row_0_6362f2b22afb4e86b86a37b8f39f7b3a_1')
+ ) and 
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class)  and
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_50.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_50.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_0_6362f2b22afb4e86b86a37b8f39f7b3a_2 fired");
+	insert ( new FiredRule("BmiImages_row_0_6362f2b22afb4e86b86a37b8f39f7b3a_2"));
+end
+
+rule "BmiImages_row_1_22706d6967bc42b4b131a2ea7b15580e"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('LowerBoundValue1')) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') <= (Double)$formLECBMI_Category1Formulas_question0BMI.getVariableValue('LowerBoundValue1') ) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_10.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_10.svg')");
+end
+
+rule "BmiImages_row_2_8b0b860db6a346eda01eb0bf552c9bbd_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('LowerBoundValue3')) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') > (Double)$formLECBMI_Category1Formulas_question0BMI.getVariableValue('LowerBoundValue3') ) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_2_8b0b860db6a346eda01eb0bf552c9bbd_0 fired");
+	insert ( new FiredRule("BmiImages_row_2_8b0b860db6a346eda01eb0bf552c9bbd_0"));
+end
+
+rule "BmiImages_row_2_8b0b860db6a346eda01eb0bf552c9bbd_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('UpperBoundValue1')) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') < (Double)$formLECBMI_Category1Formulas_question0BMI.getVariableValue('UpperBoundValue1') ) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_2_8b0b860db6a346eda01eb0bf552c9bbd_1 fired");
+	insert ( new FiredRule("BmiImages_row_2_8b0b860db6a346eda01eb0bf552c9bbd_1"));
+end
+
+rule "BmiImages_row_2_8b0b860db6a346eda01eb0bf552c9bbd_2"
+when
+	not( FiredRule( getRuleName() == 'BmiImages_row_2_8b0b860db6a346eda01eb0bf552c9bbd_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BmiImages_row_2_8b0b860db6a346eda01eb0bf552c9bbd_0')
+ and FiredRule( getRuleName() == 'BmiImages_row_2_8b0b860db6a346eda01eb0bf552c9bbd_1')
+ ) and 
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class)  and
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_90.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_90.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_2_8b0b860db6a346eda01eb0bf552c9bbd_2 fired");
+	insert ( new FiredRule("BmiImages_row_2_8b0b860db6a346eda01eb0bf552c9bbd_2"));
+end
+
+rule "BmiImages_row_3_7168c35ef06144f79ac9fcec8bdfc3e7_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('UpperBoundValue1')) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') >= (Double)$formLECBMI_Category1Formulas_question0BMI.getVariableValue('UpperBoundValue1') ) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_3_7168c35ef06144f79ac9fcec8bdfc3e7_0 fired");
+	insert ( new FiredRule("BmiImages_row_3_7168c35ef06144f79ac9fcec8bdfc3e7_0"));
+end
+
+rule "BmiImages_row_3_7168c35ef06144f79ac9fcec8bdfc3e7_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('UpperBoundValue2')) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') < (Double)$formLECBMI_Category1Formulas_question0BMI.getVariableValue('UpperBoundValue2') ) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_3_7168c35ef06144f79ac9fcec8bdfc3e7_1 fired");
+	insert ( new FiredRule("BmiImages_row_3_7168c35ef06144f79ac9fcec8bdfc3e7_1"));
+end
+
+rule "BmiImages_row_3_7168c35ef06144f79ac9fcec8bdfc3e7_2"
+when
+	not( FiredRule( getRuleName() == 'BmiImages_row_3_7168c35ef06144f79ac9fcec8bdfc3e7_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BmiImages_row_3_7168c35ef06144f79ac9fcec8bdfc3e7_0')
+ and FiredRule( getRuleName() == 'BmiImages_row_3_7168c35ef06144f79ac9fcec8bdfc3e7_1')
+ ) and 
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class)  and
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_50.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_50.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_3_7168c35ef06144f79ac9fcec8bdfc3e7_2 fired");
+	insert ( new FiredRule("BmiImages_row_3_7168c35ef06144f79ac9fcec8bdfc3e7_2"));
+end
+
+rule "BmiImages_row_4_08887276898b48a0bae4dce39022f8dc_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('UpperBoundValue2')) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') >= (Double)$formLECBMI_Category1Formulas_question0BMI.getVariableValue('UpperBoundValue2') ) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_4_08887276898b48a0bae4dce39022f8dc_0 fired");
+	insert ( new FiredRule("BmiImages_row_4_08887276898b48a0bae4dce39022f8dc_0"));
+end
+
+rule "BmiImages_row_4_08887276898b48a0bae4dce39022f8dc_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('UpperBoundValue3')) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') < (Double)$formLECBMI_Category1Formulas_question0BMI.getVariableValue('UpperBoundValue3') ) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_4_08887276898b48a0bae4dce39022f8dc_1 fired");
+	insert ( new FiredRule("BmiImages_row_4_08887276898b48a0bae4dce39022f8dc_1"));
+end
+
+rule "BmiImages_row_4_08887276898b48a0bae4dce39022f8dc_2"
+when
+	not( FiredRule( getRuleName() == 'BmiImages_row_4_08887276898b48a0bae4dce39022f8dc_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BmiImages_row_4_08887276898b48a0bae4dce39022f8dc_0')
+ and FiredRule( getRuleName() == 'BmiImages_row_4_08887276898b48a0bae4dce39022f8dc_1')
+ ) and 
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class)  and
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_30.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_30.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_4_08887276898b48a0bae4dce39022f8dc_2 fired");
+	insert ( new FiredRule("BmiImages_row_4_08887276898b48a0bae4dce39022f8dc_2"));
+end
+
+rule "BmiImages_row_5_bdddd04c6eb54f75af9a4e6c1c80f948"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('UpperBoundValue3')) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') >= (Double)$formLECBMI_Category1Formulas_question0BMI.getVariableValue('UpperBoundValue3') ) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_10.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_10.svg')");
+end
+
+rule "BmiImages_row_6_70e85424bfef46fb8efe6198c05a3060_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('LowerBoundValue2')) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') <= (Double)$formLECBMI_Category1Formulas_question0BMI.getVariableValue('LowerBoundValue2') ) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_6_70e85424bfef46fb8efe6198c05a3060_0 fired");
+	insert ( new FiredRule("BmiImages_row_6_70e85424bfef46fb8efe6198c05a3060_0"));
+end
+
+rule "BmiImages_row_6_70e85424bfef46fb8efe6198c05a3060_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('LowerBoundValue1')) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'BMI', isVariableDefined('Value'), getVariableValue('Value') > (Double)$formLECBMI_Category1Formulas_question0BMI.getVariableValue('LowerBoundValue1') ) from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_6_70e85424bfef46fb8efe6198c05a3060_1 fired");
+	insert ( new FiredRule("BmiImages_row_6_70e85424bfef46fb8efe6198c05a3060_1"));
+end
+
+rule "BmiImages_row_6_70e85424bfef46fb8efe6198c05a3060_2"
+when
+	not( FiredRule( getRuleName() == 'BmiImages_row_6_70e85424bfef46fb8efe6198c05a3060_2') ) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'BmiImages_row_6_70e85424bfef46fb8efe6198c05a3060_0')
+ and FiredRule( getRuleName() == 'BmiImages_row_6_70e85424bfef46fb8efe6198c05a3060_1')
+ ) and 
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class)  and
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('Image', 'gauge_30.svg');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Image, 'gauge_30.svg')");
+	DroolsEngineLogger.debug("RuleFired", "Rule BmiImages_row_6_70e85424bfef46fb8efe6198c05a3060_2 fired");
+	insert ( new FiredRule("BmiImages_row_6_70e85424bfef46fb8efe6198c05a3060_2"));
+end
+
+rule "CopyWeight_38b11158a13f42a4ad4f5abafdd2d5f2"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question3Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question1Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question3Weight.setVariableValue('Value', (Double)$formLECBMI_Category0Biometrie_question1Weight.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Weight, Value, (Double)$formLECBMI_Category0Biometrie_question1Weight.getAnswer('NUMBER'))");
+end
+
+rule "CopyHeight_b5dc54260b6640be90b761cff0cda778"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question2Height : DroolsSubmittedQuestion( getText() == 'Height') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECBMI_Category0Biometrie : DroolsSubmittedCategory( getText() == 'Biometrie') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category0Biometrie_question0Height : DroolsSubmittedQuestion( getText() == 'Height') from $formLECBMI_Category0Biometrie.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question2Height.setVariableValue('Value', (Double)$formLECBMI_Category0Biometrie_question0Height.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Height, Value, (Double)$formLECBMI_Category0Biometrie_question0Height.getAnswer('NUMBER'))");
+end
+
+rule "Goals_row_0_492d08a3ab96450c8a14cd622429f57c"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question0BMI : DroolsSubmittedQuestion( getText() == 'BMI') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question0BMI.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMI, Goal, 'Number')");
+end
+
+rule "Goals_row_1_5f47c0b169f444d389b1c75e02c31ca0"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMI : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMI_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMI.getChildren(ISubmittedCategory.class) 
+	$formLECBMI_Category1Formulas_question1FatPercentage : DroolsSubmittedQuestion( getText() == 'FatPercentage') from $formLECBMI_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMI_Category1Formulas_question1FatPercentage.setVariableValue('Goal', 'Number');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (FatPercentage, Goal, 'Number')");
+end
+

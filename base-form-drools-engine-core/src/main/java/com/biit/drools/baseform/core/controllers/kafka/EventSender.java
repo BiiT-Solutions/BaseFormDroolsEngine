@@ -1,0 +1,50 @@
+package com.biit.drools.baseform.core.controllers.kafka;
+
+import com.biit.drools.baseform.core.converters.EventConverter;
+import com.biit.drools.form.DroolsForm;
+import com.biit.drools.form.DroolsSubmittedForm;
+import com.biit.kafka.events.KafkaEventTemplate;
+import com.biit.kafka.logger.EventsLogger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+import java.util.Map;
+
+@Component
+public class EventSender {
+
+    @Value("${spring.kafka.send.topic:}")
+    private String sendTopic;
+
+    private final KafkaEventTemplate kafkaTemplate;
+
+    private final EventConverter eventConverter;
+
+    public EventSender(@Autowired(required = false) KafkaEventTemplate kafkaTemplate, EventConverter eventConverter) {
+        this.kafkaTemplate = kafkaTemplate;
+        this.eventConverter = eventConverter;
+    }
+
+    public void sendResultEvents(DroolsForm response, String executedBy) {
+        EventsLogger.debug(this.getClass().getName(), "Preparing for sending events...");
+        if (kafkaTemplate != null && sendTopic != null && !sendTopic.isEmpty()) {
+            //Send the complete form as an event.
+            kafkaTemplate.send(sendTopic, eventConverter.getEvent(response, executedBy));
+            EventsLogger.debug(this.getClass().getName(), "Event with results from '{}' send!", response.getName());
+
+            //Send formVariables as event.
+            final DroolsSubmittedForm droolsSubmittedForm = ((DroolsSubmittedForm) response.getDroolsSubmittedForm());
+            if (droolsSubmittedForm.getVariablesValue() != null) {
+                EventsLogger.debug(this.getClass().getName(), "Variables obtained by drools are:\n{}\n", droolsSubmittedForm.getVariablesValue().entrySet());
+                for (Map.Entry<String, Object> variable : droolsSubmittedForm.getVariablesValue().entrySet()) {
+                    kafkaTemplate.send(sendTopic, eventConverter.getVariableEvent(response, variable.getKey(), variable.getValue(), executedBy));
+                    EventsLogger.debug(this.getClass().getName(), "Event with variable '{}' and value '{}' send!",
+                            variable.getKey(), variable.getValue());
+                }
+            }
+        } else {
+            EventsLogger.warning(this.getClass().getName(), "Send topic not defined!");
+        }
+    }
+}

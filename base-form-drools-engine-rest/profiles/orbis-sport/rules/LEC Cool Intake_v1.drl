@@ -1,0 +1,1978 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.plugins.PluginController 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+import com.biit.drools.logger.DroolsRulesLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "NumericValue_default_value_940b9e28e3954b43b8bacc817a6db8ea"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion( getText() == 'minutesYourExercise') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.setVariableValue('NumericValue', 0.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (minutesYourExercise, NumericValue, 0.0d)");
+end
+
+rule "NumericValue_default_value_144f62f9e222414193f35c5309b47653"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion( getText() == 'how_much_cigarettes') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('NumericValue', 0.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (how_much_cigarettes, NumericValue, 0.0d)");
+end
+
+rule "Score_default_value_e3e7b05edcf6433cbd52a31a9869ac9c"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question3stressinfluence : DroolsSubmittedQuestion( getText() == 'stress_influence') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question3stressinfluence.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (stress_influence, Score, 5.0d)");
+end
+
+rule "Score_default_value_fbf49183eeb84789ac7270b7d1758601"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck : DroolsSubmittedQuestion( getText() == 'last_month_woke_check') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (last_month_woke_check, Score, 5.0d)");
+end
+
+rule "Score_default_value_aba591912e4640958774956a3002de19"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth : DroolsSubmittedQuestion( getText() == 'how_fit_were_you_this_month') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (how_fit_were_you_this_month, Score, 5.0d)");
+end
+
+rule "Score_default_value_1ada3f04d18a4a04804be33692ed7ca4"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart : DroolsSubmittedQuestion( getText() == 'lazy_start') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (lazy_start, Score, 5.0d)");
+end
+
+rule "Score_default_value_d81d807dadc34fbaa19cbd1896760197"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement : DroolsSubmittedQuestion( getText() == 'family_requirement') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (family_requirement, Score, 5.0d)");
+end
+
+rule "Score_default_value_918dd157357548d587b0fbe4abded3bd"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad : DroolsSubmittedQuestion( getText() == 'feels_bad') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (feels_bad, Score, 5.0d)");
+end
+
+rule "Score_default_value_ded7831e639542d3aaaef610b5bcc68b"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective : DroolsSubmittedQuestion( getText() == 'work_on_objective') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (work_on_objective, Score, 5.0d)");
+end
+
+rule "Score_default_value_894437ddfd93441782a7cc0ec1eac493"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork : DroolsSubmittedQuestion( getText() == 'identity_selfwork') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (identity_selfwork, Score, 5.0d)");
+end
+
+rule "Score_default_value_f86ae8513d5f420cbe67fb9616826ad7"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare : DroolsSubmittedQuestion( getText() == 'self_care') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (self_care, Score, 5.0d)");
+end
+
+rule "Score_default_value_df026b151b9d40128d680daa8627462f"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare : DroolsSubmittedQuestion( getText() == 'how_much_you_selfcare') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (how_much_you_selfcare, Score, 5.0d)");
+end
+
+rule "Score_default_value_831ead905acb47f0814dfe4d363e161b"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus : DroolsSubmittedQuestion( getText() == 'your_health_status') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (your_health_status, Score, 5.0d)");
+end
+
+rule "Score_default_value_dfd8bda953cc41c2b65d24d721236879"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat : DroolsSubmittedQuestion( getText() == 'attention_what_you_eat') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (attention_what_you_eat, Score, 5.0d)");
+end
+
+rule "Score_default_value_e8e2fa39b5184378bc9a8c86d54e97cf"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime : DroolsSubmittedQuestion( getText() == 'breackfast_time') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime.setVariableValue('Score', 5.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (breackfast_time, Score, 5.0d)");
+end
+
+rule "HighlightedQuestionsCategory_default_value_8f53569adbd34800b5c9eaf4d80268d5"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formLECCoolIntake.setVariableValue('HighlightedQuestionsCategory', '  ');
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, HighlightedQuestionsCategory, '  ')");
+end
+
+rule "HighlightedQuestionsGroup_default_value_2388dd78aa2f4b08baac176335de3601"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formLECCoolIntake.setVariableValue('HighlightedQuestionsGroup', '  ');
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, HighlightedQuestionsGroup, '  ')");
+end
+
+rule "HighlightedQuestions_default_value_20bc510a96d04b27b243a6dc9778e87e"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formLECCoolIntake.setVariableValue('HighlightedQuestions', '  ');
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, HighlightedQuestions, '  ')");
+end
+
+rule "NumericValue_default_value_888e0e5b516740fa90e48da6dbb1f7a4"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion( getText() == 'muscleStrenthTraining') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('NumericValue', 0.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (muscleStrenthTraining, NumericValue, 0.0d)");
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "NormValueMinExercise_b4ce1a4f36314dbd95179dd67815b557"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion( getText() == 'minutesYourExercise') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.setVariableValue('NormValue', 150.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (minutesYourExercise, NormValue, 150.0)");
+end
+
+rule "GeneralTextMinExercise_7a070656b896450caa0b90caaf46250f"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion( getText() == 'minutesYourExercise') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-MinExersice-general-text-minExercise');
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (minutesYourExercise, QuestionScoreText, callResult)");
+end
+
+rule "TitleMinExercise_4f4e5e49e41c49efbbf23b71a5a870a3"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion( getText() == 'minutesYourExercise') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-title-minExercise');
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.setVariableValue('Title', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (minutesYourExercise, Title, callResult)");
+end
+
+rule "NumericValueMinExercise_29e920b4a0b04d47b332e0a93fa9c79a"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion( getText() == 'minutesYourExercise') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.setVariableValue('NumericValue', (Double)$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.getAnswer('NUMBER'));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (minutesYourExercise, NumericValue, (Double)$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.getAnswer('NUMBER'))");
+end
+
+rule "ScoreTextMinExercise_row_0_fbb092f153f64361b9be164cbfa2123e_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion(getText() == 'minutesYourExercise', getAnswer('NUMBER') >= 0.0 ) from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ScoreTextMinExercise_row_0_fbb092f153f64361b9be164cbfa2123e_0 fired");
+	insert(new FiredRule("ScoreTextMinExercise_row_0_fbb092f153f64361b9be164cbfa2123e_0"));
+end
+
+rule "ScoreTextMinExercise_row_0_fbb092f153f64361b9be164cbfa2123e_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion(getText() == 'minutesYourExercise', getAnswer('NUMBER') <= 74.0 ) from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ScoreTextMinExercise_row_0_fbb092f153f64361b9be164cbfa2123e_1 fired");
+	insert(new FiredRule("ScoreTextMinExercise_row_0_fbb092f153f64361b9be164cbfa2123e_1"));
+end
+
+rule "ScoreTextMinExercise_row_0_fbb092f153f64361b9be164cbfa2123e_2"
+when
+	not(FiredRule(getRuleName() == 'ScoreTextMinExercise_row_0_fbb092f153f64361b9be164cbfa2123e_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ScoreTextMinExercise_row_0_fbb092f153f64361b9be164cbfa2123e_0')
+ and FiredRule( getRuleName() == 'ScoreTextMinExercise_row_0_fbb092f153f64361b9be164cbfa2123e_1')
+ ) and 
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class)  and
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion( getText() == 'minutesYourExercise') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-0-75-score-text-minExercise');
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (minutesYourExercise, QuestionScoreText, callResult)");
+	DroolsRulesLogger.debug("RuleFired", "Rule ScoreTextMinExercise_row_0_fbb092f153f64361b9be164cbfa2123e_2 fired");
+	insert(new FiredRule("ScoreTextMinExercise_row_0_fbb092f153f64361b9be164cbfa2123e_2"));
+end
+
+rule "ScoreTextMinExercise_row_1_dc852c7ddfcd4bf19b34ec20be15e477_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion(getText() == 'minutesYourExercise', getAnswer('NUMBER') >= 75.0 ) from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ScoreTextMinExercise_row_1_dc852c7ddfcd4bf19b34ec20be15e477_0 fired");
+	insert(new FiredRule("ScoreTextMinExercise_row_1_dc852c7ddfcd4bf19b34ec20be15e477_0"));
+end
+
+rule "ScoreTextMinExercise_row_1_dc852c7ddfcd4bf19b34ec20be15e477_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion(getText() == 'minutesYourExercise', getAnswer('NUMBER') <= 149.0 ) from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ScoreTextMinExercise_row_1_dc852c7ddfcd4bf19b34ec20be15e477_1 fired");
+	insert(new FiredRule("ScoreTextMinExercise_row_1_dc852c7ddfcd4bf19b34ec20be15e477_1"));
+end
+
+rule "ScoreTextMinExercise_row_1_dc852c7ddfcd4bf19b34ec20be15e477_2"
+when
+	not(FiredRule(getRuleName() == 'ScoreTextMinExercise_row_1_dc852c7ddfcd4bf19b34ec20be15e477_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ScoreTextMinExercise_row_1_dc852c7ddfcd4bf19b34ec20be15e477_0')
+ and FiredRule( getRuleName() == 'ScoreTextMinExercise_row_1_dc852c7ddfcd4bf19b34ec20be15e477_1')
+ ) and 
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class)  and
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion( getText() == 'minutesYourExercise') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-75-150-score-text-minExercise');
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (minutesYourExercise, QuestionScoreText, callResult)");
+	DroolsRulesLogger.debug("RuleFired", "Rule ScoreTextMinExercise_row_1_dc852c7ddfcd4bf19b34ec20be15e477_2 fired");
+	insert(new FiredRule("ScoreTextMinExercise_row_1_dc852c7ddfcd4bf19b34ec20be15e477_2"));
+end
+
+rule "ScoreTextMinExercise_row_2_a8a4106eb1484d7f83e8eeae326eba15_0"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion(getText() == 'minutesYourExercise', getAnswer('NUMBER') >= 150.0 ) from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ScoreTextMinExercise_row_2_a8a4106eb1484d7f83e8eeae326eba15_0 fired");
+	insert(new FiredRule("ScoreTextMinExercise_row_2_a8a4106eb1484d7f83e8eeae326eba15_0"));
+end
+
+rule "ScoreTextMinExercise_row_2_a8a4106eb1484d7f83e8eeae326eba15_1"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion(getText() == 'minutesYourExercise', getAnswer('NUMBER') <= 224.0 ) from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ScoreTextMinExercise_row_2_a8a4106eb1484d7f83e8eeae326eba15_1 fired");
+	insert(new FiredRule("ScoreTextMinExercise_row_2_a8a4106eb1484d7f83e8eeae326eba15_1"));
+end
+
+rule "ScoreTextMinExercise_row_2_a8a4106eb1484d7f83e8eeae326eba15_2"
+when
+	not(FiredRule(getRuleName() == 'ScoreTextMinExercise_row_2_a8a4106eb1484d7f83e8eeae326eba15_2')) and
+	$droolsForm: DroolsForm() and
+( FiredRule( getRuleName() == 'ScoreTextMinExercise_row_2_a8a4106eb1484d7f83e8eeae326eba15_0')
+ and FiredRule( getRuleName() == 'ScoreTextMinExercise_row_2_a8a4106eb1484d7f83e8eeae326eba15_1')
+ ) and 
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()  and
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class)  and
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion( getText() == 'minutesYourExercise') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class) 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-150-225-score-text-minExercise');
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (minutesYourExercise, QuestionScoreText, callResult)");
+	DroolsRulesLogger.debug("RuleFired", "Rule ScoreTextMinExercise_row_2_a8a4106eb1484d7f83e8eeae326eba15_2 fired");
+	insert(new FiredRule("ScoreTextMinExercise_row_2_a8a4106eb1484d7f83e8eeae326eba15_2"));
+end
+
+rule "ScoreTextMinExercise_row_3_160ea7723557448e98e91824dcebfe3e"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion(getText() == 'minutesYourExercise', getAnswer('NUMBER') >= 225.0 ) from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedQuestion( getText() == 'minutesYourExercise') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-225-300-score-text-minExercise');
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (minutesYourExercise, QuestionScoreText, callResult)");
+end
+
+rule "MaxValueRoken_57f05f68481b4c6b84b748281ec47b6d"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion( getText() == 'how_much_cigarettes') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('MaxValue', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, MaxValue, 4.0)");
+end
+
+rule "GeneralTextRoken_b9cdb19b471640c48daa8e450e9601f2"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion( getText() == 'how_much_cigarettes') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-general-text-roken');
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, QuestionScoreText, callResult)");
+end
+
+rule "TitleRoken_f15561397570497ab44758a8ba439f8c"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion( getText() == 'how_much_cigarettes') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-title-roken');
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('Title', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, Title, callResult)");
+end
+
+rule "NumericValueRoken_row_0_0910fae6f97549cbac5fff7068d7a1d8"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion(getText() == 'how_much_cigarettes', getAnswer('MULTI_TEXT').toString()  contains  '0') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('NumericValue', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, NumericValue, 4.0)");
+end
+
+rule "NumericValueRoken_row_1_6a0586b7ed43465997010ba87156ff34"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion(getText() == 'how_much_cigarettes', getAnswer('MULTI_TEXT').toString()  contains  '1-5') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('NumericValue', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, NumericValue, 3.0)");
+end
+
+rule "NumericValueRoken_row_2_132a78fde7e24ff1967b53a5ffa011e4"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion(getText() == 'how_much_cigarettes', getAnswer('MULTI_TEXT').toString()  contains  '15-20') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('NumericValue', 0.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, NumericValue, 0.0)");
+end
+
+rule "NumericValueRoken_row_3_ef792d08d3064b8a94c27a22030117f7"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion(getText() == 'how_much_cigarettes', getAnswer('MULTI_TEXT').toString()  contains  '10-15') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('NumericValue', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, NumericValue, 1.0)");
+end
+
+rule "NumericValueRoken_row_4_63d75878ff5442219143053d95eb58e6"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion(getText() == 'how_much_cigarettes', getAnswer('MULTI_TEXT').toString()  contains  '5-10') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('NumericValue', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, NumericValue, 2.0)");
+end
+
+rule "NumericValueRoken_row_5_eeea43dcdc4c4664a05826311b2795ea"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion(getText() == 'how_much_cigarettes', getAnswer('MULTI_TEXT').toString()  contains  '20OM') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('NumericValue', 0.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, NumericValue, 0.0)");
+end
+
+rule "ScoreTextRoken_row_0_ffeffa87b8bd42c2b4cbff226bf066dd"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion(getText() == 'how_much_cigarettes', getAnswer('MULTI_TEXT').toString()  contains  '0') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-0-score-text-roken');
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, QuestionScoreText, callResult)");
+end
+
+rule "ScoreTextRoken_row_1_510efa3ac086480eb3c93f29f6987b5f"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion(getText() == 'how_much_cigarettes', getAnswer('MULTI_TEXT').toString()  contains  '1-5') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-1-4-score-text-roken');
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, QuestionScoreText, callResult)");
+end
+
+rule "ScoreTextRoken_row_2_3ba8e5d155534d7596389c45c75b5c7d"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion(getText() == 'how_much_cigarettes', getAnswer('MULTI_TEXT').toString()  contains  '20OM') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-20-score-text-roken');
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, QuestionScoreText, callResult)");
+end
+
+rule "ScoreTextRoken_row_3_b05c5c3b5fb54d4ab9ce4d9f10ac6ac6"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion(getText() == 'how_much_cigarettes', getAnswer('MULTI_TEXT').toString()  contains  '15-20') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-15-19-score-text-roken');
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, QuestionScoreText, callResult)");
+end
+
+rule "ScoreTextRoken_row_4_bfa0d7cf9267492eb68e570ec329e379"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion(getText() == 'how_much_cigarettes', getAnswer('MULTI_TEXT').toString()  contains  '10-15') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-10-14-score-text-roken');
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, QuestionScoreText, callResult)");
+end
+
+rule "ScoreTextRoken_row_5_f31aa439002848e2912f60cde7b6d8b6"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion(getText() == 'how_much_cigarettes', getAnswer('MULTI_TEXT').toString()  contains  '5-10') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-5-9-score-text-roken');
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, QuestionScoreText, callResult)");
+end
+
+rule "MinValueRoken_9907d1f937b54c2a9de346c08c6e367a"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion( getText() == 'how_much_cigarettes') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.setVariableValue('MinValue', 0.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_cigarettes, MinValue, 0.0)");
+end
+
+rule "Scores_row_0_edeb4a282d764abdb73aed73c5a2b237"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question3stressinfluence : DroolsSubmittedQuestion(getText() == 'stress_influence', getAnswer('MULTI_TEXT').toString()  contains  'really_bad_influence') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question3stressinfluence.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (stress_influence, Score, 1.0)");
+end
+
+rule "Scores_row_1_0c94db5c0312443f815bc00e3778e6db"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck : DroolsSubmittedQuestion(getText() == 'last_month_woke_check', getAnswer('MULTI_TEXT').toString()  contains  'really_fit') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (last_month_woke_check, Score, 5.0)");
+end
+
+rule "Scores_row_2_88ac52de3fb5401ab35d6dba79171a30"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck : DroolsSubmittedQuestion(getText() == 'last_month_woke_check', getAnswer('MULTI_TEXT').toString()  contains  'really_bad_shape') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (last_month_woke_check, Score, 1.0)");
+end
+
+rule "Scores_row_3_2a958e376d2349af80d0eb2c3f5b1ecc"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck : DroolsSubmittedQuestion(getText() == 'last_month_woke_check', getAnswer('MULTI_TEXT').toString()  contains  'fit') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (last_month_woke_check, Score, 4.0)");
+end
+
+rule "Scores_row_4_446befe2d76e4b4d820872871ead1f05"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck : DroolsSubmittedQuestion(getText() == 'last_month_woke_check', getAnswer('MULTI_TEXT').toString()  contains  'neutral') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (last_month_woke_check, Score, 3.0)");
+end
+
+rule "Scores_row_5_e634c7b4462743ecbc51e8bd42aff362"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck : DroolsSubmittedQuestion(getText() == 'last_month_woke_check', getAnswer('MULTI_TEXT').toString()  contains  'not_fit') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (last_month_woke_check, Score, 2.0)");
+end
+
+rule "Scores_row_6_904b0a9c210d475fb48c95222bcaa171"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth : DroolsSubmittedQuestion(getText() == 'how_fit_were_you_this_month', getAnswer('MULTI_TEXT').toString()  contains  'neutral') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_fit_were_you_this_month, Score, 3.0)");
+end
+
+rule "Scores_row_7_dbe0ca840aa84d0c9b4101319d84f947"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth : DroolsSubmittedQuestion(getText() == 'how_fit_were_you_this_month', getAnswer('MULTI_TEXT').toString()  contains  'fit') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_fit_were_you_this_month, Score, 4.0)");
+end
+
+rule "Scores_row_8_7ac85585ceea4f2fa57a674e48edf4a4"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth : DroolsSubmittedQuestion(getText() == 'how_fit_were_you_this_month', getAnswer('MULTI_TEXT').toString()  contains  'not_fit') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_fit_were_you_this_month, Score, 2.0)");
+end
+
+rule "Scores_row_9_ceb8e44391fb4e78ba25d96187fa2bfa"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth : DroolsSubmittedQuestion(getText() == 'how_fit_were_you_this_month', getAnswer('MULTI_TEXT').toString()  contains  'really_bad_shape') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_fit_were_you_this_month, Score, 1.0)");
+end
+
+rule "Scores_row_10_6c471245c8044aa1a33b7a0130717ee4"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth : DroolsSubmittedQuestion(getText() == 'how_fit_were_you_this_month', getAnswer('MULTI_TEXT').toString()  contains  'really_fit') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_fit_were_you_this_month, Score, 5.0)");
+end
+
+rule "Scores_row_11_0d400a560558492c882489a02331aa9f"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question3stressinfluence : DroolsSubmittedQuestion(getText() == 'stress_influence', getAnswer('MULTI_TEXT').toString()  contains  'positive_influence') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question3stressinfluence.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (stress_influence, Score, 4.0)");
+end
+
+rule "Scores_row_12_f366439268854b2c8838149a3566a5f7"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question3stressinfluence : DroolsSubmittedQuestion(getText() == 'stress_influence', getAnswer('MULTI_TEXT').toString()  contains  'neutral') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question3stressinfluence.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (stress_influence, Score, 3.0)");
+end
+
+rule "Scores_row_13_23c70fa245eb4d908548d5639629c69a"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question3stressinfluence : DroolsSubmittedQuestion(getText() == 'stress_influence', getAnswer('MULTI_TEXT').toString()  contains  'bad_influence') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question3stressinfluence.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (stress_influence, Score, 2.0)");
+end
+
+rule "Scores_row_14_a2bf79a5d8fb4fef80d2918348665dee"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question3stressinfluence : DroolsSubmittedQuestion(getText() == 'stress_influence', getAnswer('MULTI_TEXT').toString()  contains  'super_positive_influence') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_question3stressinfluence.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (stress_influence, Score, 5.0)");
+end
+
+rule "Scores_row_15_2cfbf9e106e04bfda60b98e349cd1f90"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart : DroolsSubmittedQuestion(getText() == 'lazy_start', getAnswer('MULTI_TEXT').toString()  contains  'agree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (lazy_start, Score, 4.0)");
+end
+
+rule "Scores_row_16_e5cc857c09f943e990c151173d32b972"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart : DroolsSubmittedQuestion(getText() == 'lazy_start', getAnswer('MULTI_TEXT').toString()  contains  'neutral') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (lazy_start, Score, 3.0)");
+end
+
+rule "Scores_row_17_01f61a15721042b6bec914e2e58fa88e"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart : DroolsSubmittedQuestion(getText() == 'lazy_start', getAnswer('MULTI_TEXT').toString()  contains  'desagree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (lazy_start, Score, 2.0)");
+end
+
+rule "Scores_row_18_5bdf6b28da344cb080fa9791d543d7a2"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart : DroolsSubmittedQuestion(getText() == 'lazy_start', getAnswer('MULTI_TEXT').toString()  contains  'completly_desagree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (lazy_start, Score, 1.0)");
+end
+
+rule "Scores_row_19_4ecbcbdb1838445fbb84c58d779e87bc"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart : DroolsSubmittedQuestion(getText() == 'lazy_start', getAnswer('MULTI_TEXT').toString()  contains  'completly_agree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (lazy_start, Score, 5.0)");
+end
+
+rule "Scores_row_20_56c7c5ac46554316aed158e02dad3cba"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement : DroolsSubmittedQuestion(getText() == 'family_requirement', getAnswer('MULTI_TEXT').toString()  contains  'agree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (family_requirement, Score, 4.0)");
+end
+
+rule "Scores_row_21_c2b9d983c249407598e107086816e8ee"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement : DroolsSubmittedQuestion(getText() == 'family_requirement', getAnswer('MULTI_TEXT').toString()  contains  'neutral') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (family_requirement, Score, 3.0)");
+end
+
+rule "Scores_row_22_34574717e93146418241bffb54b7a281"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement : DroolsSubmittedQuestion(getText() == 'family_requirement', getAnswer('MULTI_TEXT').toString()  contains  'completly_agree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (family_requirement, Score, 5.0)");
+end
+
+rule "Scores_row_23_b5e9c51f5ebd4ba0a0e1a5b43e011769"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement : DroolsSubmittedQuestion(getText() == 'family_requirement', getAnswer('MULTI_TEXT').toString()  contains  'desagree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (family_requirement, Score, 2.0)");
+end
+
+rule "Scores_row_24_24cc68a943e24217a136df6d85bb486a"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement : DroolsSubmittedQuestion(getText() == 'family_requirement', getAnswer('MULTI_TEXT').toString()  contains  'completly_desagree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (family_requirement, Score, 1.0)");
+end
+
+rule "Scores_row_25_c567df54ffbd4257879cdd65f3e761c4"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad : DroolsSubmittedQuestion(getText() == 'feels_bad', getAnswer('MULTI_TEXT').toString()  contains  'agree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (feels_bad, Score, 4.0)");
+end
+
+rule "Scores_row_26_c3ee427046ee4670ae2301b45ff459b1"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad : DroolsSubmittedQuestion(getText() == 'feels_bad', getAnswer('MULTI_TEXT').toString()  contains  'neutral') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (feels_bad, Score, 3.0)");
+end
+
+rule "Scores_row_27_a5e3f0453abd4cc8a98b4dc4f5c65e4c"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad : DroolsSubmittedQuestion(getText() == 'feels_bad', getAnswer('MULTI_TEXT').toString()  contains  'completly_agree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (feels_bad, Score, 5.0)");
+end
+
+rule "Scores_row_28_c3e50a5446424c15bb3bbd1277ffead6"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad : DroolsSubmittedQuestion(getText() == 'feels_bad', getAnswer('MULTI_TEXT').toString()  contains  'completly_desagree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (feels_bad, Score, 1.0)");
+end
+
+rule "Scores_row_29_ee17679de532409783bfe59fa7623ee2"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad : DroolsSubmittedQuestion(getText() == 'feels_bad', getAnswer('MULTI_TEXT').toString()  contains  'desagree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (feels_bad, Score, 2.0)");
+end
+
+rule "Scores_row_30_94f8d570dfc040d1a1848f73611e1419"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective : DroolsSubmittedQuestion(getText() == 'work_on_objective', getAnswer('MULTI_TEXT').toString()  contains  'agree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (work_on_objective, Score, 4.0)");
+end
+
+rule "Scores_row_31_0a499f467ed14fd8b61a27845c1c5feb"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective : DroolsSubmittedQuestion(getText() == 'work_on_objective', getAnswer('MULTI_TEXT').toString()  contains  'neutral') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (work_on_objective, Score, 3.0)");
+end
+
+rule "Scores_row_32_ab0a48e3f8d3464498a9a162091c4abb"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective : DroolsSubmittedQuestion(getText() == 'work_on_objective', getAnswer('MULTI_TEXT').toString()  contains  'completly_agree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (work_on_objective, Score, 5.0)");
+end
+
+rule "Scores_row_33_0d8163d7b5654cfaba98d440a057f54d"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective : DroolsSubmittedQuestion(getText() == 'work_on_objective', getAnswer('MULTI_TEXT').toString()  contains  'completly_desagree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (work_on_objective, Score, 1.0)");
+end
+
+rule "Scores_row_34_0b0d3738874b430cb41d2e7bd933b2b4"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective : DroolsSubmittedQuestion(getText() == 'work_on_objective', getAnswer('MULTI_TEXT').toString()  contains  'desagree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (work_on_objective, Score, 2.0)");
+end
+
+rule "Scores_row_35_25b1805c87774cb897c6e2c512aff924"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork : DroolsSubmittedQuestion(getText() == 'identity_selfwork', getAnswer('MULTI_TEXT').toString()  contains  'agree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (identity_selfwork, Score, 4.0)");
+end
+
+rule "Scores_row_36_a211e965a9d848aa9e2f19c0b1d02243"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork : DroolsSubmittedQuestion(getText() == 'identity_selfwork', getAnswer('MULTI_TEXT').toString()  contains  'neutral') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (identity_selfwork, Score, 3.0)");
+end
+
+rule "Scores_row_37_21876b3e8a7c423a91d0e9b43ded799b"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork : DroolsSubmittedQuestion(getText() == 'identity_selfwork', getAnswer('MULTI_TEXT').toString()  contains  'neutral') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (identity_selfwork, Score, 5.0)");
+end
+
+rule "Scores_row_38_02563f9f1fff436c960148b2fb2657dd"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork : DroolsSubmittedQuestion(getText() == 'identity_selfwork', getAnswer('MULTI_TEXT').toString()  contains  'completly_desagree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (identity_selfwork, Score, 1.0)");
+end
+
+rule "Scores_row_39_028ff55e6dcd4df599b0424d0e5766fc"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork : DroolsSubmittedQuestion(getText() == 'identity_selfwork', getAnswer('MULTI_TEXT').toString()  contains  'desagree') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (identity_selfwork, Score, 2.0)");
+end
+
+rule "Scores_row_40_90d7c3d6e7514712a97aef0b01e1e497"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare : DroolsSubmittedQuestion(getText() == 'self_care', getAnswer('MULTI_TEXT').toString()  contains  'good') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (self_care, Score, 4.0)");
+end
+
+rule "Scores_row_41_af81d7d4f7bd4dc78ca4912b5fc2a74f"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare : DroolsSubmittedQuestion(getText() == 'self_care', getAnswer('MULTI_TEXT').toString()  contains  'completly_bad') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (self_care, Score, 1.0)");
+end
+
+rule "Scores_row_42_1e6e71ed28d04517b208a16ed2a277cb"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare : DroolsSubmittedQuestion(getText() == 'self_care', getAnswer('MULTI_TEXT').toString()  contains  'excelent') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (self_care, Score, 5.0)");
+end
+
+rule "Scores_row_43_01acc25e2323490683308acd325e3ad8"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare : DroolsSubmittedQuestion(getText() == 'self_care', getAnswer('MULTI_TEXT').toString()  contains  'bad') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (self_care, Score, 2.0)");
+end
+
+rule "Scores_row_44_1b48b27a09dc4012b702f86f627cc813"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare : DroolsSubmittedQuestion(getText() == 'self_care', getAnswer('MULTI_TEXT').toString()  contains  'neutral') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (self_care, Score, 3.0)");
+end
+
+rule "Scores_row_45_ce84ef02a026482ab0ccf6d2faf2edfe"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare : DroolsSubmittedQuestion(getText() == 'how_much_you_selfcare', getAnswer('MULTI_TEXT').toString()  contains  'good') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_you_selfcare, Score, 4.0)");
+end
+
+rule "Scores_row_46_27754bdf1a5049d991f04eb15dad2ab3"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare : DroolsSubmittedQuestion(getText() == 'how_much_you_selfcare', getAnswer('MULTI_TEXT').toString()  contains  'bad') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_you_selfcare, Score, 2.0)");
+end
+
+rule "Scores_row_47_8a15e2ce57d748ec8be692580cc1ac99"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare : DroolsSubmittedQuestion(getText() == 'how_much_you_selfcare', getAnswer('MULTI_TEXT').toString()  contains  'completly_bad') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_you_selfcare, Score, 1.0)");
+end
+
+rule "Scores_row_48_d43bd5c173004474b2cb4bcfd6a98bf8"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare : DroolsSubmittedQuestion(getText() == 'how_much_you_selfcare', getAnswer('MULTI_TEXT').toString()  contains  'excelent') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_you_selfcare, Score, 5.0)");
+end
+
+rule "Scores_row_49_0742cc2d6fe146fbb2689d23686a6b75"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare : DroolsSubmittedQuestion(getText() == 'how_much_you_selfcare', getAnswer('MULTI_TEXT').toString()  contains  'Neutral') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (how_much_you_selfcare, Score, 3.0)");
+end
+
+rule "Scores_row_50_fb31377a19c54daabd621447a6d3f53b"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus : DroolsSubmittedQuestion(getText() == 'your_health_status', getAnswer('MULTI_TEXT').toString()  contains  'good') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (your_health_status, Score, 4.0)");
+end
+
+rule "Scores_row_51_6a69d1cb571949188dd08a8340c2d6c7"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus : DroolsSubmittedQuestion(getText() == 'your_health_status', getAnswer('MULTI_TEXT').toString()  contains  'Neutral') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (your_health_status, Score, 3.0)");
+end
+
+rule "Scores_row_52_8c711759c7154011a0dee4a4f9075486"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus : DroolsSubmittedQuestion(getText() == 'your_health_status', getAnswer('MULTI_TEXT').toString()  contains  'bad') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (your_health_status, Score, 2.0)");
+end
+
+rule "Scores_row_53_80b9fedfbcff43028f5e5abf450876b9"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus : DroolsSubmittedQuestion(getText() == 'your_health_status', getAnswer('MULTI_TEXT').toString()  contains  'completly_bad') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (your_health_status, Score, 1.0)");
+end
+
+rule "Scores_row_54_172cee04bdf34fe190138b031e646536"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus : DroolsSubmittedQuestion(getText() == 'your_health_status', getAnswer('MULTI_TEXT').toString()  contains  'excelent') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (your_health_status, Score, 5.0)");
+end
+
+rule "Scores_row_55_3f0e04a0208447b7bb470104ea2d1d55"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat : DroolsSubmittedQuestion(getText() == 'attention_what_you_eat', getAnswer('MULTI_TEXT').toString()  contains  'good_nutrition') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (attention_what_you_eat, Score, 4.0)");
+end
+
+rule "Scores_row_56_69d41c72b9974c86bd010c86ae841cde"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat : DroolsSubmittedQuestion(getText() == 'attention_what_you_eat', getAnswer('MULTI_TEXT').toString()  contains  'neutral') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (attention_what_you_eat, Score, 3.0)");
+end
+
+rule "Scores_row_57_2ada986c9f054bfab666285bf0fcb154"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat : DroolsSubmittedQuestion(getText() == 'attention_what_you_eat', getAnswer('MULTI_TEXT').toString()  contains  'bad_nutrition') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (attention_what_you_eat, Score, 2.0)");
+end
+
+rule "Scores_row_58_88a39aec70cb4679bf71223eae7984d9"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat : DroolsSubmittedQuestion(getText() == 'attention_what_you_eat', getAnswer('MULTI_TEXT').toString()  contains  'super_bad_nutrition') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (attention_what_you_eat, Score, 1.0)");
+end
+
+rule "Scores_row_59_bea1d6c48e9b4f30a21e840434934726"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat : DroolsSubmittedQuestion(getText() == 'attention_what_you_eat', getAnswer('MULTI_TEXT').toString()  contains  'super_good_nutrition') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (attention_what_you_eat, Score, 5.0)");
+end
+
+rule "Scores_row_60_84a9d33d1398456184e9e3886496ca00"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime : DroolsSubmittedQuestion(getText() == 'breackfast_time', getAnswer('MULTI_TEXT').toString()  contains  '1') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime.setVariableValue('Score', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (breackfast_time, Score, 1.0)");
+end
+
+rule "Scores_row_61_7687a0cc9a2a417cbc5a4110e675a072"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime : DroolsSubmittedQuestion(getText() == 'breackfast_time', getAnswer('MULTI_TEXT').toString()  contains  '2') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime.setVariableValue('Score', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (breackfast_time, Score, 2.0)");
+end
+
+rule "Scores_row_62_96c652840dca43e380f36485510ce17d"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime : DroolsSubmittedQuestion(getText() == 'breackfast_time', getAnswer('MULTI_TEXT').toString()  contains  '7') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime.setVariableValue('Score', 7.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (breackfast_time, Score, 7.0)");
+end
+
+rule "Scores_row_63_5a48a60e451b4478916c10ce23082dee"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime : DroolsSubmittedQuestion(getText() == 'breackfast_time', getAnswer('MULTI_TEXT').toString()  contains  '6') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime.setVariableValue('Score', 6.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (breackfast_time, Score, 6.0)");
+end
+
+rule "Scores_row_64_37eab6fe01a64cd5a1aae4fc384b1e02"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime : DroolsSubmittedQuestion(getText() == 'breackfast_time', getAnswer('MULTI_TEXT').toString()  contains  '5') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime.setVariableValue('Score', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (breackfast_time, Score, 5.0)");
+end
+
+rule "Scores_row_65_e54274efd9934a76ba9c6b59468aa690"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime : DroolsSubmittedQuestion(getText() == 'breackfast_time', getAnswer('MULTI_TEXT').toString()  contains  '4') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime.setVariableValue('Score', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (breackfast_time, Score, 4.0)");
+end
+
+rule "Scores_row_66_57fca4f4d77a44df8ed5234d8e0754b0"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime : DroolsSubmittedQuestion(getText() == 'breackfast_time', getAnswer('MULTI_TEXT').toString()  contains  '3') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime.setVariableValue('Score', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (breackfast_time, Score, 3.0)");
+end
+
+rule "FeelingsAvarage_94f569e0682c45419b929ce863a0c59b"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck : DroolsSubmittedQuestion( getText() == 'last_month_woke_check', isVariableDefined('Score')) from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth : DroolsSubmittedQuestion( getText() == 'how_fit_were_you_this_month', isVariableDefined('Score')) from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake.setVariableValue('FeelingsAvarage', (((Double)$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck.getVariableValue('Score') + (Double)$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth.getVariableValue('Score')) / 2.0));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, FeelingsAvarage, (((Double)$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck.getVariableValue('Score') + (Double)$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth.getVariableValue('Score')) / 2.0))");
+end
+
+rule "GoalAvarage_73a252a0ed0e4bd9987e39e3d152ad4c"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart : DroolsSubmittedQuestion( getText() == 'lazy_start', isVariableDefined('Score')) from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement : DroolsSubmittedQuestion( getText() == 'family_requirement', isVariableDefined('Score')) from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad : DroolsSubmittedQuestion( getText() == 'feels_bad', isVariableDefined('Score')) from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective : DroolsSubmittedQuestion( getText() == 'work_on_objective', isVariableDefined('Score')) from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork : DroolsSubmittedQuestion( getText() == 'identity_selfwork', isVariableDefined('Score')) from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake.setVariableValue('GoalAvarage', ((((((Double)$formLECCoolIntake_Category0goal_group5declarations_question0lazystart.getVariableValue('Score') + (Double)$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement.getVariableValue('Score')) + (Double)$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad.getVariableValue('Score')) + (Double)$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective.getVariableValue('Score')) + (Double)$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork.getVariableValue('Score')) / 5.0));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, GoalAvarage, ((((((Double)$formLECCoolIntake_Category0goal_group5declarations_question0lazystart.getVariableValue('Score') + (Double)$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement.getVariableValue('Score')) + (Double)$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad.getVariableValue('Score')) + (Double)$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective.getVariableValue('Score')) + (Double)$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork.getVariableValue('Score')) / 5.0))");
+end
+
+rule "SelfcareAvarage_7cb5ffbc957d4efba9a15da842061c27"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare : DroolsSubmittedQuestion( getText() == 'how_much_you_selfcare', isVariableDefined('Score')) from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare : DroolsSubmittedQuestion( getText() == 'self_care', isVariableDefined('Score')) from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus : DroolsSubmittedQuestion( getText() == 'your_health_status', isVariableDefined('Score')) from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake.setVariableValue('SelfcareAvarage', ((((Double)$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare.getVariableValue('Score') + (Double)$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare.getVariableValue('Score')) + (Double)$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus.getVariableValue('Score')) / 3.0));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, SelfcareAvarage, ((((Double)$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare.getVariableValue('Score') + (Double)$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare.getVariableValue('Score')) + (Double)$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus.getVariableValue('Score')) / 3.0))");
+end
+
+rule "StressAvarage_12a9968d85e94d0182342fc3201c4906"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question3stressinfluence : DroolsSubmittedQuestion( getText() == 'stress_influence', isVariableDefined('Score')) from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake.setVariableValue('StressAvarage', (Double)$formLECCoolIntake_Category1feelings_question3stressinfluence.getVariableValue('Score'));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, StressAvarage, (Double)$formLECCoolIntake_Category1feelings_question3stressinfluence.getVariableValue('Score'))");
+end
+
+rule "NutritionAvarage_52e76db1dc144012ab56548829a85887"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat : DroolsSubmittedQuestion( getText() == 'attention_what_you_eat', isVariableDefined('Score')) from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake.setVariableValue('NutritionAvarage', (Double)$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat.getVariableValue('Score'));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, NutritionAvarage, (Double)$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat.getVariableValue('Score'))");
+end
+
+rule "BreakfastAvarage_1e5ede9c6fd44a57a7e9bbc35cbdaa45"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime : DroolsSubmittedQuestion( getText() == 'breackfast_time', isVariableDefined('Score')) from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake.setVariableValue('BreakfastAvarage', (Double)$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime.getVariableValue('Score'));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, BreakfastAvarage, (Double)$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime.getVariableValue('Score'))");
+end
+
+rule "HighlightedQuestions_row_0_506b9235559e476b9331e4871f279eda"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad : DroolsSubmittedQuestion( getText() == 'feels_bad', isVariableDefined('Score'), getVariableValue('Score') <= 1.0 ) from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad.setVariableValue('HighlightedQuestion', 'goal/declarations/feels_bad');
+	DroolsRulesLogger.info("DroolsRule", "Variable set (feels_bad, "+$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad.getVariableValue('HighlightedQuestion')+")");
+end
+
+rule "HighlightedQuestions_row_1_43f1892c7e5d43679e0cf4e2fc14ca6a"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement : DroolsSubmittedQuestion( getText() == 'family_requirement', isVariableDefined('Score'), getVariableValue('Score') <= 1.0 ) from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement.setVariableValue('HighlightedQuestion', 'goal/declarations/family_requirement');
+	DroolsRulesLogger.info("DroolsRule", "Variable set (family_requirement, "+$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement.getVariableValue('HighlightedQuestion')+")");
+end
+
+rule "HighlightedQuestions_row_2_c09857cc92064a3b85c317ae03fe4eed"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart : DroolsSubmittedQuestion( getText() == 'lazy_start', isVariableDefined('Score'), getVariableValue('Score') <= 1.0 ) from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart.setVariableValue('HighlightedQuestion', 'goal/declarations/lazy_start');
+	DroolsRulesLogger.info("DroolsRule", "Variable set (lazy_start, "+$formLECCoolIntake_Category0goal_group5declarations_question0lazystart.getVariableValue('HighlightedQuestion')+")");
+end
+
+rule "HighlightedQuestions_row_3_18e89bfbf392440098b9e180df3a8e8b"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective : DroolsSubmittedQuestion( getText() == 'work_on_objective', isVariableDefined('Score'), getVariableValue('Score') <= 1.0 ) from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective.setVariableValue('HighlightedQuestion', 'goal/declarations/work_on_objective');
+	DroolsRulesLogger.info("DroolsRule", "Variable set (work_on_objective, "+$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective.getVariableValue('HighlightedQuestion')+")");
+end
+
+rule "HighlightedQuestions_row_4_c8100ef8856c4bc0a7ecb8ec9dfd8b8f"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork : DroolsSubmittedQuestion( getText() == 'identity_selfwork', isVariableDefined('Score'), getVariableValue('Score') <= 1.0 ) from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork.setVariableValue('HighlightedQuestion', 'goal/declarations/identity_selfwork');
+	DroolsRulesLogger.info("DroolsRule", "Variable set (identity_selfwork, "+$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork.getVariableValue('HighlightedQuestion')+")");
+end
+
+rule "HighlightedQuestions_row_5_d0c40f6847304c64bfa5c18296b59cca"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare : DroolsSubmittedQuestion( getText() == 'self_care', isVariableDefined('Score'), getVariableValue('Score') <= 1.0 ) from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class) 
+then
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare.setVariableValue('HighlightedQuestion', 'feelings/declarations/self_care');
+	DroolsRulesLogger.info("DroolsRule", "Variable set (self_care, "+$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare.getVariableValue('HighlightedQuestion')+")");
+end
+
+rule "HighlightedQuestionsCategory_baea5c83d0d54afea0aaf21a0793453f"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_question0lifestylegoal : DroolsSubmittedQuestion( getText() == 'life_style_goal') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_question1other : DroolsSubmittedQuestion( getText() == 'other') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_question2mostimportantelement : DroolsSubmittedQuestion( getText() == 'most_important_element') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_question3timegoalreference : DroolsSubmittedQuestion( getText() == 'time_goal_reference') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_question4differenceworkinggoal : DroolsSubmittedQuestion( getText() == 'difference_working_goal') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck : DroolsSubmittedQuestion( getText() == 'last_month_woke_check') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth : DroolsSubmittedQuestion( getText() == 'how_fit_were_you_this_month') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings_question3stressinfluence : DroolsSubmittedQuestion( getText() == 'stress_influence') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings_question4beentreated : DroolsSubmittedQuestion( getText() == 'been_treated') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings_question5whoistreatingyou : DroolsSubmittedQuestion( getText() == 'who_is_treating_you') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings_question6explanation : DroolsSubmittedQuestion( getText() == 'explanation') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings_question7comments : DroolsSubmittedQuestion( getText() == 'comments') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question0hoursSitingLeast : DroolsSubmittedQuestion( getText() == 'hoursSitingLeast') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category2lifestylemovement_question1hoursSitingMore : DroolsSubmittedQuestion( getText() == 'hoursSitingMore') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise : DroolsSubmittedQuestion( getText() == 'minutesYourExercise') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion( getText() == 'muscleStrenthTraining') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category2lifestylemovement_question4howManyTImeAweekExercise : DroolsSubmittedQuestion( getText() == 'howManyTImeAweekExercise') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category2lifestylemovement_question5intensityLevel : DroolsSubmittedQuestion( getText() == 'intensityLevel') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category2lifestylemovement_question6timeyougowalking : DroolsSubmittedQuestion( getText() == 'time_you_go_walking') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category2lifestylemovement_question7sportyouwouldliketodo : DroolsSubmittedQuestion( getText() == 'sport_you_would_like_to_do') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category2lifestylemovement_question8comments : DroolsSubmittedQuestion( getText() == 'comments') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category3yourstylenutrition : DroolsSubmittedCategory( getText() == 'your_style_nutrition') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category3yourstylenutrition_question0estimateyourhealthyeating : DroolsSubmittedQuestion( getText() == 'estimate_your_healthy_eating') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat : DroolsSubmittedQuestion( getText() == 'attention_what_you_eat') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime : DroolsSubmittedQuestion( getText() == 'breackfast_time') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category3yourstylenutrition_question3veggiesaday : DroolsSubmittedQuestion( getText() == 'veggies_a_day') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category3yourstylenutrition_question4fruitsaday : DroolsSubmittedQuestion( getText() == 'fruits_a_day') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category3yourstylenutrition_question5wateraday : DroolsSubmittedQuestion( getText() == 'water_a_day') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category3yourstylenutrition_question6suggaraday : DroolsSubmittedQuestion( getText() == 'suggar_a_day') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category3yourstylenutrition_question7sweatduringweekdays : DroolsSubmittedQuestion( getText() == 'sweat_during_weekdays') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category3yourstylenutrition_question8dietattempts : DroolsSubmittedQuestion( getText() == 'diet_attempts') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category3yourstylenutrition_question9comments : DroolsSubmittedQuestion( getText() == 'comments') from $formLECCoolIntake_Category3yourstylenutrition.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category4lifestylesmokingalcohol : DroolsSubmittedCategory( getText() == 'life_style_smoking_alcohol') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes : DroolsSubmittedQuestion( getText() == 'how_much_cigarettes') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question1daysyousmoke : DroolsSubmittedQuestion( getText() == 'days_you_smoke') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question2alcoholyoudrinkdaily : DroolsSubmittedQuestion( getText() == 'alcohol_you_drink_daily') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question3daysyoudrink : DroolsSubmittedQuestion( getText() == 'days_you_drink') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category4lifestylesmokingalcohol_question4comments : DroolsSubmittedQuestion( getText() == 'comments') from $formLECCoolIntake_Category4lifestylesmokingalcohol.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category7sleepquality : DroolsSubmittedCategory( getText() == 'sleep_quality') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category7sleepquality_question0hourssleep : DroolsSubmittedQuestion( getText() == 'hours_sleep') from $formLECCoolIntake_Category7sleepquality.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category7sleepquality_question1timespentinbed : DroolsSubmittedQuestion( getText() == 'time_spent_in_bed') from $formLECCoolIntake_Category7sleepquality.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category7sleepquality_question3sleepqualitylasmonth : DroolsSubmittedQuestion( getText() == 'sleepqualitylasmonth') from $formLECCoolIntake_Category7sleepquality.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category9mobility : DroolsSubmittedCategory( getText() == 'mobility') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category9mobility_question0movement : DroolsSubmittedQuestion( getText() == 'movement') from $formLECCoolIntake_Category9mobility.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category10selfcare : DroolsSubmittedCategory( getText() == 'self_care') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category10selfcare_question0selfCare : DroolsSubmittedQuestion( getText() == 'selfCare') from $formLECCoolIntake_Category10selfcare.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category11dayliactivities : DroolsSubmittedCategory( getText() == 'dayli_activities') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category11dayliactivities_question0dayActivities : DroolsSubmittedQuestion( getText() == 'dayActivities') from $formLECCoolIntake_Category11dayliactivities.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category12paindisease : DroolsSubmittedCategory( getText() == 'pain_disease') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category12paindisease_question0paindisease : DroolsSubmittedQuestion( getText() == 'pain_disease') from $formLECCoolIntake_Category12paindisease.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category13fearsumberness : DroolsSubmittedCategory( getText() == 'fear_sumberness') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category13fearsumberness_question0fearsadnees : DroolsSubmittedQuestion( getText() == 'fear_sadnees') from $formLECCoolIntake_Category13fearsumberness.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category14motivation : DroolsSubmittedCategory( getText() == 'motivation') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category14motivation_question0ratemotivation : DroolsSubmittedQuestion( getText() == 'rate_motivation') from $formLECCoolIntake_Category14motivation.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category14motivation_question1howthisconversationchangedthat : DroolsSubmittedQuestion( getText() == 'how_this_conversation_changed_that') from $formLECCoolIntake_Category14motivation.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category15completion : DroolsSubmittedCategory( getText() == 'completion') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category15completion_question0informationaddinglifestyle : DroolsSubmittedQuestion( getText() == 'information_adding_lifestyle') from $formLECCoolIntake_Category15completion.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category15completion_question1promotiongoinghomewith : DroolsSubmittedQuestion( getText() == 'promotion_going_home_with') from $formLECCoolIntake_Category15completion.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECCoolIntake_Category0goal_question0lifestylegoal.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category0goal_question0lifestylegoal.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category0goal_question1other.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category0goal_question1other.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category0goal_question2mostimportantelement.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category0goal_question2mostimportantelement.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category0goal_question3timegoalreference.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category0goal_question3timegoalreference.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category0goal_question4differenceworkinggoal.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category0goal_question4differenceworkinggoal.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category1feelings_question1lastmonthwokecheck.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category1feelings_question1lastmonthwokecheck.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category1feelings_question2howfitwereyouthismonth.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category1feelings_question3stressinfluence.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category1feelings_question3stressinfluence.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category1feelings_question4beentreated.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category1feelings_question4beentreated.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category1feelings_question5whoistreatingyou.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category1feelings_question5whoistreatingyou.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category1feelings_question6explanation.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category1feelings_question6explanation.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category1feelings_question7comments.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category1feelings_question7comments.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category2lifestylemovement_question0hoursSitingLeast.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category2lifestylemovement_question0hoursSitingLeast.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category2lifestylemovement_question1hoursSitingMore.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category2lifestylemovement_question1hoursSitingMore.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category2lifestylemovement_question2minutesYourExercise.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category2lifestylemovement_question4howManyTImeAweekExercise.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category2lifestylemovement_question4howManyTImeAweekExercise.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category2lifestylemovement_question5intensityLevel.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category2lifestylemovement_question5intensityLevel.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category2lifestylemovement_question6timeyougowalking.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category2lifestylemovement_question6timeyougowalking.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category2lifestylemovement_question7sportyouwouldliketodo.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category2lifestylemovement_question7sportyouwouldliketodo.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category2lifestylemovement_question8comments.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category2lifestylemovement_question8comments.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category3yourstylenutrition_question0estimateyourhealthyeating.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category3yourstylenutrition_question0estimateyourhealthyeating.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category3yourstylenutrition_question1attentionwhatyoueat.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category3yourstylenutrition_question2breackfasttime.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category3yourstylenutrition_question3veggiesaday.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category3yourstylenutrition_question3veggiesaday.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category3yourstylenutrition_question4fruitsaday.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category3yourstylenutrition_question4fruitsaday.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category3yourstylenutrition_question5wateraday.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category3yourstylenutrition_question5wateraday.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category3yourstylenutrition_question6suggaraday.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category3yourstylenutrition_question6suggaraday.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category3yourstylenutrition_question7sweatduringweekdays.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category3yourstylenutrition_question7sweatduringweekdays.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category3yourstylenutrition_question8dietattempts.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category3yourstylenutrition_question8dietattempts.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category3yourstylenutrition_question9comments.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category3yourstylenutrition_question9comments.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category4lifestylesmokingalcohol_question0howmuchcigarettes.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category4lifestylesmokingalcohol_question1daysyousmoke.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category4lifestylesmokingalcohol_question1daysyousmoke.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category4lifestylesmokingalcohol_question2alcoholyoudrinkdaily.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category4lifestylesmokingalcohol_question2alcoholyoudrinkdaily.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category4lifestylesmokingalcohol_question3daysyoudrink.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category4lifestylesmokingalcohol_question3daysyoudrink.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category4lifestylesmokingalcohol_question4comments.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category4lifestylesmokingalcohol_question4comments.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category7sleepquality_question0hourssleep.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category7sleepquality_question0hourssleep.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category7sleepquality_question1timespentinbed.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category7sleepquality_question1timespentinbed.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category7sleepquality_question3sleepqualitylasmonth.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category7sleepquality_question3sleepqualitylasmonth.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category9mobility_question0movement.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category9mobility_question0movement.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category10selfcare_question0selfCare.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category10selfcare_question0selfCare.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category11dayliactivities_question0dayActivities.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category11dayliactivities_question0dayActivities.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category12paindisease_question0paindisease.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category12paindisease_question0paindisease.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category13fearsumberness_question0fearsadnees.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category13fearsumberness_question0fearsadnees.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category14motivation_question0ratemotivation.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category14motivation_question0ratemotivation.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category14motivation_question1howthisconversationchangedthat.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category14motivation_question1howthisconversationchangedthat.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category15completion_question0informationaddinglifestyle.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category15completion_question0informationaddinglifestyle.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category15completion_question1promotiongoinghomewith.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category15completion_question1promotiongoinghomewith.getVariableValue('HighlightedQuestion'));}
+	$formLECCoolIntake.setVariableValue('HighlightedQuestionsCategory', RulesOperators.concatenateStringsSeaparatedFunction(variablesList));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, "+$formLECCoolIntake.getVariableValue('HighlightedQuestionsCategory')+")");
+end
+
+rule "HighlightedQuestionsGroup_ae987537235c467e8e908c8237698744"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category0goal : DroolsSubmittedCategory( getText() == 'goal') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category0goal_group5declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category0goal.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question0lazystart : DroolsSubmittedQuestion( getText() == 'lazy_start') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement : DroolsSubmittedQuestion( getText() == 'family_requirement') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad : DroolsSubmittedQuestion( getText() == 'feels_bad') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective : DroolsSubmittedQuestion( getText() == 'work_on_objective') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork : DroolsSubmittedQuestion( getText() == 'identity_selfwork') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category0goal_group5declarations_question5comments : DroolsSubmittedQuestion( getText() == 'comments') from $formLECCoolIntake_Category0goal_group5declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings : DroolsSubmittedCategory( getText() == 'feelings') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category1feelings_group0declarations : DroolsSubmittedGroup( getText() == 'declarations') from $formLECCoolIntake_Category1feelings.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare : DroolsSubmittedQuestion( getText() == 'self_care') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare : DroolsSubmittedQuestion( getText() == 'how_much_you_selfcare') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus : DroolsSubmittedQuestion( getText() == 'your_health_status') from $formLECCoolIntake_Category1feelings_group0declarations.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category5bodyvalues : DroolsSubmittedCategory( getText() == 'body_values') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category5bodyvalues_group0measurement : DroolsSubmittedGroup( getText() == 'measurement') from $formLECCoolIntake_Category5bodyvalues.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category5bodyvalues_group0measurement_question0currentweight : DroolsSubmittedQuestion( getText() == 'current_weight') from $formLECCoolIntake_Category5bodyvalues_group0measurement.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category5bodyvalues_group0measurement_question1height : DroolsSubmittedQuestion( getText() == 'height') from $formLECCoolIntake_Category5bodyvalues_group0measurement.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category5bodyvalues_group0measurement_question2waistcircunference : DroolsSubmittedQuestion( getText() == 'waist_circunference') from $formLECCoolIntake_Category5bodyvalues_group0measurement.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category6mentalhealth : DroolsSubmittedCategory( getText() == 'mental_health') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category6mentalhealth_group0statements : DroolsSubmittedGroup( getText() == 'statements') from $formLECCoolIntake_Category6mentalhealth.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category6mentalhealth_group0statements_question0cantsolveproblems : DroolsSubmittedQuestion( getText() == 'cant_solve_problems') from $formLECCoolIntake_Category6mentalhealth_group0statements.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category6mentalhealth_group0statements_question1controloflife : DroolsSubmittedQuestion( getText() == 'control_of_life') from $formLECCoolIntake_Category6mentalhealth_group0statements.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category6mentalhealth_group0statements_question2feelhelpless : DroolsSubmittedQuestion( getText() == 'feel_helpless') from $formLECCoolIntake_Category6mentalhealth_group0statements.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category6mentalhealth_group0statements_question3canchangethings : DroolsSubmittedQuestion( getText() == 'can_change_things') from $formLECCoolIntake_Category6mentalhealth_group0statements.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category6mentalhealth_group0statements_question4comments : DroolsSubmittedQuestion( getText() == 'comments') from $formLECCoolIntake_Category6mentalhealth_group0statements.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category7sleepquality : DroolsSubmittedCategory( getText() == 'sleep_quality') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou : DroolsSubmittedGroup( getText() == 'problemsBecauseofyou') from $formLECCoolIntake_Category7sleepquality.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question0fallsleeptime : DroolsSubmittedQuestion( getText() == 'fall_sleep_time') from $formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question1wakeupmiddlenight : DroolsSubmittedQuestion( getText() == 'wake_up_middle_night') from $formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question2pillstaken : DroolsSubmittedQuestion( getText() == 'pills_taken') from $formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question3sleepquality : DroolsSubmittedQuestion( getText() == 'sleepquality') from $formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question4complainsSleeping : DroolsSubmittedQuestion( getText() == 'complainsSleeping') from $formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category8stressduringmonth : DroolsSubmittedCategory( getText() == 'stress_during_month') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle : DroolsSubmittedGroup( getText() == 'Explanation_tittle') from $formLECCoolIntake_Category8stressduringmonth.getChildren(ISubmittedGroup.class)
+	$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question0upset : DroolsSubmittedQuestion( getText() == 'upset') from $formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question1unabletocontrol : DroolsSubmittedQuestion( getText() == 'unable_to_control') from $formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question2nervousfeelings : DroolsSubmittedQuestion( getText() == 'nervous_feelings') from $formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question3doingwell : DroolsSubmittedQuestion( getText() == 'doing_well') from $formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question4cantdealproblems : DroolsSubmittedQuestion( getText() == 'cant_deal_problems') from $formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question5controlannoyances : DroolsSubmittedQuestion( getText() == 'control_annoyances') from $formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question6thingsundercontrol : DroolsSubmittedQuestion( getText() == 'things_under_control') from $formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question7getangry : DroolsSubmittedQuestion( getText() == 'get_angry') from $formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle.getChildren(ISubmittedQuestion.class)
+	$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question8problemsaccumulated : DroolsSubmittedQuestion( getText() == 'problems_accumulated') from $formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle.getChildren(ISubmittedQuestion.class)
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECCoolIntake_Category0goal_group5declarations_question0lazystart.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category0goal_group5declarations_question0lazystart.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category0goal_group5declarations_question1familyrequirement.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category0goal_group5declarations_question2feelsbad.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category0goal_group5declarations_question2feelsbad.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category0goal_group5declarations_question3workonobjective.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category0goal_group5declarations_question3workonobjective.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category0goal_group5declarations_question4identityselfwork.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category0goal_group5declarations_question5comments.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category0goal_group5declarations_question5comments.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category1feelings_group0declarations_question0selfcare.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category1feelings_group0declarations_question0selfcare.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category1feelings_group0declarations_question1howmuchyouselfcare.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category1feelings_group0declarations_question2yourhealthstatus.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category5bodyvalues_group0measurement_question0currentweight.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category5bodyvalues_group0measurement_question0currentweight.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category5bodyvalues_group0measurement_question1height.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category5bodyvalues_group0measurement_question1height.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category5bodyvalues_group0measurement_question2waistcircunference.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category5bodyvalues_group0measurement_question2waistcircunference.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category6mentalhealth_group0statements_question0cantsolveproblems.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category6mentalhealth_group0statements_question0cantsolveproblems.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category6mentalhealth_group0statements_question1controloflife.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category6mentalhealth_group0statements_question1controloflife.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category6mentalhealth_group0statements_question2feelhelpless.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category6mentalhealth_group0statements_question2feelhelpless.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category6mentalhealth_group0statements_question3canchangethings.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category6mentalhealth_group0statements_question3canchangethings.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category6mentalhealth_group0statements_question4comments.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category6mentalhealth_group0statements_question4comments.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question0fallsleeptime.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question0fallsleeptime.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question1wakeupmiddlenight.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question1wakeupmiddlenight.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question2pillstaken.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question2pillstaken.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question3sleepquality.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question3sleepquality.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question4complainsSleeping.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category7sleepquality_group2problemsBecauseofyou_question4complainsSleeping.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question0upset.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question0upset.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question1unabletocontrol.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question1unabletocontrol.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question2nervousfeelings.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question2nervousfeelings.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question3doingwell.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question3doingwell.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question4cantdealproblems.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question4cantdealproblems.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question5controlannoyances.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question5controlannoyances.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question6thingsundercontrol.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question6thingsundercontrol.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question7getangry.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question7getangry.getVariableValue('HighlightedQuestion'));}
+	if($formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question8problemsaccumulated.isVariableDefined('HighlightedQuestion')){variablesList.add((String)$formLECCoolIntake_Category8stressduringmonth_group0Explanationtittle_question8problemsaccumulated.getVariableValue('HighlightedQuestion'));}
+	$formLECCoolIntake.setVariableValue('HighlightedQuestionsGroup', RulesOperators.concatenateStringsSeaparatedFunction(variablesList));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, "+$formLECCoolIntake.getVariableValue('HighlightedQuestionsGroup')+")");
+end
+
+rule "HighlightedQuestions_ffcb55492f65483ba8fa4c83f0b945e6"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	List<String> variablesList = new ArrayList<String>();
+	if($formLECCoolIntake.isVariableDefined('HighlightedQuestionsCategory')){variablesList.add((String)$formLECCoolIntake.getVariableValue('HighlightedQuestionsCategory'));}
+	if($formLECCoolIntake.isVariableDefined('HighlightedQuestionsGroup')){variablesList.add((String)$formLECCoolIntake.getVariableValue('HighlightedQuestionsGroup'));}
+	$formLECCoolIntake.setVariableValue('HighlightedQuestions', RulesOperators.concatenateStringsSeaparatedFunction(variablesList));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, "+$formLECCoolIntake.getVariableValue('HighlightedQuestions')+")");
+end
+
+rule "NormValueSpiernorm_7a11c4b40ba743e082c3bd561c9ee26b"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion( getText() == 'muscleStrenthTraining') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('NormValue', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, NormValue, 2.0)");
+end
+
+rule "GeneralTextSpiernorm_c84445c4cdb14bf1a5f125132b5452d2"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion( getText() == 'muscleStrenthTraining') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-general-text-spiernorm');
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, QuestionScoreText, callResult)");
+end
+
+rule "TitleSpiernorm_7310a9d89f5e4f7a9a56a72c2a2f62ad"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion( getText() == 'muscleStrenthTraining') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-title-spiernorm');
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('Title', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, Title, callResult)");
+end
+
+rule "NumericValueSpiernorm_row_0_f3f17e2357934a80af5813752dd9f962"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '7') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('NumericValue', 7.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, NumericValue, 7.0)");
+end
+
+rule "NumericValueSpiernorm_row_1_8085a70fb2b5403bbacb1fc0ec62c0b6"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '1') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('NumericValue', 1.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, NumericValue, 1.0)");
+end
+
+rule "NumericValueSpiernorm_row_2_e8b1ac4e6f29471aac29bbbf7002b577"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '6') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('NumericValue', 6.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, NumericValue, 6.0)");
+end
+
+rule "NumericValueSpiernorm_row_3_4dfd022f4a854c168bbcfc776c0ca59b"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '5') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('NumericValue', 5.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, NumericValue, 5.0)");
+end
+
+rule "NumericValueSpiernorm_row_4_535236dbb32c463db99db46c9fac1374"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '4') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('NumericValue', 4.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, NumericValue, 4.0)");
+end
+
+rule "NumericValueSpiernorm_row_5_9425e5751ab04575bc3cd93be5cbf510"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '3') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('NumericValue', 3.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, NumericValue, 3.0)");
+end
+
+rule "NumericValueSpiernorm_row_6_79a649b359514c45914af9a19be4b7f2"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '2') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('NumericValue', 2.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, NumericValue, 2.0)");
+end
+
+rule "NumericValueSpiernorm_row_7_eeaf63486a1649e0b87d0dbdb087f472"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '0') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('NumericValue', 0.0);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, NumericValue, 0.0)");
+end
+
+rule "ScoreTextSpiernorm_row_0_888fda63179c4eddb033836efc6cb72a"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '0') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-0-score-text-spiernorm');
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, QuestionScoreText, callResult)");
+end
+
+rule "ScoreTextSpiernorm_row_1_1594f7f281e148fdb07ac8e0f073cef4"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '1') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-1-score-text-spiernorm');
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, QuestionScoreText, callResult)");
+end
+
+rule "ScoreTextSpiernorm_row_2_e08d8f5615774f4cb26858b8ed97ecd8"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '6') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-6-score-text-spiernorm');
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, QuestionScoreText, callResult)");
+end
+
+rule "ScoreTextSpiernorm_row_3_5c0f6648bba3431b8734107313dcca76"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '5') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-5-score-text-spiernorm');
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, QuestionScoreText, callResult)");
+end
+
+rule "ScoreTextSpiernorm_row_4_65bde9940b4b4cb686b4e9ba4e2b20da"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '4') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-4-score-text-spiernorm');
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, QuestionScoreText, callResult)");
+end
+
+rule "ScoreTextSpiernorm_row_5_5eb32300f2e147e6b4a1e8404ec65cbb"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '3') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-3-score-text-spiernorm');
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, QuestionScoreText, callResult)");
+end
+
+rule "ScoreTextSpiernorm_row_6_04a69f89138c4f1a96bc4112f5e0e86a"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '2') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-2-score-text-spiernorm');
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, QuestionScoreText, callResult)");
+end
+
+rule "ScoreTextSpiernorm_row_7_3738f931a8334af2bb3d4afb00a06beb"
+when
+	$droolsForm: DroolsForm()
+	$formLECCoolIntake : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECCoolIntake_Category2lifestylemovement : DroolsSubmittedCategory( getText() == 'life_style_movement') from $formLECCoolIntake.getChildren(ISubmittedCategory.class) 
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining : DroolsSubmittedQuestion(getText() == 'muscleStrenthTraining', getAnswer('MULTI_TEXT').toString()  contains  '7') from $formLECCoolIntake_Category2lifestylemovement.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'LEC-COOL-7-score-text-spiernorm');
+	$formLECCoolIntake_Category2lifestylemovement_question3muscleStrenthTraining.setVariableValue('QuestionScoreText', callResult);
+	DroolsRulesLogger.info("DroolsRule", "Variable set (muscleStrenthTraining, QuestionScoreText, callResult)");
+end
+

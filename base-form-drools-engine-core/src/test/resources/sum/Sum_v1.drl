@@ -1,0 +1,36 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+import com.biit.drools.logger.DroolsRulesLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "Sumatory_04460972b3b949a49b6406e0b0f2cdfb"
+when
+	$droolsForm: DroolsForm()
+	$formSum : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formSum_Category0sumatory : DroolsSubmittedCategory( getText() == 'sumatory') from $formSum.getChildren(ISubmittedCategory.class) 
+	$formSum_Category0sumatory_question0first : DroolsSubmittedQuestion( getText() == 'first') from $formSum_Category0sumatory.getChildren(ISubmittedQuestion.class)
+	$formSum_Category0sumatory_question1second : DroolsSubmittedQuestion( getText() == 'second') from $formSum_Category0sumatory.getChildren(ISubmittedQuestion.class)
+then
+	$formSum.setVariableValue('Total', ((Double)$formSum_Category0sumatory_question0first.getAnswer('NUMBER') + (Double)$formSum_Category0sumatory_question1second.getAnswer('NUMBER')));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Total, ((Double)$formSum_Category0sumatory_question0first.getAnswer('NUMBER') + (Double)$formSum_Category0sumatory_question1second.getAnswer('NUMBER')))");
+end
+

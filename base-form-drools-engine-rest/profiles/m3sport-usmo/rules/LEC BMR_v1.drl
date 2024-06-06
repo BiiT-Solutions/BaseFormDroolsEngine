@@ -1,0 +1,102 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.plugins.PluginController 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "BMRValue_row_0_00ef9c3fec584fe78691bc052ff58136"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMR : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMR_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMR.getChildren(ISubmittedCategory.class) 
+	$formLECBMR_Category1Formulas_question0BMR : DroolsSubmittedQuestion( getText() == 'BMR') from $formLECBMR_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECBMR_Category0BMRCat : DroolsSubmittedCategory( getText() == 'BMRCat') from $formLECBMR.getChildren(ISubmittedCategory.class) 
+	$formLECBMR_Category0BMRCat_question0BMRQuestion : DroolsSubmittedQuestion( getText() == 'BMRQuestion') from $formLECBMR_Category0BMRCat.getChildren(ISubmittedQuestion.class)
+then
+	$formLECBMR_Category1Formulas_question0BMR.setVariableValue('Value', (Double)$formLECBMR_Category0BMRCat_question0BMRQuestion.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMR, Value, (Double)$formLECBMR_Category0BMRCat_question0BMRQuestion.getAnswer('NUMBER'))");
+end
+
+rule "BMRValue_row_1_7ca0dacfeb3840ee9b676e1e72cdab55"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMR : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMR_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMR.getChildren(ISubmittedCategory.class) 
+	$formLECBMR_Category1Formulas_question0BMR : DroolsSubmittedQuestion( getText() == 'BMR') from $formLECBMR_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bmr-general-text');
+	$formLECBMR_Category1Formulas_question0BMR.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMR, GeneralText, callResult)");
+end
+
+rule "BMRValue_row_2_7a332b85dbc4498ab88936803e2b0ccd"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMR : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMR_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMR.getChildren(ISubmittedCategory.class) 
+	$formLECBMR_Category1Formulas_question0BMR : DroolsSubmittedQuestion( getText() == 'BMR') from $formLECBMR_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'bmr-score-text');
+	$formLECBMR_Category1Formulas_question0BMR.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMR, ScoreText, callResult)");
+end
+
+rule "BMRValue_row_3_c246ee2b74a84971bc1699a19ce4dad6"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMR : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMR_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMR.getChildren(ISubmittedCategory.class) 
+	$formLECBMR_Category1Formulas_question0BMR : DroolsSubmittedQuestion( getText() == 'BMR') from $formLECBMR_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'score-slow');
+	$formLECBMR_Category1Formulas_question0BMR.setVariableValue('ScoreSlow', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMR, ScoreSlow, callResult)");
+end
+
+rule "BMRValue_row_4_31b78b8b0ff449f194cda4bcb300e7d3"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMR : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMR_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMR.getChildren(ISubmittedCategory.class) 
+	$formLECBMR_Category1Formulas_question0BMR : DroolsSubmittedQuestion( getText() == 'BMR') from $formLECBMR_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'score-normal');
+	$formLECBMR_Category1Formulas_question0BMR.setVariableValue('ScoreNormal', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMR, ScoreNormal, callResult)");
+end
+
+rule "BMRValue_row_5_4d655033971b43aab2418b4b22eaa303"
+when
+	$droolsForm: DroolsForm()
+	$formLECBMR : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECBMR_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECBMR.getChildren(ISubmittedCategory.class) 
+	$formLECBMR_Category1Formulas_question0BMR : DroolsSubmittedQuestion( getText() == 'BMR') from $formLECBMR_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'score-fast');
+	$formLECBMR_Category1Formulas_question0BMR.setVariableValue('ScoreFast', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (BMR, ScoreFast, callResult)");
+end
+

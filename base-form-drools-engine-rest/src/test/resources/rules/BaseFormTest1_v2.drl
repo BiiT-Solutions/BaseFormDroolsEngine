@@ -1,0 +1,40 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+global java.lang.String OneVariable
+global java.lang.Number OtherVariable
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "BmiCalculation_867deff6587d429b99affcd7c2db0095"
+when
+	$droolsForm: DroolsForm()
+	$formBaseFormTest1 : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formBaseFormTest1_Category0Data : DroolsSubmittedCategory( getText() == 'Data') from $formBaseFormTest1.getChildren(ISubmittedCategory.class) 
+	$formBaseFormTest1_Category0Data_question0Weight : DroolsSubmittedQuestion( getText() == 'Weight') from $formBaseFormTest1_Category0Data.getChildren(ISubmittedQuestion.class)
+	$formBaseFormTest1_Category0Data_question1Height : DroolsSubmittedQuestion( getText() == 'Height') from $formBaseFormTest1_Category0Data.getChildren(ISubmittedQuestion.class)
+then
+	$formBaseFormTest1.setVariableValue('FormBmi', ((Double)$formBaseFormTest1_Category0Data_question0Weight.getAnswer('NUMBER') / (((Double)$formBaseFormTest1_Category0Data_question1Height.getAnswer('NUMBER') / 100.0) * ((Double)$formBaseFormTest1_Category0Data_question1Height.getAnswer('NUMBER') / 100.0))));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, FormBmi, ((Double)$formBaseFormTest1_Category0Data_question0Weight.getAnswer('NUMBER') / (((Double)$formBaseFormTest1_Category0Data_question1Height.getAnswer('NUMBER') / 100.0) * ((Double)$formBaseFormTest1_Category0Data_question1Height.getAnswer('NUMBER') / 100.0))))");
+end
+

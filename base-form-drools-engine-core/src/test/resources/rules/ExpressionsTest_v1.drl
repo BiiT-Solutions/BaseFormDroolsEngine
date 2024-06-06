@@ -1,0 +1,84 @@
+package com.biit.drools
+
+import java.lang.Math
+import java.util.Date
+import java.util.List
+import java.util.ArrayList
+import com.biit.form.submitted.*
+import com.biit.drools.form.*
+import com.biit.orbeon.form.*
+import com.biit.drools.utils.*
+import com.biit.drools.logger.DroolsEngineLogger
+
+import com.biit.drools.logger.DroolsRulesLogger
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "formText_default_value_b91401c4ec87424ca740451e3d535f41"
+salience 1000
+when
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formVariablesTest.setVariableValue("formText", " ");
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, formText, ' ')");
+	VariableValue $var_formVariablesTest_formText = new VariableValue("formVariablesTest", "formText", " ");
+	insert($var_formVariablesTest_formText);
+	insert(new FiredRule("formText_default_value_b91401c4ec87424ca740451e3d535f41"));
+end
+
+rule "categoryText_default_value_a067b8b41a7847c6892cb2cf2b84496b"
+salience 1000
+when
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formVariablesTest_Category0Category1 : DroolsSubmittedCategory( getText() == 'Category1') from $formVariablesTest.getChildren(ISubmittedCategory.class)
+then
+	$formVariablesTest_Category0Category1.setVariableValue("categoryText", " ");
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (Category1, categoryText, ' ')");
+	VariableValue $var_formVariablesTest_Category0Category1_categoryText = new VariableValue("formVariablesTest_Category0Category1", "categoryText", " ");
+	insert($var_formVariablesTest_Category0Category1_categoryText);
+	insert(new FiredRule("categoryText_default_value_a067b8b41a7847c6892cb2cf2b84496b"));
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "AssignStrings1_a6eff45c93014a6cb745baeafea2834a"
+salience -2
+when
+	not(FiredRule( getRuleName() == 'Assignation_218363224'))
+	$var_formVariablesTest_Category0Category1_categoryText : VariableValue( reference == "formVariablesTest_Category0Category1", variable == "categoryText" )
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formVariablesTest_Category0Category1 : DroolsSubmittedCategory( getText() == 'Category1') from $formVariablesTest.getChildren(ISubmittedCategory.class)
+then
+	$formVariablesTest_Category0Category1.setVariableValue('categoryText', 'This is a string');
+	DroolsRulesLogger.info("DroolsRule", "Variable set (Category1, categoryText, 'This is a string')");
+	$var_formVariablesTest_Category0Category1_categoryText.setValue('This is a string');
+	update($var_formVariablesTest_Category0Category1_categoryText);
+	insert(new FiredRule('Assignation_218363224'));
+end
+
+rule "AssignStrings2_23d31ed987044885a250bf09baa52c20"
+salience -4
+when
+	not(FiredRule( getRuleName() == 'Assignation_569921051'))
+	$var_formVariablesTest_formText : VariableValue( reference == "formVariablesTest", variable == "formText" )
+	$droolsForm: DroolsForm()
+	$formVariablesTest : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$var_formVariablesTest_Category0Category1_categoryText : VariableValue( reference == "formVariablesTest_Category0Category1", variable == "categoryText" )
+	$formVariablesTest_Category0Category1 : DroolsSubmittedCategory( getText() == 'Category1') from $formVariablesTest.getChildren(ISubmittedCategory.class)
+then
+	$formVariablesTest.setVariableValue('formText', $var_formVariablesTest_Category0Category1_categoryText.getValue());
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, formText, $var_formVariablesTest_Category0Category1_categoryText.getValue())");
+	$var_formVariablesTest_formText.setValue($var_formVariablesTest_Category0Category1_categoryText.getValue());
+	update($var_formVariablesTest_formText);
+	insert(new FiredRule('Assignation_569921051'));
+end
+

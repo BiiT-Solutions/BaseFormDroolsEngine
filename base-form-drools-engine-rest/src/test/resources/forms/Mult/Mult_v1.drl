@@ -1,0 +1,36 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+import com.biit.drools.logger.DroolsRulesLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "Multatory_04460972b3b949a49b6406e0b0f2cdfb"
+when
+	$droolsForm: DroolsForm()
+	$formMult : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formMult_Category0multiplication : DroolsSubmittedCategory( getText() == 'multiplication') from $formMult.getChildren(ISubmittedCategory.class) 
+	$formMult_Category0multiplication_question0first : DroolsSubmittedQuestion( getText() == 'first') from $formMult_Category0multiplication.getChildren(ISubmittedQuestion.class)
+	$formMult_Category0multiplication_question1second : DroolsSubmittedQuestion( getText() == 'second') from $formMult_Category0multiplication.getChildren(ISubmittedQuestion.class)
+then
+	$formMult.setVariableValue('Total', ((Double)$formMult_Category0multiplication_question0first.getAnswer('NUMBER') * (Double)$formMult_Category0multiplication_question1second.getAnswer('NUMBER')));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Total, ((Double)$formMult_Category0multiplication_question0first.getAnswer('NUMBER') * (Double)$formMult_Category0multiplication_question1second.getAnswer('NUMBER')))");
+end
+

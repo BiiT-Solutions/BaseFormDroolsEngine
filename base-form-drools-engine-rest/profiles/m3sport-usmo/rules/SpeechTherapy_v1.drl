@@ -1,0 +1,46 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.plugins.PluginController 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+import com.biit.drools.logger.DroolsRulesLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "Exercises_default_value_f7ffd6c454f7423da58f32e53fef5853"
+salience 1000 
+when
+	$droolsForm: DroolsForm()
+	$formSpeechTherapy : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formSpeechTherapy.setVariableValue('Exercises', ' ');
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, Exercises, ' ')");
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "exercises_68fa723be0ef4720ba0b3ec8eefcfa1b"
+when
+	$droolsForm: DroolsForm()
+	$formSpeechTherapy : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	$formSpeechTherapy.setVariableValue('Exercises', 'FindobjectsColourgeel');
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Exercises, 'FindobjectsColourgeel')");
+end
+

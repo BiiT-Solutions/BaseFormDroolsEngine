@@ -1,0 +1,68 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "score_default_value_6da2196114d9486cb272250adcf6ce1d"
+when
+	$droolsForm: DroolsForm()
+	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formform_Category0Category1 : DroolsSubmittedCategory( getText() == 'Category1') from $formform.getChildren(ISubmittedCategory.class) 
+then
+	$formform_Category0Category1.setVariableValue('score', 0.0d);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Category1, score, 0.0d)");
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "t1_row_0_cc2ec9ec19bf4a6f89bdfd1d4ed7f416"
+when
+	$droolsForm: DroolsForm()
+	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formform_Category0Category1 : DroolsSubmittedCategory( getText() == 'Category1') from $formform.getChildren(ISubmittedCategory.class) 
+	$formform_Category0Category1_question0question1 : DroolsSubmittedQuestion(getText() == 'question1', getAnswer('TEXT').toString() contains 'answer1') from $formform_Category0Category1.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedCategory( getText() == 'Category1', isVariableDefined('score')) from $formform.getChildren(ISubmittedCategory.class) 
+then
+	$formform_Category0Category1.setVariableValue('score', ((Double)$formform_Category0Category1.getVariableValue('score') + 1.0));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Category1, score, ((Double)$formform_Category0Category1.getVariableValue('score') + 1.0))");
+end
+
+rule "t1_row_1_ef463eebcc744539a81a431000382931"
+when
+	$droolsForm: DroolsForm()
+	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formform_Category0Category1 : DroolsSubmittedCategory( getText() == 'Category1') from $formform.getChildren(ISubmittedCategory.class) 
+	$formform_Category0Category1_question0question1 : DroolsSubmittedQuestion(getText() == 'question1', getAnswer('TEXT').toString() contains 'answer2') from $formform_Category0Category1.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedCategory( getText() == 'Category1', isVariableDefined('score')) from $formform.getChildren(ISubmittedCategory.class) 
+then
+	$formform_Category0Category1.setVariableValue('score', ((Double)$formform_Category0Category1.getVariableValue('score') + 1.0));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Category1, score, ((Double)$formform_Category0Category1.getVariableValue('score') + 1.0))");
+end
+
+rule "t1_row_2_ce1dc9733f9e45f2be0fd7d282535a23"
+when
+	$droolsForm: DroolsForm()
+	$formform : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formform_Category0Category1 : DroolsSubmittedCategory( getText() == 'Category1') from $formform.getChildren(ISubmittedCategory.class) 
+	$formform_Category0Category1_question0question1 : DroolsSubmittedQuestion(getText() == 'question1', getAnswer('TEXT').toString() contains 'answer3') from $formform_Category0Category1.getChildren(ISubmittedQuestion.class)
+	DroolsSubmittedCategory( getText() == 'Category1', isVariableDefined('score')) from $formform.getChildren(ISubmittedCategory.class) 
+then
+	$formform_Category0Category1.setVariableValue('score', ((Double)$formform_Category0Category1.getVariableValue('score') + 1.0));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (Category1, score, ((Double)$formform_Category0Category1.getVariableValue('score') + 1.0))");
+end
+

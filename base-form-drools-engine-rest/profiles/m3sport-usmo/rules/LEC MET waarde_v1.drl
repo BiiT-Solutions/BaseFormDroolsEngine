@@ -1,0 +1,290 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.plugins.PluginController 
+import com.biit.plugins.interfaces.IPlugin 
+import java.lang.reflect.Method 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                              GLOBAL VARIABLES                              *
+//******************************************************************************
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "MetValue_row_0_2b8b52ed292d437dada7832c87e8203d"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECMETwaarde_Category0met : DroolsSubmittedCategory( getText() == 'met') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category0met_question0vat : DroolsSubmittedQuestion( getText() == 'vat') from $formLECMETwaarde_Category0met.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('Value', (Double)$formLECMETwaarde_Category0met_question0vat.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, Value, (Double)$formLECMETwaarde_Category0met_question0vat.getAnswer('NUMBER'))");
+end
+
+rule "MetValue_row_1_f92eaa22b61949f8912fdec606317907"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question2MAX : DroolsSubmittedQuestion( getText() == 'MAX') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECMETwaarde_Category0met : DroolsSubmittedCategory( getText() == 'met') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category0met_question2max : DroolsSubmittedQuestion( getText() == 'max') from $formLECMETwaarde_Category0met.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question2MAX.setVariableValue('Value', (Double)$formLECMETwaarde_Category0met_question2max.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (MAX, Value, (Double)$formLECMETwaarde_Category0met_question2max.getAnswer('NUMBER'))");
+end
+
+rule "MetValue_row_2_025f4cc4544c4f8e9dde28d61045cd2e"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question1RCP : DroolsSubmittedQuestion( getText() == 'RCP') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+	$formLECMETwaarde_Category0met : DroolsSubmittedCategory( getText() == 'met') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category0met_question1rcp : DroolsSubmittedQuestion( getText() == 'rcp') from $formLECMETwaarde_Category0met.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question1RCP.setVariableValue('Value', (Double)$formLECMETwaarde_Category0met_question1rcp.getAnswer('NUMBER'));
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (RCP, Value, (Double)$formLECMETwaarde_Category0met_question1rcp.getAnswer('NUMBER'))");
+end
+
+rule "MetTableColors_row_0_0cf95e8f63a24dca95e795085a0560ee"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet1', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet1, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_1_919cb136bd5d461b9cf48a3265144a18"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet1dot3', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet1dot3, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_2_10afc7d7b8be48eabe7f2f196d228142"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet1dot8', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet1dot8, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_3_ed9309eeb62c400283d555b7dea07609"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet7dot8', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet7dot8, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_4_6d08e476b330435baf269b085da6cb04"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet7dot5', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet7dot5, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_5_65b998e8bb594fb8aa1e44f24cd737ee"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet10', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet10, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_6_d6dc99db16994627b8274565f53b8b23"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet7dot3', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet7dot3, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_7_92cb9163244b46fcb2d5871944fc5a34"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet6', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet6, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_8_09d149163337435aad69935f61dd125b"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet7', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet7, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_9_210cde5aac384fe8a88c1bd5c602c6ec"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet3dot2', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet3dot2, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_10_1d4c5ba1b2ef4068bf55e94168f3e525"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet5dot8', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet5dot8, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_11_f514eb2bb0eb4b209b681b4af6ba3abf"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet3dot5', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet3dot5, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_12_10228757ec2142678c5f3af19d0c18b6"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet12dot8', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet12dot8, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_13_3d306c4ef1544f4d8820b19c0bb58d0b"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet4dot8', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet4dot8, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_14_d2b83971c8214edc8c3ffa47f324b958"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet3', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet3, '#ff2a2a')");
+end
+
+rule "MetTableColors_row_15_06acfc653f864da0a55214e383b84096"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ColorMet2dot3', '#ff2a2a');
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ColorMet2dot3, '#ff2a2a')");
+end
+
+rule "correctiveExercises_b34042ba293f4362bb517729bd0d3359"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'waarde-corrective-exercises');
+	$formLECMETwaarde.setVariableValue('Exercises', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (form, Exercises, callResult)");
+end
+
+rule "MetTexts_row_0_33d7a05969e54904bc09806419dc00a5"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'met-score-text');
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('ScoreText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, ScoreText, callResult)");
+end
+
+rule "MetTexts_row_1_a09bc75d06c24c81bf214c10ceacd8fc"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'met-general-text');
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('GeneralText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, GeneralText, callResult)");
+end
+
+rule "MetTexts_row_2_ccea696c501546e59f29cd4115a70910"
+when
+	$droolsForm: DroolsForm()
+	$formLECMETwaarde : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm() 
+	$formLECMETwaarde_Category1Formulas : DroolsSubmittedCategory( getText() == 'Formulas') from $formLECMETwaarde.getChildren(ISubmittedCategory.class) 
+	$formLECMETwaarde_Category1Formulas_question0VAT : DroolsSubmittedQuestion( getText() == 'VAT') from $formLECMETwaarde_Category1Formulas.getChildren(ISubmittedQuestion.class)
+then
+	Object callResult = PluginController.getInstance().executePluginMethod(IPlugin.class, 'liferay-article', 'methodGetLatestArticleContentByProperty', 'met-goal-text');
+	$formLECMETwaarde_Category1Formulas_question0VAT.setVariableValue('GoalText', callResult);
+	DroolsEngineLogger.debug("DroolsRule", "Variable set (VAT, GoalText, callResult)");
+end
+
