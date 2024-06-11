@@ -87,7 +87,7 @@ public class ReceivedFormsService extends ElementServices<ReceivedForm, Long, Re
             @Parameter(name = "form", required = false) @RequestParam(value = "form", required = false) String form,
             @Parameter(name = "version", required = false) @RequestParam(value = "version", required = false) Integer version,
             @Parameter(name = "createdBy", required = false) @RequestParam(value = "createdBy", required = false) String createdBy,
-            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
+            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) String organization,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) @Parameter(description = "Forms until the selected date", example = "2023-01-01T00:00:00.00Z")
             @RequestParam(value = "from", required = false) OffsetDateTime from,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) @Parameter(description = "Forms until the selected date", example = "2023-01-31T23:59:59.99Z")
@@ -116,7 +116,7 @@ public class ReceivedFormsService extends ElementServices<ReceivedForm, Long, Re
             @Parameter(name = "form", required = false) @RequestParam(value = "form", required = false) String form,
             @Parameter(name = "version", required = false) @RequestParam(value = "version", required = false) Integer version,
             @Parameter(name = "createdBy", required = false) @RequestParam(value = "createdBy", required = false) String createdBy,
-            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
+            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) String organization,
             Authentication authentication, HttpServletRequest request) {
 
         return getController().findLatest(form, version, organization, createdBy);

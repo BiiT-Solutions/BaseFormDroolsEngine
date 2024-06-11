@@ -9,6 +9,6 @@ import java.util.Optional;
 @Repository
 public interface RulesRepository extends ElementRepository<Rules, Long> {
 
-    Optional<Rules> findByFormNameAndFormVersionAndOrganizationId(String formName, int formVersion, Long organizationId);
+    Optional<Rules> findByFormNameAndFormVersionAndOrganization(String formName, int formVersion, String organization);
 
 }

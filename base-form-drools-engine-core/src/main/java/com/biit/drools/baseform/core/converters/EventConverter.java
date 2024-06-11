@@ -44,7 +44,7 @@ public class EventConverter {
         } else {
             processedForm.setFormVersion(1);
         }
-        processedForm.setOrganizationId(droolsSubmittedForm.getOrganizationId());
+        processedForm.setOrganization(droolsSubmittedForm.getOrganization());
         return processedForm;
     }
 
@@ -55,7 +55,7 @@ public class EventConverter {
         receivedForm.setCreatedBy(event.getCreatedBy());
         receivedForm.setFormName(formResult.getName());
         receivedForm.setFormVersion(formResult.getVersion());
-        receivedForm.setOrganizationId(formResult.getOrganizationId());
+        receivedForm.setOrganization(formResult.getOrganization());
         return receivedForm;
     }
 
@@ -69,7 +69,7 @@ public class EventConverter {
         } else {
             receivedForm.setFormVersion(1);
         }
-        receivedForm.setOrganizationId(formResult.getOrganizationId());
+        receivedForm.setOrganization(formResult.getOrganization());
         return receivedForm;
     }
 

@@ -21,7 +21,7 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
         indexes = {
                 @Index(name = "ind_name", columnList = "form_name"),
                 @Index(name = "ind_version", columnList = "form_version"),
-                @Index(name = "ind_organization", columnList = "organization_id")
+                @Index(name = "ind_organization", columnList = "organization")
         })
 public class ProcessedForm extends Element<Long> {
 
@@ -35,8 +35,8 @@ public class ProcessedForm extends Element<Long> {
     @Column(name = "form_version")
     private int formVersion;
 
-    @Column(name = "organization_id")
-    private Long organizationId;
+    @Column(name = "organization")
+    private String organization;
 
     @Column(name = "created_by")
     private String createdBy;
@@ -71,12 +71,12 @@ public class ProcessedForm extends Element<Long> {
         this.formVersion = formVersion;
     }
 
-    public Long getOrganizationId() {
-        return organizationId;
+    public String getOrganization() {
+        return organization;
     }
 
-    public void setOrganizationId(Long organizationId) {
-        this.organizationId = organizationId;
+    public void setOrganization(String organization) {
+        this.organization = organization;
     }
 
     public String getCreatedBy() {
@@ -100,7 +100,7 @@ public class ProcessedForm extends Element<Long> {
         return "ProcessedForm{"
                 + "formName='" + formName + '\''
                 + ", formVersion=" + formVersion
-                + ", formOrganizationId=" + organizationId
+                + ", formOrganizationId=" + organization
                 + '}';
     }
 }

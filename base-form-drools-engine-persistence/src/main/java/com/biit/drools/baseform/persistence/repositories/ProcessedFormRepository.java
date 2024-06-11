@@ -17,7 +17,7 @@ public interface ProcessedFormRepository extends ElementRepository<ProcessedForm
      *
      * @param formName              the organization of the parameters (can be null for any organization).
      * @param formVersion           who must resolve the appointment (can be null for any organizer).
-     * @param organizationId    the status of the appointment (can be null for any status).
+     * @param organization    the status of the appointment (can be null for any status).
      * @param createdBy         the type of the appointment (can be null for any type).
      * @param lowerTimeBoundary the lower limit on time for searching an appointment  (can be null for no limit).
      * @param upperTimeBoundary the upper limit on time for searching an appointment  (can be null for no limit).
@@ -27,13 +27,13 @@ public interface ProcessedFormRepository extends ElementRepository<ProcessedForm
             SELECT a FROM ProcessedForm a WHERE
             (:formName IS NULL OR a.formName = :formName) AND
             (:formVersion IS NULL OR a.formVersion = :formVersion) AND
-            (:organizationId IS NULL OR a.organizationId = :organizationId) AND
+            (:organization IS NULL OR a.organization = :organization) AND
             (:createdBy IS NULL OR a.createdBy = :createdBy) AND
             ((:lowerTimeBoundary IS NULL OR a.createdAt >= :lowerTimeBoundary) AND
             (:upperTimeBoundary IS NULL OR a.createdAt <= :upperTimeBoundary))
             ORDER BY a.createdAt DESC
             """)
-    List<ProcessedForm> findBy(String formName, Integer formVersion, Long organizationId, String createdBy,
+    List<ProcessedForm> findBy(String formName, Integer formVersion, String organization, String createdBy,
                                LocalDateTime lowerTimeBoundary, LocalDateTime upperTimeBoundary);
 
     /**
@@ -41,7 +41,7 @@ public interface ProcessedFormRepository extends ElementRepository<ProcessedForm
      *
      * @param formName           the organization of the parameters (can be null for any organization).
      * @param formVersion        who must resolve the appointment (can be null for any organizer).
-     * @param organizationId the status of the appointment (can be null for any status).
+     * @param organization the status of the appointment (can be null for any status).
      * @param createdBy      the type of the appointment (can be null for any type).
      * @return a list of appointments.
      */
@@ -49,10 +49,10 @@ public interface ProcessedFormRepository extends ElementRepository<ProcessedForm
             SELECT a FROM ProcessedForm a WHERE
             (:formName IS NULL OR a.formName = :formName) AND
             (:formVersion IS NULL OR a.formVersion = :formVersion) AND
-            (:organizationId IS NULL OR a.organizationId = :organizationId) AND
+            (:organization IS NULL OR a.organization = :organization) AND
             (:createdBy IS NULL OR a.createdBy = :createdBy)
             ORDER BY a.createdAt DESC
             """)
-    List<ProcessedForm> findLatest(String formName, Integer formVersion, String createdBy, Long organizationId, Pageable pageable);
+    List<ProcessedForm> findLatest(String formName, Integer formVersion, String createdBy, String organization, Pageable pageable);
 }
 

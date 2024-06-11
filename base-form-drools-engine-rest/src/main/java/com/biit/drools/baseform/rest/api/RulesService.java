@@ -74,7 +74,7 @@ public class RulesService {
             @Parameter(description = "Form version.", required = true)
             @PathVariable("formVersion") int formVersion,
             @Parameter(description = "Organization.", required = true)
-            @PathVariable("organization") Long organization,
+            @PathVariable("organization") String organization,
             @Parameter(description = "Metadata obtained from Webforms. Describes each form which rules can execute", required = true)
             @RequestBody String droolsRules,
             Authentication authentication) {
@@ -111,7 +111,7 @@ public class RulesService {
             @Parameter(description = "Form version.", required = true)
             @PathVariable("formVersion") int formVersion,
             @Parameter(description = "Organization.", required = true)
-            @PathVariable("organization") Long organization,
+            @PathVariable("organization") String organization,
             Authentication authentication) {
         return rulesController.findByNameAndVersion(formName, formVersion, organization);
     }
@@ -127,7 +127,7 @@ public class RulesService {
             @Parameter(description = "Form version.", required = true)
             @PathVariable("formVersion") int formVersion,
             @Parameter(description = "Organization.", required = true)
-            @PathVariable("organization") Long organization,
+            @PathVariable("organization") String organization,
             Authentication authentication) {
         return rulesController.findByNameAndVersion(formName, formVersion, organization).getDroolsRules();
     }

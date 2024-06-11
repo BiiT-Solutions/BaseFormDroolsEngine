@@ -36,8 +36,8 @@ public class RulesController {
         this.globalVariablesRepository = globalVariablesRepository;
     }
 
-    public Rules findByNameAndVersion(String name, int version, Long organizationId) {
-        return rulesRepository.findByFormNameAndFormVersionAndOrganizationId(name, version, organizationId).orElseThrow(() ->
+    public Rules findByNameAndVersion(String name, int version, String organization) {
+        return rulesRepository.findByFormNameAndFormVersionAndOrganization(name, version, organization).orElseThrow(() ->
                 new RulesNotFoundException(this.getClass(), "Rules not found for form '" + name + "' with version '" + version + "'."));
     }
 
@@ -67,15 +67,15 @@ public class RulesController {
     }
 
     public Rules save(BaseFormMetadata metadata, String createdBy) {
-        final Optional<Rules> existingRule = rulesRepository.findByFormNameAndFormVersionAndOrganizationId(
-                metadata.getFormLabel(), metadata.getFormVersion(), metadata.getFormOrganizationId());
+        final Optional<Rules> existingRule = rulesRepository.findByFormNameAndFormVersionAndOrganization(
+                metadata.getFormLabel(), metadata.getFormVersion(), metadata.getFormOrganization());
         final Rules rules;
         if (existingRule.isPresent()) {
             rules = existingRule.get();
             rules.setUpdatedBy(createdBy);
             rules.setFormLinkedVersions(metadata.getLinkedVersions());
             rules.setFormLinkedName(metadata.getLinkedLabel());
-            rules.setLinkedOrganizationId(metadata.getLinkedOrganizationId());
+            rules.setLinkedOrganization(metadata.getLinkedOrganization());
         } else {
             rules = new Rules();
             rules.setFormName(metadata.getFormLabel());
@@ -83,16 +83,16 @@ public class RulesController {
             rules.setFormLinkedVersions(metadata.getLinkedVersions());
             rules.setFormLinkedName(metadata.getLinkedLabel());
             rules.setCreatedBy(createdBy);
-            rules.setOrganizationId(metadata.getFormOrganizationId());
-            rules.setLinkedOrganizationId(metadata.getLinkedOrganizationId());
+            rules.setOrganization(metadata.getFormOrganization());
+            rules.setLinkedOrganization(metadata.getLinkedOrganization());
         }
         final Rules savedRules = rulesRepository.save(rules);
         BaseFormDroolsEngineLogger.debug(this.getClass(), "Metadata for '{}' stored on database.", savedRules);
         return savedRules;
     }
 
-    public Rules save(String formName, int version, Long organizationId, String droolsRules, String createdBy) {
-        final Optional<Rules> existingRule = rulesRepository.findByFormNameAndFormVersionAndOrganizationId(formName, version, organizationId);
+    public Rules save(String formName, int version, String organization, String droolsRules, String createdBy) {
+        final Optional<Rules> existingRule = rulesRepository.findByFormNameAndFormVersionAndOrganization(formName, version, organization);
         final Rules rules;
         if (existingRule.isPresent()) {
             rules = existingRule.get();
@@ -104,7 +104,7 @@ public class RulesController {
             rules.setFormVersion(version);
             rules.setDroolsRules(droolsRules);
             rules.setCreatedBy(createdBy);
-            rules.setOrganizationId(organizationId);
+            rules.setOrganization(organization);
         }
         final Rules savedRules = rulesRepository.save(rules);
         BaseFormDroolsEngineLogger.debug(this.getClass(), "Metadata for '{}' stored on database.", savedRules);
@@ -154,8 +154,8 @@ public class RulesController {
             rules.setFormLinkedVersions(metadata.getLinkedVersions());
             rules.setFormLinkedName(metadata.getLinkedLabel());
             rules.setFormLinkedVersions(metadata.getLinkedVersions());
-            rules.setOrganizationId(metadata.getFormOrganizationId());
-            rules.setLinkedOrganizationId(metadata.getLinkedOrganizationId());
+            rules.setOrganization(metadata.getFormOrganization());
+            rules.setLinkedOrganization(metadata.getLinkedOrganization());
             rules.setCreatedBy(createdBy);
             rules.setDroolsRules(droolsRules);
             BaseFormDroolsEngineLogger.info(this.getClass(), "Rules '{}' extracted successfully!", rules);

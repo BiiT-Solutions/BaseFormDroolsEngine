@@ -29,9 +29,9 @@ import java.util.Set;
         indexes = {
                 @Index(name = "ind_name", columnList = "form_name"),
                 @Index(name = "ind_version", columnList = "form_version"),
-                @Index(name = "ind_organization", columnList = "organization_id"),
+                @Index(name = "ind_organization", columnList = "organization"),
                 @Index(name = "ind_linked_name", columnList = "form_linked_name"),
-                @Index(name = "ind_linked_organization", columnList = "linked_organization_id"),
+                @Index(name = "ind_linked_organization", columnList = "linked_organization"),
         })
 public class Rules extends Element<Long> {
 
@@ -64,11 +64,11 @@ public class Rules extends Element<Long> {
     @Convert(converter = StringCryptoConverter.class)
     private String droolsRules;
 
-    @Column(name = "organization_id")
-    private Long organizationId;
+    @Column(name = "organization")
+    private String organization;
 
-    @Column(name = "linked_organization_id")
-    private Long linkedOrganizationId;
+    @Column(name = "linked_organization")
+    private String linkedOrganization;
 
     @Override
     public Long getId() {
@@ -144,20 +144,20 @@ public class Rules extends Element<Long> {
         this.formLinkedName = formLinkedName;
     }
 
-    public Long getOrganizationId() {
-        return organizationId;
+    public String getOrganization() {
+        return organization;
     }
 
-    public void setOrganizationId(Long organizationId) {
-        this.organizationId = organizationId;
+    public void setOrganization(String organization) {
+        this.organization = organization;
     }
 
-    public Long getLinkedOrganizationId() {
-        return linkedOrganizationId;
+    public String getLinkedOrganization() {
+        return linkedOrganization;
     }
 
-    public void setLinkedOrganizationId(Long linkedOrganizationId) {
-        this.linkedOrganizationId = linkedOrganizationId;
+    public void setLinkedOrganization(String linkedOrganization) {
+        this.linkedOrganization = linkedOrganization;
     }
 
     @Override

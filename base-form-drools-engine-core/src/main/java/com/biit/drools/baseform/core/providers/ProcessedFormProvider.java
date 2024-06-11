@@ -20,13 +20,13 @@ public class ProcessedFormProvider extends ElementProvider<ProcessedForm, Long, 
         super(repository);
     }
 
-    public List<ProcessedForm> findBy(String name, Integer version, Long organizationId, String createdBy,
+    public List<ProcessedForm> findBy(String name, Integer version, String organization, String createdBy,
                                       LocalDateTime lowerTimeBoundary, LocalDateTime upperTimeBoundary) {
-        return getRepository().findBy(name, version, organizationId, createdBy, lowerTimeBoundary, upperTimeBoundary);
+        return getRepository().findBy(name, version, organization, createdBy, lowerTimeBoundary, upperTimeBoundary);
     }
 
-    public Optional<ProcessedForm> findLatest(String name, Integer version, String createdBy, Long organizationId) {
-        final List<ProcessedForm> results = getRepository().findLatest(name, version, createdBy, organizationId,
+    public Optional<ProcessedForm> findLatest(String name, Integer version, String createdBy, String organization) {
+        final List<ProcessedForm> results = getRepository().findLatest(name, version, createdBy, organization,
                 PageRequest.of(0, 1, Sort.Direction.DESC, "createdAt"));
         if (results.isEmpty()) {
             return Optional.empty();

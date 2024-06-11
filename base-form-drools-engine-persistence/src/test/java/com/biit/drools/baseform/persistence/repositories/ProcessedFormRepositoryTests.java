@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 @Test(groups = {"processedFormRepository"})
 //@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 public class ProcessedFormRepositoryTests extends AbstractTestNGSpringContextTests {
-    private static final Long ORGANIZATION_ID = 1234L;
+    private static final String ORGANIZATION = "The Organization";
 
     private static final String FORM_NAME_1 = "Form1";
     private static final int FORM_VERSION_1 = 1;
@@ -40,7 +40,7 @@ public class ProcessedFormRepositoryTests extends AbstractTestNGSpringContextTes
 
     private ProcessedForm createForm(String formName, int formVersion, String createdBy) {
         ProcessedForm processedForm = new ProcessedForm();
-        processedForm.setOrganizationId(ORGANIZATION_ID);
+        processedForm.setOrganization(ORGANIZATION);
         processedForm.setFormName(formName);
         processedForm.setFormVersion(formVersion);
         processedForm.setCreatedBy(createdBy);
@@ -61,12 +61,12 @@ public class ProcessedFormRepositoryTests extends AbstractTestNGSpringContextTes
 
     @Test
     public void searchForm() {
-        Assert.assertEquals(processedFormRepository.findBy(null, FORM_VERSION_1, ORGANIZATION_ID, null, null, null).size(), 3);
+        Assert.assertEquals(processedFormRepository.findBy(null, FORM_VERSION_1, ORGANIZATION, null, null, null).size(), 3);
         Assert.assertEquals(processedFormRepository.findBy(null, null, null, FORM_CREATED_BY_1, null, null).size(), 2);
         Assert.assertEquals(processedFormRepository.findBy(null, 2, null, null, null, null).size(), 1);
         Assert.assertEquals(processedFormRepository.findBy(null, 1, null, null, null, null).size(), 3);
         Assert.assertEquals(processedFormRepository.findBy(null, 1, null, FORM_CREATED_BY_3, null, null).size(), 1);
-        Assert.assertEquals(processedFormRepository.findBy(null, null, ORGANIZATION_ID, null, null, null).size(), 4);
+        Assert.assertEquals(processedFormRepository.findBy(null, null, ORGANIZATION, null, null, null).size(), 4);
     }
 
     @Test
@@ -77,7 +77,7 @@ public class ProcessedFormRepositoryTests extends AbstractTestNGSpringContextTes
 
     @Test
     public void searchLatest() {
-        Assert.assertEquals(processedFormRepository.findLatest(null, null, null, ORGANIZATION_ID, PageRequest.of(0, 1, Sort.Direction.DESC, "createdAt")).get(0).getFormName(), FORM_NAME_4);
+        Assert.assertEquals(processedFormRepository.findLatest(null, null, null, ORGANIZATION, PageRequest.of(0, 1, Sort.Direction.DESC, "createdAt")).get(0).getFormName(), FORM_NAME_4);
         Assert.assertEquals(processedFormRepository.findLatest(null, null, FORM_CREATED_BY_1, null, PageRequest.of(0, 1, Sort.Direction.DESC, "createdAt")).get(0).getFormName(), FORM_NAME_2);
         Assert.assertEquals(processedFormRepository.findLatest(null, 1, null, null, PageRequest.of(0, 1, Sort.Direction.DESC, "createdAt")).get(0).getFormName(), FORM_NAME_3);
     }

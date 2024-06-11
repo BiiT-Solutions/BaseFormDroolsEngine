@@ -29,16 +29,16 @@ public class ReceivedFormController extends ElementController<ReceivedForm, Long
         return new ReceivedFormConverterRequest(receivedForm);
     }
 
-    public ReceivedFormDTO findLatest(String name, Integer version, Long organizationId, String createdBy) {
+    public ReceivedFormDTO findLatest(String name, Integer version, String organization, String createdBy) {
         return convert(getProvider()
-                .findLatest(name, version, createdBy, organizationId)
+                .findLatest(name, version, createdBy, organization)
                 .orElseThrow(() -> new FormNotFoundException(this.getClass(),
                         "No form found with name '" + name + "', version '" + version + "', creator '"
-                                + createdBy + "' and organization '" + organizationId + "'.")));
+                                + createdBy + "' and organization '" + organization + "'.")));
     }
 
-    public List<ReceivedFormDTO> findBy(String name, Integer version, Long organizationId, String createdBy,
+    public List<ReceivedFormDTO> findBy(String name, Integer version, String organization, String createdBy,
                                         LocalDateTime lowerTimeBoundary, LocalDateTime upperTimeBoundary) {
-        return convertAll(getProvider().findBy(name, version, organizationId, createdBy, lowerTimeBoundary, upperTimeBoundary));
+        return convertAll(getProvider().findBy(name, version, organization, createdBy, lowerTimeBoundary, upperTimeBoundary));
     }
 }

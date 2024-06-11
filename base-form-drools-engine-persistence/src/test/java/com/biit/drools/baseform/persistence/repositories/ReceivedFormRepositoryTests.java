@@ -3,8 +3,6 @@ package com.biit.drools.baseform.persistence.repositories;
 import com.biit.drools.baseform.persistence.entities.ReceivedForm;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
@@ -17,7 +15,7 @@ import java.time.LocalDateTime;
 @Test(groups = {"receivedFormRepository"})
 //@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 public class ReceivedFormRepositoryTests extends AbstractTestNGSpringContextTests {
-    private static final Long ORGANIZATION_ID = 1234L;
+    private static final String ORGANIZATION = "The Organization";
 
     private static final String FORM_NAME_1 = "Form1";
     private static final int FORM_VERSION_1 = 1;
@@ -40,7 +38,7 @@ public class ReceivedFormRepositoryTests extends AbstractTestNGSpringContextTest
 
     private ReceivedForm createForm(String formName, int formVersion, String createdBy) {
         ReceivedForm receivedForm = new ReceivedForm();
-        receivedForm.setOrganizationId(ORGANIZATION_ID);
+        receivedForm.setOrganization(ORGANIZATION);
         receivedForm.setFormName(formName);
         receivedForm.setFormVersion(formVersion);
         receivedForm.setCreatedBy(createdBy);
@@ -61,12 +59,12 @@ public class ReceivedFormRepositoryTests extends AbstractTestNGSpringContextTest
 
     @Test
     public void searchForm() {
-        Assert.assertEquals(receivedFormRepository.findBy(null, FORM_VERSION_1, ORGANIZATION_ID, null, null, null).size(), 3);
+        Assert.assertEquals(receivedFormRepository.findBy(null, FORM_VERSION_1, ORGANIZATION, null, null, null).size(), 3);
         Assert.assertEquals(receivedFormRepository.findBy(null, null, null, FORM_CREATED_BY_1, null, null).size(), 2);
         Assert.assertEquals(receivedFormRepository.findBy(null, 2, null, null, null, null).size(), 1);
         Assert.assertEquals(receivedFormRepository.findBy(null, 1, null, null, null, null).size(), 3);
         Assert.assertEquals(receivedFormRepository.findBy(null, 1, null, FORM_CREATED_BY_3, null, null).size(), 1);
-        Assert.assertEquals(receivedFormRepository.findBy(null, null, ORGANIZATION_ID, null, null, null).size(), 4);
+        Assert.assertEquals(receivedFormRepository.findBy(null, null, ORGANIZATION, null, null, null).size(), 4);
     }
 
     @Test
@@ -77,7 +75,7 @@ public class ReceivedFormRepositoryTests extends AbstractTestNGSpringContextTest
 
     @Test
     public void searchLatest() {
-        Assert.assertEquals(receivedFormRepository.findLatest(null, null, null, ORGANIZATION_ID).get(0).getFormName(), FORM_NAME_4);
+        Assert.assertEquals(receivedFormRepository.findLatest(null, null, null, ORGANIZATION).get(0).getFormName(), FORM_NAME_4);
         Assert.assertEquals(receivedFormRepository.findLatest(null, null, FORM_CREATED_BY_1, null).get(0).getFormName(), FORM_NAME_2);
         Assert.assertEquals(receivedFormRepository.findLatest(null, 1, null, null).get(0).getFormName(), FORM_NAME_3);
     }

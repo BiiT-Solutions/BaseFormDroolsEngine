@@ -83,7 +83,7 @@ public class BaseFormDroolsRulesManager {
         final List<DroolsInformation> droolsInformation = getDroolsInformation(submittedBaseForm);
         if (droolsInformation == null || droolsInformation.isEmpty()) {
             throw new RulesNotFoundException(this.getClass(), "No rules found for '" + submittedBaseForm.getLabel() + "' with version '"
-                    + submittedBaseForm.getVersion() + "' in organization '" + submittedBaseForm.getOrganizationId() + "'.");
+                    + submittedBaseForm.getVersion() + "' in organization '" + submittedBaseForm.getOrganization() + "'.");
         }
         final List<DroolsForm> results = new ArrayList<>();
         droolsInformation.forEach(information ->
@@ -125,7 +125,7 @@ public class BaseFormDroolsRulesManager {
             BaseFormDroolsEngineLogger.warning(BaseFormDroolsRulesManager.class.getName(),
                     "Drools information and submitted form not found. Drools engine execution aborted.");
             throw new RulesNotFoundException(this.getClass(), "No rules found for '" + submittedBaseForm.getLabel() + "' with version '"
-                    + submittedBaseForm.getVersion() + "' in organization '" + submittedBaseForm.getOrganizationId() + "'.");
+                    + submittedBaseForm.getVersion() + "' in organization '" + submittedBaseForm.getOrganization() + "'.");
         }
     }
 
@@ -183,7 +183,7 @@ public class BaseFormDroolsRulesManager {
      * @return
      */
     private List<DroolsInformation> getDroolsInformation(BaseForm submittedBaseForm) {
-        return getDroolsInformation(submittedBaseForm.getLabel(), submittedBaseForm.getVersion(), submittedBaseForm.getOrganizationId(),
+        return getDroolsInformation(submittedBaseForm.getLabel(), submittedBaseForm.getVersion(), submittedBaseForm.getOrganization(),
                 readGlobalVariables(submittedBaseForm.getLabel(), submittedBaseForm.getVersion()));
     }
 
@@ -196,7 +196,7 @@ public class BaseFormDroolsRulesManager {
      * @return
      */
     private List<DroolsInformation> getDroolsInformation(SubmittedForm submittedForm) {
-        return getDroolsInformation(submittedForm.getName(), submittedForm.getVersion(), submittedForm.getOrganizationId(),
+        return getDroolsInformation(submittedForm.getName(), submittedForm.getVersion(), submittedForm.getOrganization(),
                 readGlobalVariables(submittedForm.getName(), submittedForm.getVersion()));
     }
 
@@ -224,10 +224,10 @@ public class BaseFormDroolsRulesManager {
     }
 
 
-    private List<DroolsInformation> getDroolsInformation(String submittedFormLabel, Integer submittedFormVersion, Long organizationId,
+    private List<DroolsInformation> getDroolsInformation(String submittedFormLabel, Integer submittedFormVersion, String organization,
                                                          Collection<DroolsGlobalVariable> globalVariables) {
         try {
-            return getDroolsInformationFromDatabase(submittedFormLabel, submittedFormVersion, organizationId, globalVariables);
+            return getDroolsInformationFromDatabase(submittedFormLabel, submittedFormVersion, organization, globalVariables);
         } catch (RulesNotFoundException e) {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
                     "Rules not found on database for form '{}' with version '{}'.", submittedFormLabel, submittedFormVersion);
@@ -248,10 +248,10 @@ public class BaseFormDroolsRulesManager {
         return null;
     }
 
-    private List<DroolsInformation> getDroolsInformationFromDatabase(String submittedFormLabel, final Integer submittedFormVersion, Long organizationId,
+    private List<DroolsInformation> getDroolsInformationFromDatabase(String submittedFormLabel, final Integer submittedFormVersion, String organization,
                                                                      Collection<DroolsGlobalVariable> globalVariables) throws RulesNotFoundException {
         final int version = submittedFormVersion != null ? submittedFormVersion : 1;
-        final Rules rules = rulesRepository.findByFormNameAndFormVersionAndOrganizationId(submittedFormLabel, version, organizationId).orElseThrow(() ->
+        final Rules rules = rulesRepository.findByFormNameAndFormVersionAndOrganization(submittedFormLabel, version, organization).orElseThrow(() ->
                 new RulesNotFoundException(this.getClass(),
                         "No rules exists for form '" + submittedFormLabel + "' with version '" + submittedFormVersion + "' on database."));
 

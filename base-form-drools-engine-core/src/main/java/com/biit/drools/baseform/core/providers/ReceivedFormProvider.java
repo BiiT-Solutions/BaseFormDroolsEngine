@@ -19,13 +19,13 @@ public class ReceivedFormProvider extends ElementProvider<ReceivedForm, Long, Re
     }
 
 
-    public List<ReceivedForm> findBy(String name, Integer version, Long organizationId, String createdBy,
+    public List<ReceivedForm> findBy(String name, Integer version, String organization, String createdBy,
                                      LocalDateTime lowerTimeBoundary, LocalDateTime upperTimeBoundary) {
-        return getRepository().findBy(name, version, organizationId, createdBy, lowerTimeBoundary, upperTimeBoundary);
+        return getRepository().findBy(name, version, organization, createdBy, lowerTimeBoundary, upperTimeBoundary);
     }
 
-    public Optional<ReceivedForm> findLatest(String name, Integer version, String createdBy, Long organizationId) {
-        final List<ReceivedForm> results = getRepository().findLatest(name, version, createdBy, organizationId);
+    public Optional<ReceivedForm> findLatest(String name, Integer version, String createdBy, String organization) {
+        final List<ReceivedForm> results = getRepository().findLatest(name, version, createdBy, organization);
         if (results.isEmpty()) {
             return Optional.empty();
         }

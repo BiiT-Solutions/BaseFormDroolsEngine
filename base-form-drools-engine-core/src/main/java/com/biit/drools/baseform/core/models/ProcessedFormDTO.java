@@ -10,7 +10,7 @@ public class ProcessedFormDTO extends ElementDTO<Long> {
 
     private int formVersion;
 
-    private Long organizationId;
+    private String organization;
 
     private String createdBy;
 
@@ -20,10 +20,10 @@ public class ProcessedFormDTO extends ElementDTO<Long> {
         super();
     }
 
-    public ProcessedFormDTO(String formName, int formVersion, Long organizationId, String createdBy, String form) {
+    public ProcessedFormDTO(String formName, int formVersion, String organization, String createdBy, String form) {
         this.formName = formName;
         this.formVersion = formVersion;
-        this.organizationId = organizationId;
+        this.organization = organization;
         this.createdBy = createdBy;
         this.form = form;
     }
@@ -54,12 +54,12 @@ public class ProcessedFormDTO extends ElementDTO<Long> {
         this.formVersion = formVersion;
     }
 
-    public Long getOrganizationId() {
-        return organizationId;
+    public String getOrganization() {
+        return organization;
     }
 
-    public void setOrganizationId(Long organizationId) {
-        this.organizationId = organizationId;
+    public void setOrganization(String organization) {
+        this.organization = organization;
     }
 
     @Override

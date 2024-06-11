@@ -107,7 +107,7 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
         FormResult formResult = new FormResult();
         formResult.setLabel("Sum");
         formResult.setVersion(1);
-        formResult.setOrganizationId(18903L);
+        formResult.setOrganization("The Organization");
         CategoryResult categoryResult = new CategoryResult();
         categoryResult.setName("sumatory");
         formResult.addChild(categoryResult);
@@ -127,7 +127,7 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
         FormResult formResult = new FormResult();
         formResult.setLabel("Mult");
         formResult.setVersion(1);
-        formResult.setOrganizationId(18903L);
+        formResult.setOrganization("The Organization");
         CategoryResult categoryResult = new CategoryResult();
         categoryResult.setName("multiplication");
         formResult.addChild(categoryResult);
@@ -244,7 +244,7 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
                 .getResource("forms/Mult/Mult_v1.drl").toURI())));
 
         mockMvc.perform(post("/rules/forms/" + baseFormMetadata.getFormLabel()
-                        + "/versions/" + baseFormMetadata.getFormVersion() + "/organizations/" + baseFormMetadata.getFormOrganizationId() + "/drools")
+                        + "/versions/" + baseFormMetadata.getFormVersion() + "/organizations/" + baseFormMetadata.getFormOrganization() + "/drools")
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtToken)
                         .accept(MediaType.APPLICATION_JSON)
                         .contentType(MediaType.TEXT_PLAIN)

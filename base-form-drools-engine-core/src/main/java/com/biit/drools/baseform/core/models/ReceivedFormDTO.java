@@ -10,7 +10,7 @@ public class ReceivedFormDTO extends ElementDTO<Long> {
 
     private int formVersion;
 
-    private Long organizationId;
+    private String organization;
 
     private String createdBy;
 
@@ -47,12 +47,12 @@ public class ReceivedFormDTO extends ElementDTO<Long> {
         this.formVersion = formVersion;
     }
 
-    public Long getOrganizationId() {
-        return organizationId;
+    public String getOrganization() {
+        return organization;
     }
 
-    public void setOrganizationId(Long organizationId) {
-        this.organizationId = organizationId;
+    public void setOrganization(String organization) {
+        this.organization = organization;
     }
 
     @Override

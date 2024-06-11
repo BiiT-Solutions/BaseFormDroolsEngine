@@ -101,7 +101,7 @@ public class ProcessedFormsService extends ElementServices<ProcessedForm, Long, 
         final List<DroolsForm> droolsForms = formResultController.execute(formResult, authentication.getName());
         final List<ProcessedFormDTO> processedFormDTOS = new ArrayList<>();
         droolsForms.forEach(droolsForm ->
-                processedFormDTOS.add(new ProcessedFormDTO(formResult.getName(), formResult.getVersion(), formResult.getOrganizationId(),
+                processedFormDTOS.add(new ProcessedFormDTO(formResult.getName(), formResult.getVersion(), formResult.getOrganization(),
                         authentication.getName(), droolsForm.getDroolsSubmittedForm().toJson())));
         return processedFormDTOS;
     }
@@ -124,7 +124,7 @@ public class ProcessedFormsService extends ElementServices<ProcessedForm, Long, 
             @Parameter(name = "form", required = false) @RequestParam(value = "form", required = false) String form,
             @Parameter(name = "version", required = false) @RequestParam(value = "version", required = false) Integer version,
             @Parameter(name = "createdBy", required = false) @RequestParam(value = "createdBy", required = false) String createdBy,
-            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
+            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) String organization,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) @Parameter(description = "Forms until the selected date", example = "2023-01-01T00:00:00.00Z")
             @RequestParam(value = "from", required = false) OffsetDateTime from,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) @Parameter(description = "Forms until the selected date", example = "2023-01-31T23:59:59.99Z")
@@ -156,7 +156,7 @@ public class ProcessedFormsService extends ElementServices<ProcessedForm, Long, 
             @Parameter(name = "form", required = false) @RequestParam(value = "form", required = false) String form,
             @Parameter(name = "version", required = false) @RequestParam(value = "version", required = false) Integer version,
             @Parameter(name = "createdBy", required = false) @RequestParam(value = "createdBy", required = false) String createdBy,
-            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
+            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) String organization,
             Authentication authentication, HttpServletRequest request) {
 
         canBeDoneForDifferentUsers(createdBy, authentication);
@@ -182,7 +182,7 @@ public class ProcessedFormsService extends ElementServices<ProcessedForm, Long, 
             @Parameter(name = "form", required = false) @RequestParam(value = "form", required = false) String form,
             @Parameter(name = "version", required = false) @RequestParam(value = "version", required = false) Integer version,
             @Parameter(name = "createdBy", required = false) @RequestParam(value = "createdBy", required = false) String createdBy,
-            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
+            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) String organization,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) @Parameter(description = "Forms until the selected date", example = "2023-01-01T00:00:00.00Z")
             @RequestParam(value = "from", required = false) OffsetDateTime from,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) @Parameter(description = "Forms until the selected date", example = "2023-01-31T23:59:59.99Z")
@@ -225,7 +225,7 @@ public class ProcessedFormsService extends ElementServices<ProcessedForm, Long, 
             @Parameter(name = "form", required = false) @RequestParam(value = "form", required = false) String form,
             @Parameter(name = "version", required = false) @RequestParam(value = "version", required = false) Integer version,
             @Parameter(name = "createdBy", required = false) @RequestParam(value = "createdBy", required = false) String createdBy,
-            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
+            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) String organization,
             Authentication authentication, HttpServletRequest request) throws JsonProcessingException {
 
         canBeDoneForDifferentUsers(createdBy, authentication);
@@ -255,7 +255,7 @@ public class ProcessedFormsService extends ElementServices<ProcessedForm, Long, 
             @Parameter(name = "form", required = false) @RequestParam(value = "form", required = false) String form,
             @Parameter(name = "version", required = false) @RequestParam(value = "version", required = false) Integer version,
             @Parameter(name = "createdBy", required = false) @RequestParam(value = "createdBy", required = false) String createdBy,
-            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
+            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) String organization,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) @Parameter(description = "Forms until the selected date", example = "2023-01-01T00:00:00.00Z")
             @RequestParam(value = "from", required = false) OffsetDateTime from,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) @Parameter(description = "Forms until the selected date", example = "2023-01-31T23:59:59.99Z")
@@ -298,7 +298,7 @@ public class ProcessedFormsService extends ElementServices<ProcessedForm, Long, 
             @Parameter(name = "form", required = false) @RequestParam(value = "form", required = false) String form,
             @Parameter(name = "version", required = false) @RequestParam(value = "version", required = false) Integer version,
             @Parameter(name = "createdBy", required = false) @RequestParam(value = "createdBy", required = false) String createdBy,
-            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) Long organization,
+            @Parameter(name = "organization", required = false) @RequestParam(value = "organization", required = false) String organization,
             Authentication authentication, HttpServletRequest request) throws JsonProcessingException {
 
         canBeDoneForDifferentUsers(createdBy, authentication);
