@@ -41,11 +41,11 @@ public class SubmittedFormController {
         this.globalVariablesRepository = globalVariablesRepository;
     }
 
-    public List<DroolsForm> process(SubmittedForm submittedForm, String executedBy) {
+    public List<DroolsForm> process(SubmittedForm submittedForm, String executedBy, String organization) {
         final List<DroolsForm> response = execute(submittedForm, executedBy);
         response.forEach(droolsSubmittedForm -> {
             BaseFormDroolsEngineLogger.info(this.getClass().getName(), "Drools for '{}' finished!", droolsSubmittedForm.getName());
-            eventSender.sendResultEvents(droolsSubmittedForm, executedBy);
+            eventSender.sendResultEvents(droolsSubmittedForm, executedBy, organization);
         });
         return response;
     }

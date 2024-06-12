@@ -91,13 +91,14 @@ public class EventConverter {
         return event;
     }
 
-    public Event getVariableEvent(DroolsForm droolsForm, String variableName, Object value, String createdBy) {
+    public Event getVariableEvent(DroolsForm droolsForm, String variableName, Object value, String createdBy, String organization) {
         final Event event = new Event(new DroolsVariablePayload(variableName, value.toString()));
         event.setCreatedBy(createdBy);
         event.setMessageId(UUID.randomUUID());
         event.setSubject(EventSubject.CREATED.toString());
         event.setContentType(MediaType.APPLICATION_JSON_VALUE);
         event.setCreatedAt(LocalDateTime.now());
+        event.setOrganization(organization);
         event.setReplyTo(applicationName);
         if (droolsForm.getLinkedLabel() != null && !droolsForm.getLinkedLabel().isBlank()) {
             event.setTag(droolsForm.getLinkedLabel());
