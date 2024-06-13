@@ -54,7 +54,7 @@ public class DroolsSubmittedFormsService {
         if (formResult == null) {
             throw new BadRequestException("Invalid form.");
         }
-        return formResultController.execute(formResult, authentication.getName()).stream().map(droolsForm ->
+        return formResultController.execute(formResult, authentication.getName(), formResult.getOrganization()).stream().map(droolsForm ->
                 (DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).toList();
     }
 
@@ -72,7 +72,8 @@ public class DroolsSubmittedFormsService {
         if (formResult == null) {
             throw new BadRequestException("Invalid form.");
         }
-        final List<DroolsSubmittedForm> forms = formResultController.execute(formResult, authentication.getName()).stream().map(droolsForm ->
+        final List<DroolsSubmittedForm> forms = formResultController.execute(formResult, authentication.getName(),
+                formResult.getOrganization()).stream().map(droolsForm ->
                 (DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).toList();
         if (forms.isEmpty()) {
             throw new NoResultGenerated("No result generated!");

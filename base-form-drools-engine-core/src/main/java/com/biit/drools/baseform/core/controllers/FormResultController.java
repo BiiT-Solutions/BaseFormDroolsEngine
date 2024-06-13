@@ -42,7 +42,7 @@ public class FormResultController {
     }
 
     public List<DroolsForm> process(FormResult formResult, String executedBy, String organization) {
-        final List<DroolsForm> response = execute(formResult, executedBy);
+        final List<DroolsForm> response = execute(formResult, executedBy, organization);
         response.forEach(droolsForm -> {
             BaseFormDroolsEngineLogger.info(this.getClass().getName(), "Drools for '{}' finished!", droolsForm.getName());
             eventSender.sendResultEvents(droolsForm, executedBy, organization);
@@ -50,7 +50,7 @@ public class FormResultController {
         return response;
     }
 
-    public List<DroolsForm> execute(FormResult formResult, String executedBy) {
+    public List<DroolsForm> execute(FormResult formResult, String executedBy, String organization) {
         final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         try {
@@ -63,7 +63,10 @@ public class FormResultController {
 
             final List<DroolsForm> droolsSubmittedForms = new ArrayList<>();
             submittedForms.forEach(submittedForm -> {
-                processedFormRepository.save(eventConverter.getProcessedForm((DroolsSubmittedForm) submittedForm.getDroolsSubmittedForm(), executedBy));
+                final DroolsSubmittedForm droolsSubmittedForm = (DroolsSubmittedForm) submittedForm.getDroolsSubmittedForm();
+                droolsSubmittedForm.setSubmittedBy(formResult.getSubmittedBy() != null ? formResult.getSubmittedBy() : executedBy);
+                droolsSubmittedForm.setOrganization(organization);
+                processedFormRepository.save(eventConverter.getProcessedForm(droolsSubmittedForm, executedBy));
                 BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools result saved!");
                 submittedForm.setSubmittedBy(formResult.getSubmittedBy() != null ? formResult.getSubmittedBy() : executedBy);
                 droolsSubmittedForms.add(submittedForm);

@@ -98,7 +98,7 @@ public class ProcessedFormsService extends ElementServices<ProcessedForm, Long, 
         } catch (JsonProcessingException ex) {
             throw new BadRequestException("Input cannot be converted to form result");
         }
-        final List<DroolsForm> droolsForms = formResultController.execute(formResult, authentication.getName());
+        final List<DroolsForm> droolsForms = formResultController.execute(formResult, authentication.getName(), formResult.getOrganization());
         final List<ProcessedFormDTO> processedFormDTOS = new ArrayList<>();
         droolsForms.forEach(droolsForm ->
                 processedFormDTOS.add(new ProcessedFormDTO(formResult.getName(), formResult.getVersion(), formResult.getOrganization(),
