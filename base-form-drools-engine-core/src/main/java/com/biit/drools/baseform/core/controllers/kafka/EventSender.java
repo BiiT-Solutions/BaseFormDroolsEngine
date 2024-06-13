@@ -31,7 +31,7 @@ public class EventSender {
         EventsLogger.debug(this.getClass().getName(), "Preparing for sending events...");
         if (kafkaTemplate != null && sendTopic != null && !sendTopic.isEmpty()) {
             //Send the complete form as an event.
-            kafkaTemplate.send(sendTopic, eventConverter.getEvent(response, executedBy));
+            kafkaTemplate.send(sendTopic, eventConverter.getEvent(response, executedBy, organization, sessionId));
             EventsLogger.debug(this.getClass().getName(), "Event with results from '{}' send!", response.getName());
 
             //Send formVariables as event.
