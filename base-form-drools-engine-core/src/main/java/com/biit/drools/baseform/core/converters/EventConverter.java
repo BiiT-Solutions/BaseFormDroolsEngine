@@ -73,30 +73,22 @@ public class EventConverter {
         return receivedForm;
     }
 
-    public Event getEvent(DroolsForm droolsForm, String createdBy) {
+    public Event getEvent(DroolsForm droolsForm, String createdBy, String organization, UUID sessionId) {
         final Event event = new Event(droolsForm.getDroolsSubmittedForm());
-        event.setCreatedBy(createdBy);
-        event.setMessageId(UUID.randomUUID());
-        event.setSubject(EventSubject.CREATED.toString());
         event.setContentType(MediaType.APPLICATION_ATOM_XML_VALUE);
-        event.setCreatedAt(LocalDateTime.now());
-        event.setReplyTo(applicationName);
-        if (droolsForm.getLinkedLabel() != null && !droolsForm.getLinkedLabel().isBlank()) {
-            event.setTag(droolsForm.getLinkedLabel());
-        } else {
-            event.setTag(droolsForm.getName());
-        }
-        event.setCustomProperty(EventCustomProperties.FACT_TYPE, DROOLS_RESULT_EVENT_TYPE);
-        event.setCustomProperty(EventCustomProperties.SOURCE_TAG, droolsForm.getName());
-        return event;
+        return populateFields(event, droolsForm, createdBy, organization, sessionId);
     }
 
     public Event getVariableEvent(DroolsForm droolsForm, String variableName, Object value, String createdBy, String organization, UUID sessionId) {
         final Event event = new Event(new DroolsVariablePayload(variableName, value.toString()));
-        event.setCreatedBy(createdBy);
+        event.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        return populateFields(event, droolsForm, createdBy, organization, sessionId);
+    }
+
+    private Event populateFields(Event event, DroolsForm droolsForm, String createdBy, String organization, UUID sessionId) {
         event.setMessageId(UUID.randomUUID());
         event.setSubject(EventSubject.CREATED.toString());
-        event.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        event.setCreatedBy(createdBy);
         event.setCreatedAt(LocalDateTime.now());
         event.setOrganization(organization);
         event.setSessionId(sessionId);
@@ -106,7 +98,7 @@ public class EventConverter {
         } else {
             event.setTag(droolsForm.getName());
         }
-        event.setCustomProperty(EventCustomProperties.FACT_TYPE, DROOLS_VARIABLE_EVENT_TYPE);
+        event.setCustomProperty(EventCustomProperties.FACT_TYPE, DROOLS_RESULT_EVENT_TYPE);
         event.setCustomProperty(EventCustomProperties.SOURCE_TAG, droolsForm.getName());
         return event;
     }
