@@ -42,16 +42,11 @@ public class SubmittedFormController {
     }
 
     public List<DroolsForm> process(SubmittedForm submittedForm, String executedBy, String organization) {
-        final List<DroolsForm> response = execute(submittedForm, executedBy);
-        response.forEach(droolsSubmittedForm -> {
-            BaseFormDroolsEngineLogger.info(this.getClass().getName(), "Drools for '{}' finished!", droolsSubmittedForm.getName());
-            eventSender.sendResultEvents(droolsSubmittedForm, executedBy, organization);
-        });
-        return response;
+        return execute(submittedForm, executedBy, organization);
     }
 
 
-    public List<DroolsForm> execute(SubmittedForm inputForm, String executedBy) {
+    public List<DroolsForm> execute(SubmittedForm inputForm, String executedBy, String organization) {
         final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         try {
@@ -65,6 +60,7 @@ public class SubmittedFormController {
             final List<DroolsForm> droolsSubmittedForms = new ArrayList<>();
             submittedForms.forEach(submittedForm -> {
                 final DroolsForm droolsForm = ((DroolsForm) submittedForm);
+                ((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).setOrganization(organization);
                 processedFormRepository.save(eventConverter.getProcessedForm((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm(), executedBy));
                 BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools result saved!");
                 droolsForm.setSubmittedBy(inputForm.getSubmittedBy() != null ? inputForm.getSubmittedBy() : executedBy);

@@ -1,6 +1,5 @@
 package com.biit.drools.baseform.core.controllers;
 
-import com.biit.drools.baseform.core.controllers.kafka.EventSender;
 import com.biit.drools.baseform.core.converters.EventConverter;
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
@@ -26,28 +25,20 @@ public class FormResultController {
 
     private final EventConverter eventConverter;
 
-    private final EventSender eventSender;
-
     private final RulesRepository rulesRepository;
     private final GlobalVariablesRepository globalVariablesRepository;
 
     public FormResultController(ProcessedFormRepository processedFormRepository,
-                                EventConverter eventConverter, EventSender eventSender, RulesRepository rulesRepository,
+                                EventConverter eventConverter, RulesRepository rulesRepository,
                                 GlobalVariablesRepository globalVariablesRepository) {
         this.processedFormRepository = processedFormRepository;
         this.eventConverter = eventConverter;
-        this.eventSender = eventSender;
         this.rulesRepository = rulesRepository;
         this.globalVariablesRepository = globalVariablesRepository;
     }
 
     public List<DroolsForm> process(FormResult formResult, String executedBy, String organization) {
-        final List<DroolsForm> response = execute(formResult, executedBy, organization);
-        response.forEach(droolsForm -> {
-            BaseFormDroolsEngineLogger.info(this.getClass().getName(), "Drools for '{}' finished!", droolsForm.getName());
-            eventSender.sendResultEvents(droolsForm, executedBy, organization);
-        });
-        return response;
+        return execute(formResult, executedBy, organization);
     }
 
     public List<DroolsForm> execute(FormResult formResult, String executedBy, String organization) {

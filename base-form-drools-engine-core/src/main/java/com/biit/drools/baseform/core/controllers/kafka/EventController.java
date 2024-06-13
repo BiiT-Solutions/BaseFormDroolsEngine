@@ -3,7 +3,9 @@ package com.biit.drools.baseform.core.controllers.kafka;
 import com.biit.drools.baseform.core.controllers.FormResultController;
 import com.biit.drools.baseform.core.controllers.SubmittedFormController;
 import com.biit.drools.baseform.core.converters.EventConverter;
+import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.persistence.repositories.ReceivedFormRepository;
+import com.biit.drools.form.DroolsForm;
 import com.biit.form.result.FormResult;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import com.biit.kafka.consumers.EventListener;
@@ -15,6 +17,7 @@ import org.springframework.stereotype.Controller;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.TimeZone;
 
 
@@ -29,14 +32,17 @@ public class EventController {
 
     private final SubmittedFormController submittedFormController;
 
+    private final EventSender eventSender;
+
 
     public EventController(@Autowired(required = false) EventListener eventListener, ReceivedFormRepository receivedFormRepository,
                            FormResultController formResultController, EventConverter eventConverter,
-                           SubmittedFormController submittedFormController) {
+                           SubmittedFormController submittedFormController, EventSender eventSender) {
         this.receivedFormRepository = receivedFormRepository;
         this.formResultController = formResultController;
         this.eventConverter = eventConverter;
         this.submittedFormController = submittedFormController;
+        this.eventSender = eventSender;
 
         //Listen to topic
         if (eventListener != null) {
@@ -61,7 +67,11 @@ public class EventController {
             EventsLogger.debug(this.getClass(), "With content:\n '{}'.", formResult.toJson());
             receivedFormRepository.save(eventConverter.getReceivedForm(event, formResult));
             EventsLogger.debug(this.getClass(), "Form '{}' saved.", formResult.getLabel());
-            formResultController.process(formResult, createdBy, event.getOrganization());
+            final List<DroolsForm> droolsForms = formResultController.process(formResult, createdBy, event.getOrganization());
+            droolsForms.forEach(droolsForm -> {
+                BaseFormDroolsEngineLogger.info(this.getClass().getName(), "Drools for '{}' finished!", droolsForm.getName());
+                eventSender.sendResultEvents(droolsForm, createdBy, event.getOrganization(), event.getSessionId());
+            });
         } catch (Exception e) {
             //Not a FormResult but maybe a SubmittedForm.
             try {
@@ -70,7 +80,11 @@ public class EventController {
                 EventsLogger.debug(this.getClass(), "With content:\n '{}'.", submittedForm.toJson());
                 receivedFormRepository.save(eventConverter.getReceivedForm(event, submittedForm));
                 EventsLogger.debug(this.getClass(), "Form '{}' saved.", submittedForm.getName());
-                submittedFormController.process(submittedForm, createdBy, event.getOrganization());
+                final List<DroolsForm> droolsForms = submittedFormController.process(submittedForm, createdBy, event.getOrganization());
+                droolsForms.forEach(droolsForm -> {
+                    BaseFormDroolsEngineLogger.info(this.getClass().getName(), "Drools for '{}' finished!", droolsForm.getName());
+                    eventSender.sendResultEvents(droolsForm, createdBy, event.getOrganization(), event.getSessionId());
+                });
             } catch (Exception ignored) {
                 EventsLogger.severe(this.getClass(), "Invalid event received!!\n" + event);
             }

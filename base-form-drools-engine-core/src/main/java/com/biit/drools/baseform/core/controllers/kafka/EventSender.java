@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
+import java.util.UUID;
 
 @Component
 public class EventSender {
@@ -26,7 +27,7 @@ public class EventSender {
         this.eventConverter = eventConverter;
     }
 
-    public void sendResultEvents(DroolsForm response, String executedBy, String organization) {
+    public void sendResultEvents(DroolsForm response, String executedBy, String organization, UUID sessionId) {
         EventsLogger.debug(this.getClass().getName(), "Preparing for sending events...");
         if (kafkaTemplate != null && sendTopic != null && !sendTopic.isEmpty()) {
             //Send the complete form as an event.
@@ -38,7 +39,8 @@ public class EventSender {
             if (droolsSubmittedForm.getVariablesValue() != null) {
                 EventsLogger.debug(this.getClass().getName(), "Variables obtained by drools are:\n{}\n", droolsSubmittedForm.getVariablesValue().entrySet());
                 for (Map.Entry<String, Object> variable : droolsSubmittedForm.getVariablesValue().entrySet()) {
-                    kafkaTemplate.send(sendTopic, eventConverter.getVariableEvent(response, variable.getKey(), variable.getValue(), executedBy, organization));
+                    kafkaTemplate.send(sendTopic, eventConverter.getVariableEvent(response, variable.getKey(), variable.getValue(),
+                            executedBy, organization, sessionId));
                     EventsLogger.debug(this.getClass().getName(), "Event with variable '{}' and value '{}' send!",
                             variable.getKey(), variable.getValue());
                 }
