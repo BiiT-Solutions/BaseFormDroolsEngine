@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -96,11 +97,13 @@ public class DroolsSubmittedFormsService {
             security = @SecurityRequirement(name = "bearerAuth"))
     @PostMapping(value = "/forms/submitted", produces = MediaType.APPLICATION_JSON, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
-    public List<DroolsSubmittedForm> executeDroolsEngineFromDroolsSubmittedForm(@RequestBody final SubmittedForm inputForm, Authentication authentication) {
+    public List<DroolsSubmittedForm> executeDroolsEngineFromDroolsSubmittedForm(
+            @RequestParam(value = "organization", required = false) String organization,
+            @RequestBody final SubmittedForm inputForm, Authentication authentication) {
         if (inputForm == null) {
             throw new BadRequestException("Invalid form.");
         }
-        return submittedFormController.execute(inputForm, authentication.getName()).stream().map(droolsForm ->
+        return submittedFormController.execute(inputForm, authentication.getName(), organization).stream().map(droolsForm ->
                 (DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).toList();
     }
 
@@ -113,11 +116,12 @@ public class DroolsSubmittedFormsService {
     @ResponseStatus(HttpStatus.OK)
     public DroolsSubmittedForm executeFirstDroolsEngineFromDroolsSubmittedForm(
             @PathVariable("index") Integer index,
+            @RequestParam(value = "organization", required = false) String organization,
             @RequestBody final SubmittedForm inputForm, Authentication authentication) {
         if (inputForm == null) {
             throw new BadRequestException("Invalid form.");
         }
-        final List<DroolsSubmittedForm> forms = submittedFormController.execute(inputForm, authentication.getName()).stream().map(droolsForm ->
+        final List<DroolsSubmittedForm> forms = submittedFormController.execute(inputForm, authentication.getName(), organization).stream().map(droolsForm ->
                 (DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).toList();
         if (forms.isEmpty()) {
             throw new NoResultGenerated("No result generated!");

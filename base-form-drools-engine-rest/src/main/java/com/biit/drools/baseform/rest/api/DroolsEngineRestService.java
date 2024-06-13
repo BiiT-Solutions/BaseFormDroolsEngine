@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -150,12 +151,14 @@ public class DroolsEngineRestService {
             security = @SecurityRequirement(name = "bearerAuth"))
     @PostMapping(value = "/form/submitted", produces = MediaType.APPLICATION_JSON, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.OK)
-    public List<String> executeDroolsEngineFromDroolsSubmittedForm(@RequestBody final SubmittedForm inputForm, Authentication authentication) {
+    public List<String> executeDroolsEngineFromDroolsSubmittedForm(
+            @RequestParam(value = "organization", required = false) String organization,
+            @RequestBody final SubmittedForm inputForm, Authentication authentication) {
         if (inputForm == null) {
             throw new BadRequestException("Invalid form.");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        submittedFormController.execute(inputForm, authentication.getName()).forEach(droolsForm ->
+        submittedFormController.execute(inputForm, authentication.getName(), organization).forEach(droolsForm ->
                 generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         return generatedXMls;
     }
@@ -168,12 +171,13 @@ public class DroolsEngineRestService {
     @ResponseStatus(HttpStatus.OK)
     public String executeFirstDroolsEngineFromDroolsSubmittedForm(
             @PathVariable("index") Integer index,
+            @RequestParam(value = "organization", required = false) String organization,
             @RequestBody final SubmittedForm inputForm, Authentication authentication) {
         if (inputForm == null) {
             throw new BadRequestException("Invalid form.");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        submittedFormController.execute(inputForm, authentication.getName()).forEach(droolsForm ->
+        submittedFormController.execute(inputForm, authentication.getName(), organization).forEach(droolsForm ->
                 generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         if (generatedXMls.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
@@ -196,7 +200,9 @@ public class DroolsEngineRestService {
             security = @SecurityRequirement(name = "bearerAuth"))
     @PostMapping(value = "/form/submitted/plain", produces = MediaType.APPLICATION_JSON, consumes = MediaType.TEXT_PLAIN)
     @ResponseStatus(HttpStatus.OK)
-    public List<String> executeDroolsEngineFromDroolsSubmittedFormPlain(@RequestBody final String submittedFormJson, Authentication authentication) {
+    public List<String> executeDroolsEngineFromDroolsSubmittedFormPlain(
+            @RequestParam(value = "organization", required = false) String organization,
+            @RequestBody final String submittedFormJson, Authentication authentication) {
         final SubmittedForm submittedForm;
         try {
             submittedForm = SubmittedForm.getFromJson(submittedFormJson);
@@ -204,7 +210,7 @@ public class DroolsEngineRestService {
             throw new BadRequestException("Input cannot be converted to form result");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        submittedFormController.execute(submittedForm, authentication.getName()).forEach(droolsForm ->
+        submittedFormController.execute(submittedForm, authentication.getName(), organization).forEach(droolsForm ->
                 generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         return generatedXMls;
     }
@@ -217,6 +223,7 @@ public class DroolsEngineRestService {
     @ResponseStatus(HttpStatus.OK)
     public String executeFirstDroolsEngineFromDroolsSubmittedFormPlain(
             @PathVariable("index") Integer index,
+            @RequestParam(value = "organization", required = false) String organization,
             @RequestBody final String submittedFormJson, Authentication authentication) {
         final SubmittedForm submittedForm;
         try {
@@ -225,7 +232,7 @@ public class DroolsEngineRestService {
             throw new BadRequestException("Input cannot be converted to form result");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        submittedFormController.execute(submittedForm, authentication.getName()).forEach(droolsForm ->
+        submittedFormController.execute(submittedForm, authentication.getName(), organization).forEach(droolsForm ->
                 generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         if (generatedXMls.isEmpty()) {
             throw new NoResultGenerated("No result generated!");
