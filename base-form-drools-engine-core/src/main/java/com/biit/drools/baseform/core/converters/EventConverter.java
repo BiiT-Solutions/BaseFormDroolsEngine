@@ -76,16 +76,16 @@ public class EventConverter {
     public Event getEvent(DroolsForm droolsForm, String createdBy, String organization, UUID sessionId) {
         final Event event = new Event(droolsForm.getDroolsSubmittedForm());
         event.setContentType(MediaType.APPLICATION_ATOM_XML_VALUE);
-        return populateFields(event, droolsForm, createdBy, organization, sessionId);
+        return populateFields(event, droolsForm, createdBy, organization, sessionId, DROOLS_RESULT_EVENT_TYPE);
     }
 
     public Event getVariableEvent(DroolsForm droolsForm, String variableName, Object value, String createdBy, String organization, UUID sessionId) {
         final Event event = new Event(new DroolsVariablePayload(variableName, value.toString()));
         event.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        return populateFields(event, droolsForm, createdBy, organization, sessionId);
+        return populateFields(event, droolsForm, createdBy, organization, sessionId, DROOLS_VARIABLE_EVENT_TYPE);
     }
 
-    private Event populateFields(Event event, DroolsForm droolsForm, String createdBy, String organization, UUID sessionId) {
+    private Event populateFields(Event event, DroolsForm droolsForm, String createdBy, String organization, UUID sessionId, String eventType) {
         event.setMessageId(UUID.randomUUID());
         event.setSubject(EventSubject.CREATED.toString());
         event.setCreatedBy(createdBy);
@@ -98,7 +98,7 @@ public class EventConverter {
         } else {
             event.setTag(droolsForm.getName());
         }
-        event.setCustomProperty(EventCustomProperties.FACT_TYPE, DROOLS_RESULT_EVENT_TYPE);
+        event.setCustomProperty(EventCustomProperties.FACT_TYPE, eventType);
         event.setCustomProperty(EventCustomProperties.SOURCE_TAG, droolsForm.getName());
         return event;
     }
