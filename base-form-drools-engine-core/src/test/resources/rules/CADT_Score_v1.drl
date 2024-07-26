@@ -1,0 +1,2540 @@
+package com.biit.drools 
+
+import java.lang.Math 
+import java.util.Date 
+import java.util.List 
+import java.util.ArrayList 
+import com.biit.form.submitted.* 
+import com.biit.drools.form.* 
+import com.biit.orbeon.form.* 
+import com.biit.drools.utils.* 
+import com.biit.drools.logger.DroolsEngineLogger 
+
+import com.biit.drools.logger.DroolsRulesLogger 
+
+declare FiredRule
+	ruleName : String
+end
+
+//******************************************************************************
+//*                           DEFAULT VALUE VARIABLES                          *
+//******************************************************************************
+rule "PreferenceArchetypeBonus_default_value_f3c3820a176c49a5acc61936db863743"
+salience 1000
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue("PreferenceArchetypeBonus", 6.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, PreferenceArchetypeBonus, 6.0d)");
+	VariableValue $var_formCADTScore_PreferenceArchetypeBonus = new VariableValue("formCADTScore", "PreferenceArchetypeBonus", 6.0d);
+	insert($var_formCADTScore_PreferenceArchetypeBonus);
+	insert(new FiredRule("PreferenceArchetypeBonus_default_value_f3c3820a176c49a5acc61936db863743"));
+end
+
+rule "ArchetypeCompetenceValue_default_value_a4c4f42436a94867b3fe294aeeda9a94"
+salience 1000
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue("ArchetypeCompetenceValue", 40.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, ArchetypeCompetenceValue, 40.0d)");
+	VariableValue $var_formCADTScore_ArchetypeCompetenceValue = new VariableValue("formCADTScore", "ArchetypeCompetenceValue", 40.0d);
+	insert($var_formCADTScore_ArchetypeCompetenceValue);
+	insert(new FiredRule("ArchetypeCompetenceValue_default_value_a4c4f42436a94867b3fe294aeeda9a94"));
+end
+
+rule "Score_default_value_e8b649910f7e4399b2457e3b47741783"
+salience 1000
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue("Score", 0.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, Score, 0.0d)");
+	VariableValue $var_formCADTScore_Score = new VariableValue("formCADTScore", "Score", 0.0d);
+	insert($var_formCADTScore_Score);
+	insert(new FiredRule("Score_default_value_e8b649910f7e4399b2457e3b47741783"));
+end
+
+rule "ComboBonus_default_value_29acddbc7d6c44c0b45304be9e8a0918"
+salience 1000
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue("ComboBonus", 9.0d);
+	DroolsRulesLogger.info("DroolsRule", "Default variable value set (form, ComboBonus, 9.0d)");
+	VariableValue $var_formCADTScore_ComboBonus = new VariableValue("formCADTScore", "ComboBonus", 9.0d);
+	insert($var_formCADTScore_ComboBonus);
+	insert(new FiredRule("ComboBonus_default_value_29acddbc7d6c44c0b45304be9e8a0918"));
+end
+
+//******************************************************************************
+//*                                FORM RULES                                  *
+//******************************************************************************
+rule "MainArchetypeCompetences_row_0_8b54406000204efb91cf6edd93f2c3c8_0"
+salience -19
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'receptive') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_0_8b54406000204efb91cf6edd93f2c3c8_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_0_8b54406000204efb91cf6edd93f2c3c8_0"));
+end
+
+rule "MainArchetypeCompetences_row_0_8b54406000204efb91cf6edd93f2c3c8_1"
+salience -20
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'interpersonal-sensitivity') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_0_8b54406000204efb91cf6edd93f2c3c8_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_0_8b54406000204efb91cf6edd93f2c3c8_1"));
+end
+
+rule "MainArchetypeCompetences_row_0_8b54406000204efb91cf6edd93f2c3c8_2"
+salience -22
+when
+	not(FiredRule( getRuleName() == 'Assignation_365297483'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_0_8b54406000204efb91cf6edd93f2c3c8_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_0_8b54406000204efb91cf6edd93f2c3c8_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_0_8b54406000204efb91cf6edd93f2c3c8_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_0_8b54406000204efb91cf6edd93f2c3c8_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_0_8b54406000204efb91cf6edd93f2c3c8_2"));
+	insert(new FiredRule('Assignation_365297483'));
+end
+
+rule "MainArchetypeCompetences_row_1_be22b9df811c4e5b914d0f5feee0ffab_0"
+salience -25
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'receptive') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_1_be22b9df811c4e5b914d0f5feee0ffab_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_1_be22b9df811c4e5b914d0f5feee0ffab_0"));
+end
+
+rule "MainArchetypeCompetences_row_1_be22b9df811c4e5b914d0f5feee0ffab_1"
+salience -26
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'multicultural-sensitivity') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_1_be22b9df811c4e5b914d0f5feee0ffab_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_1_be22b9df811c4e5b914d0f5feee0ffab_1"));
+end
+
+rule "MainArchetypeCompetences_row_1_be22b9df811c4e5b914d0f5feee0ffab_2"
+salience -28
+when
+	not(FiredRule( getRuleName() == 'Assignation_759712864'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_1_be22b9df811c4e5b914d0f5feee0ffab_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_1_be22b9df811c4e5b914d0f5feee0ffab_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_1_be22b9df811c4e5b914d0f5feee0ffab_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_1_be22b9df811c4e5b914d0f5feee0ffab_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_1_be22b9df811c4e5b914d0f5feee0ffab_2"));
+	insert(new FiredRule('Assignation_759712864'));
+end
+
+rule "MainArchetypeCompetences_row_2_56624ef2eb124d1d8a6412da1d98d05e_0"
+salience -31
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'innovator') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_2_56624ef2eb124d1d8a6412da1d98d05e_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_2_56624ef2eb124d1d8a6412da1d98d05e_0"));
+end
+
+rule "MainArchetypeCompetences_row_2_56624ef2eb124d1d8a6412da1d98d05e_1"
+salience -32
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'innovation') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_2_56624ef2eb124d1d8a6412da1d98d05e_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_2_56624ef2eb124d1d8a6412da1d98d05e_1"));
+end
+
+rule "MainArchetypeCompetences_row_2_56624ef2eb124d1d8a6412da1d98d05e_2"
+salience -34
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1651384702'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_2_56624ef2eb124d1d8a6412da1d98d05e_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_2_56624ef2eb124d1d8a6412da1d98d05e_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_2_56624ef2eb124d1d8a6412da1d98d05e_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_2_56624ef2eb124d1d8a6412da1d98d05e_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_2_56624ef2eb124d1d8a6412da1d98d05e_2"));
+	insert(new FiredRule('Assignation_-1651384702'));
+end
+
+rule "MainArchetypeCompetences_row_3_b4748dee1dd64eb3b1d7a28296a93129_0"
+salience -37
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'tradesman') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_3_b4748dee1dd64eb3b1d7a28296a93129_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_3_b4748dee1dd64eb3b1d7a28296a93129_0"));
+end
+
+rule "MainArchetypeCompetences_row_3_b4748dee1dd64eb3b1d7a28296a93129_1"
+salience -38
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'communication-skills') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_3_b4748dee1dd64eb3b1d7a28296a93129_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_3_b4748dee1dd64eb3b1d7a28296a93129_1"));
+end
+
+rule "MainArchetypeCompetences_row_3_b4748dee1dd64eb3b1d7a28296a93129_2"
+salience -40
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1982089973'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_3_b4748dee1dd64eb3b1d7a28296a93129_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_3_b4748dee1dd64eb3b1d7a28296a93129_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_3_b4748dee1dd64eb3b1d7a28296a93129_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_3_b4748dee1dd64eb3b1d7a28296a93129_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_3_b4748dee1dd64eb3b1d7a28296a93129_2"));
+	insert(new FiredRule('Assignation_-1982089973'));
+end
+
+rule "MainArchetypeCompetences_row_4_2fefe10fcf00478fb531ba045bfb86a5_0"
+salience -43
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'innovator') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_4_2fefe10fcf00478fb531ba045bfb86a5_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_4_2fefe10fcf00478fb531ba045bfb86a5_0"));
+end
+
+rule "MainArchetypeCompetences_row_4_2fefe10fcf00478fb531ba045bfb86a5_1"
+salience -44
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'cooperation') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_4_2fefe10fcf00478fb531ba045bfb86a5_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_4_2fefe10fcf00478fb531ba045bfb86a5_1"));
+end
+
+rule "MainArchetypeCompetences_row_4_2fefe10fcf00478fb531ba045bfb86a5_2"
+salience -46
+when
+	not(FiredRule( getRuleName() == 'Assignation_-876113051'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_4_2fefe10fcf00478fb531ba045bfb86a5_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_4_2fefe10fcf00478fb531ba045bfb86a5_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_4_2fefe10fcf00478fb531ba045bfb86a5_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_4_2fefe10fcf00478fb531ba045bfb86a5_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_4_2fefe10fcf00478fb531ba045bfb86a5_2"));
+	insert(new FiredRule('Assignation_-876113051'));
+end
+
+rule "MainArchetypeCompetences_row_5_834350652fad427693ddc0e56f9c6f60_0"
+salience -49
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'visionary') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_5_834350652fad427693ddc0e56f9c6f60_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_5_834350652fad427693ddc0e56f9c6f60_0"));
+end
+
+rule "MainArchetypeCompetences_row_5_834350652fad427693ddc0e56f9c6f60_1"
+salience -50
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'future') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_5_834350652fad427693ddc0e56f9c6f60_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_5_834350652fad427693ddc0e56f9c6f60_1"));
+end
+
+rule "MainArchetypeCompetences_row_5_834350652fad427693ddc0e56f9c6f60_2"
+salience -52
+when
+	not(FiredRule( getRuleName() == 'Assignation_1379913128'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_5_834350652fad427693ddc0e56f9c6f60_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_5_834350652fad427693ddc0e56f9c6f60_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_5_834350652fad427693ddc0e56f9c6f60_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_5_834350652fad427693ddc0e56f9c6f60_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_5_834350652fad427693ddc0e56f9c6f60_2"));
+	insert(new FiredRule('Assignation_1379913128'));
+end
+
+rule "MainArchetypeCompetences_row_6_a9042fd50a8a482ca463e7771a165ed5_0"
+salience -55
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'strategist') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_6_a9042fd50a8a482ca463e7771a165ed5_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_6_a9042fd50a8a482ca463e7771a165ed5_0"));
+end
+
+rule "MainArchetypeCompetences_row_6_a9042fd50a8a482ca463e7771a165ed5_1"
+salience -56
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'judgement') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_6_a9042fd50a8a482ca463e7771a165ed5_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_6_a9042fd50a8a482ca463e7771a165ed5_1"));
+end
+
+rule "MainArchetypeCompetences_row_6_a9042fd50a8a482ca463e7771a165ed5_2"
+salience -58
+when
+	not(FiredRule( getRuleName() == 'Assignation_335642986'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_6_a9042fd50a8a482ca463e7771a165ed5_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_6_a9042fd50a8a482ca463e7771a165ed5_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_6_a9042fd50a8a482ca463e7771a165ed5_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_6_a9042fd50a8a482ca463e7771a165ed5_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_6_a9042fd50a8a482ca463e7771a165ed5_2"));
+	insert(new FiredRule('Assignation_335642986'));
+end
+
+rule "MainArchetypeCompetences_row_7_9cb74613180c412bb6350028c99673f3_0"
+salience -61
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'strategist') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_7_9cb74613180c412bb6350028c99673f3_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_7_9cb74613180c412bb6350028c99673f3_0"));
+end
+
+rule "MainArchetypeCompetences_row_7_9cb74613180c412bb6350028c99673f3_1"
+salience -62
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'decisiveness') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_7_9cb74613180c412bb6350028c99673f3_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_7_9cb74613180c412bb6350028c99673f3_1"));
+end
+
+rule "MainArchetypeCompetences_row_7_9cb74613180c412bb6350028c99673f3_2"
+salience -64
+when
+	not(FiredRule( getRuleName() == 'Assignation_-971536252'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_7_9cb74613180c412bb6350028c99673f3_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_7_9cb74613180c412bb6350028c99673f3_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_7_9cb74613180c412bb6350028c99673f3_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_7_9cb74613180c412bb6350028c99673f3_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_7_9cb74613180c412bb6350028c99673f3_2"));
+	insert(new FiredRule('Assignation_-971536252'));
+end
+
+rule "MainArchetypeCompetences_row_8_b92556dda4344ff4a2ce301eac669d34_0"
+salience -67
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'visionary') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_8_b92556dda4344ff4a2ce301eac669d34_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_8_b92556dda4344ff4a2ce301eac669d34_0"));
+end
+
+rule "MainArchetypeCompetences_row_8_b92556dda4344ff4a2ce301eac669d34_1"
+salience -68
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'persuasiveness') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_8_b92556dda4344ff4a2ce301eac669d34_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_8_b92556dda4344ff4a2ce301eac669d34_1"));
+end
+
+rule "MainArchetypeCompetences_row_8_b92556dda4344ff4a2ce301eac669d34_2"
+salience -70
+when
+	not(FiredRule( getRuleName() == 'Assignation_564748611'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_8_b92556dda4344ff4a2ce301eac669d34_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_8_b92556dda4344ff4a2ce301eac669d34_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_8_b92556dda4344ff4a2ce301eac669d34_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_8_b92556dda4344ff4a2ce301eac669d34_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_8_b92556dda4344ff4a2ce301eac669d34_2"));
+	insert(new FiredRule('Assignation_564748611'));
+end
+
+rule "MainArchetypeCompetences_row_9_a22b8670221f4f25acd140f73d01dcce_0"
+salience -73
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'banker') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_9_a22b8670221f4f25acd140f73d01dcce_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_9_a22b8670221f4f25acd140f73d01dcce_0"));
+end
+
+rule "MainArchetypeCompetences_row_9_a22b8670221f4f25acd140f73d01dcce_1"
+salience -74
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'business-minded') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_9_a22b8670221f4f25acd140f73d01dcce_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_9_a22b8670221f4f25acd140f73d01dcce_1"));
+end
+
+rule "MainArchetypeCompetences_row_9_a22b8670221f4f25acd140f73d01dcce_2"
+salience -76
+when
+	not(FiredRule( getRuleName() == 'Assignation_579808731'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_9_a22b8670221f4f25acd140f73d01dcce_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_9_a22b8670221f4f25acd140f73d01dcce_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_9_a22b8670221f4f25acd140f73d01dcce_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_9_a22b8670221f4f25acd140f73d01dcce_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_9_a22b8670221f4f25acd140f73d01dcce_2"));
+	insert(new FiredRule('Assignation_579808731'));
+end
+
+rule "MainArchetypeCompetences_row_10_cf51e3cef67e4917ab8c0ffd01e78785_0"
+salience -79
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'banker') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_10_cf51e3cef67e4917ab8c0ffd01e78785_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_10_cf51e3cef67e4917ab8c0ffd01e78785_0"));
+end
+
+rule "MainArchetypeCompetences_row_10_cf51e3cef67e4917ab8c0ffd01e78785_1"
+salience -80
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'tenacity') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_10_cf51e3cef67e4917ab8c0ffd01e78785_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_10_cf51e3cef67e4917ab8c0ffd01e78785_1"));
+end
+
+rule "MainArchetypeCompetences_row_10_cf51e3cef67e4917ab8c0ffd01e78785_2"
+salience -82
+when
+	not(FiredRule( getRuleName() == 'Assignation_1704510430'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_10_cf51e3cef67e4917ab8c0ffd01e78785_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_10_cf51e3cef67e4917ab8c0ffd01e78785_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_10_cf51e3cef67e4917ab8c0ffd01e78785_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_10_cf51e3cef67e4917ab8c0ffd01e78785_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_10_cf51e3cef67e4917ab8c0ffd01e78785_2"));
+	insert(new FiredRule('Assignation_1704510430'));
+end
+
+rule "MainArchetypeCompetences_row_11_9b72a9a9093947e68bafc1ae710ffb34_0"
+salience -85
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'leader') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_11_9b72a9a9093947e68bafc1ae710ffb34_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_11_9b72a9a9093947e68bafc1ae710ffb34_0"));
+end
+
+rule "MainArchetypeCompetences_row_11_9b72a9a9093947e68bafc1ae710ffb34_1"
+salience -86
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'independence') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_11_9b72a9a9093947e68bafc1ae710ffb34_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_11_9b72a9a9093947e68bafc1ae710ffb34_1"));
+end
+
+rule "MainArchetypeCompetences_row_11_9b72a9a9093947e68bafc1ae710ffb34_2"
+salience -88
+when
+	not(FiredRule( getRuleName() == 'Assignation_2137117398'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_11_9b72a9a9093947e68bafc1ae710ffb34_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_11_9b72a9a9093947e68bafc1ae710ffb34_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_11_9b72a9a9093947e68bafc1ae710ffb34_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_11_9b72a9a9093947e68bafc1ae710ffb34_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_11_9b72a9a9093947e68bafc1ae710ffb34_2"));
+	insert(new FiredRule('Assignation_2137117398'));
+end
+
+rule "MainArchetypeCompetences_row_12_6e7b395595b2440a8bc0a1d11c083c7f_0"
+salience -91
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'tradesman') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_12_6e7b395595b2440a8bc0a1d11c083c7f_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_12_6e7b395595b2440a8bc0a1d11c083c7f_0"));
+end
+
+rule "MainArchetypeCompetences_row_12_6e7b395595b2440a8bc0a1d11c083c7f_1"
+salience -92
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'client-oriented') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_12_6e7b395595b2440a8bc0a1d11c083c7f_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_12_6e7b395595b2440a8bc0a1d11c083c7f_1"));
+end
+
+rule "MainArchetypeCompetences_row_12_6e7b395595b2440a8bc0a1d11c083c7f_2"
+salience -94
+when
+	not(FiredRule( getRuleName() == 'Assignation_1797366513'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_12_6e7b395595b2440a8bc0a1d11c083c7f_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_12_6e7b395595b2440a8bc0a1d11c083c7f_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_12_6e7b395595b2440a8bc0a1d11c083c7f_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_12_6e7b395595b2440a8bc0a1d11c083c7f_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_12_6e7b395595b2440a8bc0a1d11c083c7f_2"));
+	insert(new FiredRule('Assignation_1797366513'));
+end
+
+rule "MainArchetypeCompetences_row_13_3942d62171a14228adc30c86e1c8f742_0"
+salience -97
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'scientist') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_13_3942d62171a14228adc30c86e1c8f742_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_13_3942d62171a14228adc30c86e1c8f742_0"));
+end
+
+rule "MainArchetypeCompetences_row_13_3942d62171a14228adc30c86e1c8f742_1"
+salience -98
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'planification') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_13_3942d62171a14228adc30c86e1c8f742_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_13_3942d62171a14228adc30c86e1c8f742_1"));
+end
+
+rule "MainArchetypeCompetences_row_13_3942d62171a14228adc30c86e1c8f742_2"
+salience -100
+when
+	not(FiredRule( getRuleName() == 'Assignation_159669371'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_13_3942d62171a14228adc30c86e1c8f742_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_13_3942d62171a14228adc30c86e1c8f742_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_13_3942d62171a14228adc30c86e1c8f742_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_13_3942d62171a14228adc30c86e1c8f742_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_13_3942d62171a14228adc30c86e1c8f742_2"));
+	insert(new FiredRule('Assignation_159669371'));
+end
+
+rule "MainArchetypeCompetences_row_14_6f035d3e664c4569ad985cd01b4758bb_0"
+salience -103
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'leader') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_14_6f035d3e664c4569ad985cd01b4758bb_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_14_6f035d3e664c4569ad985cd01b4758bb_0"));
+end
+
+rule "MainArchetypeCompetences_row_14_6f035d3e664c4569ad985cd01b4758bb_1"
+salience -104
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'leadership') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_14_6f035d3e664c4569ad985cd01b4758bb_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_14_6f035d3e664c4569ad985cd01b4758bb_1"));
+end
+
+rule "MainArchetypeCompetences_row_14_6f035d3e664c4569ad985cd01b4758bb_2"
+salience -106
+when
+	not(FiredRule( getRuleName() == 'Assignation_-613779396'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_14_6f035d3e664c4569ad985cd01b4758bb_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_14_6f035d3e664c4569ad985cd01b4758bb_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_14_6f035d3e664c4569ad985cd01b4758bb_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_14_6f035d3e664c4569ad985cd01b4758bb_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_14_6f035d3e664c4569ad985cd01b4758bb_2"));
+	insert(new FiredRule('Assignation_-613779396'));
+end
+
+rule "MainArchetypeCompetences_row_15_3d9bd5895ccd46c68fd4fb839f8742dd_0"
+salience -109
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'scientist') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_15_3d9bd5895ccd46c68fd4fb839f8742dd_0 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_15_3d9bd5895ccd46c68fd4fb839f8742dd_0"));
+end
+
+rule "MainArchetypeCompetences_row_15_3d9bd5895ccd46c68fd4fb839f8742dd_1"
+salience -110
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'problem-analysis') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_15_3d9bd5895ccd46c68fd4fb839f8742dd_1 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_15_3d9bd5895ccd46c68fd4fb839f8742dd_1"));
+end
+
+rule "MainArchetypeCompetences_row_15_3d9bd5895ccd46c68fd4fb839f8742dd_2"
+salience -112
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1497201566'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ArchetypeCompetenceValue : VariableValue( reference == "formCADTScore", variable == "ArchetypeCompetenceValue" )
+	$var_formCADTScore_PreferenceArchetypeBonus : VariableValue( reference == "formCADTScore", variable == "PreferenceArchetypeBonus" )
+	not(FiredRule(getRuleName() == 'MainArchetypeCompetences_row_15_3d9bd5895ccd46c68fd4fb839f8742dd_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'MainArchetypeCompetences_row_15_3d9bd5895ccd46c68fd4fb839f8742dd_0')
+ and FiredRule( getRuleName() == 'MainArchetypeCompetences_row_15_3d9bd5895ccd46c68fd4fb839f8742dd_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, ((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())))");
+	$var_formCADTScore_Score.setValue(((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ArchetypeCompetenceValue.getValue())) + ((Double)$var_formCADTScore_PreferenceArchetypeBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule MainArchetypeCompetences_row_15_3d9bd5895ccd46c68fd4fb839f8742dd_2 fired");
+	insert(new FiredRule("MainArchetypeCompetences_row_15_3d9bd5895ccd46c68fd4fb839f8742dd_2"));
+	insert(new FiredRule('Assignation_-1497201566'));
+end
+
+rule "ComboBonus_row_0_ecd30dd2dc3e46399147ed8c58b0987b_0"
+salience -147
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'receptive') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_0_ecd30dd2dc3e46399147ed8c58b0987b_0 fired");
+	insert(new FiredRule("ComboBonus_row_0_ecd30dd2dc3e46399147ed8c58b0987b_0"));
+end
+
+rule "ComboBonus_row_0_ecd30dd2dc3e46399147ed8c58b0987b_1"
+salience -148
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'interpersonal-sensitivity') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_0_ecd30dd2dc3e46399147ed8c58b0987b_1 fired");
+	insert(new FiredRule("ComboBonus_row_0_ecd30dd2dc3e46399147ed8c58b0987b_1"));
+end
+
+rule "ComboBonus_row_0_ecd30dd2dc3e46399147ed8c58b0987b_2"
+salience -150
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1299566355'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_0_ecd30dd2dc3e46399147ed8c58b0987b_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_0_ecd30dd2dc3e46399147ed8c58b0987b_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_0_ecd30dd2dc3e46399147ed8c58b0987b_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_0_ecd30dd2dc3e46399147ed8c58b0987b_2 fired");
+	insert(new FiredRule("ComboBonus_row_0_ecd30dd2dc3e46399147ed8c58b0987b_2"));
+	insert(new FiredRule('Assignation_-1299566355'));
+end
+
+rule "ComboBonus_row_1_f2e4fbc02222459d810cced27bd918a3_0"
+salience -153
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'receptive') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_1_f2e4fbc02222459d810cced27bd918a3_0 fired");
+	insert(new FiredRule("ComboBonus_row_1_f2e4fbc02222459d810cced27bd918a3_0"));
+end
+
+rule "ComboBonus_row_1_f2e4fbc02222459d810cced27bd918a3_1"
+salience -154
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'multicultural-sensitivity') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_1_f2e4fbc02222459d810cced27bd918a3_1 fired");
+	insert(new FiredRule("ComboBonus_row_1_f2e4fbc02222459d810cced27bd918a3_1"));
+end
+
+rule "ComboBonus_row_1_f2e4fbc02222459d810cced27bd918a3_2"
+salience -156
+when
+	not(FiredRule( getRuleName() == 'Assignation_-2130295950'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_1_f2e4fbc02222459d810cced27bd918a3_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_1_f2e4fbc02222459d810cced27bd918a3_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_1_f2e4fbc02222459d810cced27bd918a3_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_1_f2e4fbc02222459d810cced27bd918a3_2 fired");
+	insert(new FiredRule("ComboBonus_row_1_f2e4fbc02222459d810cced27bd918a3_2"));
+	insert(new FiredRule('Assignation_-2130295950'));
+end
+
+rule "ComboBonus_row_2_0d0bda18b76a45f3910f541bc263ddd3_0"
+salience -159
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'innovator') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_2_0d0bda18b76a45f3910f541bc263ddd3_0 fired");
+	insert(new FiredRule("ComboBonus_row_2_0d0bda18b76a45f3910f541bc263ddd3_0"));
+end
+
+rule "ComboBonus_row_2_0d0bda18b76a45f3910f541bc263ddd3_1"
+salience -160
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'innovation') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_2_0d0bda18b76a45f3910f541bc263ddd3_1 fired");
+	insert(new FiredRule("ComboBonus_row_2_0d0bda18b76a45f3910f541bc263ddd3_1"));
+end
+
+rule "ComboBonus_row_2_0d0bda18b76a45f3910f541bc263ddd3_2"
+salience -162
+when
+	not(FiredRule( getRuleName() == 'Assignation_-322884075'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_2_0d0bda18b76a45f3910f541bc263ddd3_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_2_0d0bda18b76a45f3910f541bc263ddd3_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_2_0d0bda18b76a45f3910f541bc263ddd3_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_2_0d0bda18b76a45f3910f541bc263ddd3_2 fired");
+	insert(new FiredRule("ComboBonus_row_2_0d0bda18b76a45f3910f541bc263ddd3_2"));
+	insert(new FiredRule('Assignation_-322884075'));
+end
+
+rule "ComboBonus_row_3_acaeae1803cb410bada99fad2876b0a5_0"
+salience -165
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'tradesman') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_3_acaeae1803cb410bada99fad2876b0a5_0 fired");
+	insert(new FiredRule("ComboBonus_row_3_acaeae1803cb410bada99fad2876b0a5_0"));
+end
+
+rule "ComboBonus_row_3_acaeae1803cb410bada99fad2876b0a5_1"
+salience -166
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'communication-skills') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_3_acaeae1803cb410bada99fad2876b0a5_1 fired");
+	insert(new FiredRule("ComboBonus_row_3_acaeae1803cb410bada99fad2876b0a5_1"));
+end
+
+rule "ComboBonus_row_3_acaeae1803cb410bada99fad2876b0a5_2"
+salience -168
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1370124521'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_3_acaeae1803cb410bada99fad2876b0a5_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_3_acaeae1803cb410bada99fad2876b0a5_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_3_acaeae1803cb410bada99fad2876b0a5_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_3_acaeae1803cb410bada99fad2876b0a5_2 fired");
+	insert(new FiredRule("ComboBonus_row_3_acaeae1803cb410bada99fad2876b0a5_2"));
+	insert(new FiredRule('Assignation_-1370124521'));
+end
+
+rule "ComboBonus_row_4_dd1b21e5c7f24d7f8f9bfefe98ceaefd_0"
+salience -171
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question2nhmcardchoice3 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice3', getAnswer('MULTI_TEXT').toString()  contains  'innovator') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_4_dd1b21e5c7f24d7f8f9bfefe98ceaefd_0 fired");
+	insert(new FiredRule("ComboBonus_row_4_dd1b21e5c7f24d7f8f9bfefe98ceaefd_0"));
+end
+
+rule "ComboBonus_row_4_dd1b21e5c7f24d7f8f9bfefe98ceaefd_1"
+salience -172
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'cooperation') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_4_dd1b21e5c7f24d7f8f9bfefe98ceaefd_1 fired");
+	insert(new FiredRule("ComboBonus_row_4_dd1b21e5c7f24d7f8f9bfefe98ceaefd_1"));
+end
+
+rule "ComboBonus_row_4_dd1b21e5c7f24d7f8f9bfefe98ceaefd_2"
+salience -174
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1830593373'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_4_dd1b21e5c7f24d7f8f9bfefe98ceaefd_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_4_dd1b21e5c7f24d7f8f9bfefe98ceaefd_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_4_dd1b21e5c7f24d7f8f9bfefe98ceaefd_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_4_dd1b21e5c7f24d7f8f9bfefe98ceaefd_2 fired");
+	insert(new FiredRule("ComboBonus_row_4_dd1b21e5c7f24d7f8f9bfefe98ceaefd_2"));
+	insert(new FiredRule('Assignation_-1830593373'));
+end
+
+rule "ComboBonus_row_5_49bb270b86de48bd896d280e79837c4d_0"
+salience -177
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'visionary') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_5_49bb270b86de48bd896d280e79837c4d_0 fired");
+	insert(new FiredRule("ComboBonus_row_5_49bb270b86de48bd896d280e79837c4d_0"));
+end
+
+rule "ComboBonus_row_5_49bb270b86de48bd896d280e79837c4d_1"
+salience -178
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'future') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_5_49bb270b86de48bd896d280e79837c4d_1 fired");
+	insert(new FiredRule("ComboBonus_row_5_49bb270b86de48bd896d280e79837c4d_1"));
+end
+
+rule "ComboBonus_row_5_49bb270b86de48bd896d280e79837c4d_2"
+salience -180
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1602475744'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_5_49bb270b86de48bd896d280e79837c4d_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_5_49bb270b86de48bd896d280e79837c4d_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_5_49bb270b86de48bd896d280e79837c4d_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_5_49bb270b86de48bd896d280e79837c4d_2 fired");
+	insert(new FiredRule("ComboBonus_row_5_49bb270b86de48bd896d280e79837c4d_2"));
+	insert(new FiredRule('Assignation_-1602475744'));
+end
+
+rule "ComboBonus_row_6_2cb19259b23e44e9a1c6eb168810f079_0"
+salience -183
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'strategist') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_6_2cb19259b23e44e9a1c6eb168810f079_0 fired");
+	insert(new FiredRule("ComboBonus_row_6_2cb19259b23e44e9a1c6eb168810f079_0"));
+end
+
+rule "ComboBonus_row_6_2cb19259b23e44e9a1c6eb168810f079_1"
+salience -184
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'judgement') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_6_2cb19259b23e44e9a1c6eb168810f079_1 fired");
+	insert(new FiredRule("ComboBonus_row_6_2cb19259b23e44e9a1c6eb168810f079_1"));
+end
+
+rule "ComboBonus_row_6_2cb19259b23e44e9a1c6eb168810f079_2"
+salience -186
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1557915363'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_6_2cb19259b23e44e9a1c6eb168810f079_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_6_2cb19259b23e44e9a1c6eb168810f079_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_6_2cb19259b23e44e9a1c6eb168810f079_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_6_2cb19259b23e44e9a1c6eb168810f079_2 fired");
+	insert(new FiredRule("ComboBonus_row_6_2cb19259b23e44e9a1c6eb168810f079_2"));
+	insert(new FiredRule('Assignation_-1557915363'));
+end
+
+rule "ComboBonus_row_7_3958dcd6f3d64511ba1fbc7a5c8cfe79_0"
+salience -189
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'strategist') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_7_3958dcd6f3d64511ba1fbc7a5c8cfe79_0 fired");
+	insert(new FiredRule("ComboBonus_row_7_3958dcd6f3d64511ba1fbc7a5c8cfe79_0"));
+end
+
+rule "ComboBonus_row_7_3958dcd6f3d64511ba1fbc7a5c8cfe79_1"
+salience -190
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'decisiveness') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_7_3958dcd6f3d64511ba1fbc7a5c8cfe79_1 fired");
+	insert(new FiredRule("ComboBonus_row_7_3958dcd6f3d64511ba1fbc7a5c8cfe79_1"));
+end
+
+rule "ComboBonus_row_7_3958dcd6f3d64511ba1fbc7a5c8cfe79_2"
+salience -192
+when
+	not(FiredRule( getRuleName() == 'Assignation_494220031'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_7_3958dcd6f3d64511ba1fbc7a5c8cfe79_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_7_3958dcd6f3d64511ba1fbc7a5c8cfe79_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_7_3958dcd6f3d64511ba1fbc7a5c8cfe79_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_7_3958dcd6f3d64511ba1fbc7a5c8cfe79_2 fired");
+	insert(new FiredRule("ComboBonus_row_7_3958dcd6f3d64511ba1fbc7a5c8cfe79_2"));
+	insert(new FiredRule('Assignation_494220031'));
+end
+
+rule "ComboBonus_row_8_47cee3aa27344fa18550d30a1ec0ce33_0"
+salience -195
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'visionary') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_8_47cee3aa27344fa18550d30a1ec0ce33_0 fired");
+	insert(new FiredRule("ComboBonus_row_8_47cee3aa27344fa18550d30a1ec0ce33_0"));
+end
+
+rule "ComboBonus_row_8_47cee3aa27344fa18550d30a1ec0ce33_1"
+salience -196
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'persuasiveness') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_8_47cee3aa27344fa18550d30a1ec0ce33_1 fired");
+	insert(new FiredRule("ComboBonus_row_8_47cee3aa27344fa18550d30a1ec0ce33_1"));
+end
+
+rule "ComboBonus_row_8_47cee3aa27344fa18550d30a1ec0ce33_2"
+salience -198
+when
+	not(FiredRule( getRuleName() == 'Assignation_1191935954'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_8_47cee3aa27344fa18550d30a1ec0ce33_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_8_47cee3aa27344fa18550d30a1ec0ce33_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_8_47cee3aa27344fa18550d30a1ec0ce33_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_8_47cee3aa27344fa18550d30a1ec0ce33_2 fired");
+	insert(new FiredRule("ComboBonus_row_8_47cee3aa27344fa18550d30a1ec0ce33_2"));
+	insert(new FiredRule('Assignation_1191935954'));
+end
+
+rule "ComboBonus_row_9_7019bec53460436caefdc0822e070ca8_0"
+salience -201
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'banker') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_9_7019bec53460436caefdc0822e070ca8_0 fired");
+	insert(new FiredRule("ComboBonus_row_9_7019bec53460436caefdc0822e070ca8_0"));
+end
+
+rule "ComboBonus_row_9_7019bec53460436caefdc0822e070ca8_1"
+salience -202
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'business-minded') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_9_7019bec53460436caefdc0822e070ca8_1 fired");
+	insert(new FiredRule("ComboBonus_row_9_7019bec53460436caefdc0822e070ca8_1"));
+end
+
+rule "ComboBonus_row_9_7019bec53460436caefdc0822e070ca8_2"
+salience -204
+when
+	not(FiredRule( getRuleName() == 'Assignation_256793129'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_9_7019bec53460436caefdc0822e070ca8_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_9_7019bec53460436caefdc0822e070ca8_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_9_7019bec53460436caefdc0822e070ca8_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_9_7019bec53460436caefdc0822e070ca8_2 fired");
+	insert(new FiredRule("ComboBonus_row_9_7019bec53460436caefdc0822e070ca8_2"));
+	insert(new FiredRule('Assignation_256793129'));
+end
+
+rule "ComboBonus_row_10_652d203fd5cb481c9b043730aae31b9c_0"
+salience -207
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'banker') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_10_652d203fd5cb481c9b043730aae31b9c_0 fired");
+	insert(new FiredRule("ComboBonus_row_10_652d203fd5cb481c9b043730aae31b9c_0"));
+end
+
+rule "ComboBonus_row_10_652d203fd5cb481c9b043730aae31b9c_1"
+salience -208
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'tenacity') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_10_652d203fd5cb481c9b043730aae31b9c_1 fired");
+	insert(new FiredRule("ComboBonus_row_10_652d203fd5cb481c9b043730aae31b9c_1"));
+end
+
+rule "ComboBonus_row_10_652d203fd5cb481c9b043730aae31b9c_2"
+salience -210
+when
+	not(FiredRule( getRuleName() == 'Assignation_397436975'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_10_652d203fd5cb481c9b043730aae31b9c_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_10_652d203fd5cb481c9b043730aae31b9c_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_10_652d203fd5cb481c9b043730aae31b9c_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_10_652d203fd5cb481c9b043730aae31b9c_2 fired");
+	insert(new FiredRule("ComboBonus_row_10_652d203fd5cb481c9b043730aae31b9c_2"));
+	insert(new FiredRule('Assignation_397436975'));
+end
+
+rule "ComboBonus_row_11_6a939df061c44df6b22fa00914232281_0"
+salience -213
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'leader') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_11_6a939df061c44df6b22fa00914232281_0 fired");
+	insert(new FiredRule("ComboBonus_row_11_6a939df061c44df6b22fa00914232281_0"));
+end
+
+rule "ComboBonus_row_11_6a939df061c44df6b22fa00914232281_1"
+salience -214
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'independence') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_11_6a939df061c44df6b22fa00914232281_1 fired");
+	insert(new FiredRule("ComboBonus_row_11_6a939df061c44df6b22fa00914232281_1"));
+end
+
+rule "ComboBonus_row_11_6a939df061c44df6b22fa00914232281_2"
+salience -216
+when
+	not(FiredRule( getRuleName() == 'Assignation_-839099892'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_11_6a939df061c44df6b22fa00914232281_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_11_6a939df061c44df6b22fa00914232281_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_11_6a939df061c44df6b22fa00914232281_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_11_6a939df061c44df6b22fa00914232281_2 fired");
+	insert(new FiredRule("ComboBonus_row_11_6a939df061c44df6b22fa00914232281_2"));
+	insert(new FiredRule('Assignation_-839099892'));
+end
+
+rule "ComboBonus_row_12_f9efb8a8bda54306965c23f0664fe315_0"
+salience -219
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'tradesman') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_12_f9efb8a8bda54306965c23f0664fe315_0 fired");
+	insert(new FiredRule("ComboBonus_row_12_f9efb8a8bda54306965c23f0664fe315_0"));
+end
+
+rule "ComboBonus_row_12_f9efb8a8bda54306965c23f0664fe315_1"
+salience -220
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'client-oriented') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_12_f9efb8a8bda54306965c23f0664fe315_1 fired");
+	insert(new FiredRule("ComboBonus_row_12_f9efb8a8bda54306965c23f0664fe315_1"));
+end
+
+rule "ComboBonus_row_12_f9efb8a8bda54306965c23f0664fe315_2"
+salience -222
+when
+	not(FiredRule( getRuleName() == 'Assignation_-696854453'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_12_f9efb8a8bda54306965c23f0664fe315_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_12_f9efb8a8bda54306965c23f0664fe315_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_12_f9efb8a8bda54306965c23f0664fe315_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_12_f9efb8a8bda54306965c23f0664fe315_2 fired");
+	insert(new FiredRule("ComboBonus_row_12_f9efb8a8bda54306965c23f0664fe315_2"));
+	insert(new FiredRule('Assignation_-696854453'));
+end
+
+rule "ComboBonus_row_13_240e0b3b32294040bae621ed17e0d911_0"
+salience -225
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'scientist') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_13_240e0b3b32294040bae621ed17e0d911_0 fired");
+	insert(new FiredRule("ComboBonus_row_13_240e0b3b32294040bae621ed17e0d911_0"));
+end
+
+rule "ComboBonus_row_13_240e0b3b32294040bae621ed17e0d911_1"
+salience -226
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'planification') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_13_240e0b3b32294040bae621ed17e0d911_1 fired");
+	insert(new FiredRule("ComboBonus_row_13_240e0b3b32294040bae621ed17e0d911_1"));
+end
+
+rule "ComboBonus_row_13_240e0b3b32294040bae621ed17e0d911_2"
+salience -228
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1658403116'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_13_240e0b3b32294040bae621ed17e0d911_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_13_240e0b3b32294040bae621ed17e0d911_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_13_240e0b3b32294040bae621ed17e0d911_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_13_240e0b3b32294040bae621ed17e0d911_2 fired");
+	insert(new FiredRule("ComboBonus_row_13_240e0b3b32294040bae621ed17e0d911_2"));
+	insert(new FiredRule('Assignation_-1658403116'));
+end
+
+rule "ComboBonus_row_14_89a45e86b1bd4052a4955f468214bd0c_0"
+salience -231
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'leader') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_14_89a45e86b1bd4052a4955f468214bd0c_0 fired");
+	insert(new FiredRule("ComboBonus_row_14_89a45e86b1bd4052a4955f468214bd0c_0"));
+end
+
+rule "ComboBonus_row_14_89a45e86b1bd4052a4955f468214bd0c_1"
+salience -232
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'leadership') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_14_89a45e86b1bd4052a4955f468214bd0c_1 fired");
+	insert(new FiredRule("ComboBonus_row_14_89a45e86b1bd4052a4955f468214bd0c_1"));
+end
+
+rule "ComboBonus_row_14_89a45e86b1bd4052a4955f468214bd0c_2"
+salience -234
+when
+	not(FiredRule( getRuleName() == 'Assignation_703843891'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_14_89a45e86b1bd4052a4955f468214bd0c_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_14_89a45e86b1bd4052a4955f468214bd0c_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_14_89a45e86b1bd4052a4955f468214bd0c_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_14_89a45e86b1bd4052a4955f468214bd0c_2 fired");
+	insert(new FiredRule("ComboBonus_row_14_89a45e86b1bd4052a4955f468214bd0c_2"));
+	insert(new FiredRule('Assignation_703843891'));
+end
+
+rule "ComboBonus_row_15_957c754501344cd59890b30d91bd88e4_0"
+salience -237
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question0nhmcardchoice4 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice4', getAnswer('MULTI_TEXT').toString()  contains  'scientist') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_15_957c754501344cd59890b30d91bd88e4_0 fired");
+	insert(new FiredRule("ComboBonus_row_15_957c754501344cd59890b30d91bd88e4_0"));
+end
+
+rule "ComboBonus_row_15_957c754501344cd59890b30d91bd88e4_1"
+salience -238
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'problem-analysis') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_15_957c754501344cd59890b30d91bd88e4_1 fired");
+	insert(new FiredRule("ComboBonus_row_15_957c754501344cd59890b30d91bd88e4_1"));
+end
+
+rule "ComboBonus_row_15_957c754501344cd59890b30d91bd88e4_2"
+salience -240
+when
+	not(FiredRule( getRuleName() == 'Assignation_552748304'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_15_957c754501344cd59890b30d91bd88e4_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_15_957c754501344cd59890b30d91bd88e4_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_15_957c754501344cd59890b30d91bd88e4_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_15_957c754501344cd59890b30d91bd88e4_2 fired");
+	insert(new FiredRule("ComboBonus_row_15_957c754501344cd59890b30d91bd88e4_2"));
+	insert(new FiredRule('Assignation_552748304'));
+end
+
+rule "ComboBonus_row_16_246a16aac5f74c0bb64f910ef98b76b5_0"
+salience -243
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question2nhmcardchoice3 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice3', getAnswer('MULTI_TEXT').toString()  contains  'receptive') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_16_246a16aac5f74c0bb64f910ef98b76b5_0 fired");
+	insert(new FiredRule("ComboBonus_row_16_246a16aac5f74c0bb64f910ef98b76b5_0"));
+end
+
+rule "ComboBonus_row_16_246a16aac5f74c0bb64f910ef98b76b5_1"
+salience -244
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'interpersonal-sensitivity') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_16_246a16aac5f74c0bb64f910ef98b76b5_1 fired");
+	insert(new FiredRule("ComboBonus_row_16_246a16aac5f74c0bb64f910ef98b76b5_1"));
+end
+
+rule "ComboBonus_row_16_246a16aac5f74c0bb64f910ef98b76b5_2"
+salience -246
+when
+	not(FiredRule( getRuleName() == 'Assignation_1203660965'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_16_246a16aac5f74c0bb64f910ef98b76b5_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_16_246a16aac5f74c0bb64f910ef98b76b5_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_16_246a16aac5f74c0bb64f910ef98b76b5_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_16_246a16aac5f74c0bb64f910ef98b76b5_2 fired");
+	insert(new FiredRule("ComboBonus_row_16_246a16aac5f74c0bb64f910ef98b76b5_2"));
+	insert(new FiredRule('Assignation_1203660965'));
+end
+
+rule "ComboBonus_row_17_8f20defdc6414eb49dbe70e2486fab48_0"
+salience -249
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question2nhmcardchoice3 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice3', getAnswer('MULTI_TEXT').toString()  contains  'receptive') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_17_8f20defdc6414eb49dbe70e2486fab48_0 fired");
+	insert(new FiredRule("ComboBonus_row_17_8f20defdc6414eb49dbe70e2486fab48_0"));
+end
+
+rule "ComboBonus_row_17_8f20defdc6414eb49dbe70e2486fab48_1"
+salience -250
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'multicultural-sensitivity') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_17_8f20defdc6414eb49dbe70e2486fab48_1 fired");
+	insert(new FiredRule("ComboBonus_row_17_8f20defdc6414eb49dbe70e2486fab48_1"));
+end
+
+rule "ComboBonus_row_17_8f20defdc6414eb49dbe70e2486fab48_2"
+salience -252
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1118292770'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_17_8f20defdc6414eb49dbe70e2486fab48_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_17_8f20defdc6414eb49dbe70e2486fab48_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_17_8f20defdc6414eb49dbe70e2486fab48_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_17_8f20defdc6414eb49dbe70e2486fab48_2 fired");
+	insert(new FiredRule("ComboBonus_row_17_8f20defdc6414eb49dbe70e2486fab48_2"));
+	insert(new FiredRule('Assignation_-1118292770'));
+end
+
+rule "ComboBonus_row_18_43fc33d73daa4776b31e0d1cde959c02_0"
+salience -255
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question2nhmcardchoice3 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice3', getAnswer('MULTI_TEXT').toString()  contains  'innovator') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_18_43fc33d73daa4776b31e0d1cde959c02_0 fired");
+	insert(new FiredRule("ComboBonus_row_18_43fc33d73daa4776b31e0d1cde959c02_0"));
+end
+
+rule "ComboBonus_row_18_43fc33d73daa4776b31e0d1cde959c02_1"
+salience -256
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'innovation') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_18_43fc33d73daa4776b31e0d1cde959c02_1 fired");
+	insert(new FiredRule("ComboBonus_row_18_43fc33d73daa4776b31e0d1cde959c02_1"));
+end
+
+rule "ComboBonus_row_18_43fc33d73daa4776b31e0d1cde959c02_2"
+salience -258
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1998973621'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_18_43fc33d73daa4776b31e0d1cde959c02_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_18_43fc33d73daa4776b31e0d1cde959c02_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_18_43fc33d73daa4776b31e0d1cde959c02_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_18_43fc33d73daa4776b31e0d1cde959c02_2 fired");
+	insert(new FiredRule("ComboBonus_row_18_43fc33d73daa4776b31e0d1cde959c02_2"));
+	insert(new FiredRule('Assignation_-1998973621'));
+end
+
+rule "ComboBonus_row_19_7f698d07201441ca969aa1ec451771b7_0"
+salience -261
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question2nhmcardchoice6 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice6', getAnswer('MULTI_TEXT').toString()  contains  'tradesman') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_19_7f698d07201441ca969aa1ec451771b7_0 fired");
+	insert(new FiredRule("ComboBonus_row_19_7f698d07201441ca969aa1ec451771b7_0"));
+end
+
+rule "ComboBonus_row_19_7f698d07201441ca969aa1ec451771b7_1"
+salience -262
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'communication-skills') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_19_7f698d07201441ca969aa1ec451771b7_1 fired");
+	insert(new FiredRule("ComboBonus_row_19_7f698d07201441ca969aa1ec451771b7_1"));
+end
+
+rule "ComboBonus_row_19_7f698d07201441ca969aa1ec451771b7_2"
+salience -264
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1848298578'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_19_7f698d07201441ca969aa1ec451771b7_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_19_7f698d07201441ca969aa1ec451771b7_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_19_7f698d07201441ca969aa1ec451771b7_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_19_7f698d07201441ca969aa1ec451771b7_2 fired");
+	insert(new FiredRule("ComboBonus_row_19_7f698d07201441ca969aa1ec451771b7_2"));
+	insert(new FiredRule('Assignation_-1848298578'));
+end
+
+rule "ComboBonus_row_20_f5ecaf4bedd34072b339394092bab91a_0"
+salience -267
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question0nhmcardchoice1 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice1', getAnswer('MULTI_TEXT').toString()  contains  'innovator') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_20_f5ecaf4bedd34072b339394092bab91a_0 fired");
+	insert(new FiredRule("ComboBonus_row_20_f5ecaf4bedd34072b339394092bab91a_0"));
+end
+
+rule "ComboBonus_row_20_f5ecaf4bedd34072b339394092bab91a_1"
+salience -268
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'cooperation') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_20_f5ecaf4bedd34072b339394092bab91a_1 fired");
+	insert(new FiredRule("ComboBonus_row_20_f5ecaf4bedd34072b339394092bab91a_1"));
+end
+
+rule "ComboBonus_row_20_f5ecaf4bedd34072b339394092bab91a_2"
+salience -270
+when
+	not(FiredRule( getRuleName() == 'Assignation_-305329915'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_20_f5ecaf4bedd34072b339394092bab91a_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_20_f5ecaf4bedd34072b339394092bab91a_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_20_f5ecaf4bedd34072b339394092bab91a_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_20_f5ecaf4bedd34072b339394092bab91a_2 fired");
+	insert(new FiredRule("ComboBonus_row_20_f5ecaf4bedd34072b339394092bab91a_2"));
+	insert(new FiredRule('Assignation_-305329915'));
+end
+
+rule "ComboBonus_row_21_8b5848a2a1ee4edb9706217454283493_0"
+salience -273
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question2nhmcardchoice3 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice3', getAnswer('MULTI_TEXT').toString()  contains  'visionary') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_21_8b5848a2a1ee4edb9706217454283493_0 fired");
+	insert(new FiredRule("ComboBonus_row_21_8b5848a2a1ee4edb9706217454283493_0"));
+end
+
+rule "ComboBonus_row_21_8b5848a2a1ee4edb9706217454283493_1"
+salience -274
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'future') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_21_8b5848a2a1ee4edb9706217454283493_1 fired");
+	insert(new FiredRule("ComboBonus_row_21_8b5848a2a1ee4edb9706217454283493_1"));
+end
+
+rule "ComboBonus_row_21_8b5848a2a1ee4edb9706217454283493_2"
+salience -276
+when
+	not(FiredRule( getRuleName() == 'Assignation_180573248'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_21_8b5848a2a1ee4edb9706217454283493_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_21_8b5848a2a1ee4edb9706217454283493_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_21_8b5848a2a1ee4edb9706217454283493_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_21_8b5848a2a1ee4edb9706217454283493_2 fired");
+	insert(new FiredRule("ComboBonus_row_21_8b5848a2a1ee4edb9706217454283493_2"));
+	insert(new FiredRule('Assignation_180573248'));
+end
+
+rule "ComboBonus_row_22_05ae9e4916254bad80c91c2eefb4776d_0"
+salience -279
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question2nhmcardchoice3 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice3', getAnswer('MULTI_TEXT').toString()  contains  'strategist') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_22_05ae9e4916254bad80c91c2eefb4776d_0 fired");
+	insert(new FiredRule("ComboBonus_row_22_05ae9e4916254bad80c91c2eefb4776d_0"));
+end
+
+rule "ComboBonus_row_22_05ae9e4916254bad80c91c2eefb4776d_1"
+salience -280
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'judgement') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_22_05ae9e4916254bad80c91c2eefb4776d_1 fired");
+	insert(new FiredRule("ComboBonus_row_22_05ae9e4916254bad80c91c2eefb4776d_1"));
+end
+
+rule "ComboBonus_row_22_05ae9e4916254bad80c91c2eefb4776d_2"
+salience -282
+when
+	not(FiredRule( getRuleName() == 'Assignation_-785753491'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_22_05ae9e4916254bad80c91c2eefb4776d_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_22_05ae9e4916254bad80c91c2eefb4776d_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_22_05ae9e4916254bad80c91c2eefb4776d_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_22_05ae9e4916254bad80c91c2eefb4776d_2 fired");
+	insert(new FiredRule("ComboBonus_row_22_05ae9e4916254bad80c91c2eefb4776d_2"));
+	insert(new FiredRule('Assignation_-785753491'));
+end
+
+rule "ComboBonus_row_23_22448c752eb047808fb22f3f26878cac_0"
+salience -285
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question2nhmcardchoice3 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice3', getAnswer('MULTI_TEXT').toString()  contains  'strategist') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_23_22448c752eb047808fb22f3f26878cac_0 fired");
+	insert(new FiredRule("ComboBonus_row_23_22448c752eb047808fb22f3f26878cac_0"));
+end
+
+rule "ComboBonus_row_23_22448c752eb047808fb22f3f26878cac_1"
+salience -286
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'decisiveness') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_23_22448c752eb047808fb22f3f26878cac_1 fired");
+	insert(new FiredRule("ComboBonus_row_23_22448c752eb047808fb22f3f26878cac_1"));
+end
+
+rule "ComboBonus_row_23_22448c752eb047808fb22f3f26878cac_2"
+salience -288
+when
+	not(FiredRule( getRuleName() == 'Assignation_-2077536939'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_23_22448c752eb047808fb22f3f26878cac_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_23_22448c752eb047808fb22f3f26878cac_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_23_22448c752eb047808fb22f3f26878cac_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_23_22448c752eb047808fb22f3f26878cac_2 fired");
+	insert(new FiredRule("ComboBonus_row_23_22448c752eb047808fb22f3f26878cac_2"));
+	insert(new FiredRule('Assignation_-2077536939'));
+end
+
+rule "ComboBonus_row_24_ab74899e6f8843f4a85c03705ef4cda9_0"
+salience -291
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group0inspiration : DroolsSubmittedGroup( getText() == 'inspiration') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group0inspiration_question2nhmcardchoice3 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice3', getAnswer('MULTI_TEXT').toString()  contains  'visionary') from $formCADTScore_Category0archetype_group0inspiration.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_24_ab74899e6f8843f4a85c03705ef4cda9_0 fired");
+	insert(new FiredRule("ComboBonus_row_24_ab74899e6f8843f4a85c03705ef4cda9_0"));
+end
+
+rule "ComboBonus_row_24_ab74899e6f8843f4a85c03705ef4cda9_1"
+salience -292
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'persuasiveness') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_24_ab74899e6f8843f4a85c03705ef4cda9_1 fired");
+	insert(new FiredRule("ComboBonus_row_24_ab74899e6f8843f4a85c03705ef4cda9_1"));
+end
+
+rule "ComboBonus_row_24_ab74899e6f8843f4a85c03705ef4cda9_2"
+salience -294
+when
+	not(FiredRule( getRuleName() == 'Assignation_-246652247'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_24_ab74899e6f8843f4a85c03705ef4cda9_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_24_ab74899e6f8843f4a85c03705ef4cda9_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_24_ab74899e6f8843f4a85c03705ef4cda9_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_24_ab74899e6f8843f4a85c03705ef4cda9_2 fired");
+	insert(new FiredRule("ComboBonus_row_24_ab74899e6f8843f4a85c03705ef4cda9_2"));
+	insert(new FiredRule('Assignation_-246652247'));
+end
+
+rule "ComboBonus_row_25_e6c717c56ac842c4b8f62d85ff57312a_0"
+salience -297
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question2nhmcardchoice6 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice6', getAnswer('MULTI_TEXT').toString()  contains  'banker') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_25_e6c717c56ac842c4b8f62d85ff57312a_0 fired");
+	insert(new FiredRule("ComboBonus_row_25_e6c717c56ac842c4b8f62d85ff57312a_0"));
+end
+
+rule "ComboBonus_row_25_e6c717c56ac842c4b8f62d85ff57312a_1"
+salience -298
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'business-minded') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_25_e6c717c56ac842c4b8f62d85ff57312a_1 fired");
+	insert(new FiredRule("ComboBonus_row_25_e6c717c56ac842c4b8f62d85ff57312a_1"));
+end
+
+rule "ComboBonus_row_25_e6c717c56ac842c4b8f62d85ff57312a_2"
+salience -300
+when
+	not(FiredRule( getRuleName() == 'Assignation_1835764355'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_25_e6c717c56ac842c4b8f62d85ff57312a_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_25_e6c717c56ac842c4b8f62d85ff57312a_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_25_e6c717c56ac842c4b8f62d85ff57312a_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_25_e6c717c56ac842c4b8f62d85ff57312a_2 fired");
+	insert(new FiredRule("ComboBonus_row_25_e6c717c56ac842c4b8f62d85ff57312a_2"));
+	insert(new FiredRule('Assignation_1835764355'));
+end
+
+rule "ComboBonus_row_26_00205fef64964e2585fa534daf0a1aba_0"
+salience -303
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question2nhmcardchoice6 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice6', getAnswer('MULTI_TEXT').toString()  contains  'banker') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_26_00205fef64964e2585fa534daf0a1aba_0 fired");
+	insert(new FiredRule("ComboBonus_row_26_00205fef64964e2585fa534daf0a1aba_0"));
+end
+
+rule "ComboBonus_row_26_00205fef64964e2585fa534daf0a1aba_1"
+salience -304
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'tenacity') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_26_00205fef64964e2585fa534daf0a1aba_1 fired");
+	insert(new FiredRule("ComboBonus_row_26_00205fef64964e2585fa534daf0a1aba_1"));
+end
+
+rule "ComboBonus_row_26_00205fef64964e2585fa534daf0a1aba_2"
+salience -306
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1336493307'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_26_00205fef64964e2585fa534daf0a1aba_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_26_00205fef64964e2585fa534daf0a1aba_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_26_00205fef64964e2585fa534daf0a1aba_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_26_00205fef64964e2585fa534daf0a1aba_2 fired");
+	insert(new FiredRule("ComboBonus_row_26_00205fef64964e2585fa534daf0a1aba_2"));
+	insert(new FiredRule('Assignation_-1336493307'));
+end
+
+rule "ComboBonus_row_27_394e633d189a4933b4f9146d6c0d250a_0"
+salience -309
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question2nhmcardchoice6 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice6', getAnswer('MULTI_TEXT').toString()  contains  'leader') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_27_394e633d189a4933b4f9146d6c0d250a_0 fired");
+	insert(new FiredRule("ComboBonus_row_27_394e633d189a4933b4f9146d6c0d250a_0"));
+end
+
+rule "ComboBonus_row_27_394e633d189a4933b4f9146d6c0d250a_1"
+salience -310
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'independence') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_27_394e633d189a4933b4f9146d6c0d250a_1 fired");
+	insert(new FiredRule("ComboBonus_row_27_394e633d189a4933b4f9146d6c0d250a_1"));
+end
+
+rule "ComboBonus_row_27_394e633d189a4933b4f9146d6c0d250a_2"
+salience -312
+when
+	not(FiredRule( getRuleName() == 'Assignation_-200606900'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_27_394e633d189a4933b4f9146d6c0d250a_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_27_394e633d189a4933b4f9146d6c0d250a_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_27_394e633d189a4933b4f9146d6c0d250a_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_27_394e633d189a4933b4f9146d6c0d250a_2 fired");
+	insert(new FiredRule("ComboBonus_row_27_394e633d189a4933b4f9146d6c0d250a_2"));
+	insert(new FiredRule('Assignation_-200606900'));
+end
+
+rule "ComboBonus_row_28_498f3803582e419fa58082eeec8c647a_0"
+salience -315
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question2nhmcardchoice6 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice6', getAnswer('MULTI_TEXT').toString()  contains  'tradesman') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_28_498f3803582e419fa58082eeec8c647a_0 fired");
+	insert(new FiredRule("ComboBonus_row_28_498f3803582e419fa58082eeec8c647a_0"));
+end
+
+rule "ComboBonus_row_28_498f3803582e419fa58082eeec8c647a_1"
+salience -316
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'client-oriented') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_28_498f3803582e419fa58082eeec8c647a_1 fired");
+	insert(new FiredRule("ComboBonus_row_28_498f3803582e419fa58082eeec8c647a_1"));
+end
+
+rule "ComboBonus_row_28_498f3803582e419fa58082eeec8c647a_2"
+salience -318
+when
+	not(FiredRule( getRuleName() == 'Assignation_-1190954114'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_28_498f3803582e419fa58082eeec8c647a_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_28_498f3803582e419fa58082eeec8c647a_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_28_498f3803582e419fa58082eeec8c647a_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_28_498f3803582e419fa58082eeec8c647a_2 fired");
+	insert(new FiredRule("ComboBonus_row_28_498f3803582e419fa58082eeec8c647a_2"));
+	insert(new FiredRule('Assignation_-1190954114'));
+end
+
+rule "ComboBonus_row_29_d4aa1cdd21f64c36a1b305ecad56a1a9_0"
+salience -321
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question2nhmcardchoice6 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice6', getAnswer('MULTI_TEXT').toString()  contains  'scientist') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_29_d4aa1cdd21f64c36a1b305ecad56a1a9_0 fired");
+	insert(new FiredRule("ComboBonus_row_29_d4aa1cdd21f64c36a1b305ecad56a1a9_0"));
+end
+
+rule "ComboBonus_row_29_d4aa1cdd21f64c36a1b305ecad56a1a9_1"
+salience -322
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'planification') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_29_d4aa1cdd21f64c36a1b305ecad56a1a9_1 fired");
+	insert(new FiredRule("ComboBonus_row_29_d4aa1cdd21f64c36a1b305ecad56a1a9_1"));
+end
+
+rule "ComboBonus_row_29_d4aa1cdd21f64c36a1b305ecad56a1a9_2"
+salience -324
+when
+	not(FiredRule( getRuleName() == 'Assignation_377283920'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_29_d4aa1cdd21f64c36a1b305ecad56a1a9_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_29_d4aa1cdd21f64c36a1b305ecad56a1a9_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_29_d4aa1cdd21f64c36a1b305ecad56a1a9_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_29_d4aa1cdd21f64c36a1b305ecad56a1a9_2 fired");
+	insert(new FiredRule("ComboBonus_row_29_d4aa1cdd21f64c36a1b305ecad56a1a9_2"));
+	insert(new FiredRule('Assignation_377283920'));
+end
+
+rule "ComboBonus_row_30_27fee22c463343e783ef9d9072d6d8e0_0"
+salience -327
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question2nhmcardchoice6 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice6', getAnswer('MULTI_TEXT').toString()  contains  'leader') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_30_27fee22c463343e783ef9d9072d6d8e0_0 fired");
+	insert(new FiredRule("ComboBonus_row_30_27fee22c463343e783ef9d9072d6d8e0_0"));
+end
+
+rule "ComboBonus_row_30_27fee22c463343e783ef9d9072d6d8e0_1"
+salience -328
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'leadership') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_30_27fee22c463343e783ef9d9072d6d8e0_1 fired");
+	insert(new FiredRule("ComboBonus_row_30_27fee22c463343e783ef9d9072d6d8e0_1"));
+end
+
+rule "ComboBonus_row_30_27fee22c463343e783ef9d9072d6d8e0_2"
+salience -330
+when
+	not(FiredRule( getRuleName() == 'Assignation_117103380'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_30_27fee22c463343e783ef9d9072d6d8e0_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_30_27fee22c463343e783ef9d9072d6d8e0_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_30_27fee22c463343e783ef9d9072d6d8e0_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_30_27fee22c463343e783ef9d9072d6d8e0_2 fired");
+	insert(new FiredRule("ComboBonus_row_30_27fee22c463343e783ef9d9072d6d8e0_2"));
+	insert(new FiredRule('Assignation_117103380'));
+end
+
+rule "ComboBonus_row_31_538e092ebcf14d549fa50137497d4e7f_0"
+salience -333
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category0archetype : DroolsSubmittedCategory( getText() == 'archetype') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category0archetype_group1structure : DroolsSubmittedGroup( getText() == 'structure') from $formCADTScore_Category0archetype.getChildren(ISubmittedGroup.class)
+	$formCADTScore_Category0archetype_group1structure_question2nhmcardchoice6 : DroolsSubmittedQuestion(getText() == 'nhm_card_choice6', getAnswer('MULTI_TEXT').toString()  contains  'scientist') from $formCADTScore_Category0archetype_group1structure.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_31_538e092ebcf14d549fa50137497d4e7f_0 fired");
+	insert(new FiredRule("ComboBonus_row_31_538e092ebcf14d549fa50137497d4e7f_0"));
+end
+
+rule "ComboBonus_row_31_538e092ebcf14d549fa50137497d4e7f_1"
+salience -334
+when
+	$droolsForm: DroolsForm()
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	$formCADTScore_Category1competency : DroolsSubmittedCategory( getText() == 'competency') from $formCADTScore.getChildren(ISubmittedCategory.class)
+	$formCADTScore_Category1competency_question0competencychoice : DroolsSubmittedQuestion(getText() == 'competency_choice', getAnswer('MULTI_TEXT').toString()  contains  'problem-analysis') from $formCADTScore_Category1competency.getChildren(ISubmittedQuestion.class)
+then
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_31_538e092ebcf14d549fa50137497d4e7f_1 fired");
+	insert(new FiredRule("ComboBonus_row_31_538e092ebcf14d549fa50137497d4e7f_1"));
+end
+
+rule "ComboBonus_row_31_538e092ebcf14d549fa50137497d4e7f_2"
+salience -336
+when
+	not(FiredRule( getRuleName() == 'Assignation_-742170296'))
+	$var_formCADTScore_Score : VariableValue( reference == "formCADTScore", variable == "Score" )
+	$var_formCADTScore_ComboBonus : VariableValue( reference == "formCADTScore", variable == "ComboBonus" )
+	not(FiredRule(getRuleName() == 'ComboBonus_row_31_538e092ebcf14d549fa50137497d4e7f_2'))
+	and
+	$droolsForm: DroolsForm()
+	and
+( FiredRule( getRuleName() == 'ComboBonus_row_31_538e092ebcf14d549fa50137497d4e7f_0')
+ and FiredRule( getRuleName() == 'ComboBonus_row_31_538e092ebcf14d549fa50137497d4e7f_1')
+ ) and
+	$formCADTScore : DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+	and
+	DroolsSubmittedForm() from $droolsForm.getDroolsSubmittedForm()
+then
+	$formCADTScore.setVariableValue('Score', (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	DroolsRulesLogger.info("DroolsRule", "Variable set (form, Score, (((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())))");
+	$var_formCADTScore_Score.setValue((((Double)$var_formCADTScore_Score.getValue()) + ((Double)$var_formCADTScore_ComboBonus.getValue())));
+	update($var_formCADTScore_Score);
+	DroolsRulesLogger.debug("RuleFired", "Rule ComboBonus_row_31_538e092ebcf14d549fa50137497d4e7f_2 fired");
+	insert(new FiredRule("ComboBonus_row_31_538e092ebcf14d549fa50137497d4e7f_2"));
+	insert(new FiredRule('Assignation_-742170296'));
+end
+
