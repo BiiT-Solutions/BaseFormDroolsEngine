@@ -82,6 +82,7 @@ public class EventConverter {
     public Event getVariableEvent(DroolsForm droolsForm, String variableName, Object value, String createdBy, String organization, UUID sessionId) {
         final Event event = new Event(new DroolsVariablePayload(variableName, value.toString()));
         event.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        event.setCustomProperty(EventCustomProperties.PARAMETER_TAG, variableName);
         return populateFields(event, droolsForm, createdBy, organization, sessionId, DROOLS_VARIABLE_EVENT_TYPE);
     }
 
