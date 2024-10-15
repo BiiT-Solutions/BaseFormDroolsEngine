@@ -18,6 +18,9 @@ public class EventSender {
     @Value("${spring.kafka.send.topic:}")
     private String sendTopic;
 
+    @Value("${spring.kafka.send.variable.topic:#{null}}")
+    private String sendVariableTopic;
+
     private final KafkaEventTemplate kafkaTemplate;
 
     private final EventConverter eventConverter;
@@ -39,8 +42,9 @@ public class EventSender {
             if (droolsSubmittedForm.getVariablesValue() != null) {
                 EventsLogger.debug(this.getClass().getName(), "Variables obtained by drools are:\n{}\n", droolsSubmittedForm.getVariablesValue().entrySet());
                 for (Map.Entry<String, Object> variable : droolsSubmittedForm.getVariablesValue().entrySet()) {
-                    kafkaTemplate.send(sendTopic, eventConverter.getVariableEvent(response, variable.getKey(), variable.getValue(),
-                            executedBy, organization, sessionId));
+                    kafkaTemplate.send(sendVariableTopic != null ? sendVariableTopic : sendTopic,
+                            eventConverter.getVariableEvent(response, variable.getKey(), variable.getValue(),
+                                    executedBy, organization, sessionId));
                     EventsLogger.debug(this.getClass().getName(), "Event with variable '{}' and value '{}' send!",
                             variable.getKey(), variable.getValue());
                 }
