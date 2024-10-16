@@ -95,12 +95,15 @@ public class EventController {
     private FormResult getFomResult(Event event, String createdBy) {
         final FormResult formResult = event.getEntity(FormResult.class);
         formResult.setSubmittedBy(createdBy);
+        formResult.setSubmittedAt(formResult.getSubmittedAt() != null ? formResult.getSubmittedAt() : event.getCreatedAt());
         return formResult;
     }
+
 
     private SubmittedForm getSubmittedForm(Event event, String createdBy) {
         final SubmittedForm submittedForm = event.getEntity(SubmittedForm.class);
         submittedForm.setSubmittedBy(createdBy);
+        submittedForm.setSubmittedAt(submittedForm.getSubmittedAt() != null ? submittedForm.getSubmittedAt() : event.getCreatedAt());
         return submittedForm;
     }
 

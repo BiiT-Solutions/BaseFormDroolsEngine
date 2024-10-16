@@ -33,6 +33,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -167,6 +168,7 @@ public class BaseFormDroolsRulesManager {
             droolsForm.setLinkedLabel(droolsInformation.getLinkedLabel());
             droolsForm.setLinkedVersion(droolsInformation.getLinkedVersion());
             droolsForm.setSubmittedBy(submittedForm.getSubmittedBy());
+            droolsForm.setSubmittedAt(submittedForm.getSubmittedAt() != null ? submittedForm.getSubmittedAt() : LocalDateTime.now());
             return droolsForm;
         } catch (DroolsRuleExecutionException e) {
             BaseFormDroolsEngineLogger.errorMessage(BaseFormDroolsRulesManager.class.getName(), e);
