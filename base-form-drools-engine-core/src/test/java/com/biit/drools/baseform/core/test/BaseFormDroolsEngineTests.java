@@ -11,6 +11,7 @@ import com.biit.form.result.FormResult;
 import com.biit.form.submitted.ISubmittedCategory;
 import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.ISubmittedFormElement;
+import com.biit.kafka.config.ObjectMapperFactory;
 import com.biit.utils.file.FileReader;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -33,8 +34,6 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
     private final static String MULTI_ANSWER_FORM_FILE_PATH = "forms/multiAnswerFormTest.json";
     private final static Double DROOLS_ANSWER = 23.515579071134628;
     private final static Double MULTI_SELECT_ANSWER = 3.0;
-
-    private ObjectMapper objectMapper = new ObjectMapper();
 
     @Autowired
     private RulesRepository rulesRepository;
@@ -90,7 +89,7 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         List<DroolsForm> submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
 
-        final String jsonValue = objectMapper.writeValueAsString(submittedForms.get(0));
+        final String jsonValue = ObjectMapperFactory.getObjectMapper().writeValueAsString(submittedForms.get(0));
     }
 
 }
