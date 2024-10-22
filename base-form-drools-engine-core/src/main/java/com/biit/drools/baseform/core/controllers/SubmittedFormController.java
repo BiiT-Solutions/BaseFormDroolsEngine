@@ -15,6 +15,7 @@ import com.biit.form.submitted.ISubmittedForm;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import org.springframework.stereotype.Controller;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -64,6 +65,7 @@ public class SubmittedFormController {
                 processedFormRepository.save(eventConverter.getProcessedForm((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm(), executedBy));
                 BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools result saved!");
                 droolsForm.setSubmittedBy(inputForm.getSubmittedBy() != null ? inputForm.getSubmittedBy() : executedBy);
+                droolsForm.setSubmittedAt(inputForm.getSubmittedAt() != null ? inputForm.getSubmittedAt() : LocalDateTime.now());
                 droolsSubmittedForms.add(droolsForm);
             });
             return droolsSubmittedForms;
