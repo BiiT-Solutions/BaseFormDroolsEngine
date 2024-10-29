@@ -39,9 +39,10 @@ public class EventSender {
 
             //Send formVariables as event.
             final DroolsSubmittedForm droolsSubmittedForm = ((DroolsSubmittedForm) response.getDroolsSubmittedForm());
-            if (droolsSubmittedForm.getVariablesValue() != null) {
-                EventsLogger.debug(this.getClass().getName(), "Variables obtained by drools are:\n{}\n", droolsSubmittedForm.getVariablesValue().entrySet());
-                for (Map.Entry<String, Object> variable : droolsSubmittedForm.getVariablesValue().entrySet()) {
+            final Map<String, Object> formVariables = droolsSubmittedForm.getAllVariablesValue();
+            if (formVariables != null) {
+                EventsLogger.debug(this.getClass().getName(), "Variables obtained by drools are:\n{}\n", formVariables.entrySet());
+                for (Map.Entry<String, Object> variable : formVariables.entrySet()) {
                     kafkaTemplate.send(sendVariableTopic != null ? sendVariableTopic : sendTopic,
                             eventConverter.getVariableEvent(response, variable.getKey(), variable.getValue(),
                                     executedBy, organization, sessionId));
