@@ -1,6 +1,5 @@
 package com.biit.drools.baseform.core.controllers;
 
-import com.biit.drools.baseform.core.controllers.kafka.EventSender;
 import com.biit.drools.baseform.core.converters.EventConverter;
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
 import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
@@ -26,18 +25,15 @@ public class SubmittedFormController {
 
     private final EventConverter eventConverter;
 
-    private final EventSender eventSender;
-
     private final RulesRepository rulesRepository;
 
     private final GlobalVariablesRepository globalVariablesRepository;
 
     public SubmittedFormController(ProcessedFormRepository processedFormRepository,
-                                   EventConverter eventConverter, EventSender eventSender, RulesRepository rulesRepository,
+                                   EventConverter eventConverter, RulesRepository rulesRepository,
                                    GlobalVariablesRepository globalVariablesRepository) {
         this.processedFormRepository = processedFormRepository;
         this.eventConverter = eventConverter;
-        this.eventSender = eventSender;
         this.rulesRepository = rulesRepository;
         this.globalVariablesRepository = globalVariablesRepository;
     }

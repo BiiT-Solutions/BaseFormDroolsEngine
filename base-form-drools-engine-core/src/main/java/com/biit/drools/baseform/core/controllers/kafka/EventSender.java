@@ -7,12 +7,14 @@ import com.biit.kafka.events.KafkaEventTemplate;
 import com.biit.kafka.logger.EventsLogger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
 import java.util.UUID;
 
 @Component
+@ConditionalOnExpression("${spring.kafka.enabled:false}")
 public class EventSender {
 
     @Value("${spring.kafka.send.topic:}")
@@ -25,7 +27,13 @@ public class EventSender {
 
     private final EventConverter eventConverter;
 
-    public EventSender(@Autowired(required = false) KafkaEventTemplate kafkaTemplate, EventConverter eventConverter) {
+    private EventSender() {
+        this.kafkaTemplate = null;
+        this.eventConverter = null;
+    }
+
+    @Autowired(required = false)
+    public EventSender(KafkaEventTemplate kafkaTemplate, EventConverter eventConverter) {
         this.kafkaTemplate = kafkaTemplate;
         this.eventConverter = eventConverter;
     }

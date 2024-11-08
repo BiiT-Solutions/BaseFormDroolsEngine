@@ -13,6 +13,7 @@ import com.biit.kafka.events.Event;
 import com.biit.kafka.events.EventCustomProperties;
 import com.biit.kafka.logger.EventsLogger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.stereotype.Controller;
 
 import java.time.Instant;
@@ -22,6 +23,7 @@ import java.util.TimeZone;
 
 
 @Controller
+@ConditionalOnExpression("${spring.kafka.enabled:false}")
 public class EventController {
 
     private final ReceivedFormRepository receivedFormRepository;
@@ -34,8 +36,16 @@ public class EventController {
 
     private final EventSender eventSender;
 
+    private EventController() {
+        this.receivedFormRepository = null;
+        this.formResultController = null;
+        this.eventConverter = null;
+        this.submittedFormController = null;
+        this.eventSender = null;
+    }
 
-    public EventController(@Autowired(required = false) EventListener eventListener, ReceivedFormRepository receivedFormRepository,
+    @Autowired(required = false)
+    public EventController(EventListener eventListener, ReceivedFormRepository receivedFormRepository,
                            FormResultController formResultController, EventConverter eventConverter,
                            SubmittedFormController submittedFormController, EventSender eventSender) {
         this.receivedFormRepository = receivedFormRepository;
