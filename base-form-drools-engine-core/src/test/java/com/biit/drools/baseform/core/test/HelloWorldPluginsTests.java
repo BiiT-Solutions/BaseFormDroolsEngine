@@ -18,11 +18,11 @@ import java.lang.reflect.Method;
  * 
  */
 @SpringBootTest
-@Test(groups = { "helloWorldpluginTest" })
-public class PluginsTests extends AbstractTestNGSpringContextTests {
-	private final static String HELLO_WORLD_PLUGIN_NAME = "hello-world";
-	private final static String HELLO_WORLD_PLUGIN_RETURN = "Hello World";
-	private final static String HELLO_WORLD_PLUGIN_METHOD = "methodHelloWorld";
+@Test(groups = { "helloWorldPluginTest" })
+public class HelloWorldPluginsTests extends AbstractTestNGSpringContextTests {
+	private final static String KNOWLEDGE_SYSTEM_PLUGIN_NAME = "hello-world";
+	private final static String KNOWLEDGE_SYSTEM_PLUGIN_RETURN = "Hello World";
+	private final static String KNOWLEDGE_SYSTEM_PLUGIN_METHOD = "methodHelloWorld";
 
 	private final static String PLUGIN_ID = "hello-world";
 	
@@ -32,15 +32,15 @@ public class PluginsTests extends AbstractTestNGSpringContextTests {
 		// Calling the first plugin
 		IPlugin pluginInterface = PluginController.getInstance().getPlugin(IPlugin.class, PLUGIN_ID);
 		Assert.assertNotNull(pluginInterface);
-		Method method = pluginInterface.getPluginMethod(HELLO_WORLD_PLUGIN_METHOD);
-		Assert.assertEquals(method.invoke(pluginInterface), HELLO_WORLD_PLUGIN_RETURN);
+		Method method = pluginInterface.getPluginMethod(KNOWLEDGE_SYSTEM_PLUGIN_METHOD);
+		Assert.assertEquals(method.invoke(pluginInterface), KNOWLEDGE_SYSTEM_PLUGIN_RETURN);
 	}
 
 	@Test
 	public void helloWorldPluginOneCallTest() throws NoPluginFoundException, DuplicatedPluginFoundException {
 		// Calling the hello world plugin with only one call
 		Assert.assertEquals(PluginController.getInstance().executePluginMethod(IPlugin.class,
-				HELLO_WORLD_PLUGIN_NAME, HELLO_WORLD_PLUGIN_METHOD), HELLO_WORLD_PLUGIN_RETURN);
+				KNOWLEDGE_SYSTEM_PLUGIN_NAME, KNOWLEDGE_SYSTEM_PLUGIN_METHOD), KNOWLEDGE_SYSTEM_PLUGIN_RETURN);
 	}
 
 
