@@ -62,10 +62,6 @@ public class EventController {
     }
 
     public void eventHandler(Event event, String groupId, String key, int partition, String topic, long timeStamp) {
-        EventsLogger.debug(this.getClass(), "Received event '{}' on topic '{}', group '{}', key '{}', partition '{}' at '{}'",
-                event, topic, groupId, key, partition, LocalDateTime.ofInstant(Instant.ofEpochMilli(timeStamp),
-                        TimeZone.getDefault().toZoneId()));
-
         final String createdBy = event.getCustomProperties().get(EventCustomProperties.ISSUER.getTag()) != null
                 ? event.getCustomProperties().get(EventCustomProperties.ISSUER.getTag())
                 : event.getCreatedBy();
