@@ -75,7 +75,7 @@ public class EventConverter {
 
     public Event getEvent(DroolsForm droolsForm, String createdBy, String organization, UUID sessionId) {
         final Event event = new Event(droolsForm.getDroolsSubmittedForm());
-        event.setContentType(MediaType.APPLICATION_ATOM_XML_VALUE);
+        event.setContentType(MediaType.APPLICATION_JSON_VALUE);
         return populateFields(event, droolsForm, createdBy, organization, sessionId, DROOLS_RESULT_EVENT_TYPE);
     }
 
