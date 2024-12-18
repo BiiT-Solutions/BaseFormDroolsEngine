@@ -80,7 +80,7 @@ public class EventController {
             final List<DroolsForm> droolsForms = formResultController.process(formResult, createdBy, event.getOrganization());
             droolsForms.forEach(droolsForm -> {
                 BaseFormDroolsEngineLogger.info(this.getClass().getName(), "Drools for '{}' finished!", droolsForm.getName());
-                eventSender.sendResultEvents(droolsForm, createdBy, event.getOrganization(), event.getSessionId());
+                eventSender.sendResultEvents(droolsForm, createdBy, event.getOrganization(), event.getSessionId(), event.getUnit());
             });
         } catch (Exception e) {
             //Not a FormResult but maybe a SubmittedForm.
@@ -93,7 +93,7 @@ public class EventController {
                 final List<DroolsForm> droolsForms = submittedFormController.process(submittedForm, createdBy, event.getOrganization());
                 droolsForms.forEach(droolsForm -> {
                     BaseFormDroolsEngineLogger.info(this.getClass().getName(), "Drools for '{}' finished!", droolsForm.getName());
-                    eventSender.sendResultEvents(droolsForm, createdBy, event.getOrganization(), event.getSessionId());
+                    eventSender.sendResultEvents(droolsForm, createdBy, event.getOrganization(), event.getSessionId(), event.getUnit());
                 });
             } catch (Exception ignored) {
                 EventsLogger.severe(this.getClass(), "Invalid event received!!\n" + event);

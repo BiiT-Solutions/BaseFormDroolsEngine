@@ -73,20 +73,22 @@ public class EventConverter {
         return receivedForm;
     }
 
-    public Event getEvent(DroolsForm droolsForm, String createdBy, String organization, UUID sessionId) {
+    public Event getEvent(DroolsForm droolsForm, String createdBy, String organization, UUID sessionId, String unit) {
         final Event event = new Event(droolsForm.getDroolsSubmittedForm());
         event.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        return populateFields(event, droolsForm, createdBy, organization, sessionId, DROOLS_RESULT_EVENT_TYPE);
+        return populateFields(event, droolsForm, createdBy, organization, sessionId, DROOLS_RESULT_EVENT_TYPE, unit);
     }
 
-    public Event getVariableEvent(DroolsForm droolsForm, String variableName, Object value, String createdBy, String organization, UUID sessionId) {
+    public Event getVariableEvent(DroolsForm droolsForm, String variableName, Object value, String createdBy, String organization,
+                                  UUID sessionId, String unit) {
         final Event event = new Event(new DroolsVariablePayload(variableName, value.toString()));
         event.setContentType(MediaType.APPLICATION_JSON_VALUE);
         event.setCustomProperty(EventCustomProperties.PARAMETER_TAG, variableName);
-        return populateFields(event, droolsForm, createdBy, organization, sessionId, DROOLS_VARIABLE_EVENT_TYPE);
+        return populateFields(event, droolsForm, createdBy, organization, sessionId, DROOLS_VARIABLE_EVENT_TYPE, unit);
     }
 
-    private Event populateFields(Event event, DroolsForm droolsForm, String createdBy, String organization, UUID sessionId, String eventType) {
+    private Event populateFields(Event event, DroolsForm droolsForm, String createdBy, String organization, UUID sessionId,
+                                 String eventType, String unit) {
         event.setMessageId(UUID.randomUUID());
         event.setSubject(EventSubject.CREATED.toString());
         event.setCreatedBy(createdBy);
@@ -94,6 +96,7 @@ public class EventConverter {
         event.setOrganization(organization);
         event.setSessionId(sessionId);
         event.setReplyTo(applicationName);
+        event.setUnit(unit);
         if (droolsForm.getLinkedLabel() != null && !droolsForm.getLinkedLabel().isBlank()) {
             event.setTag(droolsForm.getLinkedLabel());
         } else {

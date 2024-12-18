@@ -38,11 +38,11 @@ public class EventSender {
         this.eventConverter = eventConverter;
     }
 
-    public void sendResultEvents(DroolsForm response, String executedBy, String organization, UUID sessionId) {
+    public void sendResultEvents(DroolsForm response, String executedBy, String organization, UUID sessionId, String unit) {
         EventsLogger.debug(this.getClass().getName(), "Preparing for sending events...");
         if (kafkaTemplate != null && sendTopic != null && !sendTopic.isEmpty()) {
             //Send the complete form as an event.
-            kafkaTemplate.send(sendTopic, eventConverter.getEvent(response, executedBy, organization, sessionId));
+            kafkaTemplate.send(sendTopic, eventConverter.getEvent(response, executedBy, organization, sessionId, unit));
             EventsLogger.debug(this.getClass().getName(), "Event with results from '{}' send!", response.getName());
 
             //Send formVariables as event.
@@ -53,7 +53,7 @@ public class EventSender {
                 for (Map.Entry<String, Object> variable : formVariables.entrySet()) {
                     kafkaTemplate.send(sendVariableTopic != null ? sendVariableTopic : sendTopic,
                             eventConverter.getVariableEvent(response, variable.getKey(), variable.getValue(),
-                                    executedBy, organization, sessionId));
+                                    executedBy, organization, sessionId, unit));
                     EventsLogger.debug(this.getClass().getName(), "Event with variable '{}' and value '{}' send!",
                             variable.getKey(), variable.getValue());
                 }
