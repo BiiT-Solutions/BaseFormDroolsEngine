@@ -69,6 +69,12 @@ public class CadtCustomer2bTest extends AbstractTestNGSpringContextTests {
 
         Assert.assertTrue(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).getFormVariables().values().iterator().next()
                 .get("SecondGroupSecondDiscardedConsiderations").toString().startsWith("Choosing business-minded competencies means that"));
+
+        Assert.assertEquals(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).getFormVariables().values().iterator().next()
+                .get("SecondDiscardedTitle"), "Remain free in bondage");
+
+        Assert.assertTrue(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm()).getFormVariables().values().iterator().next()
+                .get("SecondGroupFirstDiscardedConsiderations").toString().startsWith("Choosing client-oriented competence means"));
     }
 
 }
