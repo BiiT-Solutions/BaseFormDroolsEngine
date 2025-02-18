@@ -10,6 +10,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+import static com.biit.database.encryption.KeyProperty.getEncryptionKey;
+
 @Service
 public class ReceivedFormProvider extends ElementProvider<ReceivedForm, Long, ReceivedFormRepository> {
 
@@ -21,11 +23,20 @@ public class ReceivedFormProvider extends ElementProvider<ReceivedForm, Long, Re
 
     public List<ReceivedForm> findBy(String name, Integer version, String organization, String createdBy,
                                      LocalDateTime lowerTimeBoundary, LocalDateTime upperTimeBoundary) {
-        return getRepository().findBy(name, version, organization, createdBy, lowerTimeBoundary, upperTimeBoundary);
+        if (getEncryptionKey() != null && !getEncryptionKey().isBlank()) {
+            return getRepository().findByHash(name, version, organization, createdBy, lowerTimeBoundary, upperTimeBoundary);
+        } else {
+            return getRepository().findBy(name, version, organization, createdBy, lowerTimeBoundary, upperTimeBoundary);
+        }
     }
 
     public Optional<ReceivedForm> findLatest(String name, Integer version, String createdBy, String organization) {
-        final List<ReceivedForm> results = getRepository().findLatest(name, version, createdBy, organization);
+        final List<ReceivedForm> results;
+        if (getEncryptionKey() != null && !getEncryptionKey().isBlank()) {
+            results = getRepository().findLatestByHash(name, version, createdBy, organization);
+        } else {
+            results = getRepository().findLatest(name, version, createdBy, organization);
+        }
         if (results.isEmpty()) {
             return Optional.empty();
         }
