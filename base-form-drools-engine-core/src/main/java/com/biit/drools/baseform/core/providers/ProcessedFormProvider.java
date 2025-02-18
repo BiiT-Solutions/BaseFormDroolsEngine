@@ -30,7 +30,6 @@ public class ProcessedFormProvider extends ElementProvider<ProcessedForm, Long, 
         } else {
             results = getRepository().findBy(name, version, organization, createdBy, lowerTimeBoundary, upperTimeBoundary);
         }
-        results.forEach(this::populateHash);
         return results;
     }
 
@@ -46,11 +45,6 @@ public class ProcessedFormProvider extends ElementProvider<ProcessedForm, Long, 
         if (results.isEmpty()) {
             return Optional.empty();
         }
-        populateHash(results.get(0));
         return Optional.of(results.get(0));
-    }
-
-    private void populateHash(ProcessedForm processedForm) {
-        processedForm.setCreatedByHash(processedForm.getCreatedBy());
     }
 }
