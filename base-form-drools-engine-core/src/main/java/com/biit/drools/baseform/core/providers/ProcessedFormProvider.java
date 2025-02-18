@@ -24,11 +24,14 @@ public class ProcessedFormProvider extends ElementProvider<ProcessedForm, Long, 
 
     public List<ProcessedForm> findBy(String name, Integer version, String organization, String createdBy,
                                       LocalDateTime lowerTimeBoundary, LocalDateTime upperTimeBoundary) {
+        final List<ProcessedForm> results;
         if (getEncryptionKey() != null && !getEncryptionKey().isBlank()) {
-            return getRepository().findByHash(name, version, organization, createdBy, lowerTimeBoundary, upperTimeBoundary);
+            results = getRepository().findByHash(name, version, organization, createdBy, lowerTimeBoundary, upperTimeBoundary);
         } else {
-            return getRepository().findBy(name, version, organization, createdBy, lowerTimeBoundary, upperTimeBoundary);
+            results = getRepository().findBy(name, version, organization, createdBy, lowerTimeBoundary, upperTimeBoundary);
         }
+        results.forEach(this::populateHash);
+        return results;
     }
 
     public Optional<ProcessedForm> findLatest(String name, Integer version, String createdBy, String organization) {
@@ -43,6 +46,11 @@ public class ProcessedFormProvider extends ElementProvider<ProcessedForm, Long, 
         if (results.isEmpty()) {
             return Optional.empty();
         }
+        populateHash(results.get(0));
         return Optional.of(results.get(0));
+    }
+
+    private void populateHash(ProcessedForm processedForm) {
+        processedForm.setCreatedByHash(processedForm.getCreatedBy());
     }
 }
