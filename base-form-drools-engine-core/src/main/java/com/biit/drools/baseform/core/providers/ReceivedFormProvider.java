@@ -29,7 +29,6 @@ public class ReceivedFormProvider extends ElementProvider<ReceivedForm, Long, Re
         } else {
             results = getRepository().findBy(name, version, organization, createdBy, lowerTimeBoundary, upperTimeBoundary);
         }
-        results.forEach(this::populateHash);
         return results;
     }
 
@@ -43,12 +42,7 @@ public class ReceivedFormProvider extends ElementProvider<ReceivedForm, Long, Re
         if (results.isEmpty()) {
             return Optional.empty();
         }
-        populateHash(results.get(0));
         return Optional.of(results.get(0));
-    }
-
-    private void populateHash(ReceivedForm receivedForm) {
-        receivedForm.setCreatedByHash(receivedForm.getCreatedBy());
     }
 
 }
