@@ -38,9 +38,6 @@ public class ProcessedForm extends Element<Long> {
     @Column(name = "organization")
     private String organization;
 
-    @Column(name = "created_by")
-    private String createdBy;
-
     @Column(name = "form_content", columnDefinition = "TEXT", nullable = false)
     @Convert(converter = StringCryptoConverter.class)
     private String form;
@@ -77,14 +74,6 @@ public class ProcessedForm extends Element<Long> {
 
     public void setOrganization(String organization) {
         this.organization = organization;
-    }
-
-    public String getCreatedBy() {
-        return createdBy;
-    }
-
-    public void setCreatedBy(String createdBy) {
-        this.createdBy = createdBy;
     }
 
     public String getForm() {

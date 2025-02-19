@@ -13,14 +13,14 @@ import java.util.List;
 public interface ProcessedFormRepository extends ElementRepository<ProcessedForm, Long> {
 
     /**
-     * Find all forms that matches the search parameters. If startTime and endTime is defined, will search any appointment inside this range.
+     * Find all forms that match the search parameters. If startTime and endTime are defined, will search any appointment inside this range.
      *
-     * @param formName              the organization of the parameters (can be null for any organization).
-     * @param formVersion           who must resolve the appointment (can be null for any organizer).
-     * @param organization    the status of the appointment (can be null for any status).
+     * @param formName          the organization of the parameters (can be null for any organization).
+     * @param formVersion       who must resolve the appointment (can be null for any organizer).
+     * @param organization      the status of the appointment (can be null for any status).
      * @param createdBy         the type of the appointment (can be null for any type).
-     * @param lowerTimeBoundary the lower limit on time for searching an appointment  (can be null for no limit).
-     * @param upperTimeBoundary the upper limit on time for searching an appointment  (can be null for no limit).
+     * @param lowerTimeBoundary the lower limit on time for searching an appointment (can be null for no limit).
+     * @param upperTimeBoundary the upper limit on time for searching an appointment (can be null for no limit).
      * @return a list of appointments.
      */
     @Query("""
@@ -38,14 +38,14 @@ public interface ProcessedFormRepository extends ElementRepository<ProcessedForm
 
 
     /**
-     * Find all forms that matches the search parameters. If startTime and endTime is defined, will search any appointment inside this range.
+     * Find all forms that match the search parameters. If startTime and endTime are defined, will search any appointment inside this range.
      *
-     * @param formName              the organization of the parameters (can be null for any organization).
-     * @param formVersion           who must resolve the appointment (can be null for any organizer).
-     * @param organization    the status of the appointment (can be null for any status).
+     * @param formName          the organization of the parameters (can be null for any organization).
+     * @param formVersion       who must resolve the appointment (can be null for any organizer).
+     * @param organization      the status of the appointment (can be null for any status).
      * @param createdBy         the type of the appointment (can be null for any type).
-     * @param lowerTimeBoundary the lower limit on time for searching an appointment  (can be null for no limit).
-     * @param upperTimeBoundary the upper limit on time for searching an appointment  (can be null for no limit).
+     * @param lowerTimeBoundary the lower limit on time for searching an appointment (can be null for no limit).
+     * @param upperTimeBoundary the upper limit on time for searching an appointment (can be null for no limit).
      * @return a list of appointments.
      */
     @Query("""
@@ -59,15 +59,15 @@ public interface ProcessedFormRepository extends ElementRepository<ProcessedForm
             ORDER BY a.createdAt DESC
             """)
     List<ProcessedForm> findByHash(String formName, Integer formVersion, String organization, String createdBy,
-                               LocalDateTime lowerTimeBoundary, LocalDateTime upperTimeBoundary);
+                                   LocalDateTime lowerTimeBoundary, LocalDateTime upperTimeBoundary);
 
     /**
-     * Find all forms that matches the search parameters. If startTime and endTime is defined, will search any appointment inside this range.
+     * Find all forms that match the search parameters. If startTime and endTime are defined, will search any appointment inside this range.
      *
-     * @param formName           the organization of the parameters (can be null for any organization).
-     * @param formVersion        who must resolve the appointment (can be null for any organizer).
+     * @param formName     the organization of the parameters (can be null for any organization).
+     * @param formVersion  who must resolve the appointment (can be null for any organizer).
      * @param organization the status of the appointment (can be null for any status).
-     * @param createdBy      the type of the appointment (can be null for any type).
+     * @param createdBy    the type of the appointment (can be null for any type).
      * @return a list of appointments.
      */
     @Query("""
@@ -82,12 +82,12 @@ public interface ProcessedFormRepository extends ElementRepository<ProcessedForm
 
 
     /**
-     * Find all forms that matches the search parameters. If startTime and endTime is defined, will search any appointment inside this range.
+     * Find all forms that match the search parameters. If startTime and endTime are defined, will search any appointment inside this range.
      *
-     * @param formName           the organization of the parameters (can be null for any organization).
-     * @param formVersion        who must resolve the appointment (can be null for any organizer).
+     * @param formName     the organization of the parameters (can be null for any organization).
+     * @param formVersion  who must resolve the appointment (can be null for any organizer).
      * @param organization the status of the appointment (can be null for any status).
-     * @param createdBy      the type of the appointment (can be null for any type).
+     * @param createdBy    the type of the appointment (can be null for any type).
      * @return a list of appointments.
      */
     @Query("""
