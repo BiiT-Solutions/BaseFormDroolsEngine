@@ -59,26 +59,26 @@ public class ReceivedFormRepositoryTests extends AbstractTestNGSpringContextTest
 
     @Test
     public void searchForm() {
-        Assert.assertEquals(receivedFormRepository.findBy(null, FORM_VERSION_1, ORGANIZATION, null, null, null).size(), 3);
-        Assert.assertEquals(receivedFormRepository.findBy(null, null, null, FORM_CREATED_BY_1, null, null).size(), 2);
-        Assert.assertEquals(receivedFormRepository.findBy(null, 2, null, null, null, null).size(), 1);
-        Assert.assertEquals(receivedFormRepository.findBy(null, 1, null, null, null, null).size(), 3);
-        Assert.assertEquals(receivedFormRepository.findBy(null, 1, null, FORM_CREATED_BY_3, null, null).size(), 1);
-        Assert.assertEquals(receivedFormRepository.findBy(null, null, ORGANIZATION, null, null, null).size(), 4);
+        Assert.assertEquals(receivedFormRepository.findByHash(null, FORM_VERSION_1, ORGANIZATION, null, null, null).size(), 3);
+        Assert.assertEquals(receivedFormRepository.findByHash(null, null, null, FORM_CREATED_BY_1, null, null).size(), 2);
+        Assert.assertEquals(receivedFormRepository.findByHash(null, 2, null, null, null, null).size(), 1);
+        Assert.assertEquals(receivedFormRepository.findByHash(null, 1, null, null, null, null).size(), 3);
+        Assert.assertEquals(receivedFormRepository.findByHash(null, 1, null, FORM_CREATED_BY_3, null, null).size(), 1);
+        Assert.assertEquals(receivedFormRepository.findByHash(null, null, ORGANIZATION, null, null, null).size(), 4);
     }
 
     //Sometimes fails in jenkins ¿?
     @Test(enabled = false)
     public void searchFormByTime() {
-        Assert.assertEquals(receivedFormRepository.findBy(null, null, null, null, LocalDateTime.now().minusSeconds(2), LocalDateTime.now()).size(), 2);
-        Assert.assertEquals(receivedFormRepository.findBy(null, null, null, null, LocalDateTime.now().minusHours(10), LocalDateTime.now()).size(), 4);
+        Assert.assertEquals(receivedFormRepository.findByHash(null, null, null, null, LocalDateTime.now().minusSeconds(2), LocalDateTime.now()).size(), 2);
+        Assert.assertEquals(receivedFormRepository.findByHash(null, null, null, null, LocalDateTime.now().minusHours(10), LocalDateTime.now()).size(), 4);
     }
 
     @Test
     public void searchLatest() {
-        Assert.assertEquals(receivedFormRepository.findLatest(null, null, null, ORGANIZATION).get(0).getFormName(), FORM_NAME_4);
-        Assert.assertEquals(receivedFormRepository.findLatest(null, null, FORM_CREATED_BY_1, null).get(0).getFormName(), FORM_NAME_2);
-        Assert.assertEquals(receivedFormRepository.findLatest(null, 1, null, null).get(0).getFormName(), FORM_NAME_3);
+        Assert.assertEquals(receivedFormRepository.findLatestByHash(null, null, null, ORGANIZATION).get(0).getFormName(), FORM_NAME_4);
+        Assert.assertEquals(receivedFormRepository.findLatestByHash(null, null, FORM_CREATED_BY_1, null).get(0).getFormName(), FORM_NAME_2);
+        Assert.assertEquals(receivedFormRepository.findLatestByHash(null, 1, null, null).get(0).getFormName(), FORM_NAME_3);
     }
 
     @AfterClass(alwaysRun = true)
