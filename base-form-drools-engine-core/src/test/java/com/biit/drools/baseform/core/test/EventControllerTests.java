@@ -3,6 +3,7 @@ package com.biit.drools.baseform.core.test;
 import com.biit.drools.baseform.core.controllers.kafka.EventController;
 import com.biit.drools.baseform.core.providers.ReceivedFormProvider;
 import com.biit.drools.baseform.persistence.entities.ReceivedForm;
+import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.result.FormResult;
 import com.biit.kafka.config.ObjectMapperFactory;
 import com.biit.kafka.events.Event;
@@ -22,7 +23,7 @@ import java.util.Optional;
 @SpringBootTest
 @Test(groups = "eventController")
 public class EventControllerTests extends AbstractTestNGSpringContextTests {
-    private static String EVENT_CREATOR = "Thor";
+    private static String EVENT_CREATOR = "Groot";
     private static String EVENT_GROUP = "Marvel";
     private final static String CADT_SUBMITTED_FORM = "forms/CADT.json";
 
@@ -49,7 +50,7 @@ public class EventControllerTests extends AbstractTestNGSpringContextTests {
 
         //Assert.assertEquals(event.getPayload(), FileReader.getResource(CADT_SUBMITTED_FORM, StandardCharsets.UTF_8));
         eventController.eventHandler(event, EVENT_GROUP, "", 0, "", System.currentTimeMillis());
-        Optional<ReceivedForm> receivedFormOptional = receivedFormProvider.findLatest(null, null, EVENT_CREATOR, null);
+        Optional<ReceivedForm> receivedFormOptional = receivedFormProvider.findLatest("form", null, EVENT_CREATOR, null);
         Assert.assertTrue(receivedFormOptional.isPresent());
         //Assert.assertEquals(receivedFormOptional.get().getForm(), FileReader.getResource(CADT_SUBMITTED_FORM, StandardCharsets.UTF_8));
         final FormResult formResult = ObjectMapperFactory.getObjectMapper().readValue(

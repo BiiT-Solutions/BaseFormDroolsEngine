@@ -40,7 +40,6 @@ public class Rules extends Element<Long> {
     private Long id;
 
     @Column(name = "form_name")
-    @Convert(converter = StringCryptoConverter.class)
     private String formName;
 
     @Column(name = "form_version")

@@ -68,7 +68,7 @@ public class FormResultController {
             return droolsSubmittedForms;
         } catch (RulesNotFoundException | NoResultGenerated e) {
             BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "No drools to execute!");
-            return Collections.singletonList(new DroolsForm(DroolsFormProvider.createStructure(formResult)));
+            return Collections.singletonList(DroolsFormProvider.createStructure(formResult));
         }
     }
 

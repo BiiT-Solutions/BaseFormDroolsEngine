@@ -57,8 +57,6 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
     private final static String USER_NAME = "user";
     private final static String USER_PASSWORD = "password";
 
-    private final static String JWT_SALT = "4567";
-
     private static final String FORM_GLOBAL_VARIABLES_PATH = "forms/Sum/Sum_globalVariables_v1.json";
     private static final String FORM_METADATA_PATH = "forms/Sum/Sum_metadata_v1.json";
     private static final String FORM_METADATA_RULES_PATH = "forms/Sum/Sum_v1.drl";
