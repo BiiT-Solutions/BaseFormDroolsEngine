@@ -42,7 +42,7 @@ public class FormResultController {
         return execute(formResult, executedBy, organization);
     }
 
-    public List<DroolsForm> execute(FormResult formResult, String executedBy, String organization) {
+    public synchronized List<DroolsForm> execute(FormResult formResult, String executedBy, String organization) {
         final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         try {

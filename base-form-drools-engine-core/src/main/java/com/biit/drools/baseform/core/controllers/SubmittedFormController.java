@@ -43,7 +43,7 @@ public class SubmittedFormController {
     }
 
 
-    public List<DroolsForm> execute(SubmittedForm inputForm, String executedBy, String organization) {
+    public synchronized List<DroolsForm> execute(SubmittedForm inputForm, String executedBy, String organization) {
         final BaseFormDroolsRulesManager baseFormDroolsRulesManager = new BaseFormDroolsRulesManager(rulesRepository, globalVariablesRepository);
         BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(), "Launching drools engine");
         try {
