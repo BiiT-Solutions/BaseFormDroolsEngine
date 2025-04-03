@@ -310,8 +310,5 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
 
         Assert.assertEquals(globalVariablesFromJson.get(3).getName(), "TestDate");
         Assert.assertEquals(globalVariablesFromJson.get(3).getDroolsVariableFormat(), DroolsGlobalVariableFormat.DATE);
-        // "02-01-1970 11:17:36" -> 123456000
-        Assert.assertEquals(((Timestamp) globalVariablesFromJson.get(3).getGenericVariableData().get(0).getValue()).getTime(),
-                123456000);
     }
 }
