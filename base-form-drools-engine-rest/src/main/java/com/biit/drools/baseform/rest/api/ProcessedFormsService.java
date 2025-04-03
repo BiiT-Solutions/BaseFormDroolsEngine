@@ -15,7 +15,6 @@ import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.jackson.serialization.ObjectMapperFactory;
 import com.biit.form.result.FormResult;
 import com.biit.server.rest.ElementServices;
-import com.biit.server.rest.SecurityService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -47,12 +46,10 @@ import java.util.List;
 public class ProcessedFormsService extends ElementServices<ProcessedForm, Long, ProcessedFormDTO, ProcessedFormRepository,
         ProcessedFormProvider, ProcessedFormConverterRequest, ProcessedFormConverter, ProcessedFormController> {
 
-    private final SecurityService securityService;
     private final FormResultController formResultController;
 
-    protected ProcessedFormsService(ProcessedFormController controller, SecurityService securityService, FormResultController formResultController) {
+    protected ProcessedFormsService(ProcessedFormController controller, FormResultController formResultController) {
         super(controller);
-        this.securityService = securityService;
         this.formResultController = formResultController;
     }
 

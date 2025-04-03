@@ -40,7 +40,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.sql.Timestamp;
 import java.util.Arrays;
 import java.util.List;
 import java.util.zip.ZipEntry;
@@ -192,11 +191,11 @@ public class RuleServicesTests extends AbstractTestNGSpringContextTests {
     public void deployZip() throws Exception {
         Assert.assertNotNull(zipFile);
         try (FileInputStream fis = new FileInputStream(zipFile)) {
-            MockMultipartFile zipFile = new MockMultipartFile("zip", this.zipFile.getName(), MediaType.APPLICATION_OCTET_STREAM_VALUE,
+            MockMultipartFile multipartFile = new MockMultipartFile("zip", this.zipFile.getName(), MediaType.APPLICATION_OCTET_STREAM_VALUE,
                     fis.readAllBytes());
 
             mockMvc.perform(MockMvcRequestBuilders.multipart("/rules/forms/zip")
-                            .file(zipFile)
+                            .file(multipartFile)
                             .accept(MediaType.APPLICATION_JSON)
                             .contentType(MediaType.MULTIPART_FORM_DATA)
                             .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtToken)

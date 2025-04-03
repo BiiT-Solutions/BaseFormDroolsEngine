@@ -20,16 +20,13 @@ public class PluginConfig extends PluginConfiguration {
 
     private final ApplicationContext applicationContext;
     private final SpringPluginManager pluginManager;
-    private final RequestMappingHandlerMapping requestMappingHandlerMapping;
     private BeanFactory beanFactory;
 
     @Autowired
-    public PluginConfig(SpringPluginManager pluginManager, ApplicationContext applicationContext, ObjectMapper objectMapper,
-                        ApplicationContext applicationContext1, RequestMappingHandlerMapping requestMappingHandlerMapping) {
+    public PluginConfig(SpringPluginManager pluginManager, ApplicationContext applicationContext, ObjectMapper objectMapper) {
         super(pluginManager, applicationContext, objectMapper);
         this.pluginManager = pluginManager;
-        this.applicationContext = applicationContext1;
-        this.requestMappingHandlerMapping = requestMappingHandlerMapping;
+        this.applicationContext = applicationContext;
     }
 
     @Bean
@@ -43,9 +40,6 @@ public class PluginConfig extends PluginConfiguration {
         applicationContext
                 .getBeansOfType(RequestMappingHandlerMapping.class)
                 .forEach((k, v) -> v.afterPropertiesSet());
-
-//        requestMappingHandlerMapping.afterPropertiesSet();
-//        customRequestMappingHandlerMapping.afterPropertiesSet();
     }
 }
 

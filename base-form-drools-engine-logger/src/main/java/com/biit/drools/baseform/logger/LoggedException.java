@@ -4,7 +4,7 @@ package com.biit.drools.baseform.logger;
 import org.springframework.http.HttpStatus;
 
 public class LoggedException extends RuntimeException {
-    private HttpStatus status;
+    private final HttpStatus status;
 
     protected LoggedException(Class<?> clazz, String message, ExceptionType type, HttpStatus status) {
         super(message);
@@ -12,7 +12,7 @@ public class LoggedException extends RuntimeException {
         final String className = clazz.getName();
         switch (type) {
             case INFO:
-               BaseFormDroolsEngineLogger.info(className, message);
+                BaseFormDroolsEngineLogger.info(className, message);
                 break;
             case WARNING:
                 BaseFormDroolsEngineLogger.warning(className, message);
@@ -27,13 +27,15 @@ public class LoggedException extends RuntimeException {
     }
 
     protected LoggedException(Class<?> clazz, Throwable e, HttpStatus status) {
-        this(clazz, e);
+        super(e);
+        BaseFormDroolsEngineLogger.errorMessage(clazz, e);
         this.status = status;
     }
 
     protected LoggedException(Class<?> clazz, Throwable e) {
         super(e);
         BaseFormDroolsEngineLogger.errorMessage(clazz, e);
+        this.status = HttpStatus.INTERNAL_SERVER_ERROR;
     }
 
     public HttpStatus getStatus() {

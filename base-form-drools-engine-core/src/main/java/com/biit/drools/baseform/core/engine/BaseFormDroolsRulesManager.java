@@ -247,7 +247,7 @@ public class BaseFormDroolsRulesManager {
             BaseFormDroolsEngineLogger.debug(BaseFormDroolsRulesManager.class.getName(),
                     "Rules not found on resources folder for form '{}' with version '{}'.", submittedFormLabel, submittedFormVersion);
         }
-        return null;
+        return new ArrayList<>();
     }
 
     private List<DroolsInformation> getDroolsInformationFromDatabase(String submittedFormLabel, final Integer submittedFormVersion, String organization,

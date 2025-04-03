@@ -50,7 +50,6 @@ public class EventConverter {
 
     public ReceivedForm getReceivedForm(Event event, FormResult formResult) {
         final ReceivedForm receivedForm = new ReceivedForm();
-        //receivedForm.setForm(ObjectMapperFactory.getObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(event.getPayload()));
         receivedForm.setForm(event.getPayload());
         receivedForm.setCreatedBy(event.getCreatedBy());
         receivedForm.setFormName(formResult.getName());

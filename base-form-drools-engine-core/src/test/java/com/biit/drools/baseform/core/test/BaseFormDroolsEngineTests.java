@@ -54,8 +54,8 @@ public class BaseFormDroolsEngineTests extends AbstractTestNGSpringContextTests 
         Assert.assertNotNull(submittedForms);
         Assert.assertFalse(submittedForms.isEmpty());
 
-        Assert.assertEquals(DROOLS_ANSWER, ((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm())
-                .getVariableValue("FormBmi"));
+        Assert.assertEquals(((DroolsSubmittedForm) (submittedForms.get(0)).getDroolsSubmittedForm())
+                .getVariableValue("FormBmi"), DROOLS_ANSWER);
     }
 
     @Test
