@@ -2,7 +2,7 @@ package com.biit.drools.baseform.rest.api;
 
 import com.biit.drools.baseform.core.controllers.FormResultController;
 import com.biit.drools.baseform.core.controllers.SubmittedFormController;
-import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
+import com.biit.drools.baseform.core.exceptions.NoResultGeneratedException;
 import com.biit.drools.baseform.rest.api.exceptions.BadRequestException;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.result.FormResult;
@@ -77,7 +77,7 @@ public class DroolsSubmittedFormsService {
                 formResult.getOrganization()).stream().map(droolsForm ->
                 (DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).toList();
         if (forms.isEmpty()) {
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
         if (index == null || forms.size() == 1) {
             return forms.get(0);
@@ -124,7 +124,7 @@ public class DroolsSubmittedFormsService {
         final List<DroolsSubmittedForm> forms = submittedFormController.execute(inputForm, authentication.getName(), organization).stream().map(droolsForm ->
                 (DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).toList();
         if (forms.isEmpty()) {
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
         if (index == null || forms.size() == 1) {
             return forms.get(0);

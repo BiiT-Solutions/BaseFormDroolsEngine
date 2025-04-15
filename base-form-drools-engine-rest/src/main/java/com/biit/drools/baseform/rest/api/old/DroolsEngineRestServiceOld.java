@@ -1,7 +1,7 @@
 package com.biit.drools.baseform.rest.api.old;
 
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
-import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
+import com.biit.drools.baseform.core.exceptions.NoResultGeneratedException;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.persistence.repositories.GlobalVariablesRepository;
 import com.biit.drools.baseform.persistence.repositories.RulesRepository;
@@ -70,7 +70,7 @@ public class DroolsEngineRestServiceOld {
         if (baseForm != null) {
             submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         } else {
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
@@ -81,12 +81,12 @@ public class DroolsEngineRestServiceOld {
                             .generateXML())
             );
             if (results.isEmpty()) {
-                throw new NoResultGenerated("No result generated!");
+                throw new NoResultGeneratedException("No result generated!");
             }
             return results.get(0);
         } else {
             BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result generated!");
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
     }
 
@@ -110,7 +110,7 @@ public class DroolsEngineRestServiceOld {
         if (baseForm != null) {
             submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         } else {
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
@@ -123,7 +123,7 @@ public class DroolsEngineRestServiceOld {
             return results;
         } else {
             BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result generated!");
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
     }
 
@@ -147,7 +147,7 @@ public class DroolsEngineRestServiceOld {
         if (baseForm != null) {
             submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         } else {
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
@@ -158,12 +158,12 @@ public class DroolsEngineRestServiceOld {
                             .generateXML())
             );
             if (results.isEmpty()) {
-                throw new NoResultGenerated("No result generated!");
+                throw new NoResultGeneratedException("No result generated!");
             }
             return results.get(0);
         } else {
             BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result genereated!");
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
     }
 
@@ -187,7 +187,7 @@ public class DroolsEngineRestServiceOld {
         if (baseForm != null) {
             submittedForms = baseFormDroolsRulesManager.executeDroolsEngine(baseForm);
         } else {
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
         BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
@@ -200,7 +200,7 @@ public class DroolsEngineRestServiceOld {
             return results;
         } else {
             BaseFormDroolsEngineLogger.severe(this.getClass().getName(), "No result genereated!");
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
     }
 

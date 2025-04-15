@@ -4,9 +4,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 @ResponseStatus(HttpStatus.NOT_FOUND)
-public class NoResultGenerated extends RuntimeException {
+public class NoResultGeneratedException extends RuntimeException {
 
-    public NoResultGenerated(String message) {
+    public NoResultGeneratedException(String message) {
         super(message);
     }
 }

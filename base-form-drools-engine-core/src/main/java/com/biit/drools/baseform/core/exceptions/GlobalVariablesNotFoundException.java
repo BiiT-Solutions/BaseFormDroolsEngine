@@ -9,6 +9,7 @@ import java.io.Serial;
 
 @ResponseStatus(HttpStatus.NOT_FOUND)
 public class GlobalVariablesNotFoundException extends NotFoundException {
+
     @Serial
     private static final long serialVersionUID = 7131894111678894371L;
 

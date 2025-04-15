@@ -2,7 +2,7 @@ package com.biit.drools.baseform.core.controllers;
 
 import com.biit.drools.baseform.core.converters.EventConverter;
 import com.biit.drools.baseform.core.engine.BaseFormDroolsRulesManager;
-import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
+import com.biit.drools.baseform.core.exceptions.NoResultGeneratedException;
 import com.biit.drools.baseform.core.exceptions.RulesNotFoundException;
 import com.biit.drools.baseform.logger.BaseFormDroolsEngineLogger;
 import com.biit.drools.baseform.persistence.repositories.GlobalVariablesRepository;
@@ -51,7 +51,7 @@ public class SubmittedFormController {
             BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "Drools engine rules execution finished");
 
             if (submittedForms == null || submittedForms.isEmpty()) {
-                throw new NoResultGenerated("No result generated!");
+                throw new NoResultGeneratedException("No result generated!");
             }
 
             final List<DroolsForm> droolsSubmittedForms = new ArrayList<>();
@@ -65,7 +65,7 @@ public class SubmittedFormController {
                 droolsSubmittedForms.add(droolsForm);
             });
             return droolsSubmittedForms;
-        } catch (RulesNotFoundException | NoResultGenerated e) {
+        } catch (RulesNotFoundException | NoResultGeneratedException e) {
             BaseFormDroolsEngineLogger.debug(this.getClass().getName(), "No drools to execute!");
             return Collections.singletonList(new DroolsForm(inputForm));
         }

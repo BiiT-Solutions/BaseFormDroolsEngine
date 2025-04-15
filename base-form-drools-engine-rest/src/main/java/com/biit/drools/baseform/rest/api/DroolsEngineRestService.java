@@ -2,7 +2,7 @@ package com.biit.drools.baseform.rest.api;
 
 import com.biit.drools.baseform.core.controllers.FormResultController;
 import com.biit.drools.baseform.core.controllers.SubmittedFormController;
-import com.biit.drools.baseform.core.exceptions.NoResultGenerated;
+import com.biit.drools.baseform.core.exceptions.NoResultGeneratedException;
 import com.biit.drools.baseform.rest.api.exceptions.BadRequestException;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.result.FormResult;
@@ -82,7 +82,7 @@ public class DroolsEngineRestService {
         formResultController.execute(formResult, authentication.getName(), formResult.getOrganization()).forEach(droolsForm ->
                 generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         if (generatedXMls.isEmpty()) {
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
         if (index == null || generatedXMls.size() == 1) {
             return generatedXMls.get(0);
@@ -132,7 +132,7 @@ public class DroolsEngineRestService {
         formResultController.execute(formResult, authentication.getName(), formResult.getOrganization()).forEach(droolsForm ->
                 generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         if (generatedXMls.isEmpty()) {
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
         if (index == null || generatedXMls.size() == 1) {
             return generatedXMls.get(0);
@@ -180,7 +180,7 @@ public class DroolsEngineRestService {
         submittedFormController.execute(inputForm, authentication.getName(), organization).forEach(droolsForm ->
                 generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         if (generatedXMls.isEmpty()) {
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
         if (index == null || generatedXMls.size() == 1) {
             return generatedXMls.get(0);
@@ -235,7 +235,7 @@ public class DroolsEngineRestService {
         submittedFormController.execute(submittedForm, authentication.getName(), organization).forEach(droolsForm ->
                 generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         if (generatedXMls.isEmpty()) {
-            throw new NoResultGenerated("No result generated!");
+            throw new NoResultGeneratedException("No result generated!");
         }
         if (index == null || generatedXMls.size() == 1) {
             return generatedXMls.get(0);
