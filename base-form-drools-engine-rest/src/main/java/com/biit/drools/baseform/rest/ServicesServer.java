@@ -27,7 +27,7 @@ import org.springframework.web.servlet.DispatcherServlet;
         @PropertySource(value = "file:${EXTERNAL_CONFIG_FILE}", ignoreResourceNotFound = true)
 })
 @ComponentScan({"com.biit.drools.baseform", "com.biit.plugins", "com.biit.server.security", "com.biit.server",
-        "com.biit.messagebird.client", "com.biit.usermanager.client", "com.biit.kafka", "com.biit.factmanager.client"})
+        "com.biit.messagebird.client", "com.biit.usermanager.client", "com.biit.kafka", "com.biit.factmanager.client", "com.biit.form.result.dto"})
 @ConfigurationPropertiesScan({"com.biit.drools.baseform.rest", "com.biit.kafka.config"})
 @EntityScan({"com.biit.drools.baseform.persistence.entities", "com.biit.server"})
 public class ServicesServer {

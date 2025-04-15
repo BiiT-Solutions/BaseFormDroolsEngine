@@ -6,6 +6,8 @@ import com.biit.drools.baseform.core.exceptions.NoResultGeneratedException;
 import com.biit.drools.baseform.rest.api.exceptions.BadRequestException;
 import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.result.FormResult;
+import com.biit.form.result.dto.FormResultDTO;
+import com.biit.form.result.dto.converter.FormResultConverter;
 import com.biit.form.submitted.implementation.SubmittedForm;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
@@ -36,12 +38,15 @@ import java.util.List;
 public class DroolsEngineRestService {
     private final FormResultController formResultController;
     private final SubmittedFormController submittedFormController;
+    private final FormResultConverter formResultConverter;
 
     @Autowired
-    public DroolsEngineRestService(FormResultController formResultController, SubmittedFormController submittedFormController) {
+    public DroolsEngineRestService(FormResultController formResultController, SubmittedFormController submittedFormController,
+                                   FormResultConverter formResultConverter) {
 
         this.formResultController = formResultController;
         this.submittedFormController = submittedFormController;
+        this.formResultConverter = formResultConverter;
     }
 
 
@@ -103,13 +108,14 @@ public class DroolsEngineRestService {
     @PostMapping(value = "/form/result", produces = MediaType.APPLICATION_JSON, consumes = MediaType.APPLICATION_JSON)
     @ResponseStatus(HttpStatus.ACCEPTED)
     public List<String> executeDroolsEngine(@Parameter(description = "Form Result", required = true,
-            content = @Content(schema = @Schema(implementation = FormResult.class))) @RequestBody final FormResult formResult,
+                                                    content = @Content(schema = @Schema(implementation = FormResultDTO.class)))
+                                                @RequestBody final FormResultDTO formResult,
                                             Authentication authentication) {
         if (formResult == null) {
             throw new BadRequestException("Invalid form.");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        formResultController.execute(formResult, authentication.getName(), formResult.getOrganization()).forEach(droolsForm ->
+        formResultController.execute(formResultConverter.reverse(formResult), authentication.getName(), formResult.getOrganization()).forEach(droolsForm ->
                 generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         return generatedXMls;
     }
@@ -123,13 +129,13 @@ public class DroolsEngineRestService {
     public String executeFirstDroolsEngine(
             @PathVariable("index") Integer index,
             @Parameter(description = "Form Result", required = true,
-                    content = @Content(schema = @Schema(implementation = FormResult.class))) @RequestBody final FormResult formResult,
+                    content = @Content(schema = @Schema(implementation = FormResultDTO.class))) @RequestBody final FormResultDTO formResult,
             Authentication authentication) {
         if (formResult == null) {
             throw new BadRequestException("Invalid form.");
         }
         final List<String> generatedXMls = new ArrayList<>();
-        formResultController.execute(formResult, authentication.getName(), formResult.getOrganization()).forEach(droolsForm ->
+        formResultController.execute(formResultConverter.reverse(formResult), authentication.getName(), formResult.getOrganization()).forEach(droolsForm ->
                 generatedXMls.add(((DroolsSubmittedForm) droolsForm.getDroolsSubmittedForm()).generateXML()));
         if (generatedXMls.isEmpty()) {
             throw new NoResultGeneratedException("No result generated!");
