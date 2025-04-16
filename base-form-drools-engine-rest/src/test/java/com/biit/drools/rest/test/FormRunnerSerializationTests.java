@@ -23,14 +23,14 @@ public class FormRunnerSerializationTests extends AbstractTestNGSpringContextTes
 
     @Test
     public void testDeserializationSerializationFormResult() throws IOException, URISyntaxException {
-        FormResult formResult = objectMapper.readValue(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("FormResult.json").toURI()))), FormResult.class);
+        final FormResult formResult = objectMapper.readValue(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("FormResult.json").toURI()))), FormResult.class);
         Assert.assertEquals(objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(formResult),
                 new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("FormResult.json").toURI()))));
     }
 
     @Test
     public void testDeserializationSerializationSubmittedForm() throws IOException, URISyntaxException {
-        SubmittedForm formResult = objectMapper.readValue(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("SubmittedForm.json").toURI()))), SubmittedForm.class);
+        final SubmittedForm formResult = objectMapper.readValue(new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("SubmittedForm.json").toURI()))), SubmittedForm.class);
         Assert.assertEquals(objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(formResult),
                 new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("SubmittedForm.json").toURI()))));
     }
