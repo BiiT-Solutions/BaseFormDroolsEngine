@@ -72,7 +72,7 @@ public class EventController {
                         TimeZone.getDefault().toZoneId()));
 
         if (Objects.equals(event.getReplyTo(), applicationName)) {
-            EventsLogger.debug(this.getClass(), "Ignoring event send by myself.");
+            EventsLogger.debug(this.getClass(), "Ignoring events sent by myself.");
             return;
         }
 
