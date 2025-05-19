@@ -13,12 +13,14 @@ import com.biit.kafka.events.Event;
 import com.biit.kafka.events.EventCustomProperties;
 import com.biit.kafka.logger.EventsLogger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.stereotype.Controller;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 import java.util.TimeZone;
 
 
@@ -35,6 +37,9 @@ public class EventController {
     private final SubmittedFormController submittedFormController;
 
     private final EventSender eventSender;
+
+    @Value("${spring.application.name:#{null}}")
+    private String applicationName;
 
     private EventController() {
         this.receivedFormRepository = null;
@@ -65,6 +70,11 @@ public class EventController {
         EventsLogger.debug(this.getClass(), "Received event on topic '{}', group '{}', key '{}', partition '{}' at '{}'",
                 topic, groupId, key, partition, LocalDateTime.ofInstant(Instant.ofEpochMilli(timeStamp),
                         TimeZone.getDefault().toZoneId()));
+
+        if (Objects.equals(event.getReplyTo(), applicationName)) {
+            EventsLogger.debug(this.getClass(), "Ignoring event send by myself.");
+            return;
+        }
 
         final String createdBy = event.getCustomProperties().get(EventCustomProperties.ISSUER.getTag()) != null
                 ? event.getCustomProperties().get(EventCustomProperties.ISSUER.getTag())
