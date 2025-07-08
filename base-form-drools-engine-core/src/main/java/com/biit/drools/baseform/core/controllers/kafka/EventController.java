@@ -12,6 +12,7 @@ import com.biit.kafka.consumers.EventListener;
 import com.biit.kafka.events.Event;
 import com.biit.kafka.events.EventCustomProperties;
 import com.biit.kafka.logger.EventsLogger;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
@@ -93,7 +94,9 @@ public class EventController {
                 eventSender.sendResultEvents(droolsForm, createdBy, event.getOrganization(), event.getSessionId(), event.getUnit());
             });
         } catch (Exception e) {
-            EventsLogger.errorMessage(this.getClass(), e);
+            if (!(e.getCause() instanceof JsonProcessingException)) {
+                EventsLogger.errorMessage(this.getClass(), e);
+            }
             //Not a FormResult but maybe a SubmittedForm.
             try {
                 final SubmittedForm submittedForm = getSubmittedForm(event, createdBy);
@@ -106,7 +109,10 @@ public class EventController {
                     BaseFormDroolsEngineLogger.info(this.getClass().getName(), "Drools for '{}' finished!", droolsForm.getName());
                     eventSender.sendResultEvents(droolsForm, createdBy, event.getOrganization(), event.getSessionId(), event.getUnit());
                 });
-            } catch (Exception ignored) {
+            } catch (Exception e2) {
+                if (!(e2.getCause() instanceof JsonProcessingException)) {
+                    EventsLogger.errorMessage(this.getClass(), e);
+                }
                 EventsLogger.severe(this.getClass(), "Invalid event received!!\n" + event);
             }
         }
