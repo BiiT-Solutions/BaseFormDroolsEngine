@@ -16,6 +16,8 @@ import jakarta.persistence.Table;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
+import java.io.Serial;
+
 @Entity
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
@@ -27,6 +29,9 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
         })
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public class ReceivedForm extends Element<Long> {
+
+    @Serial
+    private static final long serialVersionUID = 1460001394866959376L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

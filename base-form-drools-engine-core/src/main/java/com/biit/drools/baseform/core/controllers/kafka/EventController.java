@@ -93,6 +93,7 @@ public class EventController {
                 eventSender.sendResultEvents(droolsForm, createdBy, event.getOrganization(), event.getSessionId(), event.getUnit());
             });
         } catch (Exception e) {
+            EventsLogger.errorMessage(this.getClass(), e);
             //Not a FormResult but maybe a SubmittedForm.
             try {
                 final SubmittedForm submittedForm = getSubmittedForm(event, createdBy);
