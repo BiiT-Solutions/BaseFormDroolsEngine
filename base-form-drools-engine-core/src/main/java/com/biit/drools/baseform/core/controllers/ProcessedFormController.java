@@ -9,6 +9,8 @@ import com.biit.drools.baseform.core.providers.ProcessedFormProvider;
 import com.biit.drools.baseform.persistence.entities.ProcessedForm;
 import com.biit.drools.baseform.persistence.repositories.ProcessedFormRepository;
 import com.biit.server.controller.ElementController;
+import com.biit.server.security.IUserOrganizationProvider;
+import com.biit.server.security.model.IUserOrganization;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
@@ -20,8 +22,9 @@ public class ProcessedFormController extends ElementController<ProcessedForm, Lo
         ProcessedFormProvider, ProcessedFormConverterRequest, ProcessedFormConverter> {
 
     @Autowired
-    protected ProcessedFormController(ProcessedFormProvider provider, ProcessedFormConverter converter) {
-        super(provider, converter);
+    protected ProcessedFormController(ProcessedFormProvider provider, ProcessedFormConverter converter,
+                                      List<IUserOrganizationProvider<? extends IUserOrganization>> userOrganizationProvider) {
+        super(provider, converter, userOrganizationProvider);
     }
 
     @Override

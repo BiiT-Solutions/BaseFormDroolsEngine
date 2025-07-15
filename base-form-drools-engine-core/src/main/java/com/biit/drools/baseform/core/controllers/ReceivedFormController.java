@@ -9,6 +9,8 @@ import com.biit.drools.baseform.core.providers.ReceivedFormProvider;
 import com.biit.drools.baseform.persistence.entities.ReceivedForm;
 import com.biit.drools.baseform.persistence.repositories.ReceivedFormRepository;
 import com.biit.server.controller.ElementController;
+import com.biit.server.security.IUserOrganizationProvider;
+import com.biit.server.security.model.IUserOrganization;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
@@ -20,8 +22,9 @@ public class ReceivedFormController extends ElementController<ReceivedForm, Long
         ReceivedFormProvider, ReceivedFormConverterRequest, ReceivedFormConverter> {
 
     @Autowired
-    protected ReceivedFormController(ReceivedFormProvider provider, ReceivedFormConverter converter) {
-        super(provider, converter);
+    protected ReceivedFormController(ReceivedFormProvider provider, ReceivedFormConverter converter,
+                                     List<IUserOrganizationProvider<? extends IUserOrganization>> userOrganizationProvider) {
+        super(provider, converter, userOrganizationProvider);
     }
 
     @Override
