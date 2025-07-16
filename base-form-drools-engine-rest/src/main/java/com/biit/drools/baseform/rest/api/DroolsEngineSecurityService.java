@@ -12,10 +12,12 @@ public class DroolsEngineSecurityService extends SecurityService {
     private static final String VIEWER = "BaseFormDroolsEngine_VIEWER";
     private static final String ADMIN = "BaseFormDroolsEngine_ADMIN";
     private static final String EDITOR = "BaseFormDroolsEngine_EDITOR";
+    private static final String ORGANIZATION_ADMIN = "BaseFormDroolsEngine_ORGANIZATION_ADMIN";
 
     private String viewerPrivilege = null;
     private String adminPrivilege = null;
     private String editorPrivilege = null;
+    private String organizationAdminPrivilege = null;
 
     @Override
     public String getViewerPrivilege() {
@@ -39,5 +41,13 @@ public class DroolsEngineSecurityService extends SecurityService {
             editorPrivilege = EDITOR.toUpperCase();
         }
         return editorPrivilege;
+    }
+
+    @Override
+    public String getOrganizationAdminPrivilege() {
+        if (organizationAdminPrivilege == null) {
+            organizationAdminPrivilege = ORGANIZATION_ADMIN.toUpperCase();
+        }
+        return organizationAdminPrivilege;
     }
 }
