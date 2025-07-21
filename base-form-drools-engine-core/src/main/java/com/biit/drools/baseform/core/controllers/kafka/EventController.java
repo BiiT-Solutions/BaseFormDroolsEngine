@@ -123,6 +123,7 @@ public class EventController {
         final FormResult formResult = event.getEntity(FormResult.class);
         formResult.setSubmittedBy(createdBy);
         formResult.setSubmittedAt(formResult.getSubmittedAt() != null ? formResult.getSubmittedAt() : event.getCreatedAt());
+        formResult.setOrganization(formResult.getOrganization() != null ? formResult.getOrganization() : event.getOrganization());
         return formResult;
     }
 
@@ -131,6 +132,7 @@ public class EventController {
         final SubmittedForm submittedForm = event.getEntity(SubmittedForm.class);
         submittedForm.setSubmittedBy(createdBy);
         submittedForm.setSubmittedAt(submittedForm.getSubmittedAt() != null ? submittedForm.getSubmittedAt() : event.getCreatedAt());
+        submittedForm.setOrganization(submittedForm.getOrganization() != null ? submittedForm.getOrganization() : event.getOrganization());
         return submittedForm;
     }
 
