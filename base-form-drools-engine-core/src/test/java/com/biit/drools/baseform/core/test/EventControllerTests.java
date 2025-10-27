@@ -24,7 +24,6 @@ package com.biit.drools.baseform.core.test;
 import com.biit.drools.baseform.core.controllers.kafka.EventController;
 import com.biit.drools.baseform.core.providers.ReceivedFormProvider;
 import com.biit.drools.baseform.persistence.entities.ReceivedForm;
-import com.biit.drools.form.DroolsSubmittedForm;
 import com.biit.form.result.FormResult;
 import com.biit.kafka.config.ObjectMapperFactory;
 import com.biit.kafka.events.Event;
