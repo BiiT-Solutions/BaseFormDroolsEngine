@@ -138,7 +138,7 @@ public class DroolsEngineRestServiceOld {
         if (submittedForms != null && !submittedForms.isEmpty()) {
             final List<String> results = new ArrayList<>();
             submittedForms.forEach(submittedForm ->
-                    results.add(((DroolsSubmittedForm) ((DroolsForm) submittedForm).getDroolsSubmittedForm())
+                    results.add(((DroolsSubmittedForm) (submittedForm).getDroolsSubmittedForm())
                             .generateXML())
             );
             return results;
